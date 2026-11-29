@@ -2,7 +2,7 @@
 
 | named occupation | postings with a title match | in noise (no cluster) | largest cluster (id, share of matches) |
 |---|---|---|---|
-| trade compliance officer | 4 | 3 | 263, 1/4 |
+| trade compliance officer | 5 | 3 | 263, 2/5 |
 | export control specialist | 8 | 7 | 20, 1/8 |
 | supply chain resilience analyst | 1 | 0 | 71, 1/1 |
 | semiconductor process engineer | 0 | | |

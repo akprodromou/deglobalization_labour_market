@@ -45,7 +45,7 @@ editor:
 This part of the project aims to detect emerging occupations via clustering, using the dataset defined in the previous parts, and more specifically:
 
 (a) We use the titles of the postings retrieved from the Skillab API and we create embeddings for each, using multilingual-e5, which is a family of open-source text embedding models designed for cross-lingual semantic search, information retrieval, and text representation. These models are built on the XLM-RoBERTa architecture, while the model sized used has 560M parameters and a 1024-dimensional embedding space.
-(b) In the next step, we create clusters using HDBSCAN, a machine learning clustering algorithm that handles clusters of different shapes and densities. We also create a two-dimensional visualisation of the occupation clusters to check whether the clustering results are reasonable, using Uniform Manifold Approximation and Projection (UMAP). As the embeddings have 1024 dimensions, we use UMAP to represent them in fewer dimensions while attempting to preserve their local neighbourhood structure, and plot the postings on a scatter plot. We also use K-means as a comparison, to assess whether HDBSCAN is producing useful clusters compared with a more traditional clustering algorithm.
+(b) In the next step, we create clusters using HDBSCAN[@campello2013density], a machine learning clustering algorithm that handles clusters of different shapes and densities. We also create a two-dimensional visualisation of the occupation clusters to check whether the clustering results are reasonable, using Uniform Manifold Approximation and Projection (UMAP). As the embeddings have 1024 dimensions, we use UMAP to represent them in fewer dimensions while attempting to preserve their local neighbourhood structure, and plot the postings on a scatter plot. We also use K-means as a comparison, to assess whether HDBSCAN is producing useful clusters compared with a more traditional clustering algorithm.
 (c) In the final step, we check whether specific occupations related to deglobalization belong or form their own clusters, and record their development over quarters between 2024 and 2026. Finally, we will calculate the Herfindahl Hirschman Index (HHI)^[The HHI (Herfindahl–Hirschman index) is a number between 0 and 1 that shows how concentrated postings are. For each region (or employer), it takes its share of the cluster’s postings, squares each share, and adds them up. It is near 0 when postings are spread over many regions and equals 1 when they all sit in one. For example, if 3 regions hold 50%, 30% and 20% of a cluster’s postings, the HHI is 0.25 + 0.09 + 0.04 = 0.38; whereas if all postings were in one region it would be 1.] per region and cluster, as well as an Occupation Emergence Rate per cluster.
 
 ## Data used
@@ -98,7 +98,7 @@ The clustering methodology was developed in two stages:
 1. We first compared clustering algorithms and input representations, to identify an appropriate approach for grouping job postings.
 2. Based on the results (see below) HDBSCAN was selected. We then conducted a sensitivity analysis to determine the HDBSCAN hyperparameter values that lead to the best clusters, i.e. a clustering configuration that produces coherent and interpretable groups of job postings, while avoiding (a) too narrow definitions and (b) the exclusion of a large proportion of observations.
 
-#### Generation of Title Embeddings
+#### Generation of Title Embeddings {#sec-generation-titles}
 
 The initial title representations were generated using the pretrained multilingual-e5-large model (`intfloat/multilingual-e5-large`). The model produces a 1,024-dimensional vector for each input text; this dimensionality is the model's output size, and it was used in its pretrained form.
 
@@ -106,7 +106,7 @@ The first stage of the process was to clean the job titles using a python script
 
 Finally, the prefix `query: ` was added to each input, as required by the model's input convention.
 
-##### Input representation encoding
+##### Input representation encoding {#sec-umap-transformations}
 
 The text was then encoded using SentenceTransformers, which is a Python framework built on PyTorch and Transformers for generating embeddings and computing similarity scores across text. The resulting embeddings were normalised using L2 normalization (setting `normalize_embeddings=True`), which scales a vector so its Euclidean norm (length) equals 1 while preserving its direction. This is because multilingual-e5 is trained so that similar texts point in the same direction, while the magnitude (length) of each vector is not used in the comparison. Therefore, by normalising each vector to length 1, differences in length are removed and the dot product of two titles is equal to the cosine of the angle between two vectors ("cosine similarity"). The embeddings were generated using Google Colab, on a T4 GPU. The resulting vectors were saved as NumPy arrays (`emb_<board>.npy`), with one row per posting.
 
@@ -117,7 +117,9 @@ Two different UMAP transformations were applied to the 1,024-dimension title emb
 
 #### Comparison of input representations {#sec-input-representations}
 
-Using HDBSCAN as the clustering algorithm (on the aforementioned 10-dimensional UMAP of the embeddings), we examined two input representations:
+For the clustering we used HDBSCAN[@campello2013density], which is an algorithm that extends DBSCAN (Density-Based Spatial Clustering of Applications with Noise)[@ester1996density]. The latter is a clustering algorithm that groups high-density regions separated by low-density regions using two parameters: Eps (neighborhood radius) and MinPts (minimum points within that radius). Points are classified as core, border, or noise. It doesn't need a pre-set cluster count like k-means, but struggles with varying cluster densities and high-dimensional data. HDBSCAN extends DBSCAN into a hierarchical clustering method (and hence the name Hierarchical HDBSCAN) and extracts clusters based on cluster stability in five steps: transform space by density/sparsity, build a minimum spanning tree, form a connected-component hierarchy, condense the tree using minimum cluster size, and extract stable clusters. The outcome is a hierarchy of connected components (from completely connected to completely disconnected) at varying threshold levels.
+
+We applied HDBSCAN to the aforementioned 10-dimensional UMAP of the embeddings, and examined two input representations:
 
 1. Input A uses only the cleaned job titles, embedded with the multilingual-e5-large model (1,024 dimensions, L2-normalised).
 2. Input D joins two additional numerical embedding vectors to the title embedding via concatenation:
@@ -155,9 +157,13 @@ The fence is computed over all skills of the board, and was estimated at 2.99% f
 #| label: fig-tukey
 #| echo: false
 #| fig-cap: "Share of postings per ESCO skill on lesjeudis. The dashed line is the upper Tukey fence (2.99%); the 46 skills above it are removed in version Dv3."
+#| out-width: 100%
+#| fig-align: center
+
 import sys
 sys.path.append("deliverables")
 from tukey_fence import make_tukey_fence_plot
+
 fig = make_tukey_fence_plot()
 ```
 
@@ -303,7 +309,7 @@ It is important to note that the score measures whether the postings of a skill 
 
 **Step 5.** The remaining skills / terms were finally weighted with TF-IDF and reduced with TruncatedSVD, to 100 dimensions for ESCO and 20 for Lightcast (see also @sec-input-representations). Each block (ESCO and Lightcast) was normalised to unit length, multiplied by its weight, concatenated with the title embedding (weight 1) and normalised again. A posting that loses all its items gets zeros in the skill embeddings, so it is clustered on its title alone. On jobs.de and jobbland, where the Lightcast terms were reduced to 1 and 0 respectively through the Laplacian scorre filter, only the original title embedding plus the ESCO skills was used.
 
-##### Results
+##### Results {#sec-input-evaluation}
 
 We compared the three input variations on lesjeudis.com with two criteria from the literature on text clustering with embeddings. The first is the silhouette [@rousseeuw1987silhouettes], calculated in the 10-dimensional UMAP space, which is the space in which each input was clustered. In simple terms, the silhouette measures how compact the clusters are in the space they take up. The pipeline followed was:
 
@@ -373,7 +379,7 @@ Table 1 reports the number of clusters, noise proportion and silhouette scores o
 
 *Note: Silhouette scores are calculated in the 10-dimensional UMAP space. Noise percentages refer to the proportion of postings not assigned to a cluster.*
 
-The results show that HDBSCAN leaf selection produced more clusters and a higher proportion of noise than EOM on all three boards, while providing only small improvements in UMAP silhouette scores. Leaf selection produced between 7 and 34 additional clusters and between 1.6 and 11.2 percentage points more noise, while the silhouette in UMAP space rose by only 0.015 to 0.048. It was therefore retained as an alternative specification for sensitivity analysis rather than selected as the main approach.
+The results show that HDBSCAN leaf selection produced more clusters and a higher proportion of noise than EOM on all three boards, while providing only small improvements in UMAP silhouette scores. Leaf selection produced between 7 and 34 additional clusters and between 1.6\% and 11.2\% more noise, while the silhouette in UMAP space rose by only 0.015 to 0.048. We therefore decided to keep HDBSCAN EOM as the main approach.
 
 #### Comparison of HDBSCAN EOM with k-means and Ward agglomerative clustering
 
@@ -408,69 +414,115 @@ The resulting solutions were compared using several criteria:
 - **Relative validity:** HDBSCAN's internal density-based validity measure, used as an additional indicator of clustering quality.
 - **Named-occupation coverage:** an exploratory check of whether four manually identified occupation titles in the LesJeudis dataset (three related to export control and one to semiconductor occupations) were assigned to clusters rather than classified as noise.
 
-The objective was not simply to maximise the number of clusters or minimise the proportion of noise. Rather, the aim was to identify a reasonable balance between cluster granularity, cluster size, the retention of observations and internal clustering quality. Particular attention was paid to avoiding an excessive number of small clusters, given the requirements of the subsequent occupational analysis.
+The objective was not simply to maximise the number of clusters or minimise the proportion of noise, but to identify a balance between cluster detail, cluster size, the observations retained and the quality of internal clusters. Particular attention was paid to avoiding creating excessive small clusters, as less clusters will facilitate the occupational analysis that follows.
 
 #### Hyperparameter sensitivity results
 
-Table 4 reports the results of the extended hyperparameter grid, using the second experimental run conducted on 18 November.
+@tbl-hdbscan-hyperparameter reports the results of the extended hyperparameter grid.
 
-**Table 4. HDBSCAN hyperparameter sensitivity analysis (LesJeudis, Input A)**
+| `min_cluster_size` | `min_samples` | Clusters | Noise (%) | Median size | 
+|---:|---:|---:|---:|---:|
+| 10 | 10 | 413 | 28.9 | 24 | 
+| 20 | 10 | 265 | 29.0 | 40 | 
+| 20 | 20 | 227 | 33.4 | 44 | 
+| **40** | **10** | **144** | **30.9** | **72** | 
+| 40 | 40 | 108 | 42.3 | 77 | 
+| 80 | 20 | 57 | 36.0 | 157 | 
+| 80 | 40 | 51 | 39.7 | 187 | 
 
-| `min_cluster_size` | `min_samples` | Clusters | Noise (%) | Median size | Clusters below 60 postings |
-|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 413 | 28.9 | 24 | 371 |
-| 20 | 10 | 265 | 29.0 | 40 | 197 |
-| 20 | 20 | 227 | 33.4 | 44 | 157 |
-| **40** | **10** | **144** | **30.9** | **72** | **51** |
-| 40 | 40 | 108 | 42.3 | 77 | 34 |
-| 80 | 20 | 57 | 36.0 | 157 | 0 |
-| 80 | 40 | 51 | 39.7 | 187 | 0 |
+: HDBSCAN hyperparameter sensitivity analysis (LesJeudis, Input A) {#tbl-hdbscan-hyperparameter}
 
 *Note: The selected baseline configuration is highlighted. A small cluster is defined here as a cluster containing fewer than 60 postings.*
 
-The results indicated that reducing `min_cluster_size` substantially increased the number of clusters without producing a corresponding improvement in the proportion of observations retained. For example, with `min_samples=10`, reducing `min_cluster_size` from 40 to 20 and 10 increased the number of clusters from 144 to 265 and 413, respectively, while the noise proportion remained broadly similar (approximately 29–31%). The resulting solutions also contained a considerable number of small clusters: 371 of the 413 clusters in the (10, 10) configuration contained fewer than 60 postings.
+According to the results, reducing `min_cluster_size` increases the number of clusters without improving the share of observations we keep in clusters. For example, with `min_samples=10`, reducing `min_cluster_size` from 40 to 20 and 10 increased the number of clusters from 144 to 265 and 413, respectively, while the noise was reduced by only 2\%. The median size of clusters was also reduced, which might make it difficult in the later stages of our analysis to draw conclusions that can be generalized.
 
-Conversely, increasing both parameters produced fewer and larger clusters, but this came at a cost. The extended grid showed that the (80, 20) and (80, 40) configurations produced 57 and 51 clusters, respectively, compared with 144 for the baseline configuration (40, 10). However, these solutions also classified a larger proportion of postings as noise (36.0% and 39.7%, respectively) and obtained lower relative validity scores (0.205 and 0.182, compared with approximately 0.28 for the smaller configurations).
+On the other hand, increasing both parameters produced fewer and larger clusters, but this came at a cost of more obesrvations being left out from clusters, too. The extended grid showed that the (80, 20) and (80, 40) configurations produced 57 and 51 clusters, respectively, compared with 144 for the baseline configuration (40, 10). However, these settings also classified a larger proportion of postings as noise (36.0% and 39.7%, respectively).
 
-#### Internal validity and named-occupation coverage
+We therefore decided to keep the configuration of `min_cluster_size=40` and `min_samples=10`,as it provided a balance without producing the excessive number of small clusters observed under lower minimum cluster sizes or the increased noise associated with larger configurations.
 
-Table 5 presents the additional evaluation measures recorded during the second experimental run, including relative validity and the named-occupation coverage check.
+It should be note that the hyperparameter experiments were conducted on the LesJeudis dataset only, so the results do not mean that the same performance would be seen accross all job-posting platforms, too.
 
-**Table 5. Relative validity and named-occupation coverage**
+#### Final clustering and description of the clusters
 
-| Configuration (`min_cluster_size` / `min_samples`) | Relative validity | Named titles in clusters |
-|:--|--:|--:|
-| 10 / 10 | 0.279 | 2/4 |
-| 20 / 10 | 0.287 | 3/4 |
-| 20 / 20 | 0.252 | 1/4 |
-| 40 / 10 | Not reported | Not reported |
-| 40 / 40 | 0.255 | 1/4 |
-| 80 / 20 | 0.205 | 2/4 |
-| 80 / 40 | 0.182 | 2/4 |
+Table @tbl-final-clustering summarises the final clustering of job advertisements from the three selected job boards (Lesjeudis, Jobs.de and Jobbland). The clustering is based on job titles and uses HDBSCAN with excess-of-mass cluster selection, `min_cluster_size = 40` and `min_samples = 10`.
 
-*Note: The 40/10 baseline metrics were not reported in the second-run results for relative validity and named-occupation coverage.*
+| Board | Postings | Clustered | Clusters | Noise | Cluster size, median (Q1–Q3) | Largest cluster | Clusters below 60 postings | Share of clustered postings in the 10 largest clusters | Median C~NPMI~ |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Lesjeudis | 18,625 | 12,870 | 144 | 30.9% | 72 (51–102) | 420 (2.3% of all postings) | 51 (35%) | 19.9% | −0.385 |
+| Jobs.de | 12,243 | 8,858 | 71 | 27.6% | 85 (60–119) | 876 (7.2%) | 17 (24%) | 42.7% | −0.314 |
+| Jobbland | 53,959 | 35,464 | 357 | 34.3% | 70 (53–109) | 703 (1.3%) | 123 (34%) | 11.8% | −0.396 |
 
-The relative validity scores were generally higher for the smaller configurations, particularly (20, 10), which obtained a score of 0.287. The larger configurations (80, 20) and (80, 40) produced lower scores of 0.205 and 0.182, respectively. This provided additional evidence that the reduction in cluster count achieved through larger minimum cluster sizes came at the expense of internal density-based validity.
+: Final clustering, input A. {#tbl-final-clustering}
 
-The named-occupation coverage check did not provide sufficiently strong evidence to distinguish between parameter combinations. Only four relevant titles were available in the LesJeudis dataset, making the results sensitive to the classification of individual postings. This measure was therefore treated as descriptive rather than as a formal validation criterion.
+We notice that between 28% and 34% of postings are noise on every board. The median cluster holds 70 to 85 postings, and a quarter to a third of the clusters have fewer than 60. Jobs.de stands out as it has the fewest clusters, and its largest cluster holds 9.9% of all clustered postings.
 
-#### Repeated execution and reproducibility
+The median C~NPMI of the clusters is between −0.31 and −0.40 on the three boards. As the jod ad titles are short, two of the top words of a cluster rarely occur in the same title, and the score is below zero even for clusters of one occupation. We therefore decided no to use it to evaluate the quality of individual clusters.
 
-Repeated executions of the experimental grid also produced some differences in clustering statistics despite the use of fixed random seeds. For example, the (40, 40) configuration produced 103 clusters and 36.6% noise in the first execution, compared with 108 clusters and 42.3% noise in the second. Similarly, the (20, 10) configuration produced 259 and 265 clusters in the two executions, respectively.
+To describe each cluster we used we present its size, the six most frequent titles found in it, as well as the ESCO skill found in the largest share of its postings (`clusters_<board>_A.md`); the clusters discussed here are in the appendix (@sec-app-clusters). @tbl-cluster-examples below also reports the median C~NPMI of the clusters, which was calculated from the title words (see @sec-input-evaluation).
 
-These differences indicate that the results should be interpreted as approximate comparisons between parameter configurations rather than perfectly deterministic outcomes. Accordingly, the selection considered the overall patterns across configurations rather than small differences in individual metrics. The precise source of the run-to-run variation was not established.
+**Examples.** The table below presents for each board the cluster ranked 1st, 30th and 60th by size among those listed.
 
-#### Hyperparameter selection
+| Board | Rank | Cluster | Size | Typical titles | Most frequent ESCO skills (share of the cluster) |
+|:---|---:|:---|---:|:---|:---|
+| Lesjeudis | 1 | C119 | 420 | SAP Support Manager; SAP/ARIBA User Support | SAP Data Services (47%) |
+| Lesjeudis | 30 | C2 | 117 | Scrum Master; Scrum Master Bank | Agile development (42%) |
+| Lesjeudis | 60 | C76 | 78 | PHP/Symfony Developer; Laravel PHP Developer | PHP (26%) |
+| Jobs.de | 1 | C27 | 876 | Elektriker; Kfz-Mechatroniker; Bauingenieur als Lead Engineer | manage maintenance operations (15%) |
+| Jobs.de | 30 | C50 | 98 | Office manager; Administrative specialist | use Microsoft Office (17%) |
+| Jobs.de | 60 | C2 | 49 | Postman for parcels and letters | "sell bicycles" (100%) |
+| Jobbland | 1 | C197 | 703 | Nurse at the orthopedist; Operating nurse | recruit employees (32%) |
+| Jobbland | 30 | C299 | 209 | "Do you want to run your own shop"; "Become part of Sellify" | Swedish (18%) |
+| Jobbland | 60 | C215 | 135 | Nurse in home health care | organise homecare for patients (44%) |
 
-On balance, the original configuration of `min_cluster_size=40` and `min_samples=10` was retained. It provided a reasonable compromise between cluster granularity and cluster size, without producing the excessive number of small clusters observed under lower minimum cluster sizes or the increased noise and lower internal validity associated with larger configurations.
+: Examples of clusters by size rank. {#tbl-cluster-examples}
 
-The alternative configurations were therefore treated as sensitivity tests rather than replacements for the baseline specification. The hyperparameter experiments were conducted on the LesJeudis dataset only. Consequently, the results provide an assessment of parameter sensitivity for this dataset rather than evidence that the same relative performance holds across all job-posting platforms.
+**Comments**
 
-### Chosen Clustering Specification
+- Cluster 27 in Jobs.de includes electricians, wood mechanics, car mechatronics and a civil engineer, so it's mixed.
+- Jobbland C299 groups postings whose titles contain advertising phrases ("Do you want to…") and not occupation titles. These titles should have been either cleaned or dropped from the analysis.
+- Identical titles are not always placed in the same cluster. For example, on Jobs.de, "Postman for parcels and letters" has 174 postings, of which 77 are in cluster 3, 49 in cluster 2 and 48 in cluster 0. Their embeddings are identical, so the 30 nearest neighbours of each posting are other postings with the same title at zero distance. As UMAP uses 30 nearest neighbours (the UMAP setting `n_neighbors`) build its neighborhood graph - and a group of 174 identical titles is larger than 30 - the choice among these ties to form it is arbitrary. For these 174 postings titled "Postman for parcels and letters", we found that the graph of the final run splits into three components of 77, 49 and 48 postings, which are the three clusters these postings received; we also tested it with two other random seeds and found it splits into two components (91 and 83, then 88 and 86, respectively). 
 
-Based on the comparative algorithm assessment and subsequent hyperparameter sensitivity analysis, the final clustering configuration consisted of input A, reduced to 10 dimensions using UMAP, followed by HDBSCAN with excess-of-mass (EOM) cluster selection. The HDBSCAN parameters were set to `min_cluster_size=40` and `min_samples=10`.
+With regards to the ESCO skills matched to the job postings we note the following:
 
-This configuration was retained because it provided a reasonable balance between cluster granularity, cluster size, the proportion of postings assigned to clusters and the interpretability requirements of the subsequent occupational analysis. The selection was therefore based on a combination of quantitative clustering metrics and substantive considerations regarding the occupational meaning of the resulting groups, rather than on the maximisation of a single internal validation metric.
+- Some ESCO matches are clearly wrong for the occupation, for example ESCO skill "sell bicycles" on 76–100% of the postings of four of the postman clusters. We examined a sample of six Jobs.de postings that are matched to the skill, and found that a sentence listing "bicycle leasing" among the employer's benefits (and hence not the applicant required skills) returned the skill on its own in all six. 
+- Among the six most frequent skills listed for each of the 60 largest clusters, "support employability of people with disabilities" appears in 29 of 61 clusters on Lesjeudis, and "develop pension schemes" in 30 of 60 on Jobs.de. Similarly to above, these are benefits provided by the employer, and not skills required by the applicant.
+- "Swedish competent in Swedish" appears in 61 of 66 clusters on Jobbland, and "recruit personnel" in 44 of 66.
+- On Jobbland, 1,389 postings have no title and were given a title inferred from the description with Qwen 2.5 7B (@sec-generation-titles).
+
+Overall, because the input for the clustering (input A) uses only the title, these findings do not affect the clustering. They affect only the description we provide to the clusters, only as supporting information.
+
+#### Named occupations {#sec-named-occupations}
+
+In this section we investigate the presence in the job ads of the seven occupations that were proposed in the project brief, and are presented in @tbl-brief-titles. These are only indicative examples and we treat them as such; the search is therefore a first, broad assessment of whether occupations linked to deglobalisation appear in the job titles and not a test of a fixed list of job titles. Each occupation is searched with a regular expression (script 101) on the cleaned job title (English, Swedish, German and French terms), applied to the postings of each board; on Jobbland the titles inferred from the job description - when the titles of the postings were found to be missing - are included (script 99). Every matching posting is listed with its cluster and quarter (`named_check_<board>.md`), and an occupation is reported as either found or not found.
+
+| Occupation | Lesjeudis | Jobs.de | Jobbland |
+|:---|---:|---:|---:|
+| Trade compliance officer | 0 | 0 | 5 (2 / 3) |
+| Export control specialist | 3 (2 / 1) | 1 (1 / 0) | 8 (1 / 7) |
+| Supply chain resilience analyst | 0 | 0 | 1 (1 / 0) |
+| Semiconductor process engineer | 1 (1 / 0) | 2 (2 / 0) | 0 |
+| Battery cell technician | 0 | 0 | 6 (2 / 4) |
+| Critical materials specialist | 0 | 0 | 0 |
+| Reshoring program manager | 0 | 0 | 0 |
+
+: Postings whose cleaned title matches a named occupation: total found (out of which in a cluster / in noise). {#tbl-brief-titles}
+
+The results show that only 4 postings on Lesjeudis, 3 on Jobs.de and 20 on Jobbland were found to match the titles given in the brief. An occupation cluster needs at least 40 postings to be formed (`min_cluster_size = 40`), so no title suffices to form one. The matched postings were classified either as noise (14 of the 20 matches on Jobbland, 1 of the 4 on Lesjeudis) or are allocated to clusters of more general occupations. For example, "Export control manager" is in a cluster of project managers (Lesjeudis, cluster 108), "PMO Import-Export Control" in a Project/Program Management Office (PMO) cluster (Lesjeudis, cluster 8), "Maintenance engineer in the semiconductor industry" gets allocated in a cluster of electronics technicians (Jobs.de, cluster 69) and "Battery mechanic/Technician" in a cluster of maintenance technicians (Jobbland, cluster 321).
+
+@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations).
+
+::: {#fig-umap-named layout-ncol=1}
+![Lesjeudis](../docs/fig/umap_lesjeudis.png){#fig-umap-lesjeudis}
+
+![Jobs.de](../docs/fig/umap_jobsde.png){#fig-umap-jobsde}
+
+![Jobbland](../docs/fig/umap_jobbland.png){#fig-umap-jobbland}
+
+Two-dimensional UMAP of the title embeddings (input A). Postings whose cleaned title matches a named occupation are marked in black.
+:::
+
+We conclude that none of the seven occupations appears as a distinct cluster in these three boards and periods. Because the list is indicative and the search is limited to job titles, this shows that the occupations do not appear as clusters in the titles. It does not show that the occupations do not exist.
+
 
 
 ## Appendix: Laplacian Score of the ESCO skills on jobbland {#sec-appendix-ls}
@@ -570,3 +622,22 @@ In D v2 (@tbl-ls-frequent-v2) only one of the 15 most frequent skills, "sales ac
 
 : The 15 most frequent ESCO skills on jobbland after the Tukey frequency cut, D v3. 6,488 skills are scored and 443 are kept. {#tbl-ls-frequent-v3}
 
+## Clusters discussed in the text {#sec-app-clusters}
+
+Table A.1 lists the eleven clusters of input A that are discussed in the section on the final clustering. For each cluster it gives the size, the six most frequent titles, the ESCO skills carried by the largest share of its postings (share in brackets) and the Lightcast terms (number of postings in brackets). Lightcast terms are given only where the listing contains any. The listing for the 60 largest clusters of every board is provided as supplementary material (`clusters_<board>_A.md`).
+
+| Board | Cluster (postings) | Most frequent titles | ESCO skills | Lightcast terms |
+|---|---|---|---|---|
+| Lesjeudis | C119 (420) | Consultant-e RUN S2P; Consultant SAP RH; KERING BPO SAP Cash and Treasury; SAP / ARIBA User Support; Manager SAP E-Procurement (ARIBA / IVALUA); SAP Support Manager | SAP Data Services (47%); support employability of people with disabilities (18%); innovation processes (14%); communicate with customers (13%); business requirements (11%); authoring software (10%) | Supply Chain (89); Production Planning (8); SAP Ariba (5); Supply Chain Management (4); Demand Sensing (4) |
+| Lesjeudis | C2 (117) | Scrum Master - CLEVA; Scrum Master Bank; Scrum Master; Scrum Master CRM Salesforce; Software Scrum Master; Scrum Master d'une Feature Team | Agile development (42%); mobility as a service (26%); continuous improvement philosophies (26%); support employability of people with disabilities (17%); Agile project management (15%); communication (15%) | Supply Chain (10); Capacity Planning (1) |
+| Lesjeudis | C76 (78) | PHP / Symfony Developer; Senior PHP/Symfony Developer; Laravel PHP Developer; Lead PHP Developer; PHP developer and application maintenance manager; Php/Symfony development customer coordinator | PHP (26%); DevOps (14%); support employability of people with disabilities (13%); SQL (12%); use markup languages (12%); perform project management (12%) | none |
+| Lesjeudis | C6 (87) | Engineer - DevOps - Aeroline; Architect - Cloud - Aeroline; Service Delivery Manager Cloud - Aéroline; Architect - Aéroline; Product Owner - Aeroline; Devops Engineer - Aeroline | feed concrete mixer (99%); digital systems (68%); authoring software (60%); digitization (24%); publishing strategy (24%); SAP Data Services (23%) | Supply Chain (6) |
+| Jobs.de | C27 (876) | Elektriker Service-Center; Holzmechaniker; Bauingenieur als Lead Engineer CSA; Kfz.-Mechatroniker; Kfz-Mechatroniker; Montageleiter EMR | manage maintenance operations (15%); develop pension schemes (12%); mechatronics (9%); meet commitments (6%); assume responsibility (5%); provide user documentation (5%) | Supply Chain (2); Lithography (2); Planning Software (2); Materials Management (1); Supply Chain Management (1) |
+| Jobs.de | C50 (98) | Office assistant in the Regulatory Affairs department; Office Manager/in; Administrative specialist; Office manager; Management Central case and occupancy management; Office Manager with HR and assistance tasks | use Microsoft Office (17%); attend meetings (14%); manage human resources (11%); cooperate with colleagues (9%); assume responsibility (9%); develop pension schemes (9%) | Cold Chain (1); Capacity Planning (1) |
+| Jobs.de | C3 (86) | Postman for parcels and letters; Postman for parcels and letters in Bad; Postman for parcels; Postman for parcels and letters in Pansdorf; Postman for parcels and letters in Lübeck Kücknitz; Postman for parcels and letters in Mühlenbeck | sell bicycles (97%); deliver correspondence (31%); handle delivered packages (9%); negotiate employment agreements (1%) | none |
+| Jobs.de | C2 (49) | Postman for parcels and letters | sell bicycles (100%); deliver correspondence (33%); handle delivered packages (4%) | none |
+| Jobbland | C197 (703) | Nurse at the orthopedist; Operating nurse for the orthopedic clinic; Nurse with an interest in surgery; Nurse for plastic and maxillofacial surgery; Emergency Nurses in Värmdö; Rotation duty for nurses to MAVA/MOA and the emergency department | recruit employees (32%); recruit personnel (30%); Swedish (22%); macro-regional strategy (21%); intensive care medicine (16%); physiotherapy (15%) | none |
+| Jobbland | C299 (209) | Do you want to become your own entrepreneur and run a shop Search; Do you want to run your own shop The press office in Gnesta is looking for you; Are you looking for a developing job Look below; Become part of Sellify; Are you a Service Technician who is passionate about quality in the area around; Do you want to make a difference as a doctor | Swedish (18%); meet commitments (13%); recruit personnel (11%); cooperate with colleagues (10%); communicate with customers (8%); assume responsibility (7%) | Production Planning (1) |
+| Jobbland | C215 (135) | Nurse ready to meet future needs in home health care; Nurses for the home service; Nursing - Basic Home Health Care; Nurse in home health care; Nurse for the Home Health Service; Nurse, Home Health Care | organise homecare for patients (44%); Swedish (30%); tend to elderly people (20%); cooperate with colleagues (17%); meet commitments (16%); provide user documentation (13%) | none |
+
+: Clusters of input A discussed in the text {#tbl-app-clusters}
