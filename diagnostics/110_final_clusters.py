@@ -121,9 +121,9 @@ def main():
     import matplotlib.pyplot as plt
     try:
         import seaborn as sns
-        sns.set_theme(style="whitegrid")
+        sns.set_theme(style="white")
     except ImportError:
-        plt.rcParams["axes.grid"] = True
+        plt.rcParams["axes.grid"] = False
         plt.rcParams["grid.color"] = "#dddddd"
     plt.rcParams["font.family"] = "sans-serif"
     plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "Helvetica Neue", "DejaVu Sans"]
@@ -156,7 +156,7 @@ def main():
         ax.set_xticklabels(qs, rotation=90, fontsize=7)
         ax.set_ylabel("share of board, %", fontsize=8)
         ax.set_ylim(bottom=0)
-        ax.grid(alpha=0.5)
+        ax.grid(alpha=0.0)
     for ax in axs.ravel()[n:]:
         ax.axis("off")
     fig.suptitle(f"{a.board}: quarterly share of the selected clusters (interval C; quarters with at least {a.min_days} sampled days)", fontsize=10)
@@ -189,10 +189,10 @@ def main():
     if oer:
         q2 = sorted(oer)
         fig, ax = plt.subplots(figsize=(7, 3.2))
-        ax.bar(range(len(q2)), [oer[q][3] for q in q2], 0.6, label="newly crossing the share line (0.10% of the quarter)", color=palette[0])
+        ax.bar(range(len(q2)), [oer[q][3] for q in q2], 0.6, label="Crossing the share line (0.10% of the quarter)", color=palette[0])
         ax.set_xticks(range(len(q2)))
-        ax.set_xticklabels(q2, rotation=90, fontsize=8)
-        ax.set_ylabel("clusters newly crossing")
+        ax.set_xticklabels(q2, rotation=0, fontsize=8)
+        ax.set_ylabel("Occupation clusters crossing the threshold")
         ax.legend(fontsize=8)
         ax.set_title(f"{a.board}: Occupation Emergence Rate per quarter", fontsize=10)
         fig.tight_layout()
