@@ -46,7 +46,7 @@ def fnum(x):
 
 
 def oer_table(md_path):
-    """The Occupation Emergence Rate table of the emergence report: quarter -> (newly crossing, clearly new, returning)."""
+    """The Occupation Emergence Rate table of the emergence report: quarter -> (newly crossing the count line, clearly new, returning, newly crossing the share line)."""
     if not Path(md_path).exists():
         return {}
     s = open(md_path, encoding="utf-8").read()
@@ -56,7 +56,7 @@ def oer_table(md_path):
         for line in m.group(1).split("\n"):
             c = [x.strip() for x in line.strip("|").split("|")]
             if len(c) >= 8:
-                out[c[0]] = (int(c[2]), int(c[6]), int(c[7]))
+                out[c[0]] = (int(c[2]), int(c[6]), int(c[7]), int(c[4]))
     return out
 
 
@@ -153,7 +153,7 @@ def main():
         ax.plot(x, [t[1] for t in v], marker="o", ms=3, color=palette[0])
         ax.set_title(f"cluster {c}", fontsize=10)
         ax.set_xticks(range(len(qs)))
-        ax.set_xticklabels(qs, rotation=0, fontsize=7)
+        ax.set_xticklabels(qs, rotation=90, fontsize=7)
         ax.set_ylabel("share of board, %", fontsize=8)
         ax.set_ylim(bottom=0)
         ax.grid(alpha=0.5)
@@ -189,12 +189,10 @@ def main():
     if oer:
         q2 = sorted(oer)
         fig, ax = plt.subplots(figsize=(7, 3.2))
-        w = 0.4
-        ax.bar([i - w / 2 for i in range(len(q2))], [oer[q][0] for q in q2], w, label="newly crossing the threshold", color=palette[0])
-        ax.bar([i + w / 2 for i in range(len(q2))], [oer[q][1] for q in q2], w, label="clearly new (stricter rule)", color=palette[1])
+        ax.bar(range(len(q2)), [oer[q][3] for q in q2], 0.6, label="newly crossing the share line (0.10% of the quarter)", color=palette[0])
         ax.set_xticks(range(len(q2)))
-        ax.set_xticklabels(q2, rotation=0, fontsize=8)
-        ax.set_ylabel("clusters")
+        ax.set_xticklabels(q2, rotation=90, fontsize=8)
+        ax.set_ylabel("clusters newly crossing")
         ax.legend(fontsize=8)
         ax.set_title(f"{a.board}: Occupation Emergence Rate per quarter", fontsize=10)
         fig.tight_layout()
