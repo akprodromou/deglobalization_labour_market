@@ -590,7 +590,7 @@ Based on the above, job postings in the API appear to be less independently draw
 
 ##### Occupation Emergence Rate
 
-**Share of the quarter.** The share of a cluster in a quarter is the weighted number of its postings divided by the weighted number of all postings of the board in that quarter. It is a ratio, so adjusting the counts to all calendar days of the quarter does not change it. We interpret it as the cluster's share of the labour market of the board. Interval C (whole weeks redrawn) is the uncertainty we report for it. Only quarters with at least 20 sampled days are used.
+The share of an occupation cluster in a quarter is equal to the weighted number of its postings divided (whose calculation was described in the previous section) by the weighted number of all postings of the board in that quarter. It is a ratio, and the uncertainty associated with it is given by Interval C, obtained by bootstraping weeks (as discussed in @sec-oer). 
 
 **Emergence line.** A cluster *newly crosses* in the first usable quarter in which its share reaches 0.10% of the postings of the quarter. Clusters that are above the line in the first usable quarter of a board are present at the start and do not count. Later quarters of a cluster that is already above the line do not count either, and neither does a cluster that dips below the line and returns: only the first crossing counts. The Occupation Emergence Rate (OER) of a quarter is the number of clusters that newly cross in it (@tbl-oer, @fig-oer). The line is a working choice, not derived from the literature. It corresponds to about 100 weighted postings on a board of 100,000 weighted postings per quarter.
 
