@@ -103,6 +103,10 @@ def cut_summary(res, n_post, docs, cut):
     return len(above), mentions, lost, above
 
 
+def a_min(args, default):
+    return args.min_count if args.min_count is not None else default
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--board", required=True, help="jobbland | lesjeudis | jobsde")
@@ -113,6 +117,7 @@ def main():
     ap.add_argument("--esco-csv", default="lexicon/skills.csv", help="id,description : only to print skill names")
     ap.add_argument("--out", default="data/cluster")
     ap.add_argument("--docs", default="docs")
+    ap.add_argument("--min-count", type=int, default=None, help="minimum postings of an item for the knee and the Tukey fence (default ESCO 5, Lightcast 3); 1 = all items")
     ap.add_argument("--show", type=int, default=15, help="items listed above each cut")
     args = ap.parse_args()
 
@@ -136,8 +141,8 @@ def main():
                 keep.add(r["term"])
     lc = {r["id"]: [t for t in r["terms"] if t in keep] for r in load_jsonl(lcf)}
 
-    blocks = (("esco", [sk.get(i, []) for i in ids], 5, esco_label),
-              ("lightcast", [lc.get(i, []) for i in ids], 3, {}))
+    blocks = (("esco", [sk.get(i, []) for i in ids], a_min(args, 5), esco_label),
+              ("lightcast", [lc.get(i, []) for i in ids], a_min(args, 3), {}))
     Path(args.docs).mkdir(parents=True, exist_ok=True)
     Path(args.out).mkdir(parents=True, exist_ok=True)
 
@@ -157,6 +162,15 @@ def main():
         md.append("")
         md.append(f"Median share of an item that appears in at least {min_count} postings ({r['n_entering']:,} items): "
                   + (f"{r['median_share']:.3%}" if r['median_share'] is not None else "n/a"))
+        md.append("")
+        md.append("Items by number of postings (how many items and mentions lie below the minimums of script 92: 5 / 20 for ESCO skills, 3 / 10 for Lightcast terms):")
+        md.append("")
+        md.append("| postings per item | items | share of items | share of all mentions |")
+        md.append("|---|---|---|---|")
+        for lo, hi in ((1, 2), (3, 4), (5, 9), (10, 19), (20, 49), (50, None)):
+            sel = [c for _, c in r["items"] if c >= lo and (hi is None or c <= hi)]
+            name_ = f"{lo} to {hi}" if hi else f"{lo} or more"
+            md.append(f"| {name_} | {len(sel):,} | {len(sel) / max(1, len(r['items'])):.1%} | {sum(sel) / max(1, r['mentions']):.1%} |")
         md.append("")
         md.append("| share of postings above | items | share of items | share of all mentions | postings with at least one such item |")
         md.append("|---|---|---|---|---|")

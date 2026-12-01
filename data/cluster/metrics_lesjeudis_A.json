@@ -1,23 +1,23 @@
 {
  "input": "A",
  "n": 22468,
- "clusters": 163,
- "noise_share": 0.2699839772120349,
- "relative_validity": 0.289149922636528,
+ "clusters": 171,
+ "noise_share": 0.25013352323304255,
+ "relative_validity": 0.31015007121919547,
  "min_cluster_size": 40,
  "stability": [
   {
-   "clusters": 159,
-   "ari_on_shared": 0.9662876884577629,
-   "shared_share": 0.668728858821435
+   "clusters": 184,
+   "ari_on_shared": 0.8898646251138829,
+   "shared_share": 0.6815915969378672
   },
   {
-   "clusters": 157,
-   "ari_on_shared": 0.9189431752115332,
-   "shared_share": 0.6645006231084208
+   "clusters": 176,
+   "ari_on_shared": 0.9051316943155436,
+   "shared_share": 0.6776749154352857
   }
  ],
- "kmeans_ami_on_non_noise": 0.9330190150675894,
- "kmeans_ari_on_non_noise": 0.7188569665085898,
+ "kmeans_ami_on_non_noise": 0.9345688597826837,
+ "kmeans_ari_on_non_noise": 0.7559329383955627,
  "board": "lesjeudis"
 }

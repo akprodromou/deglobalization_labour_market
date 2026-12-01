@@ -435,3 +435,17 @@ This install recipe is the usual one but has not been run for this project. If i
 | 14 | python -m diagnostics.60\_score\_tagging --tags \<tags file> (repeat --tags per model) |
 
 Step 9 saves after every posting. If the session disconnects, run the same command again and it continues where it stopped.
+
+## Update, 1 December
+
+Flagged defence-related clusters on lesjeudis are strongly employer-concentrated (medium intensity or higher, postings taken, unweighted). Effective employers range from 1.2 to 3.8, and Thales alone holds 43–91% of flagged postings in ten of the eleven clusters checked (Alten leads in the other). In the first quarter of 2026, in which the spike appears, Thales holds 62–100% of flagged postings in each of the eight clusters present that quarter. The spike therefore reflects one firm's recruitment more than a spread of demand across employers. Because Alten and Sopra Steria are consultancies, the employer does not identify the end user.
+
+Every cluster counted as newly crossing the 0.10% share line (Jobbland, 54 clusters, 2025-Q1 to 2026-Q3) was coded by its titles against a scheme fixed beforehand: ordinary occupation, artefact of one employer, chain or season, mixed, or possible new occupation. Forty-two clusters name ordinary occupations (nurse, teacher, shop assistant, manager roles); twelve are defined by one employer, retail chain or season word (Willys, Vattenfall, DHL, DFDS, the prison and probation service, summer jobs). Four mixed clusters were settled by reading 14 random postings each and all are ordinary occupations. No cluster was coded as a possible new occupation. The coding was done by two coders, who agreed on all 54 clusters, but the first pass was not blind to the title list; the scheme is in the appendix.
+
+| board | descriptions | titles in the original language |
+|:---|:---|:---|
+| jobs.de | 100% English in 2024-Q3, 2024-Q4 and 2025-Q1 | 5% German in 2024-Q3, 53% in 2024-Q4, 92% in 2025-Q1 |
+| Lesjeudis | 100% English in every quarter | French 4% in 2024-Q3, 30% in 2024-Q4, 47% in 2025-Q1, 3% in 2025-Q2, 3% in 2025-Q3 |
+| Jobbland | 99–100% English in every quarter | Swedish 6% in 2024-Q3, 39% in 2024-Q4, 36% in 2025-Q1, 4% in 2025-Q2, then 2–10% |
+
+: Language distribution of job descriptions and titles by job board {#tbl-board-languages}

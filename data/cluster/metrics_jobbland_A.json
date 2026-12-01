@@ -1,0 +1,23 @@
+{
+ "input": "A",
+ "n": 53959,
+ "clusters": 331,
+ "noise_share": 0.36225652810467207,
+ "relative_validity": 0.2729061528916404,
+ "min_cluster_size": 40,
+ "stability": [
+  {
+   "clusters": 337,
+   "ari_on_shared": 0.8965972910944384,
+   "shared_share": 0.5680424025649103
+  },
+  {
+   "clusters": 327,
+   "ari_on_shared": 0.912967107808912,
+   "shared_share": 0.5821271706295521
+  }
+ ],
+ "kmeans_ami_on_non_noise": 0.9288912014237272,
+ "kmeans_ari_on_non_noise": 0.7405941809351737,
+ "board": "jobbland"
+}

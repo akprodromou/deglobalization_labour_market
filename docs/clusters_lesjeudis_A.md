@@ -1,17 +1,17 @@
 # Clusters: lesjeudis, input A
 
-22,468 postings; 163 clusters; noise 27.0%; relative validity 0.289; min_cluster_size 40.
+22,468 postings; 171 clusters; noise 25.0%; relative validity 0.310; min_cluster_size 40.
 
-- Stability seed 1 vs seed 2: ARI 0.966 on the 66.9% of postings clustered in both; 159 clusters.
-- Stability seed 1 vs seed 3: ARI 0.919 on the 66.5% of postings clustered in both; 157 clusters.
-- k-means with k=163 on the same UMAP space: AMI 0.933, ARI 0.719 against HDBSCAN (non-noise postings).
+- Stability seed 1 vs seed 2: ARI 0.890 on the 68.2% of postings clustered in both; 184 clusters.
+- Stability seed 1 vs seed 3: ARI 0.905 on the 67.8% of postings clustered in both; 176 clusters.
+- k-means with k=171 on the same UMAP space: AMI 0.935, ARI 0.756 against HDBSCAN (non-noise postings).
 
 ## Named emerging occupations (regex on the cleaned title; found or not, never forced)
 
 | occupation | titles matched | in a cluster | top clusters (matches / cluster size) |
 |---|---|---|---|
 | trade compliance officer | 0 | 0 | - |
-| export control specialist | 4 | 2 | C102 (1/122), C9 (1/98) |
+| export control specialist | 4 | 1 | C42 (1/97) |
 | supply chain resilience analyst | 0 | 0 | - |
 | semiconductor process engineer | 1 | 0 | - |
 | battery cell technician | 0 | 0 | - |
@@ -20,183 +20,183 @@
 
 ## Largest 60 clusters plus every cluster hit by a named occupation
 
-### C75: 771 postings (3.43%)
-- Titles: DevOps Engineer | PLM DevOps Engineer | Experienced DevOps Engineer | Expert DevOps | AWS DevOps Engineer | OPS Engineer
+### C119: 748 postings (3.33%)
+- Titles: Architecte Solutions | Architecte Solution Micro-Services | SI Architect | DATA ARCHITECT | Cloud Cybersecurity Architect - End Client | Functional Solution Architect, Senior (MF / Supply Chain)
 
-### C79: 719 postings (3.20%)
-- Titles: Architecte Solutions | API Integration Architect | Architecte Solution Micro-Services | SI Architect | Cloud Cybersecurity Architect - End Client | Functional Solution Architect, Senior (MF / Supply Chain)
+### C154: 497 postings (2.21%)
+- Titles: Consultant-e RUN S2P | Consultant SAP RH | SAP / ARIBA User Support | Manager SAP E-Procurement (ARIBA / IVALUA) | BUSINESS ADMINISTRATOR (SAP) - HEAD OF THE PROJECTS SECTION | SAP Consultant SD/ LE Confirmed
 
-### C107: 350 postings (1.56%)
-- Titles: Clinical Project Manager - Digital Medical Device | Digital Project Manager / Product Owner | Senior Digital Media Project Manager | Digital batch manager | Digital project manager | Digital Project Manager (Position to be filled ASAP)
+### C158: 420 postings (1.87%)
+- Titles: Clinical Project Manager - Digital Medical Device | Digital Project Manager / Product Owner | Senior Digital Media Project Manager | WEBSITE & DIGITAL CONTENT OFFICER | Digital batch manager | Digital project manager
 
-### C156: 294 postings (1.31%)
-- Titles: Consultant-e RUN S2P | Consultant SAP RH | SAP Consultant SD/ LE Confirmed | Confirmed SAP PP Consultant(s) | Consultant Fonctionnel SAP FICO Senior | SAP Trainer Consultant / Change Manager
+### C69: 416 postings (1.85%)
+- Titles: Android QA | BA/QA electronic banking | QA Engineer - Equipe Mobile | QA Engineer - Cypress/Playwright specialist | QA - Software Test Engineer | QA automation engineer
 
-### C135: 258 postings (1.15%)
-- Titles: Responsable simulation de flux | Responsable d'exploitation Onshore Middleware | Responsable production d'urbanisme | Chargé d'affaire industriel et installation Slot2 | Contrôleur(se) de Gestion industriel | Contrôleur(se) des Opérateurs sociaux
+### C61: 290 postings (1.29%)
+- Titles: Business Analyst - Services Financiers | Business Analyst Credit Risk | Business Analyst Health/Retirement/Protection | Business Analyst Banque/Assurance | IS Business Analyst Manufacturing | Business Analyst Automation
 
-### C24: 230 postings (1.02%)
-- Titles: Support Technician L2 | IT SUPPORT TECHNICIAN N2 | Technicien Helpdesk N2 | Support Technician Level 2 | Support Technician Level 1 | Support Technician L1
+### C30: 266 postings (1.18%)
+- Titles: System Administrator | Systems and Network Administrator | System and network administrator | Systems and network administrator - Industry | Storage Administrator | Systems administrator
 
-### C39: 222 postings (0.99%)
-- Titles: Business Analyst - Services Financiers | IS Business Analyst Manufacturing | Business Analyst(e) Run - DSI | Business Analyst IT (F-H-X) | Business Analyst Automation | IT Business Analyst Banking CIB
+### C110: 250 postings (1.11%)
+- Titles: Engineer / Cloud Engineer/DevOps | Cloud DevOps Architect | Reference DevOps Cloud | Engineer DevOps Cloud | Cloud DevOps Engineer | Cloud/DevOps Engineer EMEA
 
-### C148: 218 postings (0.97%)
-- Titles: Project Manager " char du futur | Chef de projet IT | Chef de Projet IT ESR | Chef de Projets IT | Chef de Projet Prodige | Chef de projet informatique
+### C25: 248 postings (1.10%)
+- Titles: UX Designer - Software publisher | UI Designer | UX/IU Designer | UX DESIGNER | Creative Designer UX/UI | Designer (UI/UX)
 
-### C30: 214 postings (0.95%)
-- Titles: UX Designer - Software publisher | UI Designer | UX/UI Designer | UX DESIGNER | Creative Designer UX/UI | Designer (UI/UX)
+### C33: 215 postings (0.96%)
+- Titles: Apprenticeship - Full Stack Developer - Java/Angular | Fullstack Java/Angular developer | Full stack Java / Angular developer | Fullstack Java and Angular Developer - Cherbourg | Fullstack Developer Kotlin/Angular - IT (Information Systems) | Fullstack Java/Angular Designer / Developer
 
-### C152: 212 postings (0.94%)
-- Titles: QA Analyst | Automation Tester | Test Automation Engineer | Offboard Multimedia Quality Analyst | QA automation engineer | IT Tester Developer (QA engineer)
+### C11: 209 postings (0.93%)
+- Titles: Global Tech - Product Management Product Owner | Post-Producer / Post-Producer e-commerce | Cartographer and Product Owner of the asset repository | Product Owner E-invoicing / Electronic invoice | Product Owner e-commerce | CEO - SaaS startup for E-Commerce - Remote
 
-### C87: 211 postings (0.94%)
-- Titles: Developer - React / NodeJS - Industry & Services | Junior Back-end & Integration Developer | BACK END DEVELOPER | .NET Developer - Back-End | Senior Frontend Developer Vue.js | Lead Front-end Developer
+### C107: 207 postings (0.92%)
+- Titles: Embedded Software Developer | Embedded software technical manager | Embedded space software engineer | Head Of Embedded Software Development | Embedded development engineer Matlab Simulink | Embedded development engineer
 
-### C53: 189 postings (0.84%)
-- Titles: Tech Lead Search | Tech Lead | Tech Lead Open | Tech Lead EDI | Tech Lead IT | TECH LEAD CRM ( TELETRAVAIL )
+### C104: 194 postings (0.86%)
+- Titles: C++ software developer | C++ Software Engineer | C++ Developer | C/C++ software design and development engineer | Become a heavy goods vehicle driver (C license) | C++ Study and Development Engineer
 
-### C73: 184 postings (0.82%)
-- Titles: C# / .Net Development Engineer | C# developer. Net | C# Developer Analyst | C# / .NET developers | Developer C# and .Net (DotNet) | C# .Net Developer
+### C106: 191 postings (0.85%)
+- Titles: General Installations Designer | Mechanical calculation engineer | Mechanical Designer | Electrician | Electrical Installation Engineer | General Installation Project Coordinator
 
-### C10: 183 postings (0.81%)
-- Titles: Product Marketing Manager (Market Owner | Cartographer and Product Owner of the asset repository | Product Owner - Application mobile | [VO2 IT Solutions] - Product Owner | System Engineer and Product Owner | Product Owner - Services Publics
+### C6: 187 postings (0.83%)
+- Titles: IT SUPPORT TECHNICIAN N2 | Helpdesk N2 Technician | Local IT technician N1 | Local Technician N2 | Support Technician Level 1 | Local IT technician N2
 
-### C40: 182 postings (0.81%)
-- Titles: Data Analyst Usages Retail | Data protection analyst | Expert in Marketing and Communication - Data Analyst | Data Analyst Marketing | E-commerce Data Analyst EMEA - SALOMON | ENGINEER ANALYST DEVELOPER
+### C86: 185 postings (0.82%)
+- Titles: Experienced Linux Systems Engineer | INGENIEUR-E OS LINUX | Technical expert in Linux production architecture | Linux System Engineer - Defense Sector | Linux Systems Engineer - Grenoble/Chambery | ANN - Linux System Engineer
 
-### C29: 178 postings (0.79%)
-- Titles: System Administrator | Messaging Administrator | Systems and Network Administrator | System and network administrator | Systems and network administrator - Industry | Systems administrator
+### C79: 178 postings (0.79%)
+- Titles: Support Engineer | IT SUPPORT TECHNICIAN | Support Officer - EDI | Automation Support Technician | Customer support engineer | Technical Analyst IT Support
 
-### C104: 172 postings (0.77%)
-- Titles: Embedded Software Developer | Embedded space software engineer | Embedded Software and OSPF Network Engineer - Telecommunications Domain | Head Of Embedded Software Development | Embedded development engineer Matlab Simulink | Embedded software development engineer
+### C71: 176 postings (0.78%)
+- Titles: Tech Lead Search | Tech Lead | Tech Lead Open | Tech. Lead | Tech lead PLM | Tech Lead Network
 
-### C12: 170 postings (0.76%)
-- Titles: Data Engineer | Data Engineer MSBI | Freelance Data Engineer | Coach Data Engineer | Technical Data Engineer | AI Data Engineer
+### C98: 175 postings (0.78%)
+- Titles: Developer - React / NodeJS - Industry & Services | Senior Frontend Developer Vue.js | Front-end technical manager | Lead Front-end Developer | ReactJS/NodeJS/VueJS development engineer | Senior React Frontend Engineer (Hybrid)
 
-### C161: 164 postings (0.73%)
-- Titles: Consultant Senior Data Scientist | Senior Consultant Data Scientist | Consultant Sénior Data Strategy | Consultant(e) Data Advisory | Business Consultant Expert - Domaine Data and Analytics | Consultant: Data Visualization & Content Management
+### C83: 160 postings (0.71%)
+- Titles: C# / .Net Development Engineer | C# developer. Net | C# / .NET developers | Developer C# and .Net (DotNet) | C# .Net Developer | .NET C# Developer
 
-### C124: 163 postings (0.73%)
+### C151: 159 postings (0.71%)
+- Titles: IT project manager | IT Reference Project Manager | An IT project manager | IT Project Manager Engineer | LCB-FT IT Project Manager | Project Manager IT Hands On
+
+### C63: 156 postings (0.69%)
+- Titles: E-commerce Data Analyst EMEA - SALOMON | Data Analyst - Performance Management | Data Analyst - Marketing Effectiveness | Data Analyst - Compliance | Analyst - Data Strategy | Assistant PERFORMANCE RETAIL & DATA
+
+### C55: 151 postings (0.67%)
+- Titles: Tech Lead - Fullstack Java - Industry and Services | Tech Lead Full-stack Java / Angular | Tech Lead Full Stack - Defense & Security | TECH LEAD FULLSTACK - FRAMEWORK & INTRANET | Tech Lead - Full Stack - Defense & Security | Tech Lead Fullstack C# .NET
+
+### C118: 147 postings (0.65%)
+- Titles: Engineering Manager | Systems Engineering Management | Workplace Engineering Manager | CMS Electronics Line Manager | System Engineering Manager | Engineering Manager I - Dynamic Code Instrumentation
+
+### C169: 144 postings (0.64%)
+- Titles: Consultant Senior Data Scientist | Senior Consultant Data Scientist | Consultant(e) Dataviz QlikSense | Consultant Sénior Data Strategy | Consultant(e) Data & IA Advisory | Consultant(e) Data Advisory
+
+### C125: 137 postings (0.61%)
+- Titles: Cloud Engineer - SRE Profile | Cloud Engineer | Cloud Engineer / Cloud Engineer | Cloud Database Engineer | Cloud Development Engineer/Supervision | Cloud Engineer AWS
+
+### C35: 136 postings (0.61%)
+- Titles: Senior Software Engineer - Fullstack or Back-end | Software Engineer Full Stack - Modern Dashboards | Senior Fullstack Engineer | FullStack Engineer - Supply | Junior Fullstack Software Engineer - Akur8 Pricing | Senior Fullstack Software Engineer - Akur8 Pricing
+
+### C156: 133 postings (0.59%)
+- Titles: CYBER DEFENSE COUNTER-ENGINEERING OFFICER | CYBER SECURITY TECHNICAL INSPECTIONS ENGINEER | Application cybersecurity engineer | CYBERSECURITY ENGINEER | Experienced Cybersecurity Integration Support Engineer | Cyber ​​security engineer
+
+### C114: 132 postings (0.59%)
 - Titles: Electronics Hardware Motherboard Engineer | Electronic Board Design Engineer | Electronic Products Functional Safety Engineer | Analog electronic design engineer | ECU Hardware engineer SR | Hardware design engineer
 
-### C92: 162 postings (0.72%)
-- Titles: Confirmed real-time algorithmic engineer | Confirmed signal processing software development engineer | Confirmed Business Analyst | Data Engineer - Finance | Confirmed Data Engineer | Data Engineer - Industrie
+### C132: 129 postings (0.57%)
+- Titles: Manager/Appli-32397-37090 Application Manager | SRE Application Manager - Media Sector | Coated application manager | Application Manager | Application Manager - SQL / Java | Application maintenance manager
 
-### C134: 151 postings (0.67%)
-- Titles: Responsable IT | Responsable Delivery | Responsable Data Science | Responsable Data Center | Responsable Infrastructure | Responsable Early Development
+### C138: 127 postings (0.57%)
+- Titles: Program Cybersecurity & Functional Safety Manager | Project manager - cybersecurity | CYBERSECURITY PROJECT MANAGER | CYBERSECURITY ADMINISTRATOR | Cybersecurity Manager | Project Manager - Cybersecurity threat detection solution
 
-### C36: 148 postings (0.66%)
-- Titles: CIS TECHNICIAN FOR PROXIMITY SUPPORT | PROXIMITY MANAGER within the support service for Health Professionals (SAPS) | PROXIMITY SUPPORT TECHNICIAN | Technicien Support de Proximité | Technicien de Proximité Itinérant | Technicien Support Proximité
+### C68: 126 postings (0.56%)
+- Titles: SOFTWARE INTEGRATION, TESTING and VALIDATION ENGINEER | Test & Validation Engineer - Industry | Computerized System Validation Engineer | Software Validator Engineer - Defense & Security | Spatial Validation and Integration Engineer | Software validation engineer
 
-### C105: 145 postings (0.65%)
-- Titles: Technical expert in Linux production architecture | ANN - Linux System Engineer | Linux System Engineer | Linux Systems Expert | Junior Linux System Engineer | Linux windows production engineer - Media sector
+### C16: 124 postings (0.55%)
+- Titles: MAINFRAME Developer | ENGINEER COBOL | Mainframe System Engineer | Consultant Mainframe Cobol | Distributed systems and mainframe manager | Expert mainframe engineer
 
-### C35: 140 postings (0.62%)
-- Titles: Technicien support helpdesk en informatique | Technicien Informatique Support | Technicien Gestion de parc informatique Saint Paul lez Durances | Ingénieur Support Technique Audiovisuel | Technicien en Support Informatique | Technicien Support IT - Lyon Saint-Exupéry
+### C0: 123 postings (0.55%)
+- Titles: Scrum Master - CLEVA | Scrum Master | Scrum Master d'une Feature Team | Scrum Master New Technologies | Scrum Master F.H | Scrum Master Bank
 
-### C145: 139 postings (0.62%)
-- Titles: FOLDER-WELDER (SE) TIG or MIG-MAG | Ingénieur Systèmes Radar | Chercheur contractuel en architecture de contrôle coopérative pour véhicules int | Ingénieur-e Méthodes Simulation des Procédés de Fonderie | Sujet PFE - Approche Ergonomique & innovation des matériels TP | RELEASE TRAIN ENGINEER (RTE) POUR LES SYSTEMES INSULAIRES
+### C105: 123 postings (0.55%)
+- Titles: Python Developer | Python Django Developer | Python developer / dask expert | Senior Python Developer on permanent contract | Experienced Python Developer | Proven Python Developer
 
-### C49: 138 postings (0.61%)
-- Titles: IT Technician | Event IT Technician | Internship | Technician IT | Specialized Interventions Technician | IT Technician B to B
+### C131: 122 postings (0.54%)
+- Titles: Expert Azure | Expert·e Storage NetApp | Expert Microsoft | Expert Datacenter NSX | Expert Windows Server | Expert Active Directory
 
-### C77: 136 postings (0.61%)
-- Titles: Cloud Engineer | Cloud Database Engineer | Audiovisual cloud engineer | Cloud Engineer - Public Services | Cloud Engineer Assistant | Cloud AWS engineer
+### C161: 120 postings (0.53%)
+- Titles: Head of the Flux IT project | Head of the IT project | Head of the Industry 4.0 project | Head of the IT Data project | Head of the Applicative Project | Head of IT Projects
 
-### C130: 136 postings (0.61%)
-- Titles: DATA Manager | BIOMEDICAL DATA MANAGER | INTERNATIONAL ACTUARIAT DATA AND MODELS MANAGER | Data IT Dashboard Manager | Data manager qualité | Data quality engineer
-
-### C103: 135 postings (0.60%)
-- Titles: Data Center Major Projects Manager | Datacenter Team Manager | Sales Manager Data Center - Europe | Datacenter Technician | DataCenter Construction Manager | Data Center Maintenance Activity Manager
-
-### C129: 135 postings (0.60%)
-- Titles: Expert Azure | Expert·e Storage NetApp | Expert Microsoft | Expert Datacenter NSX | Expert Windows Server | Expert IAM
-
-### C95: 133 postings (0.59%)
-- Titles: C++ software developer | C++ Software Engineer | C++ Developer | C/C++ software design and development engineer | Senior Build Engineer (C++) | Experienced C/C++ developer
-
-### C86: 132 postings (0.59%)
-- Titles: Senior Backend Engineer, Typescript & Rust | Senior Back-End Engineer - Engage Team | Senior Software Engineer - Backend | Senior Backend Engineer - Ranking and Pricing | Senior Backend Engineer | Senior Backend Engineer - Game Tech
-
-### C159: 129 postings (0.57%)
-- Titles: Application cybersecurity engineer | Cybersecurity and Administration Engineer | CYBERSECURITY ENGINEER | Cyber Technical Engineer Junior | Cyber Security Engineer | Experienced Cybersecurity Integration Support Engineer
-
-### C114: 128 postings (0.57%)
-- Titles: IT project manager | Manager IT Project Manager Full remote | IT Reference Project Manager | Assistant IT Project Manager | LCB-FT IT Project Manager | Head / IT Project Manager
-
-### C72: 126 postings (0.56%)
-- Titles: Internship - Java / Cobol Developer - Financial Services | Internship - JAVA or COBOL development engineer - Public Services | Internship - Java or Cobol Development Engineer - Social Security - Health Socia | Internship - JAVA Development Engineer - Public Services - Sophia Antipolis | Java Developer - Financial Services | JAVA/J2EE Developer - Public sector / Transport
-
-### C146: 126 postings (0.56%)
-- Titles: Mechanical Engineer in Numerical Simulation _ OBERNAI | HVAC Supervisor - Luxury Cruise Ships | Ingénieur Concepteur / Dessinateur projeteur | Ingénieur Conception/Design Mécanique | Ingénieur conception mécanique et méthodes industrielles | PC- 168 - Vessel Operation Engineer / Ingénieur Opérations Navire
-
-### C102: 122 postings (0.54%) [named: export control specialist]
-- Titles: SOFTWARE INTEGRATION, TESTING and VALIDATION ENGINEER | Test & validation engineer | Validation and Test Engineer | Test & Validation Engineer - Industry | Computerized System Validation Engineer | Validation Engineer - Cybersecurity
-
-### C120: 121 postings (0.54%)
-- Titles: Project Manager - Services Financiers | Finance IT Project Manager | Functional administrator of the financial software package | Financial software manager | IT Finance Project Manager | IT Project Manager - Finance Domain
-
-### C25: 117 postings (0.52%)
-- Titles: Data Scientist | Data Scientist for Earth Observation | Data Scientist Audit | Data Scientist - Scientific Universe | Data-Scientist | CDP 12 months Data Scientist
-
-### C46: 116 postings (0.52%)
-- Titles: Permanent contract - CMS software architect | Industrial IT Technician IT-OT - Permanent contract | Permanent contract - SEO/ASO project manager | Permanent contract - Salesforce IS CRM project manager | Permanent contract - Retail Technologies project manager | IT Risk Management Consulting Manager Financial Sector - Permanent contract
-
-### C18: 116 postings (0.52%)
-- Titles: DIVER (SE) | Server | SUPPLIER-SE | SERVER(S) | Breakfast server | Supplier
-
-### C68: 114 postings (0.51%)
-- Titles: Cobol Developer/Integrator | ENGINEER COBOL | Consultant Mainframe Cobol | COBOL Developer Analyst | COBOL Mainframe Analyst/Developer | Cobol/mainframe application architect
-
-### C122: 112 postings (0.50%)
+### C168: 119 postings (0.53%)
 - Titles: PROJECT MANAGER IS OF THE MAINTENANCE FLOW | Production Project Manager | Project Manager | IS PROJECT MANAGER | Project Manager Leadership Development | GTA Project Manager
 
-### C27: 112 postings (0.50%)
-- Titles: Business Analyst | Business Process Analyst | Business Analyst - Retail | Space Business Analyst | Business Analyst & Future Entreprise Architect | Business Analyst (Summit, Calypso, Murex, Orchestrade...)
+### C92: 114 postings (0.51%)
+- Titles: Java Software Development Engineer | Java Development Engineer & Software Engineering | Java Engineer | Java development engineer | Title of the job offer SOA Java Software Development Engineer | JAVA Developer Engineer
 
-### C65: 110 postings (0.49%)
-- Titles: Apprenticeship - Full Stack Developer - Java/Angular | Full stack Java / Angular developer | Fullstack Java/Angular Designer / Developer | Designer / Fullstack Java/Angular Developer - Biot (Sophia Antipolis) | Senior Fullstack Java/Angular Developer | Fullstack Java/Angular Developer
+### C147: 113 postings (0.50%)
+- Titles: Consultant Compliance Support Approval - Cybersecurity | Cybersecurity business and technology consultant | Cybersecurity Consultant - Defense & Security | Beginner Cybersecurity / Privacy Consultant | Cybersecurity Consultant | Governance & Compliance Consultant (Cybersecurity)
 
-### C119: 107 postings (0.48%)
-- Titles: System Engineer | Technical base system engineer | systems engineer | System expert | Monitoring system engineer | User environmental engineer
+### C90: 112 postings (0.50%)
+- Titles: Experienced Angular Developer | Java / Angular developer engineer | Java / Angular Developer | Java Angular Developer | FS Java/Angular Developer | Java Angular Software Engineer
 
-### C13: 106 postings (0.47%)
-- Titles: Engineer - DevOps - Aeroline | Architect - Cloud - Aeroline | Service Delivery Manager Cloud - Aéroline | Architect - Aéroline | Product Owner - Aeroline | Experienced Network Engineer - Aeroline
+### C165: 110 postings (0.49%)
+- Titles: Technical project manager | Technical Project Manager FN | Technical strategy manager | GIS Technical Manager | CX Technology Manager/Technical Project Manager | Technical Product Manager - Customer Identity & Access Management
 
-### C162: 104 postings (0.46%)
-- Titles: Experienced Consultant - Digital Purchasing Transformation | Experienced technology strategy & transformation consultant | Senior Consultant Consulting & Transformation - Innovation / Digital / Project / | Senior Consultant in Transformation, Organization and Change | JUNIOR CONSULTANT - DIGITAL TRANSFORMATION - Banking | Consultant in Digital Transformation - Innovation
+### C170: 109 postings (0.49%)
+- Titles: Experienced Consultant - Digital Purchasing Transformation | Senior Consultant Consulting & Transformation - Innovation / Digital / Project / | JUNIOR CONSULTANT - DIGITAL TRANSFORMATION - Banking | Consultant in Digital Transformation - Innovation | Consultant Junior - Transformation Digitale | Senior Client Partner Energy Industry - Transformation Digitale
 
-### C155: 103 postings (0.46%)
-- Titles: Manager SAP E-Procurement (ARIBA / IVALUA) | SAP Support Manager | SAP Project Director | SAP integration project manager | Project Manager - SAP - SAP Business Line | SAP Logistics and Digital Continuity Project Manager
+### C44: 107 postings (0.48%)
+- Titles: Data Scientist | Data Scientist for Earth Observation | Data Scientist Audit | Data Scientist (MCD) | Data Strategist | Applied Data Scientist
 
-### C50: 101 postings (0.45%)
-- Titles: IT SUPPORT TECHNICIAN | Automation Support Technician | Technical Analyst IT Support | Technical IT Support | Stagiaire Event & Office Manager | Information Systems Support Technician
+### C102: 107 postings (0.48%)
+- Titles: Software Engineer (Back-End) | Backend and bigdata engineers | Software Engineer, Backend (Rust) | Senior Backend Engineer, Typescript & Rust | Senior Back-End Engineer - Engage Team | Back Office Technician
 
-### C0: 100 postings (0.45%)
-- Titles: Scrum Master - CLEVA | Scrum Master Bank | Scrum Master | Scrum Master CRM Salesforce | Software Scrum Master | Scrum Master d'une Feature Team
+### C54: 106 postings (0.47%)
+- Titles: Business Analyst | APP - BUSINESS INSIGHT & STRATEGY ANALYST | Business Analyst GED | Business Analyst (Summit, Calypso, Murex, Orchestrade...) | Business analyst / PDEF | Business analyst in body accident
 
-### C113: 100 postings (0.45%)
-- Titles: Engineering Manager | Systems Engineering Management | System Engineering Manager | Engineering Manager I - Dynamic Code Instrumentation | Senior Engineering Manager - Video Tribe | Interface management engineer
+### C117: 105 postings (0.47%)
+- Titles: Data Migration Project Manager - TALEND | Project Manager for ADO (Amadeus Data Office) | Data Project Manager - 12-month fixed-term contract | Experienced Data Project Manager / Data Project Director | Data Project Manager | IS project manager - data collection applications
 
-### C42: 100 postings (0.45%)
-- Titles: Data Analyst | Data Analyste | Data Applications Analyst | Data & Controlling Analyst | Data Analyst - Data from MDPH | Data Analyst MDM (FH)
+### C109: 104 postings (0.46%)
+- Titles: DEVOPS ENGINEER | INGENIEUR DEVSECOPS | DEVOPS ENGINEER - END CUSTOMER | Engineer Devops | Developer Devops | INGENIEUR DEVOPS
 
-### C38: 99 postings (0.44%)
-- Titles: Senior Business Intelligence Analyst | Performance Management & Business Intelligence Senior Analyst | Data and BI Senior Analyst | DATA ANALYST SENIOR | Senior Business Data Analyst | Senior Technical Business Analyst
+### C27: 103 postings (0.46%)
+- Titles: Lead Data Specialist | Lead Data Scientist | Lead data quality et dashboards | Lead survey positioning services | Tech Lead Data Analyst | Lead Data Analyst
 
-### C9: 98 postings (0.44%) [named: export control specialist]
+### C9: 101 postings (0.45%)
+- Titles: IVVQ Engineer | IVVQ Technician | IVV system engineer | IVVQ Manager CybAir | Engineer MCO and IVVQ Banc | IVV-System Engineer
+
+### C126: 101 postings (0.45%)
+- Titles: Permanent contract - CMS software architect | Support Technician - Permanent contract | Industrial IT Technician IT-OT - Permanent contract | Permanent contract - SEO/ASO project manager | Permanent contract - Salesforce IS CRM project manager | Permanent contract - Retail Technologies project manager
+
+### C116: 101 postings (0.45%)
+- Titles: PhD Position Sensors-based Distributed Control of Multi-Drone Systems for Agile  | Post-Doctoral Research Visit Post-doc offer: Noise and Variability-free Motor Br | Post-Doctoral Research Visit Postdoctoral position in Quantum Information Theory | Post-Doctoral Research Visit Adaptivity (regularization, solvers, meshes) and a  | PhD Position Moving-target defense driven by artificial intelligence for cloud c | PhD Position Outcome prediction of liver tumor ablation therapy using an AI-driv
+
+### C31: 101 postings (0.45%)
+- Titles: Oracle Database Administrator | NOSQL Database Administrator | MySQL / PostGRE / MongoDB Database Administrator | DBA Administrator | Database administrator | MongoDB Database Administrator
+
+### C41: 100 postings (0.45%)
+- Titles: Full Stack Developer - NODE.JS and VUE.JS | Full Stack JavaScript Developer | Developer - Fullstack Javascript | Senior/Lead FullStack JavaScript | Developer Fullstack PHP/VuesJS - Sophia-Antipolis | Developer Fullstack Java VueJS
+
+### C7: 100 postings (0.45%)
+- Titles: Engineer - DevOps - Aeroline | Architect - Cloud - Aeroline | Service Delivery Manager Cloud - Aéroline | Architect - Aeroline | Product Owner - Aeroline | Experienced Network Engineer - Aeroline
+
+### C128: 99 postings (0.44%)
+- Titles: C++ Developer - Aeronautics - Defense & Security | Experienced Developer Engineer C/C++/Qt Applications and Framework - Defense & S | ALTERNANCE - C++/Qt Development Engineer - Defense & Security | Experienced C++ Software Engineer - Defense & Security | C++/Qt Development Engineer - Defense & Security | Software development engineer (C) - Defense & Security
+
+### C66: 98 postings (0.44%)
+- Titles: DEVELOPER | IT applications developer | Developer - IT (Information Systems) | IT developer | IT Developer - IVALUA Buyer | EDI Developer
+
+### C142: 98 postings (0.44%)
+- Titles: DATA Manager | BIOMEDICAL DATA MANAGER | Data IT Dashboard Manager | Data manager quality | Data Management Manager for Validation - Driver Monitoring System | Data & Resource Manager
+
+### C42: 97 postings (0.43%) [named: export control specialist]
 - Titles: PMO IT - CLEVA | PMO | PMO Finance | PMO Support | PMO IT | DEEP PMO
 
-### C118: 97 postings (0.43%)
-- Titles: PhD Position Sensors-based Distributed Control of Multi-Drone Systems for Agile  | Post-Doctoral Research Visit Post-doc offer: Noise and Variability-free Motor Br | Post-Doctoral Research Visit Postdoctoral position in Quantum Information Theory | Post-Doctoral Research Visit Adaptivity (regularization, solvers, meshes) and a  | Doctorant Measuring brain microstructure through myelin content modelling in neu | PhD Position Moving-target defense driven by artificial intelligence for cloud c
+### C82: 97 postings (0.43%)
+- Titles: Network Technician | Experienced Systems and Networks Technician | Systems and Networks Technician | TELECOMMUNICATION SYSTEMS TECHNICIAN | IT systems and networks technician | IT and Network System Technician #family business
 
-### C140: 97 postings (0.43%)
-- Titles: Systems and Networks Engineer | DTM backbone engineer and IP networks | System and network engineer | IT Network Engineer | System and network development engineer | Network expert N3
-
-### C83: 94 postings (0.42%)
-- Titles: Experienced Angular Developer | Front end Angular developer | Java / Angular developer engineer | Java / Angular Developer | Java Angular Developer | FS Java/Angular Developer
-
-### C45: 94 postings (0.42%)
-- Titles: LEAD JAVA DEVELOPER | Lead Developper Application Web | Development Lead | Lead Developer Java - plateforme IoT | Lead Developer | Lead Development Representative
+### C133: 95 postings (0.42%)
+- Titles: Information Systems Security Manager (CISO) | Establishment Security Officer | Establishment Information Systems Security Officer | Chief Information Security Officer (Cyber) | Manager of Organizational Information Security | Group IS Security Manager
 

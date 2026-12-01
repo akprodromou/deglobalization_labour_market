@@ -149,6 +149,13 @@ def main():
                     help="usable periods that must precede a period before a crossing in it counts as new; the first periods are a baseline "
                          "(crossings there are not new, clusters above the line are present from the start). Default 4 quarters (one year, so every "
                          "season is seen once) or 12 months. 1 gives the old rule (only the first usable period is baseline)")
+    ap.add_argument("--growth-window", type=int, default=None,
+                    help="growth of clusters present from the start: share in the first N usable periods against the last N, pooled, each with interval A and C "
+                         "(weeks redrawn). Default = --min-history, reduced to half the usable periods when there are fewer than 2N. No minimum count of postings; "
+                         "a change is clear only when both intervals separate. Separate from the emergence and event analyses")
+    ap.add_argument("--growth-weight", choices=["quarters", "pooled"], default="quarters",
+                    help="growth windows: 'quarters' (default) = the share of each quarter, then the plain average of those shares, so every quarter weighs the same and "
+                         "a window of consecutive quarters holds all seasons equally; 'pooled' = all postings of the window together (busy quarters dominate)")
     a = ap.parse_args()
     PERIOD[0] = a.period
     if a.threshold is None:
@@ -321,6 +328,65 @@ def main():
         diplist[q] = (dips, len(was))
         emerg.append((q, act, new, act_s, new_s, clear, n_new, n_ret, len(dips)))
 
+    # ---- growth of clusters present from the start (pooled windows; no minimum count)
+    growth, gmeta = {}, {}
+    nG = min(a.growth_window or a.min_history, len(fullq) // 2)
+    if nG >= 1 and len(fullq) >= 2:
+        bq, lq = fullq[:nG], fullq[-nG:]
+        gap = len(fullq) - nG
+        def raw(qlist):
+            # share and bootstrap draws (A: postings redrawn inside each day, C: whole weeks redrawn) of every cluster over the days of qlist
+            idx = np.where(np.isin(qix_day, [qs.index(q) for q in qlist]))[0]
+            pop = W_d[idx].sum()
+            nq, uq, Wq = n_d[idx], unit_d[idx], W_d[idx]
+            wk = np.array([week(days[i]) for i in idx])
+            uw = sorted(set(wk))
+            wmask = np.array([wk == u for u in uw])
+            denw = np.array([Wq[m].sum() for m in wmask])
+            res = {}
+            for k, c in enumerate(clusters):
+                cc = C[k, idx]
+                num_d = uq * cc
+                dr = rng.binomial(nq[None, :].astype(int), (cc / nq)[None, :], size=(a.boot, len(idx)))
+                sA = (dr * uq).sum(1) / pop
+                numw = np.array([num_d[m].sum() for m in wmask])
+                ii = rng.integers(0, len(uw), size=(a.boot, len(uw)))
+                sC = numw[ii].sum(1) / denw[ii].sum(1)
+                res[c] = (num_d.sum() / pop, sA, sC, int(cc.sum()))
+            return res
+
+        def win(qlist):
+            # pooled: all days of the window together (busy quarters weigh more). quarters: the share of each quarter, then their plain average
+            # (every quarter weighs the same, so a window of consecutive quarters holds every season equally); the quarters are redrawn independently
+            parts = [raw(qlist)] if a.growth_weight == "pooled" else [raw([q]) for q in qlist]
+            res = {}
+            for c in parts[0]:
+                sh = float(np.mean([p[c][0] for p in parts]))
+                sA = np.mean([p[c][1] for p in parts], axis=0)
+                sC = np.mean([p[c][2] for p in parts], axis=0)
+                loA, hiA = q95(sA)
+                loC, hiC = q95(sC)
+                res[c] = {"share": sh, "loA": loA, "hiA": hiA, "loC": loC, "hiC": hiC, "taken": int(sum(p[c][3] for p in parts))}
+            return res
+        wb, wl = win(bq), win(lq)
+        present = set(c for c, q in first_cross_s.items() if q in fullq[:a.min_history])
+        for c in clusters:
+            if c < 0:
+                continue
+            x, y = wb[c], wl[c]
+            rate = ((y["share"] / x["share"]) ** (1.0 / gap) - 1) if x["share"] > 0 and gap > 0 else None
+            up = y["loC"] > x["hiC"] and y["loA"] > x["hiA"]
+            dn = y["hiC"] < x["loC"] and y["hiA"] < x["loA"]
+            growth[c] = {"growth_in_scope": int(c in present), "share_base": x["share"], "base_lo_C": x["loC"], "base_hi_C": x["hiC"],
+                         "taken_base": x["taken"], "share_last": y["share"], "last_lo_C": y["loC"], "last_hi_C": y["hiC"], "taken_last": y["taken"],
+                         "growth_rate": rate, "growth_dir": ("up_from_zero" if x["taken"] == 0 else "up") if up else (("down_to_zero" if y["taken"] == 0 else "down") if dn else "")}
+        gmeta = {"n": nG, "bq": bq, "lq": lq, "gap": gap, "present": len(present)}
+        with open(f"data/cluster/growth_{tag}.csv", "w", newline="", encoding="utf-8") as f:
+            wr = csv.DictWriter(f, fieldnames=["cluster"] + list(next(iter(growth.values())).keys()))
+            wr.writeheader()
+            for c, g in growth.items():
+                wr.writerow({"cluster": c, **g})
+
     # ---- baseline
     base = {}
     if a.event:
@@ -439,7 +505,8 @@ def main():
                      "pre": base.get(c, [None] * 6)[0], "post": base.get(c, [None] * 6)[1],
                      "diff": base.get(c, [None] * 6)[2], "ratio": base.get(c, [None] * 6)[3],
                      "diff_lo": base.get(c, [None] * 6)[4], "diff_hi": base.get(c, [None] * 6)[5],
-                     "top_titles": " | ".join(t for t, _ in tt[k].most_common(3))})
+                     "top_titles": " | ".join(t for t, _ in tt[k].most_common(3)),
+                     **{kk: growth.get(c, {}).get(kk, "") for kk in ("growth_in_scope", "growth_dir", "growth_rate", "share_base", "share_last")}})
     with open(f"data/cluster/summary_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
         wr.writeheader()
@@ -551,6 +618,29 @@ def main():
         md += ["", "## Crossing the threshold but not eligible (one template or mostly title-less)", "",
                "| cluster | taken | peak adjusted | top template | without title | unplaced | top titles |", "|---|---|---|---|---|---|---|"]
         md += [f"| {s['cluster']} | {s['taken']} | {s['peak_adjusted']:,.0f} | {s['top_template_share']:.0%} | {s['titleless_share']:.0%} | {s['unplaced_share']:.0%} | {s['top_titles'][:90]} |" for s in tpl[:20]]
+    if growth:
+        g_in = {c: g for c, g in growth.items() if g["growth_in_scope"]}
+        ups = sorted((c for c, g in g_in.items() if g["growth_dir"] == "up"), key=lambda c: -(g_in[c]["growth_rate"] if g_in[c]["growth_rate"] is not None else 9))
+        dns = sorted((c for c, g in g_in.items() if g["growth_dir"] == "down"), key=lambda c: (g_in[c]["growth_rate"] if g_in[c]["growth_rate"] is not None else -1))
+        md += ["", "## Growth of clusters present from the start", "",
+               f"Clusters at or above the share line in the baseline ({', '.join(fullq[:a.min_history])}): {gmeta['present']}. Share in the first {gmeta['n']} usable period(s) "
+               f"({', '.join(gmeta['bq'])}) against the last {gmeta['n']} ({', '.join(gmeta['lq'])}), each {'averaged over its periods (the share of each period, then their plain average, so every period weighs the same)' if a.growth_weight == 'quarters' else 'pooled over its periods'}; the rate is the compound growth per period between the "
+               f"two windows ({gmeta['gap']} period(s) between their centres). No minimum number of postings is applied: a change is clear only when interval A and interval C "
+               f"(weeks redrawn) both separate. The rate is undefined when the first window has no posting. "
+               f"This is separate from the emergence rate and from the event analysis.", "",
+               f"Clearly up: {len(ups)}. Clearly down: {len(dns)}. Separated only because one window holds no posting of the cluster (an interval from redrawn weeks has no width at zero, so these are counted apart and not read as clear): "
+               f"up from zero {sum(g['growth_dir'] == 'up_from_zero' for g in g_in.values())}, down to zero {sum(g['growth_dir'] == 'down_to_zero' for g in g_in.values())}. "
+               f"Not clear: {len(g_in) - len(ups) - len(dns) - sum(g['growth_dir'] in ('up_from_zero', 'down_to_zero') for g in g_in.values())}.", ""]
+        for title, lst in (("Clearly up", ups), ("Clearly down", dns)):
+            if not lst:
+                continue
+            md += [f"### {title}", "", "| cluster | taken first | taken last | share first (interval C) | share last (interval C) | rate per period | flagged | top template | eligible | top titles |", "|---|---|---|---|---|---|---|---|---|---|"]
+            for c in lst:
+                g, x = g_in[c], sm[c]
+                rt = f"{g['growth_rate']:+.0%}" if g["growth_rate"] is not None else "n/a"
+                md.append(f"| {c} | {g['taken_base']} | {g['taken_last']} | {g['share_base']:.2%} ({g['base_lo_C']:.2%} to {g['base_hi_C']:.2%}) | {g['share_last']:.2%} ({g['last_lo_C']:.2%} to {g['last_hi_C']:.2%}) | "
+                          f"{rt} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {'eligible' if x['eligible'] else 'not eligible'} | {x['top_titles'][:80]} |")
+            md.append("")
     md += ["", "## Reading notes", "",
            "- Report interval C (weeks redrawn) when judging a change; A is optimistic when postings of a day are clumped.",
            "- Adjusted counts assume unsampled days resemble sampled ones; quarters with few sampled days are not used for crossings.",

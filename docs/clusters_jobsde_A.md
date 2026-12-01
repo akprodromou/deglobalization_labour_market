@@ -1,297 +1,202 @@
 # Clusters: jobsde, input A
 
-12,243 postings; 71 clusters; noise 27.6%; relative validity 0.238; min_cluster_size 40.
+12,243 postings; 79 clusters; noise 29.5%; relative validity 0.261; min_cluster_size 40.
 
-- Stability seed 1 vs seed 2: ARI 0.865 on the 63.1% of postings clustered in both; 77 clusters.
-- Stability seed 1 vs seed 3: ARI 0.770 on the 64.2% of postings clustered in both; 74 clusters.
-- k-means with k=71 on the same UMAP space: AMI 0.908, ARI 0.682 against HDBSCAN (non-noise postings).
+- Stability seed 1 vs seed 2: ARI 0.845 on the 64.3% of postings clustered in both; 81 clusters.
+- Stability seed 1 vs seed 3: ARI 0.825 on the 63.4% of postings clustered in both; 77 clusters.
+- k-means with k=79 on the same UMAP space: AMI 0.921, ARI 0.727 against HDBSCAN (non-noise postings).
 
 ## Named emerging occupations (regex on the cleaned title; found or not, never forced)
 
 | occupation | titles matched | in a cluster | top clusters (matches / cluster size) |
 |---|---|---|---|
 | trade compliance officer | 0 | 0 | - |
-| export control specialist | 1 | 1 | C52 (1/188) |
+| export control specialist | 1 | 1 | C49 (1/848) |
 | supply chain resilience analyst | 0 | 0 | - |
-| semiconductor process engineer | 2 | 2 | C69 (1/269), C70 (1/203) |
+| semiconductor process engineer | 2 | 2 | C77 (2/205) |
 | battery cell technician | 0 | 0 | - |
 | critical materials specialist | 0 | 0 | - |
 | reshoring program manager | 0 | 0 | - |
 
 ## Largest 60 clusters plus every cluster hit by a named occupation
 
-### C27: 876 postings (7.16%)
-- Titles: Elektriker Service-Center | Holzmechaniker | Bauingenieur als Lead Engineer CSA | Kfz.-Mechatroniker | Kfz-Mechatroniker | Montageleiter EMR
-- ESCO skills: manage maintenance operations manage ope (15%); develop pension schemes develop pension  (12%); mechatronics mechatronic engineering mec (9%); meet commitments meet commitment show co (6%); assume responsibility demonstrate a cons (5%); provide user documentation Develop and o (5%)
-- Lightcast terms: Supply Chain (2); Lithography (2); Planning Software (2); Materials Management (1); Supply Chain Management (1)
+### C49: 848 postings (6.93%) [named: export control specialist]
+- Titles: Financial and/or payroll accountant | Employee in financial accounting | Commercial employee | Clerk applications | Personnel services clerk | Clerk
 
-### C12: 656 postings (5.36%)
-- Titles: MFA Order Entry/Customer Care | Medical Assistant / Medical Assistant Clinic for Radiology and Nuclear Medicine | Doctor in further training for orthopedics and trauma surgery, visceral surgery  | Health and nursing staff / geriatric nurse / MFA for the rehabilitation clinic | Nursing specialist | Physician Assistant
-- ESCO skills: supervise nursing staff supervise the nu (18%); specialist nursing care specialist analy (16%); innovation in nursing innovation in the  (11%); provide user documentation Develop and o (11%); assume responsibility demonstrate a cons (10%); develop pension schemes develop pension  (9%)
-- Lightcast terms: Supply Management (1)
+### C68: 523 postings (4.27%)
+- Titles: Project manager - focus on cross-departmental projects | Construction manager maintenance | Project manager TGA / HKLS / GLT in industrial planning | Construction manager maintenance Augsburg | Calculator for civil engineering | Project Manager Electrical Engineering
 
-### C58: 455 postings (3.72%)
-- Titles: Financial and/or payroll accountant | Accounts payable accountant | Employee in financial accounting | Clerk applications | Personnel services clerk | Clerk
-- ESCO skills: accounting bookkeeping The documentation (26%); financial statements statements on finan (20%); issue sales invoices issue a sales invoi (9%); develop pension schemes develop pension  (9%); use microsoft office have proficiency in (8%); conduct financial audits conducting fina (7%)
-- Lightcast terms: Materials Management (3); Supply Chain (1); Supply Chain Management (1)
+### C78: 408 postings (3.33%)
+- Titles: Electronics technician in system integration | Electrical engineer | Electrician / electronics technician PLT / measurement, control and regulation t | Electronics technician / electrician | Electrician / electronics technician maintenance | Master / Technician / Bachelor / Engineer Electrical Engineering Plant Engineeri
 
-### C65: 321 postings (2.62%)
-- Titles: Engineer as a pipeline planner in plant construction | PDMS/E3D Planer | Construction manager maintenance | Electrical and piping planner | Surveyor / planner pipeline construction | Project manager TGA / HKLS / GLT in industrial planning
-- ESCO skills: develop pension schemes develop pension  (17%); manage maintenance operations manage ope (16%); civil engineering civil engineering appl (15%); perform project management perform manag (11%); assume responsibility demonstrate a cons (11%); CAD software CADD software computer assi (9%)
-- Lightcast terms: Supply Chain (4); Supply Chain Management (2); Lithography (1); Materials Management (1); Demand Planning (1)
+### C16: 340 postings (2.78%)
+- Titles: Professional recognition year (social worker or educator ) | Head of education youth welfare facility (social educator, special education tea | Volunteers FSJ or Bufdi | Trainees as youth and home educators in Niefern | Social educators educators in the ION | Pedagogical employee/social worker in young care
 
-### C11: 299 postings (2.44%)
-- Titles: State-recognized educator or qualified social worker | Educator / special education nurse / social worker | Personnel for open child and youth work | Professional recognition year (social worker or educator ) | specialist in the field of stage design and work pedagogy | Educator
-- ESCO skills: meet commitments meet commitment show co (10%); cooperate with colleagues work together  (9%); coach individuals in specialised nursing (9%); supervision of persons guidance of perso (8%); assume responsibility demonstrate a cons (7%); develop pension schemes develop pension  (7%)
-- Lightcast terms: Demand Planning (1)
+### C38: 296 postings (2.42%)
+- Titles: Warehouse logistics specialist on day shift | Warehouse clerk / warehouse logistics specialist | Warehouse logistics | Warehouse clerk auxiliary materials warehouse | Warehouse employee in the Bruchsal parcel center | Warehouse logistics specialist
 
-### C41: 297 postings (2.43%)
-- Titles: Warehouse logistics specialist on day shift | Warehouse clerk / warehouse logistics specialist | Warehouse logistics | Warehouse clerk auxiliary materials warehouse | Warehouse logistics specialist | Warehouse employee in picking
-- ESCO skills: receive goods secure goods accept goods  (12%); unload supplies remove delivered product (10%); develop pension schemes develop pension  (10%); manage transport of goods from warehouse (10%); meet commitments meet commitment show co (8%); assume responsibility demonstrate a cons (6%)
-- Lightcast terms: Supply Chain (5); Delivery Performance (2); Materials Management (2); Production Planning (1); Demand Management (1)
+### C33: 243 postings (1.98%)
+- Titles: Truck driver/professional driver | Truck driver / professional driver | Professional driver / truck loading crane driver in local transport | Local transport driver and shunting driver | Truck driver / professional driver in local transport | Professional driver / truck driver early or late shift
 
-### C69: 269 postings (2.20%) [named: semiconductor process engineer]
-- Titles: Electronics technician in system integration | Electrical engineer | Electronics technician / electrician | Electrician as DGUV V3 inspector | Electrician / electronics technician maintenance | Electrician
-- ESCO skills: manage maintenance operations manage ope (37%); mechatronics mechatronic engineering mec (21%); develop pension schemes develop pension  (16%); work with e-services available to citize (11%); meet commitments meet commitment show co (10%); provide user documentation Develop and o (9%)
-- Lightcast terms: Material Flow Management (1); Supply Chain (1)
+### C60: 219 postings (1.79%)
+- Titles: ERP specialist | IT-Management-Assistent*in | Office IT Specialist | Systemadministrator Senior/Linux | IT specialist specializing in system integration, salary group 9b TVöD | Head of Service/Assembly/Installation - Security Solutions
 
-### C20: 207 postings (1.69%)
-- Titles: (Junior) Data Protection Manager | Sales manager | Sales Manager new cars Seat, Cupra & Škoda | Key Account Manager - Multiple Sklerose | Social Media Manager | Sales Manager / Sales Manager
-- ESCO skills: sales activities sales activity sales ex (22%); prospect new customers prospecting a new (16%); communication conversation interaction c (15%); make investment decisions decide on inve (9%); develop creative ideas developing creati (9%); respond to customers' inquiries deal wit (9%)
-- Lightcast terms: Supply Chain (6); Supply Chain Management (2); Demand Planning (1); Electronics Manufacturing (1); Production Planning (1)
+### C77: 205 postings (1.67%) [named: semiconductor process engineer]
+- Titles: Electronics engineer / mechatronics engineer | Industrial electrician, mechatronics engineer, machine technician | Electronics technician, operating technology / mechatronics engineer | Electronics technician / mechatronics engineer - testing team for electrical equ | Operating technician / mechatronics engineer / electronics engineer | Mechatronics engineer systems engineering (code: EUS/SMA)
 
-### C70: 203 postings (1.66%) [named: semiconductor process engineer]
-- Titles: Mechatronics engineer compressed air/refrigeration - Böhlen | Automotive mechatronics engineer | Automotive mechatronics technician | Automotive, agricultural or construction machinery mechanic | Automotive mechatronics engineer specializing in commercial vehicle technology | Automotive mechanic / automotive mechatronics engineer
-- ESCO skills: mechatronics mechatronic engineering mec (38%); manage maintenance operations manage ope (26%); pneumatics pneumatics applications The a (11%); develop pension schemes develop pension  (10%); provide user documentation Develop and o (9%); drive agricultural machines agricultural (9%)
-- Lightcast terms: Vertical Integration (2); Lithography (1)
+### C63: 204 postings (1.67%)
+- Titles: Sales representative in the B2B field service | Sales representative field service | Field sales representative electrical | Field sales representative | Sales representative in the field / Sales partner in the field | Sales representative in the field
 
-### C56: 202 postings (1.65%)
-- Titles: IT-Administrative*r Spezialist*in | Systemadministrator Senior/Linux | Systemexperte MES iTAC | IT-Management-Spezialist*in | IT-Support-Spezialist*in | Senior IT-Systemadministrator*
-- ESCO skills: administer ICT system operate system adm (9%); German ability to comprehend spoken and  (9%); develop pension schemes develop pension  (8%); operating systems The features, restrict (8%); cyber security IT security information s (8%); manage maintenance operations manage ope (8%)
-- Lightcast terms: SAP Ariba (1)
+### C53: 193 postings (1.58%)
+- Titles: GTB Administration Officer | Administrative specialist | Office administrator / personnel administration | Employee for administration | Assistant / Secretary | Administrative employee
 
-### C53: 198 postings (1.62%)
-- Titles: Accountant - Berlin Weißensee | Mitarbeiter*in in der Lohnbuchhaltung | Steuerfachangestellter / Steuerfachwirt / Bilanzbuchhalter | Steuerfachangestellte / Bilanzbuchhalterin / Steuerfachangestellter / Bilanzbuch | Accountant - hybrides Arbeiten | Steuerfachangestellte/r
-- ESCO skills: accounting bookkeeping The documentation (41%); financial statements statements on finan (30%); issue sales invoices issue a sales invoi (15%); use microsoft office have proficiency in (13%); follow up accounts receivables monitor a (12%); prepare financial statements draw up fin (10%)
+### C58: 183 postings (1.49%)
+- Titles: Sales manager | Account Manager | Account Manager im Bereich IT-Contracting | Social Media Manager | Digital Marketing Koordinator:in | Sales Manager / Sales Manager
 
-### C52: 188 postings (1.54%) [named: export control specialist]
-- Titles: Verwaltungskraft für die Bewohnerverwaltung | Sachbearbeiter:in für Zivil- und Katastrophenschutz | Sachbearbeiter*in im Bereich Einbürgerung, Staatsangehörigkeiten | Sachbearbeiter/in | Sachbearbeiter/in für die Strassenverkehrsbehörde | Zwei Sachbearbeiter / Sachbearbeiterinnen Stellenbewertung
-- ESCO skills: assume responsibility demonstrate a cons (11%); develop pension schemes develop pension  (9%); meet commitments meet commitment show co (7%); issue sales invoices issue a sales invoi (7%); assertiveness self-assured confidence as (6%); manage human resources manage hr direct  (6%)
-- Lightcast terms: Supply Chain (1)
+### C30: 179 postings (1.46%)
+- Titles: Production employee in the food industry | Production employee aviation | Employee for production | Team member production | Production employee at the Landsberg plant | Production employee
 
-### C40: 153 postings (1.25%)
-- Titles: Fachlagerist Lager | Lagermitarbeiter | Lagerist für effiziente Lagerlogistik bei CEYLAN | Lagermitarbeiter / Lagerhelfer | Fachlagerist / Fachkraft für Lagerlogistik als Lagerist & Kommissionierer | Qualifizierte Fachkraft Lagerlogistik
-- ESCO skills: receive goods secure goods accept goods  (13%); unload supplies remove delivered product (10%); develop pension schemes develop pension  (8%); meet commitments meet commitment show co (7%); logistics logistic coordination transpor (7%); use microsoft office have proficiency in (7%)
-- Lightcast terms: Supply Chain (5); Production Planning (2); Capacity Planning (1); Supply Chain Management (1); Supply Management (1)
+### C45: 164 postings (1.34%)
+- Titles: Kitchen helper | Chef now permanently in a rehabilitation clinic | Chef / Restaurant Manager | Cook - permanent | came / came | Chef food production
 
-### C67: 150 postings (1.23%)
-- Titles: Industrial employee f. d. Ceramic industry | Industrial mechanic specializing in fittings Leuna | Calculator process industry mechanics | Industrial mechanic pumps | Industrial mechanic machines | Industrial mechanic fittings
-- ESCO skills: manage maintenance operations manage ope (38%); develop pension schemes develop pension  (23%); milling machines powdering machines mill (13%); work with e-services available to citize (11%); tend CNC milling machine monitor CNC mil (11%); production processes production process  (10%)
-- Lightcast terms: Production Planning (4)
+### C20: 151 postings (1.23%)
+- Titles: Physiotherapist / occupational therapist / speech therapist | Training / Occupational Therapist / Occupational Therapist | Occupational therapist | Physiotherapist / physiotherapist for our independent practice | Occupational therapist/in | Movement therapist
 
-### C31: 133 postings (1.09%)
-- Titles: Truck driver/professional driver | Truck driver / professional driver | Professional driver / truck loading crane driver in local transport | Truck driver / professional driver in local transport | Fitter with truck driving license | Professional driver / truck driver early or late shift
-- ESCO skills: logistics logistic coordination transpor (10%); develop pension schemes develop pension  (9%); meet commitments meet commitment show co (8%); assume responsibility demonstrate a cons (8%); maintain personal hygiene standards main (6%); maintain relationship with customers sus (5%)
+### C40: 141 postings (1.15%)
+- Titles: Machine and plant operator | Plant operator | Operator water attractions in Rulantica | Machine operators in the automotive industry | Machine operator in the food industry | Machine operator / plant operator
 
-### C21: 124 postings (1.01%)
-- Titles: Seller Non Food | Verkäufer/Kassierer Fleischabteilung | Verkäufer/Kassierer Getränkemarkt | Verkäuferin Bedientheke | Verkäufer/Kassierer Backshop | Verkäufer für die Frischetheke
-- ESCO skills: deal with public communicate with the pu (15%); show initiative take the initiative give (15%); maintain personal hygiene standards main (14%); process incoming construction supplies r (14%); develop pension schemes develop pension  (13%); German ability to comprehend spoken and  (13%)
-- Lightcast terms: Materials Management (1)
+### C44: 139 postings (1.14%)
+- Titles: Internal Sales Employee | Employee in internal sales | Employee Internal Sales / Inside Sales | Internal Sales Employee - Customer Care | Internal sales force power plant | Inside Sales in the packaging industry
 
-### C18: 121 postings (0.99%)
-- Titles: Deputy ward manager for our urological ward | Deputy branch manager | Deputy Nursing service manager | Deputy market manager | Deputy branch manager for reusable services | Deputy daycare manager
-- ESCO skills: assume responsibility demonstrate a cons (12%); sales activities sales activity sales ex (8%); sell products selling products sell a pr (8%); motivate employees encourage employees m (8%); motivate others inspire others stimulate (8%); facilities management in the organisatio (8%)
+### C47: 136 postings (1.11%)
+- Titles: Clerk life/health insurance (min. 25h/week) | Studied social insurance with a focus on accident insurance | Insurance agent | Insurance clerk for our ongoing new customer additions | Insurance clerk / insurance broker | Employee insurance broker/sales
 
-### C19: 119 postings (0.97%)
-- Titles: Productionshelfer | Production employee in the food industry | Production employee aviation | Employee for production | Production employee at the Landsberg plant | Production employee
-- ESCO skills: meet commitments meet commitment show co (11%); control production direct production con (10%); production processes production process  (8%); assume responsibility demonstrate a cons (8%); optimise production maximise production  (8%); office software office soft-ware office  (8%)
-- Lightcast terms: Production Planning (10); Capacity Planning (2); Electronics Manufacturing (1); Planning Software (1); Supply Chain (1)
+### C76: 129 postings (1.05%)
+- Titles: Automotive mechatronics engineer | Automotive mechatronics engineer specializing in commercial vehicle technology | Motor vehicle mechatronics engineer | Automotive mechanic / automotive mechatronics engineer | Automotive mechanic / mechatronics engineer | Automotive mechanic / automotive mechatronics technician commercial vehicles, tr
 
-### C16: 119 postings (0.97%)
-- Titles: Versicherungskaufmann / Versicherungsmakler gesucht | Finanzberater / Versicherungskaufmann | Kaufmann für Versicherungen für unsere laufenden Neukundenzugänge Region Stuttga | Kauffrau/-mann für Versicherungen und Finanzen | Kaufmann für Versicherungen und Finanzen | Kaufmann für Versicherungen für unsere laufenden Neukundenzugänge
-- ESCO skills: sales activities sales activity sales ex (22%); banking activities banking activity The  (19%); prospect new customers prospecting a new (19%); advise on investment provide investment  (10%); assume responsibility demonstrate a cons (8%); accounting bookkeeping The documentation (8%)
+### C62: 122 postings (1.00%)
+- Titles: Deputy branch manager | Deputy Nursing service manager | Deputy laboratory manager | Deputy fleet manager | Deputy market manager | Deputy branch manager for reusable services
 
-### C60: 116 postings (0.95%)
-- Titles: Salesperson / career changer bakery | Salesperson/bakery salesperson/career changer bakery | Salesman / cheese / employee bakery | Salesperson delicatessen | Baker in our organic bakery | Salesperson/customer advisor fresh food and service counter
-- ESCO skills: maintain personal hygiene standards main (12%); sell products selling products sell a pr (10%); operate cash register run a cash point o (9%); assume responsibility demonstrate a cons (7%); coordinate catering coordinating caterin (7%); keep an open mind take on new ideas and  (7%)
-- Lightcast terms: Cold Chain (1); Cold Store (1); Demand Management (1)
+### C31: 118 postings (0.96%)
+- Titles: Team assistance | Team leader application review | Team leader | Team leader production | Seminar leader | Team leader network / infrastructure
 
-### C26: 116 postings (0.95%)
-- Titles: Glasreiniger | Hygienefachkraft | Hauswart | Cleaner / mini job [Villingen-Schw | Cleaner / mini job [Queidersbach | Busreiniger
-- ESCO skills: facilities management in the organisatio (12%); manage maintenance operations manage ope (9%); clean building floors cleaning building  (8%); develop pension schemes develop pension  (8%); maintain personal hygiene standards main (6%); human-computer interaction HCI The study (6%)
-- Lightcast terms: Cold Store (1)
+### C25: 113 postings (0.92%)
+- Titles: Cleaner / mini job | Cleaner / mini job [Villingen-Schw | Cleaner / mini job [Queidersbach | Mini jobs in a garden center and as a cleaner | Cleaner in Oberpleis | Cleaner school
 
-### C30: 115 postings (0.94%)
-- Titles: SALONLEITUNG LÜNEBURG | Teamleitung Elektrotechnik | Teamleitung | Filialleitung / Studioleitung | Marktleitung | Marktleiter / Filialleiter
-- ESCO skills: communication conversation interaction c (13%); sales activities sales activity sales ex (12%); assume responsibility demonstrate a cons (12%); lead others exert a goal-oriented leader (11%); sell products selling products sell a pr (11%); motivate employees encourage employees m (10%)
-- Lightcast terms: Capacity Planning (1); Materials Management (1); Supply Chain (1); Supply Chain Management (1)
+### C42: 109 postings (0.89%)
+- Titles: CNC specialist | CNC setter/programmer turning technology (m-f-d) / BAV and BGM | CNC machining mechanic turning or milling machines | Turner/cutting mechanic conventional and CNC technology | CNC specialist for manufacturing technology | CNC specialist for precision machining
 
-### C35: 113 postings (0.92%)
-- Titles: Palliative Care Fachkraft | Pflegefachkraft gesucht | Pflegefachkraft für die vollstationäre Pflege | Pflegefachkräfte | Pflegefachkraft Kardiologie | Pflegefachkraft für Fachbereich Demenz
-- ESCO skills: specialist nursing care specialist analy (13%); geriatrics preventative methods in healt (11%); assume responsibility demonstrate a cons (10%); teach further education teaches further  (10%); professional documentation in health car (9%); supervise nursing staff supervise the nu (8%)
+### C14: 105 postings (0.86%)
+- Titles: Salesperson - also career changers | Career changer for retraining as a train driver in the Munich S-Bahn November 1 | E-scooter mechanic also career changer | Salesperson BIO COMPANY - career changer | Customer service / customer advisor career changers welcome | Nursing assistant / career changer
 
-### C68: 112 postings (0.91%)
-- Titles: technology employee | Maintenance technician Maintenance (PAT) | Technical employee configuration | Tiler for maintenance | Technical employee | Trainer for technical training
-- ESCO skills: manage maintenance operations manage ope (26%); mechatronics mechatronic engineering mec (19%); develop pension schemes develop pension  (12%); calibrate electronic instruments Correct (6%); consumer electronics home electronics el (6%); electrical engineering fundamentals of e (6%)
-- Lightcast terms: Materials Management (1)
+### C48: 100 postings (0.82%)
+- Titles: Technical real estate manager residential real estate | Property manager | Deposit manager residential real estate | Real estate agent / office clerk with real estate experience as a manager in the | Property manager / property manager | Real estate clerk
 
-### C25: 106 postings (0.87%)
-- Titles: Chemikant / Produktionsfachkraft Chemie | Ausbildung Maschinen- und Anlagenführer | Maschinenführer | Maschinen- und Anlagenführer Abfüllung | Anlagenbediener | Anlagen- und Maschinenführer
-- ESCO skills: production processes production process  (12%); develop pension schemes develop pension  (7%); manage maintenance operations manage ope (7%); assume responsibility demonstrate a cons (6%); mechatronics mechatronic engineering mec (6%); quality standards The national and inter (5%)
-- Lightcast terms: Production Planning (1)
+### C55: 97 postings (0.79%)
+- Titles: Sales driver / grill master - grill mobile | Salesman at the wholesale market | Salesman fresh food and service counter | Salesperson for the fresh food counter | Grill salesman / event catering specialist | Salesperson / specialist salesperson ‒ butcher shop & delicatessen
 
-### C63: 102 postings (0.83%)
-- Titles: Consultant corporate strategy | Sales consultant for cars, vans | Consultant in building materials sales | Sales consultant | Sales consultant for automotive spare parts (mobile working) | Salesperson / Consultant
-- ESCO skills: maintain relationship with customers sus (25%); meet commitments meet commitment show co (22%); sales activities sales activity sales ex (15%); develop pension schemes develop pension  (13%); show initiative take the initiative give (12%); show entrepreneurial spirit identify opp (11%)
+### C35: 95 postings (0.78%)
+- Titles: Plant fitter SHK | Plant mechanic for sanitary, heating and air conditioning technology | Plant mechanic SHK | Service technician SHK / heat pumps field service | Plant mechanic SHK / HKLS | Training as a plant mechanic for pipe system technology Leverkusen location
 
-### C49: 102 postings (0.83%)
-- Titles: Complaint processing employee | Employee customer service | Service worker | Service employee retail | Canteen service worker | SERVICE EMPLOYEE
-- ESCO skills: meet commitments meet commitment show co (11%); sales activities sales activity sales ex (9%); respond to customers' inquiries deal wit (7%); write German writing German correspond i (6%); hygiene in a health care setting hygiene (6%); draft procurement technical specificatio (6%)
-- Lightcast terms: Supply Chain (1)
+### C71: 91 postings (0.74%)
+- Titles: Service technician maintenance (PAT) | Service technician | Service technician technical customer service | Tire service technician | Service technician mobile communications | HF technicians
 
-### C8: 102 postings (0.83%)
-- Titles: Postman for parcels and letters - temporary help/retrieval | postman on call | Postman for parcels and letters - temporary help / on-call worker | Postman - temporary help / on-call | Postman for parcels and letters - temporary help/on-call | Postman - temporary assistant / caller
-- ESCO skills: deliver correspondence deliver the corre (36%); sell bicycles put bikes up for sale sell (27%); handle delivered packages distribute del (20%); German ability to comprehend spoken and  (1%); assume responsibility demonstrate a cons (1%); develop creative ideas developing creati (1%)
+### C27: 90 postings (0.74%)
+- Titles: MFA Order Entry/Customer Care | Biologists/MTA/BTA/CTA Molecular diagnostics | Medical Assistant / MFA | MTR | MFA / Medical Assistant | MFA in blood donation
 
-### C61: 101 postings (0.82%)
-- Titles: Customer advisor services/service | Customer advisor ADAC credit card | Telephone customer advisor inbound | Customer advisor customer service | Customer advisor service and sales outbound | Technical customer advisor
-- ESCO skills: German ability to comprehend spoken and  (12%); satisfy customers ensure satisfied custo (12%); provide high quality customer service pu (11%); identify customer's needs identifying a  (9%); meet commitments meet commitment show co (9%); assume responsibility demonstrate a cons (9%)
+### C64: 88 postings (0.72%)
+- Titles: technology employee | Chemical-technical assistant (CTA) - chemistry specialist | Technical employee configuration | Pharmaceutical Technical Employee (PTA) | Technical employee | Trainer for technical training
 
-### C50: 98 postings (0.80%)
-- Titles: Office assistant in the Regulatory Affairs department | Office Manager/in | Administrative specialist | Office manager | Management Central case and occupancy management | Office Manager with HR and assistance tasks
-- ESCO skills: use microsoft office have proficiency in (17%); attend meetings turn up at gatherings ta (14%); manage human resources manage hr direct  (11%); cooperate with colleagues work together  (9%); assume responsibility demonstrate a cons (9%); develop pension schemes develop pension  (9%)
-- Lightcast terms: Cold Chain (1); Capacity Planning (1)
+### C46: 85 postings (0.69%)
+- Titles: Employee customer service | Unsolicited application | Service worker | Service employee retail | Canteen service worker | SERVICE EMPLOYEE
 
-### C36: 95 postings (0.78%)
-- Titles: Medizinische Fachangestellte/r | Arbeitsmediziner oder Arzt in Weiterbildung | Medizinische Fachangestellte ZNA | Medizinische Fachangestellte | Ausbildung medizinischer Fachangestellter | Medizinische*r Fachangestellte*r Hämatologie / Onkologie / Infektionskrankheiten
-- ESCO skills: meet commitments meet commitment show co (6%); ophthalmology diagnosis and treatment of (5%); general medicine internal medicine diagn (5%); neurology medical conditions of the nerv (5%); assume responsibility demonstrate a cons (5%); develop pension schemes develop pension  (5%)
+### C8: 83 postings (0.68%)
+- Titles: Postman for parcels and letters - temporary help/retrieval | postman on call | Postman for parcels and letters - temporary help / on-call worker | Temporary assistant / on-call worker as a postman for parcels and letters | Temporary assistant / on-call worker as a parcel delivery person | Postman - temporary help / on-call
 
-### C15: 94 postings (0.77%)
-- Titles: Kitchen helper | Housekeeping helper or housekeeper | Domestic employee in the living area | Cook - permanent | Chef food production | Head chef
-- ESCO skills: coordinate catering coordinating caterin (13%); respect the diversity of cultural values (12%); workplace sanitation workplace hygiene w (10%); recreation activities activities for rec (10%); respect data protection principles follo (9%); supervise housekeeping operations overse (7%)
+### C75: 82 postings (0.67%)
+- Titles: Pipe fitter or fitter | Kitchen fitter / furniture fitter / carpenter | Switchgear fitter | Fitter / craftsman for furniture / kitchens / career changers | Traffic safety fitter | Tire fitter in Düsseldorf
 
-### C59: 88 postings (0.72%)
-- Titles: Machine and plant operator | Plant operator | Machine operator / plant operator | Machine and plant operator project production | Plant operator at the firing table kiln | Training to become a machine and plant operator
-- ESCO skills: production processes production process  (16%); packaging functions packaging operations (7%); meet commitments meet commitment show co (7%); tend packaging machines mind packaging m (6%); manage maintenance operations manage ope (6%); German ability to comprehend spoken and  (6%)
-- Lightcast terms: Shipping Systems (1)
+### C7: 78 postings (0.64%)
+- Titles: Postman / delivery person for parcels and letters | Postman / delivery person for parcels | Postman / delivery person for parcels and letters in India | Parcel deliverer / courier / driver | Postman / parcel delivery person | Career changer / postman for parcels and letters
 
-### C54: 87 postings (0.71%)
-- Titles: Commercial employee | Commercial processing for property management | Housing benefit processing | Commercial employee in the construction and real estate sector | Commercial processing | Commercial training
-- ESCO skills: accounting bookkeeping The documentation (16%); issue sales invoices issue a sales invoi (11%); use microsoft office have proficiency in (10%); assume responsibility demonstrate a cons (6%); develop pension schemes develop pension  (6%); German ability to comprehend spoken and  (6%)
-- Lightcast terms: Materials Management (1); Supply Chain (1)
+### C61: 76 postings (0.62%)
+- Titles: Head of Corporate Service Department | Head of Regional Distribution | Head of Central Services, Personnel and Organization | Head of Department | Head of the Citizen Service Specialist Service | Chief / Head Chief Junior
 
-### C3: 86 postings (0.70%)
-- Titles: Postman for parcels and letters | Postman for parcels and letters in Bad | Postman for parcels | Postman for parcels and letters in Pansdorf | Postman for parcels and letters in Lübeck Kücknitz | Postman for parcels and letters in Mühlenbeck
-- ESCO skills: sell bicycles put bikes up for sale sell (97%); deliver correspondence deliver the corre (31%); handle delivered packages distribute del (9%); negotiate employment agreements negotiat (1%)
+### C22: 76 postings (0.62%)
+- Titles: Housekeeper outpatient | Nursing service manager | Trainee nursing service manager | Nursing service manager senior center | Area manager for outpatient services and early help | put. Nursing service manager
 
-### C44: 85 postings (0.69%)
-- Titles: Salesperson - also career changers | Career changer for retraining as a train driver in the Munich S-Bahn November 1 | Salesperson BIO COMPANY - career changer | Customer service / customer advisor career changers welcome | Nursing assistant / career changer | Salesperson beverage market - also career changers
-- ESCO skills: deal with public communicate with the pu (15%); receive goods secure goods accept goods  (13%); develop pension schemes develop pension  (13%); bake goods bake a good bake bake product (12%); sell products selling products sell a pr (12%); meet commitments meet commitment show co (9%)
+### C28: 73 postings (0.60%)
+- Titles: Geriatric psychiatry nurse | Geriatric nurse geriatric medicine | Nursing specialist / geriatric nurse | Geriatric care assistant Nursing assistant Nursing staff | Geriatric nurse Health and nursing staff Nursing specialist | Nursing or geriatric psychiatric specialist
 
-### C43: 85 postings (0.69%)
-- Titles: Erzieher / Heilerziehungspfleger / Sozialpädagogen | Erzieher / pädagogische Fachkraft für Krippe | Erzieher / Heilpädagoge | Heilerziehungspfleger/in | Heilerziehungspfleger / Erzieher | Erzieher / Pädagogische Fachkraft U3
-- ESCO skills: coach individuals in specialised nursing (11%); recreation activities activities for rec (9%); supervision of persons guidance of perso (9%); meet commitments meet commitment show co (7%); support employability of people with dis (6%); develop pension schemes develop pension  (6%)
+### C59: 71 postings (0.58%)
+- Titles: Software developer | Application developer Quadient | Software developer ILE RPG | Software Engineer (.NET Core) | Experienced software developer | SPS Developer
 
-### C28: 83 postings (0.68%)
-- Titles: Physiotherapist / physiotherapist for our independent practice | Movement therapist | Rehabilitationsspezialist | Physiotherapist / physiotherapist as practice manager | Physiotherapist | Physiotherapist / physiotherapist
-- ESCO skills: physiotherapy specialism in physiotherap (33%); treat speech disorders provide speech th (14%); occupational science study of everyday a (12%); assume responsibility demonstrate a cons (11%); develop creative ideas developing creati (8%); develop pension schemes develop pension  (8%)
-- Lightcast terms: Supply Chain (1)
+### C24: 70 postings (0.57%)
+- Titles: Training to become a merchant in the retail technology world | Training to become a merchant in e-commerce | Training as a hotel manager | Training as a businesswoman/office management clerk | Trainee to become a businessman in wholesale and foreign trade management | Training as a businessman in wholesale and foreign trade management
 
-### C10: 79 postings (0.65%)
-- Titles: Sales Team Manager with German in Gdansk, Poland | Start your adventure: German-speaking job offers in Greece - Career career chang | German customer advisor, start your career at Mercedes-Benz in Greece | Jobs in Greece Including moving support | Customer advisor for NETFLIX in Greece - Including moving package | Your adventure in Greece: 6 months of sun, culture and career
-- ESCO skills: German ability to comprehend spoken and  (27%); promote healthy lifestyle encourage heal (24%); table tennis ping-pong The theory, techn (23%); innovate in ICT Create and describe new  (15%); maintain relationship with customers sus (15%); communication conversation interaction c (15%)
+### C17: 69 postings (0.56%)
+- Titles: Dental assistant | Dental assistant/ZMF | ZFAs for dental practices | Dentist | ZFA / ZMV for reception with billing | Dental prophylactic assistant / ZMP
 
-### C4: 74 postings (0.60%)
-- Titles: Pressezusteller | Postbote für Pakete und Briefe | Verlader PZ | Paketzusteller | Zeitungszusteller | Zeitungszusteller Herolsbach - Oesdorf PLZ: 91336
-- ESCO skills: sell bicycles put bikes up for sale sell (76%); deliver correspondence deliver the corre (22%); handle delivered packages distribute del (11%); childbirth birth of a child confinement  (3%); unload supplies remove delivered product (1%); show initiative take the initiative give (1%)
+### C21: 68 postings (0.56%)
+- Titles: Salesperson - 30.00 hours/week | Underwriter for property insurance (min. 25h/week) | Service technician, (40 hours/week) | Educators (19.5 hours per week) | Team and management assistance (25 - 30 hours/week) | Team leader for technical insurance in underwriting (min. 30h/week) or (40h/week
 
-### C46: 72 postings (0.59%)
-- Titles: Assistent/in für den Kaufmännischen Leiter | Kaufm. Mitarbeiter:in als Auftragsmanager | Kaufmännischer Mitarbeiter / Spezialist Einkauf | Kaufmännischer Angestellter Service Support/Control | Kaufmännische Fachkraft | Kaufhausdetektiv
-- ESCO skills: use microsoft office have proficiency in (17%); communicate with customers talk with cus (17%); write German writing German correspond i (8%); issue sales invoices issue a sales invoi (8%); meet commitments meet commitment show co (8%); office software office soft-ware office  (7%)
-- Lightcast terms: Supply Chain (2); Supply Chain Management (2); Production Planning (1); Demand Forecasting (1)
+### C11: 68 postings (0.56%)
+- Titles: Start your adventure: German-speaking job offers in Greece - Career career chang | German customer advisor, start your career at Mercedes-Benz in Greece | Jobs in Greece Including moving support | Customer advisor for NETFLIX in Greece - Including moving package | Your adventure in Greece: 6 months of sun, culture and career | German-speaking customer advisor in Crete (including relocation & apartment)
 
-### C29: 71 postings (0.58%)
-- Titles: Kita-Assistenzleitung | stellvertretende Niederlassungsleitung | Stellvertretende Pflegedienstleitung | Stellvertretende Abteilungsleitung für die Metallverarbeitung | Stellvertretende Leitung für die Metallverarbeitung | Stellvertretender Teamleiter für unsere Metallabteilung
-- ESCO skills: assertiveness self-assured confidence as (13%); manage troop deployment supervise troop  (13%); facilities management in the organisatio (10%); training subject expertise The topic, co (8%); manage a team managing a team supervise  (7%); teach further education teaches further  (7%)
-- Lightcast terms: Materials Management (2)
+### C29: 67 postings (0.55%)
+- Titles: Specialist in anesthesiology with a focus on intensive care medicine | Nursing specialist for intensive care and ventilation | Nursing specialist for intensive care and ventilation, GfB | Nurse surgical gynecology | Nursing specialist for intensive care shared accommodation | Nursing specialist Center for Women's and Children's Medicine
 
-### C34: 69 postings (0.56%)
-- Titles: Teamassistenz | Serviceassistenz | Assistent | Teamassistent/in | Teamassistent | Sterilisationsassistenten
-- ESCO skills: attend meetings turn up at gatherings ta (14%); German ability to comprehend spoken and  (13%); communicate with customers talk with cus (12%); meet commitments meet commitment show co (10%); issue sales invoices issue a sales invoi (10%); office software office soft-ware office  (10%)
+### C32: 66 postings (0.54%)
+- Titles: Employee central quality management | Quality controller | Supplier Quality Manager im Bereich E-Mobility | Quality representative in healthcare | Quality representative | Quality Assurance Specialist
 
-### C39: 69 postings (0.56%)
-- Titles: Berufskraftfahrer | Kraftfahrer / Berufskraftfahrer im Fernverkehr | Berufskraftfahrer im Nahverkehr - hohe Spesen | LKW Fahrer im Nahverkehr | Taxifahrer | LKW Fahrer/ Berufskraftfahrer mit FS-Klasse C/CE
-- ESCO skills: logistics logistic coordination transpor (16%); assume responsibility demonstrate a cons (12%); develop pension schemes develop pension  (10%); maintain personal hygiene standards main (10%); warehousing regulations warehouse regula (10%); sustainable building materials sustainab (10%)
-- Lightcast terms: Supply Chain (1)
+### C5: 66 postings (0.54%)
+- Titles: Salesperson | Salesperson fashion | Sales person | Salesperson retail | Saleswoman | Salesperson delicatessen
 
-### C42: 69 postings (0.56%)
-- Titles: Sozialpädagoge - für die Einrichtung Rue 66 | Sozialpädagoge - für die Einrichtung Kriwo Wandsbek | Sozialpädagogin | Sozialpädagoge / Sozialarbeiter Kinder- und Jugendnotdienst | Sozialarbeiter im Allgemeinen Sozialdienst (ASD) | Mitarbeiter Soziale Beratung mit Option auf Weiterentwicklung zum Projektkoordin
-- ESCO skills: supervision of persons guidance of perso (10%); recreation activities activities for rec (10%); provide user documentation Develop and o (9%); cooperate with colleagues work together  (7%); develop creative ideas developing creati (6%); assume responsibility demonstrate a cons (6%)
+### C23: 64 postings (0.52%)
+- Titles: Gardener - green maintenance | Gardener as foreman for green maintenance | Gardener as group leader for our garden construction | Garden and landscape employee | Gardener, gardener and landscaper | Gardener*in
 
-### C62: 67 postings (0.55%)
-- Titles: Internal Sales Employee | Employee in internal sales | Sales representative internal service - building technology | Head of Internal Sales | Internal sales representative (gn) | Internal sales representative electrical engineering
-- ESCO skills: communicate with customers talk with cus (16%); sales activities sales activity sales ex (13%); maintain relationship with customers sus (12%); use microsoft office have proficiency in (9%); prospect new customers prospecting a new (7%); show initiative take the initiative give (7%)
-- Lightcast terms: Materials Management (1); Supply Chain (1)
+### C13: 62 postings (0.51%)
+- Titles: Working student | Working student finance and accounting | Working student Marketing & Communication | Working student Corporate Treasury | Entry into the financial industry as a working student in operations | Working student product development
 
-### C64: 67 postings (0.55%)
-- Titles: Welder | Welder in pipeline construction | Craftsmen for the dismantling of nuclear facilities | Welder MAG process | Carpenter / | Bricklayer/drywaller
-- ESCO skills: develop pension schemes develop pension  (15%); manage maintenance operations manage ope (10%); technical drawings mechanical drawings s (9%); perform metal active gas welding impleme (7%); meet commitments meet commitment show co (6%); work with e-services available to citize (6%)
-- Lightcast terms: Vertical Integration (1)
+### C65: 62 postings (0.51%)
+- Titles: HR consultant | Consultant corporate strategy | Sales consultant | Sales assistant / HR consultant | Salesperson / Consultant | Sales consultant in telephone customer contact
 
-### C55: 65 postings (0.53%)
-- Titles: Software developer | Application developer Quadient | SPS-Programmierer / Application Engineer | Software developer ILE RPG | Software Engineer (.NET Core) | Experienced software developer
-- ESCO skills: Agile development The agile development  (12%); solution deployment The technologies and (11%); TypeScript The techniques and principles (11%); Java (computer programming) Java The tec (11%); develop pension schemes develop pension  (9%); German ability to comprehend spoken and  (9%)
+### C54: 62 postings (0.51%)
+- Titles: HR Generalist / Personnel Officer | Specialist HR | Recruiter / HR Specialist | Talent Management Expert | HR Specialist Labour Law | Human Resources Manager
 
-### C45: 62 postings (0.51%)
-- Titles: Sales representative in the B2B field service | Technical sales in the field | Sales representative field service | Field service representative technical sales in Lower Saxony | Pharmaceutical representative in the field | Field sales representative electrical
-- ESCO skills: prospect new customers prospecting a new (23%); sales activities sales activity sales ex (18%); maintain relationship with customers sus (15%); market analysis analysis of the market m (15%); develop pension schemes develop pension  (15%); manage sales teams managing sales teams  (13%)
-- Lightcast terms: Planning Software (1)
+### C1: 56 postings (0.46%)
+- Titles: Postman for parcels and letters in Bad | Postman for parcels and letters | Postman for parcels and letters, Neugraben | Postman for letters and parcels in Wattenscheid | Postman for parcels and letters in Lübeck Kücknitz | Postman for letters and parcels
 
-### C9: 62 postings (0.51%)
-- Titles: Postman / delivery person for parcels and letters | Postman / delivery person for parcels | Postman / delivery person for parcels and letters in India | Postman / parcel delivery person | Career changer / postman for parcels and letters | Delivery person for letters and parcels
-- ESCO skills: sell bicycles put bikes up for sale sell (76%); deliver correspondence deliver the corre (24%); handle delivered packages distribute del (18%); German ability to comprehend spoken and  (5%); childbirth birth of a child confinement  (5%); collect mail collecting mail pick up mai (3%)
+### C67: 55 postings (0.45%)
+- Titles: Welder in pipeline construction | Welder MAG process | TIG/MAG welder - metal industry | Construction mechanic and welder | Welder in shift system | Preparator / pipe prefitter pipeline construction
 
-### C48: 62 postings (0.51%)
-- Titles: Employee central quality management | Quality controller | Quality inspector / quality planner | Quality representative in healthcare | Specialist for the area of ​​AZAV measure approval | Quality representative
-- ESCO skills: provide user documentation Develop and o (15%); implement a management system employ a m (11%); support implementation of quality manage (11%); internal auditing internal investigation (10%); communicate with customers talk with cus (8%); assume responsibility demonstrate a cons (8%)
-- Lightcast terms: Supply Chain (1)
+### C12: 54 postings (0.44%)
+- Titles: Plant operator from 16€/h | Locker from 17€/h in day shift | Industrial mechanic with flexible working hours (17€/h) | Glazier on day shift (depending on qualifications €13.80/h - €17/h) | Employees for building technology in day shifts from 16€/h | Forklift driver in 3 shifts (€14.15/h)
 
-### C37: 62 postings (0.51%)
-- Titles: HR Generalist / Personalreferent | Personalreferent / Recruiter / Talent Acquisition Manager | Referent Corporate Governance, Risk & Compliance | Personalreferent im Account Management | HR Manager / Personalreferent | Leitung - Köln Secretariat
-- ESCO skills: manage human resources manage hr direct  (26%); recruit personnel personnel recruiting p (16%); communication conversation interaction c (11%); German ability to comprehend spoken and  (10%); assertiveness self-assured confidence as (10%); human resource management human resource (8%)
-- Lightcast terms: Supply Chain (1)
+### C43: 53 postings (0.43%)
+- Titles: Training to become an industrial mechanic | Training as an industrial mechanic/FK for metal technology | Training as an industrial mechanic Burghausen location | Industrial mechanic training | Training as an industrial mechanic | Training to become an inland boatman
 
-### C13: 61 postings (0.50%)
-- Titles: Plant operator from 16€/h | Schlosser ab 17€/h in Tagschicht | Industrial mechanic with flexible working hours (17€/h) | Glazier on day shift (depending on qualifications €13.80/h - €17/h) | Employees for building technology in day shifts from 16€/h | Forklift driver in 3 shifts (€14.15/h)
-- ESCO skills: recruit personnel personnel recruiting p (79%); mechatronics mechatronic engineering mec (11%); communication conversation interaction c (7%); precision mechanics discipline of precis (5%); manage maintenance operations manage ope (5%); manage a good diction use a good diction (5%)
-- Lightcast terms: Photolithography (1); Plasma Etching (1)
+### C37: 52 postings (0.42%)
+- Titles: Team leader production with forklift license | Forklift driver for internal transport | Forklift driver / warehouse and logistics specialist | Warehouse employee with forklift license | Forklift drivers / warehouse employees also warehouse assistants | Warehouse clerk / warehouse employee / forklift driver
 
-### C6: 60 postings (0.49%)
-- Titles: Salesperson | Sales person | Salesperson retail | Saleswoman | Salesperson, retail merchant | Salesperson (M,W,D)
-- ESCO skills: demonstrate motivation for sales demonst (28%); trends in fashion directions in fashion  (27%); keep inventory of goods in production th (27%); sell products selling products sell a pr (10%); personal development self-reflection tec (10%); meet commitments meet commitment show co (8%)
+### C2: 52 postings (0.42%)
+- Titles: Postman for parcels and letters | Postman for parcels and letters - Nierstein | Postman for parcels
 
-### C24: 59 postings (0.48%)
-- Titles: Vertriebsmitarbeiter im Außendienst Großraum | Außendienstmitarbeiter im Direktvertrieb Zwickau, Aue | Handelsvertreter für Nutzfahrzeuge im Außendienst | Ökotrophologe als Ernährungsberater im Außendienst Süddeutschland | Außendienstmitarbeiter (Schwaben) Nutzfahrzeugreifen | Katalogverteiler im Außendienst
-- ESCO skills: maintain relationship with customers sus (20%); prospect new customers prospecting a new (19%); develop pension schemes develop pension  (15%); sales activities sales activity sales ex (10%); set sales goals settle sales goals estab (8%); attend trade fairs attending trade fairs (8%)
+### C56: 52 postings (0.42%)
+- Titles: Salesperson / cashier | Salesperson, retail merchant | Salesman Post/Lotto | Backshop saleswoman | Salesperson / saleswoman / service worker | Seller Backshop
 
-### C33: 56 postings (0.46%)
-- Titles: Physiotherapeut / Ergotherapeut / Logopäde | Logopäde | Ergotherapeuten | Ergotherapeut* Ergotherapeutin | Ergotherapeutin / Ergotherapeutin | Physiotherapeut / Masseur / Med. Bademeister
-- ESCO skills: physiotherapy specialism in physiotherap (29%); treat speech disorders provide speech th (14%); neurology medical conditions of the nerv (12%); attend meetings turn up at gatherings ta (11%); occupational science study of everyday a (11%); recreation activities activities for rec (11%)
+### C36: 51 postings (0.42%)
+- Titles: Accountant | Property Accountant | Rent accountant | Rent and additional cost accountant | Accountants | Experienced accountants
 
-### C57: 56 postings (0.46%)
-- Titles: Studied social insurance with a focus on accident insurance | Training to become a social insurance clerk | Training as a bank clerk | Training as an industrial clerk | Training to become a merchant in the retail technology world | Training to become a merchant in e-commerce
-- ESCO skills: accounting bookkeeping The documentation (27%); sales activities sales activity sales ex (18%); German ability to comprehend spoken and  (14%); logistics logistic coordination transpor (14%); consumer electronics home electronics el (11%); communicate with customers talk with cus (11%)
-- Lightcast terms: Materials Management (2)
+### C15: 50 postings (0.41%)
+- Titles: Pedagogical specialists, educators and qualified day care staff Mini-Kita Luck b | Pedagogical specialist for the “Katzennest” nature daycare center | Pedagogical specialists for our multilingual daycare centers | Pedagogical assistant in a special education group at daycare | Supplementary staff for daycare center | Specialist Design of the Day and Social Assistance Phase F
 
-### C17: 52 postings (0.42%)
-- Titles: Pädagogische Fachkraft | Pädagogische Fachkräfte | Pädagogische Fachkraft in Karlshorst - ID: 217 | Pädagogische Fachkraft als Kita-Leitung unbefristet | Pädagogische Ergänzungskraft | Pädagogischen Mitarbeitenden
-- ESCO skills: develop creative ideas developing creati (13%); supervision of persons guidance of perso (12%); meet commitments meet commitment show co (12%); coach individuals in specialised nursing (12%); personal development self-reflection tec (12%); develop pension schemes develop pension  (10%)
+### C19: 49 postings (0.40%)
+- Titles: specialist in the field of stage design and work pedagogy | Pedagogical specialist | Pedagogical specialists and supplementary staff | Pedagogical specialist for individual support | Further pedagogical specialist for TE | Further pedagogical specialist, TE
 
-### C47: 50 postings (0.41%)
-- Titles: Head of Customer Service | Head of Corporate Service Department | Team leader | Team leader network / infrastructure | Head of Central Services, Personnel and Organization | Team leader integration assistance
-- ESCO skills: assertiveness self-assured confidence as (14%); assume responsibility demonstrate a cons (14%); communicate with customers talk with cus (12%); motivate others inspire others stimulate (12%); meet commitments meet commitment show co (10%); communication conversation interaction c (8%)
+### C69: 49 postings (0.40%)
+- Titles: Construction technician | Caretaker / building technician | Building technician with hands-on mentality | Building technician as a skilled all-rounder | Building technician / caretaker | Building technician
 
-### C2: 49 postings (0.40%)
-- Titles: Postman for parcels and letters
-- ESCO skills: sell bicycles put bikes up for sale sell (100%); deliver correspondence deliver the corre (33%); handle delivered packages distribute del (4%)
+### C4: 48 postings (0.39%)
+- Titles: Postman for parcels and letters | Postman for parcels and letters in Mühlenbeck
 

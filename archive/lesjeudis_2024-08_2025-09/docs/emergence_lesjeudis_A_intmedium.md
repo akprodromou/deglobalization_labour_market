@@ -1,8 +1,10 @@
 # Cluster series: lesjeudis, input A
 
-18,625 postings after 1,329 duplicates; 144 clusters plus noise; 0 postings without a label. Noise holds 30.9% of the postings.
+**Design weights (main estimator).** Every posting of a day weighs ceil(day total / 100), the inverse of its chance of being on the randomly drawn page; the denominator is the day total.
 
-Threshold: 100 weighted postings a quarter (adjusted to all calendar days of the quarter) and, as a share version, 0.10% of the quarter. Eligible = crosses the threshold in a quarter with at least 20 sampled days and its largest template group holds under 30% of its postings and at most 50% of its postings lack a title. Eligible clusters: 58 of 144.
+22,468 postings after 1,501 duplicates; 171 clusters plus noise; 0 postings without a label. Noise holds 25.0% of the postings.
+
+Threshold: 100 weighted postings a quarter (adjusted to all calendar days of the quarter) and, as a share version, 0.10% of the quarter. Eligible = crosses the threshold and its largest template group holds under 30% of its postings and at most 50% of its postings lack a title. Eligible clusters: 41 of 171.
 
 ## Coverage per quarter
 
@@ -13,135 +15,184 @@ Threshold: 100 weighted postings a quarter (adjusted to all calendar days of the
 | 2025-Q1 | 49 | 90 | 6,188 | yes |
 | 2025-Q2 | 44 | 91 | 6,804 | yes |
 | 2025-Q3 | 52 | 92 | 7,462 | yes |
+| 2025-Q4 | 57 | 92 | 2,610 | yes |
+| 2026-Q1 | 55 | 90 | 7,614 | yes |
 
 ## Occupation Emergence Rate
 
-| quarter | at or above threshold | newly crossing | at or above share threshold | newly crossing (share) | clearly above (interval C) | clearly new (interval C) |
-|---|---|---|---|---|---|---|
-| 2024-Q3 | 25 | 0 | 125 | 0 | 8 | 0 |
-| 2024-Q4 | 16 | 9 | 137 | 17 | 6 | 1 |
-| 2025-Q1 | 24 | 10 | 122 | 0 | 5 | 0 |
-| 2025-Q2 | 26 | 11 | 131 | 2 | 8 | 4 |
-| 2025-Q3 | 23 | 4 | 125 | 0 | 6 | 0 |
+| quarter | at or above threshold | newly crossing | at or above share threshold | newly crossing (share) | clearly above (interval C) | clearly new (below the line in every earlier quarter) | returning after a dip | clearly below now, clearly above earlier |
+|---|---|---|---|---|---|---|---|---|
+| 2024-Q3 | 20 | 0 | 155 | 0 | 5 | 0 | 0 | 0 |
+| 2024-Q4 | 12 | 0 | 157 | 0 | 7 | 0 | 0 | 0 |
+| 2025-Q1 | 13 | 0 | 155 | 0 | 4 | 0 | 0 | 0 |
+| 2025-Q2 | 23 | 0 | 153 | 0 | 7 | 0 | 0 | 0 |
+| 2025-Q3 | 15 | 3 | 147 | 0 | 4 | 0 | 0 | 0 |
+| 2025-Q4 | 2 | 0 | 138 | 0 | 0 | 0 | 0 | 6 |
+| 2026-Q1 | 18 | 4 | 153 | 0 | 5 | 0 | 1 | 1 |
 
-Clearly above = the lower end of interval C is at or above the threshold. Clearly new = clearly above now and the upper end of interval C was below the threshold in the previous usable quarter. The count version moves with the weighted population of the board (see the coverage table); the share version does not.
+Clearly above = the lower end of interval C is at or above the threshold. Clearly new = clearly above now and the upper end of interval C was below the threshold in every earlier usable quarter (with --new-rule previous: in the previous quarter only). Returning after a dip = clearly above now, wholly below in the previous quarter, but above the line in an earlier one: not an emerging occupation. The count version moves with the weighted population of the board (see the coverage table); the share version does not.
 
-The first usable quarter (2024-Q3) cannot show new crossings; clusters already above the line then count as present at the start.
+**Joint dip in 2025-Q4.** 6 of the 10 clusters that were clearly above the line earlier are wholly below it in 2025-Q4 (57 of 92 days sampled; clusters 25, 30, 33, 61, 104, 107). When many clusters drop in the same quarter, suspect the quarter (thin or unusual sampling, one source missing) before reading the drops as declines, and do not read the returns the quarter after as emergence.
+
+The first 4 usable periods (2024-Q3, 2024-Q4, 2025-Q1, 2025-Q2) are the baseline: crossings in them are not counted as new, and clusters above the line then count as present from the start. A crossing counts as new from 2025-Q3 on, and only for a cluster that was not at or above the line in any earlier period.
 
 ## Eligible clusters (largest peak first)
 
 | cluster | taken | peak quarter | peak adjusted | peak share | first crossing | flagged | top channel | top template | HHI norm | unplaced | change vs event (95% interval) | top titles |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3 | 280 | 2025-Q3 | 481 | 3.65% | 2024-Q3 | 1% | defense 100% | 8% | 0.27 | -0% | +0.19% (-0.72% to +1.14%) | Product Owner | Product Owner Data | Data Product Owner |
-| 119 | 420 | 2025-Q2 | 425 | 3.02% | 2024-Q3 | 1% | trade compliance 52% | 3% | 0.24 | 1% | +0.87% (-0.20% to +2.61%) | Consultant SAP | Expert SAP HR TIME | Consultant/e SAP - Business Line SAP |
-| 116 | 236 | 2025-Q1 | 335 | 2.95% | 2024-Q4 | 8% | defense 88% | 5% | 0.21 | 1% | -2.64% (-4.20% to -1.41%) | Chef de Projet IT | Chef de projet IT | Chef de projet technique |
-| 46 | 204 | 2025-Q1 | 323 | 2.84% | 2024-Q4 | 5% | defense 67% | 8% | 0.12 | -0% | -1.74% (-3.09% to -0.63%) | Ingénieur DevOps | Ingénieur Devops | Ingénieur(e) DevOps |
-| 75 | 188 | 2024-Q3 | 304 | 2.38% | 2024-Q3 | 5% | defense 100% | 3% | 0.08 | 0% | +1.58% (+0.17% to +4.47%) | Java Developer | Confirmed developer | Experienced Java Developer |
-| 96 | 286 | 2025-Q3 | 299 | 2.26% | 2024-Q3 | 1% | defense 100% | 2% | 0.45 | -0% | +1.39% (+0.39% to +2.85%) | Digital project manager | Digital Project Manager | Digital marketing manager |
-| 79 | 48 | 2025-Q1 | 270 | 2.38% | 2025-Q1 | 0% |  0% | 10% | 0.27 | 0% | +4.50% (-0.70% to +9.63%) | Développeur C# | Développeur C# .NET | Développeur C#.NET |
-| 10 | 187 | 2024-Q4 | 257 | 2.07% | 2024-Q4 | 0% |  0% | 4% | 0.20 | 0% | +0.31% (-2.26% to +2.66%) | Technicien helpdesk N2 | Support Technician Level 2 | Technicien support Niveau 1* |
-| 15 | 122 | 2024-Q4 | 249 | 2.00% | 2024-Q4 | 2% | defense 100% | 4% | 0.24 | 0% | -1.76% (-3.91% to -0.03%) | Technicien support helpdesk en informatique | Technicien support IT | Technicien Support |
-| 50 | 275 | 2024-Q3 | 238 | 1.86% | 2024-Q3 | 4% | defense 84% | 2% | 0.28 | 0% | -0.75% (-1.24% to -0.35%) | Tech Lead | Tech Lead Data Engineer | Tech Lead informatique |
-| 41 | 204 | 2024-Q3 | 238 | 1.85% | 2024-Q3 | 5% | defense 96% | 4% | 0.08 | -0% | +0.48% (+0.03% to +1.64%) | Systems and Network Administrator | Linux System Administrator | Systems and Networks Admi |
-| 139 | 201 | 2024-Q3 | 233 | 1.82% | 2024-Q3 | 38% | defense 98% | 4% | 0.29 | 1% | +0.96% (+0.42% to +1.79%) | Cybersecurity engineer | Network and Security Engineer | Security and Network Engineer |
-| 55 | 231 | 2024-Q4 | 229 | 1.84% | 2024-Q3 | 0% | defense 100% | 12% | 0.33 | 0% | -0.21% (-0.82% to +0.35%) | Product Designer | UX RESEARCHER | UX Designer |
-| 137 | 230 | 2025-Q1 | 215 | 1.89% | 2024-Q4 | 49% | defense 97% | 9% | 0.11 | 0% | -1.89% (-2.76% to -1.14%) | Ingénieur Système | Ingénieur Systèmes | Ingénieur Qualité éléctronique |
-| 130 | 199 | 2024-Q3 | 213 | 1.66% | 2024-Q3 | 44% | defense 87% | 7% | 0.11 | 0% | +0.43% (-0.46% to +1.84%) | Electronics Engineer | Electronic Methods Engineer | General Installation Designer |
-| 68 | 141 | 2025-Q2 | 184 | 1.31% | 2025-Q2 | 57% | defense 90% | 11% | 0.19 | -0% | +0.63% (+0.20% to +1.21%) | Embedded Software Engineer | Embedded software engineer | Aeronautical Embedded Software E |
-| 40 | 69 | 2025-Q1 | 183 | 1.61% | 2025-Q1 | 4% | defense 100% | 6% | 0.07 | -0% | -1.15% (-2.31% to -0.30%) | Développeur Fullstack | Developpeur Fullstack | Développeur full stack |
-| 57 | 102 | 2024-Q3 | 176 | 1.38% | 2024-Q3 | 10% | defense 100% | 4% | 0.18 | -0% | -0.06% (-0.43% to +0.36%) | DevOps Engineer | Engineer DevOps | DevOps / Automation Engineer |
-| 110 | 122 | 2025-Q3 | 175 | 1.32% | 2025-Q3 | 5% | defense 87% | 2% | 0.17 | 0% | +0.41% (+0.04% to +1.18%) | IT Project Manager | IT project manager | ERP Deployment Manager D 365 - Industry |
-| 44 | 89 | 2024-Q3 | 173 | 1.35% | 2024-Q3 | 11% | defense 100% | 10% | 0.18 | 0% | -0.20% (-0.45% to +0.00%) | Permanent contract - ERP finance and data project manager | Management Controller | Manage |
-| 142 | 148 | 2025-Q3 | 171 | 1.29% | 2025-Q2 | 1% | defense 100% | 3% | 0.11 | 0% | +0.87% (+0.03% to +2.02%) | QA Engineer | QA Tester | Tester |
-| 69 | 129 | 2024-Q3 | 164 | 1.28% | 2024-Q3 | 25% | defense 87% | 4% | 0.14 | -0% | +0.44% (+0.00% to +1.17%) | C++ Developer | Embedded C/C++ Developer | Embedded C++/QT Software Architect |
-| 77 | 124 | 2025-Q3 | 158 | 1.20% | 2025-Q2 | 1% | defense 100% | 3% | 0.08 | 0% | +0.92% (+0.13% to +2.26%) | C# Developer | Developer C# | Developer .NET |
-| 136 | 140 | 2025-Q1 | 157 | 1.38% | 2024-Q4 | 17% | defense 96% | 7% | 0.20 | -0% | -1.50% (-2.25% to -0.87%) | Responsable informatique | Responsable Informatique | Responsable production d'urbanisme |
-| 63 | 106 | 2024-Q3 | 152 | 1.18% | 2024-Q3 | 15% | defense 98% | 7% | 0.16 | 2% | +0.96% (+0.19% to +1.85%) | Linux System Engineer | Linux & network engineer | Embedded Linux development engineer off |
-| 26 | 132 | 2025-Q3 | 151 | 1.15% | 2024-Q3 | 5% | defense 100% | 5% | 0.13 | -0% | -0.09% (-0.30% to +0.31%) | IT support technician | IT Support Technician | IT Specialist |
-| 129 | 61 | 2025-Q2 | 148 | 1.06% | 2025-Q2 | 10% | defense 69% | 5% | 0.25 | 0% | +0.07% (-0.13% to +0.34%) | Information Systems Manager | Head of information systems security | Responsible for infor |
-| 108 | 119 | 2025-Q2 | 146 | 1.04% | 2024-Q3 | 20% | defense 81% | 3% | 0.25 | 1% | +0.89% (-0.13% to +3.02%) | Project manager | Project Manager | IT Production Manager |
-| 2 | 117 | 2024-Q3 | 145 | 1.13% | 2024-Q3 | 0% |  0% | 7% | 0.16 | 0% | -0.24% (-1.13% to +0.66%) | Scrum Master | Agile Master | Coach Agile |
-| 12 | 138 | 2025-Q1 | 145 | 1.27% | 2024-Q4 | 0% | defense 100% | 7% | 0.24 | -0% | +0.35% (-1.76% to +2.13%) | Technicien support de proximité en informatique | Technicien Support de Proximité | VIP Su |
-| 107 | 97 | 2025-Q3 | 144 | 1.09% | 2025-Q3 | 37% | defense 100% | 7% | 0.39 | 4% | +0.36% (-0.12% to +1.02%) | Engineering Manager | Software project manager | systems engineering manager |
-| 126 | 70 | 2025-Q1 | 143 | 1.26% | 2025-Q1 | 17% | defense 100% | 13% | 0.24 | 0% | -0.95% (-1.74% to -0.40%) | Architecte Transverse - Cybersécurité | Architecte Cybersécurité | Ingénieur Sécurité Info |
-| 106 | 110 | 2024-Q3 | 136 | 1.06% | 2024-Q3 | 9% | defense 92% | 5% | 0.29 | 0% | +0.00% (-0.30% to +0.45%) | Technical project manager | Technical Account Manager | Infrastructure Project Manager |
-| 22 | 114 | 2025-Q3 | 135 | 1.03% | 2025-Q1 | 0% |  0% | 13% | 0.33 | -0% | -0.12% (-1.00% to +0.48%) | Sales Developer | Chef de secteur High Tech | Talent Acquisition IT |
-| 52 | 80 | 2024-Q3 | 135 | 1.05% | 2024-Q3 | 10% | defense 81% | 4% | 0.28 | 0% | +0.73% (-0.05% to +2.04%) | Cloud Engineer | Cloud engineer | Senior Cloud Engineer |
-| 135 | 65 | 2025-Q1 | 135 | 1.19% | 2025-Q1 | 1% | energy security 100% | 5% | 0.25 | 0% | -0.50% (-1.40% to +0.23%) | Responsable Equipe Consulting | Gestionnaire de parc informatique | Gestionnaire Ressource |
-| 84 | 141 | 2024-Q4 | 134 | 1.08% | 2024-Q3 | 2% | defense 88% | 4% | 0.34 | -0% | +0.20% (-0.56% to +0.83%) | Développeur Front-End | Senior Frontend Developer Vue.js | Frontend Developer @ startup |
-| 124 | 141 | 2025-Q2 | 134 | 0.96% | 2024-Q3 | 0% |  0% | 10% | 0.68 | 0% | +0.24% (-0.26% to +0.74%) | Consultant(e) Data Advisory | Consultant Sénior Data Strategy | Consultant Data Marketing  |
-| 23 | 123 | 2024-Q3 | 128 | 1.00% | 2024-Q3 | 11% | defense 93% | 11% | 0.17 | 1% | +0.14% (-0.06% to +0.50%) | IT Technician | IT technician | Computer technician |
-| 39 | 88 | 2025-Q1 | 127 | 1.12% | 2024-Q4 | 1% | defense 100% | 8% | 0.40 | 0% | -0.80% (-1.60% to -0.15%) | Lead FullStack (Python/React.js) | Développeur Fullstack Java/React/AWS | FullStack JS (Re |
+| 119 | 748 | 2024-Q3 | 556 | 4.34% | 2024-Q3 | 22% | defense 93% | 4% | 0.33 | 19% | -1.07% (-1.98% to +0.36%) | Enterprise Architect | Architecte Cloud | Data Architect |
+| 154 | 497 | 2025-Q2 | 383 | 2.72% | 2024-Q3 | 1% | defense 60% | 2% | 0.24 | 21% | +0.00% (-0.93% to +0.95%) | Consultant SAP | SAP Project Manager | SAP Database Manager |
+| 158 | 420 | 2025-Q2 | 310 | 2.20% | 2024-Q3 | 2% | defense 88% | 2% | 0.48 | 17% | +1.37% (-0.25% to +2.57%) | Digital Project Manager | Digital Marketing Manager | Digital project manager |
+| 69 | 416 | 2025-Q3 | 272 | 2.06% | 2024-Q3 | 6% | defense 93% | 3% | 0.11 | 23% | +0.09% (-0.96% to +1.33%) | QA Tester | QA Engineer | Automatic Tester |
+| 110 | 250 | 2024-Q3 | 259 | 2.02% | 2024-Q3 | 13% | defense 92% | 2% | 0.15 | 21% | -0.28% (-0.91% to +0.43%) | Senior DevOps Engineer | DevSecOps Engineer | Engineer DevOps |
+| 61 | 290 | 2024-Q4 | 205 | 1.65% | 2024-Q3 | 4% | defense 93% | 8% | 0.27 | 15% | -0.62% (-1.27% to +0.12%) | Business Analyst IT | IT Business Analyst | Business Analyst - Services Publics |
+| 23 | 58 | 2025-Q1 | 198 | 1.75% | 2025-Q1 | 0% |  0% | 29% | 0.24 | 15% | -0.50% (-2.15% to +0.69%) | Head of Sector High Tech | High Tech Sales Advisor - Telephony - 35h | Manager Régional Hi |
+| 86 | 185 | 2024-Q3 | 190 | 1.49% | 2024-Q3 | 12% | defense 98% | 6% | 0.14 | 23% | +0.81% (+0.18% to +1.52%) | Linux System Engineer | Linux Systems Engineer | Linux & network engineer |
+| 11 | 209 | 2025-Q3 | 189 | 1.43% | 2024-Q3 | 1% | defense 100% | 8% | 0.38 | 28% | +0.20% (-0.45% to +0.78%) | Proxy Product Owner | PRODUCT OWNER | Product owner |
+| 33 | 215 | 2025-Q2 | 186 | 1.32% | 2025-Q1 | 7% | defense 94% | 11% | 0.12 | 20% | -0.05% (-0.69% to +0.55%) | Full-Stack Java Developer Angular | Full Stack Developer - Defense & Security | Expert Dev |
+| 170 | 109 | 2026-Q1 | 182 | 1.46% | 2026-Q1 | 2% | defense 100% | 24% | 0.73 | 42% | -0.09% (-0.28% to +0.05%) | Consultant - Digital Transformation - Public Services - IDF | Consultant(e) senior formati |
+| 30 | 266 | 2024-Q3 | 179 | 1.40% | 2024-Q3 | 8% | defense 89% | 6% | 0.08 | 11% | -0.38% (-1.04% to +0.46%) | Systems and Networks Administrator | Systems and Network Administrator | Systems Administr |
+| 25 | 248 | 2024-Q4 | 178 | 1.43% | 2024-Q3 | 2% | defense 100% | 19% | 0.27 | 12% | -0.17% (-0.73% to +0.32%) | Product Designer | UX RESEARCHER | Product Designer Senior |
+| 104 | 194 | 2024-Q3 | 176 | 1.37% | 2024-Q3 | 23% | defense 85% | 4% | 0.14 | 13% | +0.56% (-0.39% to +1.27%) | C++ Developer | Embedded C/C++ Developer | Developer C++ |
+| 107 | 207 | 2025-Q2 | 174 | 1.23% | 2024-Q3 | 58% | defense 91% | 8% | 0.18 | 19% | +0.30% (-0.20% to +1.04%) | Embedded Software Engineer | Embedded C++/QT Software Architect | Embedded software engine |
+| 98 | 175 | 2025-Q1 | 156 | 1.37% | 2024-Q3 | 2% | defense 75% | 4% | 0.47 | 14% | +0.06% (-0.74% to +0.86%) | Front-End Developer | Front-End Engineer | ReactJS Developer |
+| 6 | 187 | 2024-Q4 | 152 | 1.22% | 2024-Q4 | 0% |  0% | 4% | 0.20 | 8% | +1.03% (-1.04% to +2.81%) | Support Technician Level 2 | Technicien helpdesk N2 | Helpdesk N2 Technician |
+| 71 | 176 | 2025-Q2 | 149 | 1.06% | 2024-Q3 | 3% | defense 50% | 3% | 0.34 | 16% | -0.28% (-0.60% to -0.02%) | Tech Lead | Tech Lead informatique | Tech lead |
+| 109 | 104 | 2025-Q2 | 149 | 1.06% | 2025-Q2 | 10% | defense 100% | 5% | 0.08 | 8% | -0.05% (-0.39% to +0.37%) | Devops Engineer | Engineer Devops | DEVOPS engineer |
+| 169 | 144 | 2026-Q1 | 142 | 1.14% | 2025-Q2 | 0% |  0% | 8% | 0.62 | 31% | +0.08% (-0.37% to +0.38%) | Consultant(e) Data Advisory | Consultant Sénior Data Strategy | Consultant Data Marketing  |
+| 0 | 123 | 2024-Q3 | 142 | 1.10% | 2024-Q3 | 1% | defense 100% | 7% | 0.12 | 13% | +0.18% (-0.29% to +1.00%) | Scrum Master | Coach Agile | Scrum master |
+| 126 | 101 | 2024-Q3 | 141 | 1.10% | 2024-Q3 | 13% | defense 100% | 9% | 0.19 | 26% | -0.17% (-0.37% to +0.00%) | Product Manager Cybersecurity on permanent contract | Permanent contract - ERP finance and |
+| 106 | 191 | 2024-Q3 | 130 | 1.02% | 2024-Q3 | 42% | defense 94% | 9% | 0.09 | 14% | -0.37% (-1.12% to +0.38%) | Mechanical design engineer and industrial methods | Mechanical development engineer | Nava |
+| 125 | 137 | 2024-Q3 | 130 | 1.02% | 2024-Q3 | 9% | defense 53% | 4% | 0.30 | 21% | +0.34% (-0.26% to +0.96%) | Cloud Engineer | Cloud engineer | Cloud Engineer - Infrastructure |
+| 118 | 147 | 2025-Q3 | 129 | 0.98% | 2025-Q3 | 63% | defense 100% | 11% | 0.34 | 19% | +0.19% (-0.18% to +0.80%) | Engineering Manager | Engineering Delivery Manager | Engineer Responsible Product Electron |
+| 35 | 136 | 2026-Q1 | 128 | 1.02% | 2025-Q2 | 3% | defense 100% | 5% | 0.19 | 29% | +0.34% (-0.28% to +1.28%) | Senior Fullstack Engineer | Full Stack Web Developer | Full Stack web developer |
+| 165 | 110 | 2024-Q3 | 123 | 0.96% | 2024-Q3 | 18% | defense 94% | 5% | 0.35 | 11% | -0.16% (-0.41% to +0.18%) | Technical project manager | Technical Project Manager | Technical Program Manager |
+| 12 | 60 | 2025-Q3 | 122 | 0.92% | 2025-Q3 | 2% | defense 100% | 13% | 0.17 | 25% | -0.07% (-0.14% to -0.02%) | Product Owner | ̈Product Owner LIMS | Chief Product Officer |
+| 79 | 178 | 2024-Q4 | 120 | 0.97% | 2024-Q3 | 5% | defense 100% | 6% | 0.08 | 12% | -0.58% (-1.13% to -0.19%) | IT Support Technician | Support Technician | Technicien support IT |
+| 83 | 160 | 2026-Q1 | 119 | 0.96% | 2025-Q3 | 2% | defense 100% | 2% | 0.06 | 25% | +0.08% (-0.35% to +0.67%) | C# Developer | C#.NET Developer | Developer C# .NET |
+| 117 | 105 | 2025-Q2 | 116 | 0.82% | 2025-Q2 | 1% | defense 100% | 5% | 0.40 | 24% | +0.83% (+0.06% to +1.31%) | Data Project Manager | Data project manager | Project Manager Data |
+| 55 | 151 | 2026-Q1 | 115 | 0.92% | 2026-Q1 | 7% | defense 100% | 12% | 0.18 | 24% | +0.10% (-0.43% to +0.87%) | Tech Lead - Full Stack - Defense & Security | LEADER TECHNIQUE JAVA/ANGULAR | Tech lead Ja |
+| 147 | 113 | 2026-Q1 | 111 | 0.89% | 2026-Q1 | 17% | defense 81% | 12% | 0.30 | 26% | +0.34% (+0.03% to +0.77%) | Consultant GRC | IAM Cybersecurity Consultant | Cybersecurity Consultant |
+| 161 | 120 | 2024-Q4 | 110 | 0.88% | 2024-Q4 | 11% | defense 83% | 3% | 0.17 | 17% | -0.47% (-0.94% to -0.08%) | Head of the IT project | Head of IT | Head of Infrastructure Project |
+| 156 | 133 | 2025-Q2 | 110 | 0.78% | 2025-Q2 | 35% | defense 95% | 14% | 0.37 | 9% | +0.08% (-0.38% to +0.57%) | Cybersecurity engineer | Cybersecurity Engineer | PKI Engineer - Cybersecurity |
+| 168 | 119 | 2025-Q2 | 110 | 0.78% | 2025-Q2 | 19% | defense 92% | 4% | 0.23 | 11% | +0.23% (-0.32% to +1.07%) | Project manager | Project Manager | Project manager if |
+| 99 | 85 | 2025-Q2 | 108 | 0.76% | 2025-Q2 | 5% | defense 73% | 2% | 0.43 | 17% | +0.33% (-0.35% to +1.16%) | Data Scientist - Innovation / Digital / Project / Organization | Data Analyst - Innovation |
+| 151 | 159 | 2025-Q2 | 108 | 0.76% | 2025-Q2 | 5% | reshoring 50% | 2% | 0.17 | 21% | +0.26% (-0.14% to +0.94%) | IT Project Manager | IT project manager | Confirmed IT project manager |
+| 114 | 132 | 2025-Q2 | 105 | 0.75% | 2025-Q2 | 53% | defense 89% | 8% | 0.11 | 17% | -0.22% (-0.69% to +0.34%) | Electronics Engineer | Electronic Methods Engineer | Engineer Electronic Methods |
+| 132 | 129 | 2025-Q1 | 103 | 0.90% | 2025-Q1 | 6% | defense 100% | 4% | 0.30 | 20% | +0.20% (-0.45% to +1.08%) | Application Manager | Application project manager | Application Project Leader |
 
-## Clearly new clusters (interval C wholly above the threshold now, wholly below it in the previous usable period)
+## Clearly new clusters (interval C wholly above the threshold now, wholly below it in every earlier usable period)
 
 Candidates for emerging occupations. Read the share in the next periods too: a real new occupation stays above the line.
 
 | cluster | taken | first clearly new | flagged | top template | without title | eligible | top titles |
 |---|---|---|---|---|---|---|---|
-| 46 | 204 | 2024-Q4; stays clearly above in 2 of 4 periods from then on | 5% | 8% | 0% | eligible | Ingénieur DevOps | Ingénieur Devops | Ingénieur(e) DevOps |
-| 75 | 188 | 2025-Q2; stays clearly above in 2 of 2 periods from then on | 5% | 3% | 0% | eligible | Java Developer | Confirmed developer | Experienced Java Developer |
-| 41 | 204 | 2025-Q2; stays clearly above in 1 of 2 periods from then on | 5% | 4% | 0% | eligible | Systems and Network Administrator | Linux System Administrator | Systems and Networks Admi |
-| 139 | 201 | 2025-Q2; stays clearly above in 1 of 2 periods from then on | 38% | 4% | 0% | eligible | Cybersecurity engineer | Network and Security Engineer | Security and Network Engineer |
-| 68 | 141 | 2025-Q2; stays clearly above in 1 of 2 periods from then on | 57% | 11% | 0% | eligible | Embedded Software Engineer | Embedded software engineer | Aeronautical Embedded Software E |
+| - | | none | | | | | |
 
-## Largest rise in share, first usable period (2024-Q3) to last (2025-Q3)
+## Returning after a dip (not counted as new)
+
+Clearly above the line now and wholly below it in the previous quarter, but clearly above it in an earlier quarter, or with an interval that reaches the line there: a gap in the series, not a new occupation.
+
+| cluster | taken | returns | flagged | top template | without title | eligible | top titles |
+|---|---|---|---|---|---|---|---|
+| 110 | 250 | returns 2026-Q1; interval C reaches the line in 2024-Q3, 2024-Q4, 2025-Q1, 2025-Q2, 2025-Q3 | 13% | 2% | 0% | eligible | Senior DevOps Engineer | DevSecOps Engineer | Engineer DevOps |
+
+## Largest rise in share, first usable period (2024-Q3) to last (2026-Q1)
 
 Both ends are weighted shares of the whole board with interval C. Clear = the lower end at the last period is above the upper end at the first.
 
 | cluster | taken | share first (interval C) | share last (interval C) | clear | flagged | top template | without title | eligible | top titles |
 |---|---|---|---|---|---|---|---|---|---|
-| 3 | 280 | 1.04% (0.63% to 1.56%) | 3.65% (2.18% to 5.64%) | yes | 1% | 8% | 0% | eligible | Product Owner | Product Owner Data | Data Product Owner |
-| 46 | 204 | 0.29% (0.06% to 0.47%) | 1.20% (0.17% to 2.94%) | no | 5% | 8% | 0% | eligible | Ingénieur DevOps | Ingénieur Devops | Ingénieur(e) DevOps |
-| 96 | 286 | 1.48% (1.06% to 2.03%) | 2.26% (1.78% to 2.81%) | no | 1% | 2% | 0% | eligible | Digital project manager | Digital Project Manager | Digital marketing manager |
-| 91 | 41 | 0.00% (0.00% to 0.00%) | 0.72% (0.49% to 0.95%) | yes | 2% | 5% | 0% | not eligible | Boss the project it | Boss the project Erp | Boss the project sap |
-| 110 | 122 | 0.61% (0.38% to 0.91%) | 1.32% (0.53% to 2.48%) | no | 5% | 2% | 0% | eligible | IT Project Manager | IT project manager | ERP Deployment Manager D 365 - Industr |
-| 142 | 148 | 0.64% (0.41% to 0.98%) | 1.29% (0.97% to 1.64%) | no | 1% | 3% | 0% | eligible | QA Engineer | QA Tester | Tester |
-| 107 | 97 | 0.45% (0.20% to 0.84%) | 1.09% (0.61% to 1.79%) | no | 37% | 7% | 0% | eligible | Engineering Manager | Software project manager | systems engineering manager |
-| 22 | 114 | 0.48% (0.25% to 0.70%) | 1.03% (0.52% to 1.53%) | no | 0% | 13% | 0% | eligible | Sales Developer | Chef de secteur High Tech | Talent Acquisition IT |
-| 117 | 65 | 0.26% (0.15% to 0.37%) | 0.78% (0.46% to 1.09%) | yes | 11% | 3% | 0% | eligible | Head of the IT project | Boss / chiefs the project IT | Chief (fe) the project i |
-| 99 | 58 | 0.13% (0.05% to 0.27%) | 0.62% (0.19% to 1.26%) | no | 51% | 17% | 0% | not eligible | Program Manager | Cloud project manager | Solution Manager Cloud |
-| 68 | 141 | 0.72% (0.42% to 0.90%) | 1.17% (0.74% to 1.72%) | no | 57% | 11% | 0% | eligible | Embedded Software Engineer | Embedded software engineer | Aeronautical Embedded  |
-| 113 | 69 | 0.27% (0.07% to 0.48%) | 0.72% (0.29% to 1.11%) | no | 1% | 6% | 0% | eligible | Data Project Manager | Data project manager | Data Migration Project Manager - T |
-| 29 | 54 | 0.16% (0.03% to 0.30%) | 0.60% (0.28% to 0.90%) | no | 0% | 6% | 0% | not eligible | Senior Data Analyst | Data Analyst Senior | Data and BI Senior Analyst |
-| 77 | 124 | 0.76% (0.50% to 1.01%) | 1.20% (0.99% to 1.43%) | no | 1% | 3% | 0% | eligible | C# Developer | Developer C# | Developer .NET |
-| 17 | 117 | 0.38% (0.18% to 0.69%) | 0.80% (0.29% to 1.23%) | no | 2% | 4% | 0% | eligible | Data Scientist | Data engineer | Data scientist |
+| 170 | 109 | 0.33% (0.11% to 0.73%) | 1.46% (0.50% to 2.22%) | no | 2% | 24% | 0% | eligible | Consultant - Digital Transformation - Public Services - IDF | Consultant(e) seni |
+| 35 | 136 | 0.17% (0.05% to 0.31%) | 1.02% (0.52% to 1.50%) | yes | 3% | 5% | 0% | eligible | Senior Fullstack Engineer | Full Stack Web Developer | Full Stack web developer |
+| 73 | 87 | 0.21% (0.05% to 0.54%) | 0.85% (0.39% to 1.57%) | no | 2% | 39% | 0% | not eligible | Java Developer - Financial Services | Internship - Java / Cobol Developer - Fina |
+| 69 | 416 | 1.19% (0.70% to 2.01%) | 1.83% (1.30% to 2.08%) | no | 6% | 3% | 0% | eligible | QA Tester | QA Engineer | Automatic Tester |
+| 82 | 97 | 0.15% (0.03% to 0.34%) | 0.75% (0.28% to 1.23%) | no | 2% | 6% | 0% | not eligible | Systems and Networks Technician | Computer network technician | Multipurpose IT  |
+| 52 | 89 | 0.18% (0.09% to 0.41%) | 0.64% (0.26% to 0.92%) | no | 5% | 6% | 0% | not eligible | Senior Software Engineer | Sr. Software Engineer | Senior Software Development E |
+| 11 | 209 | 0.79% (0.56% to 0.92%) | 1.21% (0.69% to 1.86%) | no | 1% | 8% | 0% | eligible | Proxy Product Owner | PRODUCT OWNER | Product owner |
+| 169 | 144 | 0.73% (0.32% to 1.12%) | 1.14% (0.62% to 1.72%) | no | 0% | 8% | 0% | eligible | Consultant(e) Data Advisory | Consultant Sénior Data Strategy | Consultant Data  |
+| 33 | 215 | 0.59% (0.32% to 0.76%) | 0.99% (0.70% to 1.35%) | no | 7% | 11% | 0% | eligible | Full-Stack Java Developer Angular | Full Stack Developer - Defense & Security |  |
+| 153 | 86 | 0.27% (0.09% to 0.47%) | 0.64% (0.18% to 1.55%) | no | 1% | 5% | 0% | not eligible | PLM functional consultant | Functional Consultant | Functional Consultant INFOR  |
+| 43 | 49 | 0.02% (0.00% to 0.08%) | 0.39% (0.12% to 0.69%) | yes | 0% | 4% | 0% | not eligible | Senior Data Scientist | Senior Economist | Senior Product Data Scientist |
+| 142 | 98 | 0.17% (0.03% to 0.40%) | 0.54% (0.39% to 0.73%) | no | 5% | 3% | 0% | not eligible | Data Manager | Manager Data (H-F) | Data Quality Manager |
+| 9 | 101 | 0.31% (0.07% to 0.66%) | 0.67% (0.41% to 1.06%) | no | 92% | 19% | 0% | not eligible | IVVQ Engineer | IVVQ engineer | Engineer IVVQ |
+| 83 | 160 | 0.65% (0.30% to 1.01%) | 0.96% (0.70% to 1.30%) | no | 2% | 2% | 0% | eligible | C# Developer | C#.NET Developer | Developer C# .NET |
+| 7 | 100 | 0.24% (0.05% to 0.41%) | 0.54% (0.12% to 0.89%) | no | 19% | 37% | 0% | not eligible | Consultant(e) - SAP - Aeroline | Engineer - Linux Systems - Aeroline | Project L |
 
 ## Clusters with the largest flagged share (at least 10 flagged postings taken, not template-dominated)
 
 | cluster | taken | flagged taken | flagged share (weighted) | top channel | peak share | first crossing | top template | HHI norm | unplaced | change vs event (95% interval) | top titles |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 33 | 73 | 67 | 94% | defense 100% | 0.63% |  | 25% | 0.54 | 0% | +0.22% (-0.22% to +0.90%) | IVVQ engineer | IVVQ Engineer | Ingénieur IVVQ |
-| 68 | 141 | 78 | 57% | defense 90% | 1.31% | 2025-Q2 | 11% | 0.19 | -0% | +0.63% (+0.20% to +1.21%) | Embedded Software Engineer | Embedded software engineer | Aeronautical Embedded Software E |
-| 61 | 54 | 28 | 53% | defense 100% | 0.56% |  | 7% | 0.25 | 1% | -0.12% (-0.25% to -0.02%) | Software Architect | System Architect | System architect |
-| 99 | 58 | 27 | 51% | defense 87% | 0.62% |  | 17% | 0.32 | 0% | -0.11% (-0.23% to +0.06%) | Program Manager | Cloud project manager | Solution Manager Cloud |
-| 137 | 230 | 115 | 49% | defense 97% | 1.89% | 2024-Q4 | 9% | 0.11 | 0% | -1.89% (-2.76% to -1.14%) | Ingénieur Système | Ingénieur Systèmes | Ingénieur Qualité éléctronique |
-| 67 | 77 | 36 | 47% | defense 100% | 0.68% |  | 10% | 0.35 | 0% | +0.34% (+0.03% to +1.06%) | Software validation engineer | Ingénieur validation software | Validation engineer test be |
-| 130 | 199 | 102 | 44% | defense 87% | 1.66% | 2024-Q3 | 7% | 0.11 | 0% | +0.43% (-0.46% to +1.84%) | Electronics Engineer | Electronic Methods Engineer | General Installation Designer |
-| 56 | 60 | 27 | 44% | defense 100% | 0.47% |  | 13% | 0.46 | 0% | +0.18% (-0.02% to +0.59%) | Software Architect - Defense & Security | Cybersecurity architect | Cyber Technical Archit |
-| 133 | 48 | 19 | 39% | defense 93% | 0.57% |  | 8% | 0.25 | 0% | -0.04% (-0.09% to +0.00%) | Artificial Intelligence Engineer | AI Engineer | Post-doctoral engineer in AI |
-| 139 | 201 | 48 | 38% | defense 98% | 1.82% | 2024-Q3 | 4% | 0.29 | 1% | +0.96% (+0.42% to +1.79%) | Cybersecurity engineer | Network and Security Engineer | Security and Network Engineer |
-| 127 | 94 | 34 | 37% | defense 89% | 0.90% | 2024-Q3 | 5% | 0.31 | -0% | +0.09% (-0.07% to +0.34%) | Systems Engineer | System Engineer | System engineer |
-| 107 | 97 | 43 | 37% | defense 100% | 1.09% | 2025-Q3 | 7% | 0.39 | 4% | +0.36% (-0.12% to +1.02%) | Engineering Manager | Software project manager | systems engineering manager |
-| 141 | 70 | 27 | 35% | defense 100% | 1.06% | 2025-Q1 | 7% | 0.16 | -0% | -0.32% (-1.26% to +0.45%) | Développeur C++ | Ingénieur Développement Logiciel ATC (Air Traffic Control) | Ingénieur D |
-| 8 | 87 | 27 | 27% | defense 98% | 0.52% |  | 13% | 0.39 | 0% | +0.35% (-0.01% to +0.94%) | PMO | Project Management Officer | PMO IT |
-| 69 | 129 | 38 | 25% | defense 87% | 1.28% | 2024-Q3 | 4% | 0.14 | -0% | +0.44% (+0.00% to +1.17%) | C++ Developer | Embedded C/C++ Developer | Embedded C++/QT Software Architect |
-| 128 | 52 | 14 | 22% | defense 88% | 0.35% |  | 6% | 0.59 | -0% | -0.07% (-0.31% to +0.29%) | CYBERSECURITY PROJECT MANAGER | Cybersecurity Manager | Product Manager Cybersecurity |
-| 108 | 119 | 30 | 20% | defense 81% | 1.04% | 2024-Q3 | 3% | 0.25 | 1% | +0.89% (-0.13% to +3.02%) | Project manager | Project Manager | IT Production Manager |
-| 136 | 140 | 31 | 17% | defense 96% | 1.38% | 2024-Q4 | 7% | 0.20 | -0% | -1.50% (-2.25% to -0.87%) | Responsable informatique | Responsable Informatique | Responsable production d'urbanisme |
-| 126 | 70 | 16 | 17% | defense 100% | 1.26% | 2025-Q1 | 13% | 0.24 | 0% | -0.95% (-1.74% to -0.40%) | Architecte Transverse - Cybersécurité | Architecte Cybersécurité | Ingénieur Sécurité Info |
-| 63 | 106 | 17 | 15% | defense 98% | 1.18% | 2024-Q3 | 7% | 0.16 | 2% | +0.96% (+0.19% to +1.85%) | Linux System Engineer | Linux & network engineer | Embedded Linux development engineer off |
-| 114 | 112 | 22 | 14% | defense 80% | 0.78% | 2024-Q3 | 9% | 0.29 | 0% | +0.22% (-0.28% to +1.08%) | Consultant GRC | IAM Cybersecurity Consultant | Consultant(e) en Protection des données, e |
-| 62 | 102 | 11 | 13% | defense 100% | 0.80% | 2024-Q3 | 3% | 0.24 | -0% | -0.60% (-1.08% to -0.29%) | Solution Architect | Technical Architect | Solutions Architect |
-| 131 | 70 | 11 | 13% | defense 84% | 0.91% | 2025-Q1 | 3% | 0.17 | 0% | -0.51% (-1.32% to +0.09%) | Ingénieur Réseau | Technicien Systèmes et Réseaux | Ingénieur Systèmes et Réseaux |
-| 65 | 82 | 11 | 13% | defense 56% | 0.68% |  | 6% | 0.40 | 0% | +0.44% (-0.30% to +0.89%) | Software Engineer | Software Engineer Professional | Software Engineer, Security |
-| 86 | 67 | 10 | 11% | defense 51% | 0.51% |  | 9% | 0.13 | 1% | +0.49% (-0.20% to +1.73%) | Production Integrator Application Systems | Web Integrator | Application integrator |
+| 9 | 101 | 92 | 92% | defense 100% | 0.63% |  | 19% | 0.44 | 24% | +0.06% (-0.26% to +0.45%) | IVVQ Engineer | IVVQ engineer | Engineer IVVQ |
+| 113 | 69 | 51 | 70% | defense 98% | 0.68% |  | 19% | 0.33 | 8% | -0.33% (-0.54% to -0.15%) | Radar Systems Engineer | Design Engineer - Tracking - Radar | Radar processing systems eng |
+| 118 | 147 | 97 | 63% | defense 100% | 0.98% | 2025-Q3 | 11% | 0.34 | 19% | +0.19% (-0.18% to +0.80%) | Engineering Manager | Engineering Delivery Manager | Engineer Responsible Product Electron |
+| 107 | 207 | 117 | 58% | defense 91% | 1.23% | 2024-Q3 | 8% | 0.18 | 19% | +0.30% (-0.20% to +1.04%) | Embedded Software Engineer | Embedded C++/QT Software Architect | Embedded software engine |
+| 68 | 126 | 63 | 55% | defense 99% | 0.68% |  | 7% | 0.33 | 18% | -0.11% (-0.59% to +0.48%) | Software validation engineer | Software Validation Engineer | Validation engineer test ben |
+| 114 | 132 | 77 | 53% | defense 89% | 0.75% | 2025-Q2 | 8% | 0.11 | 17% | -0.22% (-0.69% to +0.34%) | Electronics Engineer | Electronic Methods Engineer | Engineer Electronic Methods |
+| 106 | 191 | 88 | 42% | defense 94% | 1.02% | 2024-Q3 | 9% | 0.09 | 14% | -0.37% (-1.12% to +0.38%) | Mechanical design engineer and industrial methods | Mechanical development engineer | Nava |
+| 108 | 71 | 26 | 41% | defense 100% | 0.46% |  | 4% | 0.24 | 9% | -0.41% (-0.73% to -0.17%) | System Engineer | System engineer | System expert |
+| 112 | 52 | 19 | 37% | defense 95% | 0.53% |  | 10% | 0.20 | 21% | +0.07% (-0.37% to +0.73%) | Engineer Electronic Quality | Electronic Quality Engineer | Electronic quality engineer |
+| 156 | 133 | 40 | 35% | defense 95% | 0.78% | 2025-Q2 | 14% | 0.37 | 9% | +0.08% (-0.38% to +0.57%) | Cybersecurity engineer | Cybersecurity Engineer | PKI Engineer - Cybersecurity |
+| 115 | 41 | 13 | 32% | defense 77% | 0.28% |  | 10% | 0.25 | 31% | -0.10% (-0.19% to -0.02%) | Artificial Intelligence Engineer | AI Engineer | Post-doctoral engineer in AI |
+| 42 | 97 | 30 | 30% | defense 98% | 0.41% |  | 13% | 0.35 | 11% | +0.42% (+0.03% to +0.70%) | PMO | Project Management Officer | PMO IT |
+| 93 | 41 | 13 | 27% | defense 100% | 0.24% |  | 10% | 0.59 | 18% | -0.17% (-0.32% to -0.06%) | Systems Engineer | Inside Systems Engineer | Junior Systems Modeling Engineer |
+| 76 | 53 | 16 | 26% | defense 90% | 0.44% |  | 6% | 0.12 | 27% | +0.44% (+0.00% to +0.98%) | Software Development Engineer | Software development engineer | Software Development Engin |
+| 104 | 194 | 49 | 23% | defense 85% | 1.37% | 2024-Q3 | 4% | 0.14 | 13% | +0.56% (-0.39% to +1.27%) | C++ Developer | Embedded C/C++ Developer | Developer C++ |
+| 119 | 748 | 156 | 22% | defense 93% | 4.34% | 2024-Q3 | 4% | 0.33 | 19% | -1.07% (-1.98% to +0.36%) | Enterprise Architect | Architecte Cloud | Data Architect |
+| 168 | 119 | 27 | 19% | defense 92% | 0.78% | 2025-Q2 | 4% | 0.23 | 11% | +0.23% (-0.32% to +1.07%) | Project manager | Project Manager | Project manager if |
+| 165 | 110 | 22 | 18% | defense 94% | 0.96% | 2024-Q3 | 5% | 0.35 | 11% | -0.16% (-0.41% to +0.18%) | Technical project manager | Technical Project Manager | Technical Program Manager |
+| 47 | 90 | 18 | 18% | defense 82% | 0.50% |  | 6% | 0.14 | 14% | +0.57% (-0.10% to +1.68%) | Systems Integration Engineer | Web Integrator | Application integrator |
+| 149 | 58 | 11 | 17% | defense 95% | 0.34% |  | 10% | 0.29 | 18% | -0.13% (-0.33% to +0.18%) | Expert cybersecurity auditor - Cybersecurity | Cybersecurity Auditor | Technical Auditor - |
+| 147 | 113 | 24 | 17% | defense 81% | 0.89% | 2026-Q1 | 12% | 0.30 | 26% | +0.34% (+0.03% to +0.77%) | Consultant GRC | IAM Cybersecurity Consultant | Cybersecurity Consultant |
+| 138 | 127 | 19 | 14% | defense 80% | 0.62% |  | 13% | 0.60 | 18% | -0.37% (-0.74% to -0.02%) | Cybersecurity Manager | Professional services manager - Cybersecurity | Manager By design  |
+| 126 | 101 | 14 | 13% | defense 100% | 1.10% | 2024-Q3 | 9% | 0.19 | 26% | -0.17% (-0.37% to +0.00%) | Product Manager Cybersecurity on permanent contract | Permanent contract - ERP finance and |
+| 110 | 250 | 33 | 13% | defense 92% | 2.02% | 2024-Q3 | 2% | 0.15 | 21% | -0.28% (-0.91% to +0.43%) | Senior DevOps Engineer | DevSecOps Engineer | Engineer DevOps |
+| 133 | 95 | 11 | 12% | defense 91% | 0.59% |  | 4% | 0.24 | 15% | -0.04% (-0.31% to +0.23%) | Information Systems Manager | IT Compliance Officer | Head of information systems security |
 
 ## Crossing the threshold but not eligible (one template or mostly title-less)
 
 | cluster | taken | peak adjusted | top template | without title | unplaced | top titles |
 |---|---|---|---|---|---|---|
-| 72 | 49 | 284 | 35% | 0% | 0% | Alternation - Developer (SE) Java - Public Services | Alternation - IT recruitment/e - Lyo |
+| 74 | 53 | 161 | 36% | 0% | 0% | Alternation - Developer (SE) Java - Public Services | Alternation - IT recruitment/e - Lyo |
+| 73 | 87 | 106 | 39% | 0% | 34% | Java Developer - Financial Services | Internship - Java / Cobol Developer - Financial Serv |
+
+## Growth of clusters present from the start
+
+Clusters at or above the share line in the baseline (2024-Q3, 2024-Q4, 2025-Q1, 2025-Q2): 171. Share in the first 3 usable period(s) (2024-Q3, 2024-Q4, 2025-Q1) against the last 3 (2025-Q3, 2025-Q4, 2026-Q1), each averaged over its periods (the share of each period, then their plain average, so every period weighs the same); the rate is the compound growth per period between the two windows (4 period(s) between their centres). No minimum number of postings is applied: a change is clear only when interval A and interval C (weeks redrawn) both separate. The rate is undefined when the first window has no posting. This is separate from the emergence rate and from the event analysis.
+
+Clearly up: 9. Clearly down: 12. Separated only because one window holds no posting of the cluster (an interval from redrawn weeks has no width at zero, so these are counted apart and not read as clear): up from zero 0, down to zero 2. Not clear: 148.
+
+### Clearly up
+
+| cluster | taken first | taken last | share first (interval C) | share last (interval C) | rate per period | flagged | top template | eligible | top titles |
+|---|---|---|---|---|---|---|---|---|---|
+| 143 | 3 | 28 | 0.03% (0.00% to 0.09%) | 0.38% (0.14% to 0.65%) | +89% | 16% | 4% | not eligible | Chief the project IT | Boss / chiefs the project IT | Chief (fe) the project ind |
+| 141 | 9 | 23 | 0.05% (0.02% to 0.09%) | 0.29% (0.19% to 0.44%) | +57% | 22% | 8% | not eligible | Cloud project manager | Solution Manager Cloud | Manager Cloud |
+| 12 | 22 | 35 | 0.10% (0.05% to 0.16%) | 0.60% (0.28% to 0.92%) | +56% | 2% | 13% | eligible | Product Owner | ̈Product Owner LIMS | Chief Product Officer |
+| 43 | 12 | 30 | 0.07% (0.03% to 0.12%) | 0.40% (0.21% to 0.57%) | +54% | 0% | 4% | not eligible | Senior Data Scientist | Senior Economist | Senior Product Data Scientist |
+| 60 | 10 | 26 | 0.05% (0.02% to 0.10%) | 0.28% (0.14% to 0.46%) | +51% | 0% | 7% | not eligible | IT support technician | Confirmed IT support technician | English support techni |
+| 89 | 14 | 29 | 0.08% (0.04% to 0.13%) | 0.35% (0.23% to 0.52%) | +44% | 0% | 9% | not eligible | Data Engineer GCP | Experienced engineer/E Cloud GCP - Google Cloud Platform | D |
+| 35 | 41 | 66 | 0.34% (0.18% to 0.51%) | 0.79% (0.55% to 1.02%) | +23% | 3% | 5% | eligible | Senior Fullstack Engineer | Full Stack Web Developer | Full Stack web developer |
+| 27 | 41 | 43 | 0.25% (0.18% to 0.36%) | 0.55% (0.42% to 0.66%) | +22% | 0% | 13% | not eligible | Lead Data Engineer | Lead Data Scientist | Tech Lead Data Analyst |
+| 11 | 94 | 104 | 0.68% (0.54% to 0.82%) | 1.38% (1.00% to 1.77%) | +19% | 1% | 8% | eligible | Proxy Product Owner | PRODUCT OWNER | Product owner |
+
+### Clearly down
+
+| cluster | taken first | taken last | share first (interval C) | share last (interval C) | rate per period | flagged | top template | eligible | top titles |
+|---|---|---|---|---|---|---|---|---|---|
+| 38 | 46 | 1 | 0.28% (0.15% to 0.48%) | 0.00% (0.00% to 0.03%) | -65% | 0% | 12% | not eligible | Computer Technician | Computer technician | Computer Technician Printers |
+| 13 | 61 | 2 | 0.39% (0.19% to 0.64%) | 0.03% (0.00% to 0.08%) | -49% | 0% | 9% | not eligible | Technico-commercial | Commercial BtoB | Sedentary Technico-Commercial |
+| 162 | 68 | 4 | 0.46% (0.26% to 0.69%) | 0.04% (0.01% to 0.07%) | -47% | 1% | 6% | not eligible | IT Project Leader | Project Leader | Project Leader Integration |
+| 28 | 42 | 1 | 0.29% (0.17% to 0.41%) | 0.03% (0.00% to 0.08%) | -45% | 0% | 34% | not eligible | Sales Developer | Account Director / Client Development Director CJ Affiliate |  |
+| 32 | 56 | 3 | 0.42% (0.25% to 0.59%) | 0.06% (0.00% to 0.13%) | -37% | 5% | 8% | not eligible | Supplier | Server | Server/s |
+| 15 | 43 | 4 | 0.31% (0.19% to 0.47%) | 0.06% (0.02% to 0.12%) | -32% | 0% | 53% | not eligible | User Support Technician | USER SUPPORT TECHNICIAN | Specialist, Tech Service Sup |
+| 140 | 37 | 5 | 0.23% (0.15% to 0.36%) | 0.05% (0.01% to 0.09%) | -31% | 23% | 7% | not eligible | Systems and Networks Engineer | System and network engineer | System and network |
+| 157 | 36 | 5 | 0.36% (0.19% to 0.51%) | 0.10% (0.02% to 0.17%) | -28% | 1% | 7% | not eligible | MANAGER E-COMMERCE | Project Manager E-commerce Luxe | E-COMMERCE PROJECT MANAGE |
+| 6 | 143 | 27 | 1.02% (0.63% to 1.57%) | 0.33% (0.18% to 0.49%) | -25% | 0% | 4% | eligible | Support Technician Level 2 | Technicien helpdesk N2 | Helpdesk N2 Technician |
+| 156 | 86 | 22 | 0.57% (0.39% to 0.80%) | 0.28% (0.15% to 0.39%) | -17% | 35% | 14% | eligible | Cybersecurity engineer | Cybersecurity Engineer | PKI Engineer - Cybersecurity |
+| 79 | 130 | 35 | 0.89% (0.66% to 1.14%) | 0.45% (0.31% to 0.60%) | -16% | 5% | 6% | eligible | IT Support Technician | Support Technician | Technicien support IT |
+| 30 | 176 | 51 | 1.17% (0.96% to 1.43%) | 0.61% (0.44% to 0.77%) | -15% | 8% | 6% | eligible | Systems and Networks Administrator | Systems and Network Administrator | Systems |
+
 
 ## Reading notes
 
