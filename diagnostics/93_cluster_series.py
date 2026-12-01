@@ -12,12 +12,15 @@ Per cluster and quarter (data/cluster/series_<board>_<input>.csv)
     weighted_sampled share x weighted postings of the sampled days
     weighted_adjusted share x weighted postings x (calendar days / sampled days): an estimate for the whole quarter, valid
                      only if the unsampled days resemble the sampled ones. Edge quarters use the days between the first
-                     and last collected day. Quarters with fewer than --min-days sampled days never count as crossings.
+                     and last collected day. Every period with at least --min-days (default 1) sampled day is used; the sampled days are printed next to each period.
 
 Emergence (docs/emergence_<board>_<input>.md)
     A cluster crosses when weighted_adjusted >= --threshold (default 100 postings a quarter) or, in the share version,
-    when share >= --share-threshold (default 0.001). First crossing in the board's first usable quarter is "already present",
-    not new. Occupation Emergence Rate = clusters newly crossing per quarter, next to the number of active clusters.
+    when share >= --share-threshold (default 0.001). The first --min-history usable periods (default 4 quarters, one full
+    year so every season is seen once) are a baseline: a first crossing there is "present from the start", not new, and only a
+    cluster not at or above the line in any earlier period can be new later. Occupation Emergence Rate = clusters newly
+    crossing per quarter, next to the number of active clusters. Summary column new_share = 1 for clusters whose first
+    share crossing is a new one in this sense.
     Clearly new (default, --new-rule all): interval C wholly above the threshold now AND wholly below it in EVERY earlier usable
     quarter. Clusters that were above the line earlier, dipped, and came back are listed apart as "returning after a dip"
     (the old rule, --new-rule previous, looked only at the previous quarter and counted such returns as new).
@@ -119,8 +122,9 @@ def main():
     ap.add_argument("--tags", nargs="+")
     ap.add_argument("--min-intensity", choices=["low", "medium", "high"], default="low",
                     help="count a posting as flagged only at this intensity or higher (low = every tag, the default; medium = duties in or supporting the sector, company text alone excluded)")
-    ap.add_argument("--weight-mode", choices=["ht", "log", "cap"], default="ht",
-                    help="ht = inverse-probability weights (default, the estimator of the population share); log = log(1+w) scaled to (0,1] and cap = weights cut at --cap-pct; both are sensitivity checks of the shares (the weighted-postings counts and the count threshold lose their meaning)")
+    ap.add_argument("--weight-mode", choices=["ht", "log", "cap", "page"], default="page",
+                    help="page = design weights (default, main estimator): every posting of a day weighs ceil(day total / page size), the inverse of its inclusion probability; ht = day-calibrated weights (day total / postings taken), the lower-variance alternative, files get the suffix _wht; log = log(1+w) scaled to (0,1] and cap = weights cut at --cap-pct; both are sensitivity checks of the shares (the weighted-postings counts and the count threshold lose their meaning); page = every posting of a day weighs ceil(day total / --page-size), the inverse of its chance of being on the randomly drawn page (a short last page then no longer counts as more postings than it holds); the denominator stays the day total")
+    ap.add_argument("--page-size", type=int, default=100, help="--weight-mode page: postings per page of script 52 (default 100; use the --per-day / --pages-per-day setting of the download)")
     ap.add_argument("--cap-pct", type=float, default=95.0, help="percentile at which --weight-mode cap cuts the weights")
     ap.add_argument("--nuts")
     ap.add_argument("--titles")
@@ -131,7 +135,7 @@ def main():
     ap.add_argument("--window-days", type=int, default=90, help="days before and from the event used for the baseline (0 = whole board)")
     ap.add_argument("--threshold", type=float, default=None, help="weighted postings per period; default 100 a quarter, 33.3 a month")
     ap.add_argument("--share-threshold", type=float, default=0.001)
-    ap.add_argument("--min-days", type=int, default=None, help="sampled days a period needs to be usable; default 20 a quarter, 12 a month")
+    ap.add_argument("--min-days", type=int, default=None, help="sampled days a period needs to be used; default 1 (any period with data). The days are reported in the coverage table instead of a cut-off")
     ap.add_argument("--min-placed", type=int, default=50)
     ap.add_argument("--max-template", type=float, default=0.30)
     ap.add_argument("--max-titleless", type=float, default=0.50, help="clusters made mostly of postings without a title are not eligible")
@@ -141,12 +145,19 @@ def main():
     ap.add_argument("--dip-share", type=float, default=0.3, help="... and at least this share of the clusters that were clearly above the line earlier")
     ap.add_argument("--boot", type=int, default=500)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--min-history", type=int, default=None,
+                    help="usable periods that must precede a period before a crossing in it counts as new; the first periods are a baseline "
+                         "(crossings there are not new, clusters above the line are present from the start). Default 4 quarters (one year, so every "
+                         "season is seen once) or 12 months. 1 gives the old rule (only the first usable period is baseline)")
     a = ap.parse_args()
     PERIOD[0] = a.period
     if a.threshold is None:
         a.threshold = 100 if a.period == "quarter" else 100 / 3
     if a.min_days is None:
-        a.min_days = 20 if a.period == "quarter" else 12
+        a.min_days = 1
+    if a.min_history is None:
+        a.min_history = 4 if a.period == "quarter" else 12
+    a.min_history = max(a.min_history, 1)
     rng = np.random.default_rng(a.seed)
     labels_p = a.labels or f"data/cluster/labels_{a.board}_{a.input}.jsonl"
     nuts_p = a.nuts or f"data/tagged/nuts2_{a.board}.jsonl"
@@ -202,6 +213,11 @@ def main():
         w = w * w0 / w.sum()
     n_d = np.bincount(dix, minlength=D).astype(float)
     W_d = np.bincount(dix, weights=w, minlength=D)
+    if a.weight_mode == "page":
+        unit_d = np.maximum(1.0, np.ceil(W_d / a.page_size - 1e-9))
+        w = unit_d[dix]
+    else:
+        unit_d = W_d / n_d
     qs = sorted({quarter(d) for d in days})
     qix_day = np.array([qs.index(quarter(d)) for d in days])
     clusters = sorted(set(cl.tolist()))
@@ -225,14 +241,14 @@ def main():
         wk = np.array([week(days[i]) for i in idx])
         uw = sorted(set(wk))
         wmask = np.array([wk == u for u in uw])
-        Wq, nq = W_d[idx], n_d[idx]
+        Wq, nq, uq = W_d[idx], n_d[idx], unit_d[idx]
         for k, c in enumerate(clusters):
             cc = C[k, idx]
             p = cc / nq
-            num_d = Wq * p
+            num_d = uq * cc
             share = num_d.sum() / pop
             dr = rng.binomial(nq[None, :].astype(int), p[None, :], size=(a.boot, len(idx)))
-            sA = (dr * (Wq / nq)).sum(1) / pop
+            sA = (dr * uq).sum(1) / pop
             numw = np.array([num_d[m].sum() for m in wmask])
             denw = np.array([Wq[m].sum() for m in wmask])
             ii = rng.integers(0, len(uw), size=(a.boot, len(uw)))
@@ -245,7 +261,7 @@ def main():
                            "adjusted_lo_C": loC * pop * adj, "adjusted_hi_C": hiC * pop * adj, "full_quarter": int(full)})
     Path("data/cluster").mkdir(parents=True, exist_ok=True)
     Path("docs").mkdir(exist_ok=True)
-    tag = f"{a.board}_{a.input}" + ("" if a.min_intensity == "low" else f"_int{a.min_intensity}") + ("" if a.weight_mode == "ht" else f"_w{a.weight_mode}") + ("" if a.period == "quarter" else "_month") + ("" if a.d_from == "0000-00-00" and a.d_to == "9999-99-99" else f"_{a.d_from}_{a.d_to}")
+    tag = f"{a.board}_{a.input}" + ("" if a.min_intensity == "low" else f"_int{a.min_intensity}") + ("" if a.weight_mode == "page" else f"_w{a.weight_mode}") + ("" if a.period == "quarter" else "_month") + ("" if a.d_from == "0000-00-00" and a.d_to == "9999-99-99" else f"_{a.d_from}_{a.d_to}")
     with open(f"data/cluster/series_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(series[0].keys()))
         wr.writeheader()
@@ -283,8 +299,8 @@ def main():
     for qn, q in enumerate(fullq):
         act = sum(by[c][q]["weighted_adjusted"] >= a.threshold for c in real)
         act_s = sum(by[c][q]["share"] >= a.share_threshold for c in real)
-        new = sum(v == q and q != fullq[0] for v in first_cross.values())
-        new_s = sum(v == q and q != fullq[0] for v in first_cross_s.values())
+        new = sum(v == q and qn >= a.min_history for v in first_cross.values())
+        new_s = sum(v == q and qn >= a.min_history for v in first_cross_s.values())
         clear = sum(by[c][q]["adjusted_lo_C"] >= a.threshold for c in real)
         n_new = n_ret = 0
         for c in real:
@@ -293,10 +309,10 @@ def main():
             below_prev = by[c][fullq[qn - 1]]["adjusted_hi_C"] < a.threshold
             below_all = all(by[c][e]["adjusted_hi_C"] < a.threshold for e in fullq[:qn])
             if below_all:
-                n_new += 1
+                n_new += qn >= a.min_history      # baseline periods cannot show new clusters
             elif below_prev:
                 n_ret += 1
-            if (below_all if a.new_rule == "all" else below_prev):
+            if (below_all if a.new_rule == "all" else below_prev) and qn >= a.min_history:
                 newlist.append((c, qn, q))
             if below_prev and not below_all:
                 retlist.append((c, qn, q))
@@ -324,7 +340,7 @@ def main():
         for i, d in enumerate(days):
             if inwin(d):
                 U[i, uix[(week(d), d < ev_day)]] = 1
-        P = (C / n_d[None, :]) * W_d[None, :]
+        P = C * unit_d[None, :]
         NUM, DEN = P @ U, W_d @ U
         upre = np.array([i for i, k in enumerate(keys) if k[1]])
         upost = np.array([i for i, k in enumerate(keys) if not k[1]])
@@ -414,6 +430,7 @@ def main():
                      "peak_quarter": pk["quarter"] if pk else "", "peak_adjusted": pk["weighted_adjusted"] if pk else 0,
                      "peak_share": pk["share"] if pk else 0, "first_cross": first_cross.get(c, ""),
                      "first_cross_share": first_cross_s.get(c, ""),
+                     "new_share": int(first_cross_s.get(c, "") in fullq[a.min_history:]),
                      "flagged_taken": int(fl_n[k]), "flagged_share": fl_w[k] / cl_w[k] if cl_w[k] else 0, "top_channel": topch[0],
                      "top_channel_share_of_flagged": topch[1] / fl_w[k] if fl_w[k] else 0,
                      "top_template_share": topg, "template_groups": len(tg[k]), "titleless_share": tl_share,
@@ -436,7 +453,7 @@ def main():
           f"Noise holds {summ[clusters.index(-1)]['taken'] / len(rows):.1%} of the postings." if -1 in clusters else
           f"{len(rows):,} postings after {dup:,} duplicates; {nclu} clusters.", "",
           f"Threshold: {a.threshold:g} weighted postings a quarter (adjusted to all calendar days of the quarter) and, as a share version, {a.share_threshold:.2%} of the quarter. "
-          f"Eligible = crosses the threshold in a quarter with at least {a.min_days} sampled days and its largest template group holds under {a.max_template:.0%} of its postings and at most {a.max_titleless:.0%} of its postings lack a title. "
+          f"Eligible = crosses the threshold and its largest template group holds under {a.max_template:.0%} of its postings and at most {a.max_titleless:.0%} of its postings lack a title. "
           f"Eligible clusters: {len(el)} of {nclu}.", "",
           "## Coverage per quarter", "", "| quarter | sampled days | calendar days | weighted postings (sampled days) | usable |", "|---|---|---|---|---|"]
     md += [f"| {q} | {v['days']} | {v['cal']} | {v['pop']:,.0f} | {'yes' if v['full'] else 'no'} |" for q, v in qinfo.items()]
@@ -452,7 +469,14 @@ def main():
         md += ["", f"**Joint dip in {q}.** {len(d)} of the {n} clusters that were clearly above the line earlier are wholly below it in {q} "
                f"({qinfo[q]['days']} of {qinfo[q]['cal']} days sampled; clusters {', '.join(str(c) for c in d[:15])}). When many clusters drop in the same quarter, suspect the quarter "
                "(thin or unusual sampling, one source missing) before reading the drops as declines, and do not read the returns the quarter after as emergence."]
-    md += ["", f"The first usable quarter ({fullq[0] if fullq else '-'}) cannot show new crossings; clusters already above the line then count as present at the start.", "",
+    if len(fullq) > a.min_history:
+        base_txt = (f"The first {a.min_history} usable periods ({', '.join(fullq[:a.min_history])}) are the baseline: crossings in them are not counted as new, "
+                    f"and clusters above the line then count as present from the start. A crossing counts as new from {fullq[a.min_history]} on, "
+                    "and only for a cluster that was not at or above the line in any earlier period.")
+    else:
+        base_txt = (f"The board has {len(fullq)} usable periods, not more than the {a.min_history} that serve as baseline, so no crossing can be called new; "
+                    "the counts above describe how many clusters are at the line, not how many appear.")
+    md += ["", base_txt, "",
            "## Eligible clusters (largest peak first)", "",
            "| cluster | taken | peak quarter | peak adjusted | peak share | first crossing | flagged | top channel | top template | HHI norm | unplaced | change vs event (95% interval) | top titles |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -532,7 +556,11 @@ def main():
            "- Adjusted counts assume unsampled days resemble sampled ones; quarters with few sampled days are not used for crossings.",
            "- HHI uses placed postings only; read it with the unplaced share and the number of placed postings (data/cluster/hhi_*.csv).",
            "- Baseline windows are the --window-days days before and from the event (default 90), the same length on both sides; check the coverage of each window before reading a difference."]
-    if a.weight_mode != "ht":
+    if a.weight_mode == "page":
+        md.insert(2, f"**Design weights (main estimator).** Every posting of a day weighs ceil(day total / {a.page_size}), the inverse of its chance of being on the randomly drawn page; the denominator is the day total.\n")
+    elif a.weight_mode == "ht":
+        md.insert(2, "**Day-calibrated weights (alternative).** Every posting of a day weighs day total / postings taken, so the day's weight is exactly its total. Lower variance than the design weights, but biased when the drawn page differs from the day. Read this run as the stable alternative to the design weights.\n")
+    elif a.weight_mode != "ht":
         md.insert(2, f"**Weights transformed ({a.weight_mode}{'' if a.weight_mode == 'log' else f', cut at percentile {a.cap_pct:g}'}).** Read the shares and their intervals as a sensitivity check of the inverse-probability weights. The transformed weights are rescaled to the same board total as the inverse-probability weights, so counts and the threshold are in comparable units overall; but the per-day totals change, so read counts as approximate and compare shares and verdicts.\n")
     Path(f"docs/emergence_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:40]))

@@ -630,33 +630,9 @@ Occupation Emergence Rate per quarter: number of clusters newly crossing 0.10% o
 
 It should be noted that the large numbers in Occupation Emergence Rate in the first quarters of each board should not be interpreted as the appearance of new occupations necessarily. To give an example, if we sample 100 postings in a quarter, the probability of missing a cluster entirely is high compared to sampling 10,000 postings in a quarter.
 
-From a cluster whose population of postings is at around the 0.10% threshold that we have defined as emergence, we would expect only one posting to be present out of 1000 in a quarter. As that is a very small number, not observing it in a cluster doesn't mean that it didn't necessarily exist, since we are sampling data from a population. In literature, the likelihood of not observing a xxx in a sample can be estimated through the Poisson approximation, which uses the expected number of postings.
+From a cluster whose population of postings is at around the 0.10% threshold that we have defined as emergence, we would expect only one posting to be present out of 1000 in a quarter. As that is a very small number, not observing it in a cluster doesn't mean that it didn't necessarily exist, since we are sampling data from a population. 
 
-The formula is:
-\[
-P(X=0)=e^{-\lambda}
-\]
-
-Where:
-- \(P(X=0)\) is the probability of observing zero postings.
-- \(\lambda\) is the expected number of postings.
-
-For example, suppose you expect 1 postings from a cluster.
-\[
-P(X=0)=e^{-3}=0.368
-\]
-
-This means there is approximately a 36.8% probability of not observing the postings in a sample, even though the cluster actually exists at the 0.10% threshold.
-
-Since a cluster could have existed in previous quarters but simply gone undetected in each individual quarter, by combining the earlier quarters, we increase the probability that we would have detected it if it had existed at the 0.10% threshold.
-We therefore propose to treat the first two quarters as a baseline rather than counting crossings during those quarters as newly appearing clusters.
-
-To distinguish genuine appearances from previously undetected clusters, an approach would be to evaluate it against sufficient historical sampling.
-
-The proposed approach uses the cumulative number of sampled postings before each quarter to calculate the probability of missing a cluster that actually exists at the 0.10% threshold.
-
-Once this probability falls below approximately 5% (corresponding to three expected observations), the earlier absence becomes sufficiently informative to classify a subsequent threshold crossing as a new appearance.
-
+To distinguish genuinely new threshold crossings from clusters that were present but undetected in earlier quarters, the first four usable quarters of each board serve as a baseline, and crossings in those quarters are not counted as newly appearing clusters. Four quarters are the shortest observation window that covers each season of the year once, which reduces the risk that a cluster staying below the threshold in the baseline merely reflects seasonal variation in job postings. A cluster is classified as newly crossing the 0.10% threshold only in a quarter preceded by at least four usable quarters, and only if it has not been at or above the threshold in any earlier quarter. Clusters already above the threshold in the baseline are treated as present from the start.
 
 
 ## Appendix A: Laplacian Score of the ESCO skills on jobbland {#sec-appendix-ls}

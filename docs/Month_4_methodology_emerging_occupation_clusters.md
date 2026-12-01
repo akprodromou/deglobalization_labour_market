@@ -1140,3 +1140,32 @@ Giabelli et al. (2021) present NEO, which takes the occupation mentions in 2,119
 | Definition of appearance | A cluster appears in the first quarter in which its share of the quarter's weighted postings reaches the line. This ties the definition to the labour market. The line (0.1% at present) is a working choice, not derived from the literature, and needs a justification. | Decision: used in @sec-oer |
 
 : Decisions on the emergence rule. {#tbl-app-oer-decisions}
+
+#### Poisson approximation
+
+In literature, the likelihood of not observing a xxx in a sample can be estimated through the Poisson approximation, which uses the expected number of postings.
+
+The formula is:
+\[
+P(X=0)=e^{-\lambda}
+\]
+
+Where:
+- \(P(X=0)\) is the probability of observing zero postings.
+- \(\lambda\) is the expected number of postings.
+
+For example, suppose you expect 1 postings from a cluster.
+\[
+P(X=0)=e^{-3}=0.368
+\]
+
+This means there is approximately a 36.8% probability of not observing the postings in a sample, even though the cluster actually exists at the 0.10% threshold.
+
+Since a cluster could have existed in previous quarters but simply gone undetected in each individual quarter, by combining the earlier quarters, we increase the probability that we would have detected it if it had existed at the 0.10% threshold.
+We therefore propose to treat the first two quarters as a baseline rather than counting crossings during those quarters as newly appearing clusters.
+
+To distinguish genuine appearances from previously undetected clusters, an approach would be to evaluate it against sufficient historical sampling.
+
+The proposed approach uses the cumulative number of sampled postings before each quarter to calculate the probability of missing a cluster that actually exists at the 0.10% threshold.
+
+Once this probability falls below approximately 5% (corresponding to three expected observations), the earlier absence becomes sufficiently informative to classify a subsequent threshold crossing as a new appearance.
