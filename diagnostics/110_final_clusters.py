@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--from", dest="d_from", default="0000-00-00")
     ap.add_argument("--to", dest="d_to", default="9999-99-99")
     ap.add_argument("--top", type=int, default=3)
-    ap.add_argument("--min-days", type=int, default=20)
+    ap.add_argument("--min-days", type=int, default=1)
     a = ap.parse_args()
     tag = f"{a.board}_{a.input}"
     lab = {}
@@ -121,9 +121,9 @@ def main():
     import matplotlib.pyplot as plt
     try:
         import seaborn as sns
-        sns.set_theme(style="white")
+        sns.set_theme(style="whitegrid")
     except ImportError:
-        plt.rcParams["axes.grid"] = False
+        plt.rcParams["axes.grid"] = True
         plt.rcParams["grid.color"] = "#dddddd"
     plt.rcParams["font.family"] = "sans-serif"
     plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "Helvetica Neue", "DejaVu Sans"]
@@ -145,7 +145,7 @@ def main():
     n = len(a.clusters)
     cols = min(3, n)
     nr = (n + cols - 1) // cols
-    fig, axs = plt.subplots(nr, cols, figsize=(4.2 * cols, 2.8 * nr), squeeze=False)
+    fig, axs = plt.subplots(nr, cols, figsize=(max(7.0, 6.0 * cols), 2.8 * nr + 0.6), squeeze=False)
     for ax, c in zip(axs.ravel(), a.clusters):
         v = sorted(ser.get(c, []))
         x = [qs.index(q) for q, *_ in v]
@@ -153,13 +153,13 @@ def main():
         ax.plot(x, [t[1] for t in v], marker="o", ms=3, color=palette[0])
         ax.set_title(f"cluster {c}", fontsize=10)
         ax.set_xticks(range(len(qs)))
-        ax.set_xticklabels(qs, rotation=90, fontsize=7)
+        ax.set_xticklabels(qs, rotation=0, fontsize=7)
         ax.set_ylabel("share of board, %", fontsize=8)
         ax.set_ylim(bottom=0)
-        ax.grid(alpha=0.0)
+        ax.grid(alpha=0.5)
     for ax in axs.ravel()[n:]:
         ax.axis("off")
-    fig.suptitle(f"{a.board}: quarterly share of the selected clusters (interval C; quarters with at least {a.min_days} sampled days)", fontsize=10)
+    fig.suptitle(f"{a.board}: quarterly share of the selected clusters\n(interval C; all quarters with data)", fontsize=10)
     fig.tight_layout()
     fig.savefig(f"docs/fig/{a.board}_series.png", dpi=200)
     plt.close(fig)
@@ -189,10 +189,10 @@ def main():
     if oer:
         q2 = sorted(oer)
         fig, ax = plt.subplots(figsize=(7, 3.2))
-        ax.bar(range(len(q2)), [oer[q][3] for q in q2], 0.6, label="Crossing the share line (0.10% of the quarter)", color=palette[0])
+        ax.bar(range(len(q2)), [oer[q][3] for q in q2], 0.6, label="newly crossing the share line (0.10% of the quarter)", color=palette[0])
         ax.set_xticks(range(len(q2)))
-        ax.set_xticklabels(q2, rotation=0, fontsize=8)
-        ax.set_ylabel("Occupation clusters crossing the threshold")
+        ax.set_xticklabels(q2, rotation=0, fontsize=7)
+        ax.set_ylabel("clusters newly crossing")
         ax.legend(fontsize=8)
         ax.set_title(f"{a.board}: Occupation Emergence Rate per quarter", fontsize=10)
         fig.tight_layout()

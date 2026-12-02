@@ -1,0 +1,34 @@
+{
+ "input": "D",
+ "n": 22468,
+ "clusters": 104,
+ "noise_share": 0.24341285383656755,
+ "relative_validity": 0.3983348554555619,
+ "min_cluster_size": 40,
+ "stability": [
+  {
+   "clusters": 98,
+   "ari_on_shared": 0.9791598440439859,
+   "shared_share": 0.7173313156489229
+  },
+  {
+   "clusters": 99,
+   "ari_on_shared": 0.9934047306828201,
+   "shared_share": 0.7155955136193698
+  }
+ ],
+ "kmeans_ami_on_non_noise": 0.9126324950266436,
+ "kmeans_ari_on_non_noise": 0.6066245732601087,
+ "min_items": "default (ESCO 20/5, Lightcast 10/3)",
+ "esco_postings_with_any_raw": 22294,
+ "esco_items_kept": 1104,
+ "esco_items_dropped": 8,
+ "esco_postings_with_any": 22203,
+ "esco_features": 1104,
+ "lightcast_postings_with_any_raw": 908,
+ "lightcast_items_kept": 6,
+ "lightcast_items_dropped": 0,
+ "lightcast_postings_with_any": 901,
+ "lightcast_features": 6,
+ "board": "lesjeudis"
+}

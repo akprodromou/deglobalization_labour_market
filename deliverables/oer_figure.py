@@ -5,9 +5,10 @@ Bars = clusters newly crossing the share line (0.10% of the quarter) in that qua
 Use in Quarto:  from oer_figure import make_oer_figure ; fig = make_oer_figure("lesjeudis")
 """
 import re
+from pathlib import Path
 import matplotlib.pyplot as plt
 
-TAGS = {"lesjeudis": "lesjeudis_A", "jobbland": "jobbland_A", "jobsde": "jobsde_A_0000-00-00_2025-03-31"}
+TAGS = {"lesjeudis": "lesjeudis_A", "jobbland": "jobbland_inf_A", "jobsde": "jobsde_A_0000-00-00_2025-03-31"}
 NAMES = {"lesjeudis": "Lesjeudis", "jobbland": "Jobbland", "jobsde": "Jobs.de"}
 
 
@@ -21,7 +22,8 @@ def _read(path):
     return rows, "no crossing can be called new" in s
 
 
-def make_oer_figure(board, tag=None, docs="docs", min_history=4):
+def make_oer_figure(board, tag=None, docs=None, min_history=4):
+    docs = docs or str(Path(__file__).resolve().parent.parent / "docs")   # project docs folder, whatever the working directory
     rows, short = _read(f"{docs}/emergence_{tag or TAGS[board]}.md")
     q = [r[0] for r in rows]
     v = [r[1] for r in rows]
@@ -38,8 +40,23 @@ def make_oer_figure(board, tag=None, docs="docs", min_history=4):
         if i >= nb and x:
             ax.text(i, x + top * 0.02, str(x), ha="center", fontsize=8)
     ax.set_xticks(range(len(q)))
-    ax.set_xticklabels(q, rotation=90, fontsize=8)
+    ax.set_xticklabels(q, rotation=0, fontsize=7)
+    ax.grid(False)
+    ax.set_axisbelow(False)
     ax.set_ylabel("clusters newly crossing")
     ax.set_title(f"{NAMES.get(board, board)}: clusters newly crossing 0.10% per quarter", fontsize=10)
     fig.tight_layout()
     return fig
+
+
+
+def make_oer_table(boards=("lesjeudis", "jobsde"), docs=None, min_history=4):
+    """Markdown table of the newly crossing clusters per quarter for boards whose figure would be empty (all zeros)."""
+    docs = docs or str(Path(__file__).resolve().parent.parent / "docs")
+    out = ["| Board | Quarter | Newly crossing | Counted as |", "|:---|:---|---:|:---|"]
+    for b in boards:
+        rows, short = _read(f"{docs}/emergence_{TAGS[b]}.md")
+        nb = len(rows) if short else min(min_history, len(rows))
+        for i, (qq, n) in enumerate(rows):
+            out.append(f"| {NAMES.get(b, b)} | {qq} | {n} | {'baseline (not counted)' if i < nb else 'new crossing'} |")
+    return "\n".join(out)
