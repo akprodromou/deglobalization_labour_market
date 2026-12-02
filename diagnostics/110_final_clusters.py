@@ -121,10 +121,9 @@ def main():
     import matplotlib.pyplot as plt
     try:
         import seaborn as sns
-        sns.set_theme(style="whitegrid")
+        sns.set_theme(style="white")
     except ImportError:
-        plt.rcParams["axes.grid"] = True
-        plt.rcParams["grid.color"] = "#dddddd"
+        plt.rcParams["axes.grid"] = False
     plt.rcParams["font.family"] = "sans-serif"
     plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "Helvetica Neue", "DejaVu Sans"]
     palette = ["#40798C", "#a170a9", "#798c40", "#70A9A1", "#a98570"]
@@ -156,7 +155,7 @@ def main():
         ax.set_xticklabels(qs, rotation=0, fontsize=7)
         ax.set_ylabel("share of board, %", fontsize=8)
         ax.set_ylim(bottom=0)
-        ax.grid(alpha=0.5)
+        ax.grid(False)
     for ax in axs.ravel()[n:]:
         ax.axis("off")
     fig.suptitle(f"{a.board}: quarterly share of the selected clusters\n(interval C; all quarters with data)", fontsize=10)

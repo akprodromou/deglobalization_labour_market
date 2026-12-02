@@ -91,7 +91,7 @@ The data collected in this part of the study covers the periods before (defined 
 
 Our work therefore focuses on two events, using two of these boards: AccelerateEU (22 April 2026) on jobbland.se and InvestAI (11 February 2025) on lesjeudis.com. It is important to note that the postings of the individual boards are examined separately and are not merged.
 
-The period read differs by board. Jobbland is read from 2024-01 to 2026-09 (eleven quarters, 2024-Q1 to 2026-Q3) and Lesjeudis from 2024-08 to 2026-03 (seven quarters, 2024-Q3 to 2026-Q1). Jobs.de has postings only up to April 2025 and too few sampled days in 2025-Q2, so it is read up to 2025-03-31, which leaves three usable quarters (2024-Q3 to 2025-Q1).
+The periods we examine are different in each board: the data retreived from Jobbland are between 2024-01 and 2026-09 (11 quarters, 2024-Q1 to 2026-Q3) and from Lesjeudis between 2024-08 and 2026-03 (7 quarters, 2024-Q3 to 2026-Q1). Jobs.de has job ads only up to April 2025 and very few days covering 2025-Q2, so we used the data up to 2025-03-31, which covers three quarters (2024-Q3 to 2025-Q1).
 
 ## Clustering Algorithm Selection and Hyperparameter Tuning
 
@@ -100,15 +100,13 @@ The clustering methodology was developed in two stages:
 1. We first compared clustering algorithms and input representations, to identify an appropriate approach for grouping job postings.
 2. Based on the results (see below) HDBSCAN was selected. We then conducted a sensitivity analysis to determine the HDBSCAN hyperparameter values that lead to the best clusters, i.e. a clustering configuration that produces coherent and interpretable groups of job postings, while avoiding (a) too narrow definitions and (b) the exclusion of a large proportion of observations.
 
-The comparisons of input representations, algorithms and hyperparameters below document how these decisions were taken. They were run before the titles were translated (@sec-title-translation) and, for Lesjeudis, before the corpus was extended to March 2026: the Lesjeudis experiments use 18,625 postings (2024-08 to 2025-09). The final clustering (@tbl-final-clustering) was then run again with the selected settings on the translated titles and, for Lesjeudis, on the extended corpus of 22,468 postings.
+The detailed description the comparisons between input representations, algorithms and hyperparameters are presented below.
 
 #### Generation of Title Embeddings {#sec-generation-titles}
 
 The initial title representations were generated using the pretrained multilingual-e5-large model (`intfloat/multilingual-e5-large`). The model produces a 1,024-dimensional vector for each input text; this dimensionality is the model's output size, and it was used in its pretrained form.
 
-The first stage of the process was to clean the job titles using a python script (script 90). This process removed employer names, location information, gender markers (such as `(m/w/d)`) and any job reference codes. The resulting cleaned titles (`title_clean`) were stored for each board in `data/tagged/titles_<board>.jsonl`. Titles that were not in English were then translated into English (script 90b, @sec-title-translation), and each cleaned (and, where needed, translated) title was used as the embedding input (`text_a`) (script 92). Where a posting had no title (1,389 postings, all on Jobbland), a title can be inferred from the description, using the Qwen 2.5 7B model (script 99). To check the accuracy of this process, we examined (a human annotator) a sample of generated titles against the true titles, and it was found that 88% of them were accurate, which was deemed satisfactory. Where a posting has no title (1,389 postings, all on Jobbland), the inferred title is used in its place and Jobbland is clustered with these titles (script 99c; board `jobbland_inf` in the files); 1,385 of the 1,389 received a title, the remaining 4 are clustered with the first 150 characters of their description. The inferred titles are in English, like the translated ones. The quality of the inference was checked against hidden real titles (88% accurate, see above). The emergence and growth analyses still count the postings that had no real title as title-less, so that clusters made mostly of them are not eligible (@sec-oer).  <!-- CHECK: figures from docs/reassign_jobbland.md (k = 15, 50% are script defaults); 1,385 of the 1,389 title-less postings received an inferred title -->
-
-The `title_clean` stored in `data/tagged/titles_<board>.jsonl` is now the translated title; the original is kept in `title_clean_orig`. 
+The first stage of the process was to clean the job titles using a python script (script 90). This process removed employer names, location information, gender markers (such as `(m/w/d)`) and any job reference codes. The resulting cleaned titles (`title_clean`) were stored for each board in `data/tagged/titles_<board>.jsonl`. Titles that were not in English were then translated into English (script 90b, @sec-title-translation), and each cleaned (and, where needed, translated) title was used as the embedding input (`text_a`) (script 92). In cases where a posting had no title (1,389 postings, all on Jobbland), a title was inferred from the description of the ad, using the Qwen 2.5 7B model (script 99). To check the accuracy of this process, we examined a sample of generated titles against the true titles, and it was found that 88% of them were accurate, which was deemed satisfactory.
 
 Finally, the prefix `query: ` was added to each input, as required by the model's input convention.
 
@@ -119,11 +117,11 @@ The text was then encoded using SentenceTransformers, which is a Python framewor
 Two different UMAP transformations were applied to the 1,024-dimension title embeddings, at different stages:
 
 (a) In the clustering pipeline (script 92), UMAP reduced the embeddings to 10 dimensions, using cosine distance, `n_neighbors = 30` and `min_dist = 0`. The reduction to ten dimensions took place in order to make clustering on the basis of density more effective than applying the clustering algorithms that followed directly to the original 1,024-dimensional embeddings; setting `min_dist = 0` allows UMAP to place similar observations more closely together, which can make it easier for HDBSCAN to identify dense areas.
-(b) At a later stage, for visualisation only, a separate two-dimensional UMAP was applied to the original 1,024-dimensional title embeddings. The grey points are a random sample of the board's postings, and the coloured points are the postings of the clusters selected for illustration. Their cluster labels come from the clustering in the ten-dimensional UMAP space (script 92) and are only copied onto the map. As a reference, the postings whose cleaned title matches the pattern of one of the seven occupations listed indicatively in the brief are displayed, but these occupations are not used to select or form clusters. In other words, this map is a different, indicative projection of the original embeddings for visualization purposes, and therefore the distance between two clusters on the map is not evidence of how close they are in the ten-dimensional clustering space.
+(b) At a later stage, for visualisation only, a separate two-dimensional UMAP was applied to the original 1,024-dimensional title embeddings (@#sec-named-occupations).
 
 #### Comparison of input representations {#sec-input-representations}
 
-For the clustering we used HDBSCAN[@campello2013density], which is an algorithm that extends DBSCAN (Density-Based Spatial Clustering of Applications with Noise)[@ester1996density]. The latter is a clustering algorithm that groups high-density regions separated by low-density regions using two parameters: Eps (neighborhood radius) and MinPts (minimum points within that radius). Points are classified as core, border, or noise. It doesn't need a pre-set cluster count like k-means, but struggles with varying cluster densities and high-dimensional data. HDBSCAN extends DBSCAN into a hierarchical clustering method (and hence the name Hierarchical HDBSCAN) and extracts clusters based on cluster stability in five steps: transform space by density/sparsity, build a minimum spanning tree, form a connected-component hierarchy, condense the tree using minimum cluster size, and extract stable clusters. The outcome is a hierarchy of connected components (from completely connected to completely disconnected) at varying threshold levels.
+For the clustering we used HDBSCAN [@campello2013density], which is an algorithm that extends DBSCAN (Density-Based Spatial Clustering of Applications with Noise) [@ester1996density]. The latter is a clustering algorithm that groups high-density regions separated by low-density regions using two parameters: Eps (neighborhood radius) and MinPts (minimum points within that radius). Points are classified as core, border, or noise. It doesn't need a pre-set cluster count like k-means. HDBSCAN extends DBSCAN into a hierarchical clustering method (and hence the name Hierarchical HDBSCAN) and extracts clusters based on cluster stability in five steps: transform space by density/sparsity, build a minimum spanning tree, form a connected-component hierarchy, condense the tree using minimum cluster size, and extract stable clusters. The outcome is a hierarchy of connected components (from completely connected to completely disconnected) at varying threshold levels.
 
 We applied HDBSCAN to the aforementioned 10-dimensional UMAP of the embeddings, and examined two input representations:
 
@@ -132,16 +130,16 @@ We applied HDBSCAN to the aforementioned 10-dimensional UMAP of the embeddings, 
    a. An embedding (100 dimensions) of the ESCO skills (6,539 skills on jobbland, 4,023 on lesjeudis and 3,635 on jobs.de) extracted with the ESCOX extraction tool [@kavargyris2025], using a similarity threshold of 0.6.
    b. An embedding (initially 20 dimensions, see Step 5) of 135 Lightcast terms.
 
-   The different embedding dimensionality was chosen because of the difference in input size (6,539 vs 135 terms). 
+   The different embedding dimensionality was chosen because of the difference in input size (6,539 vs 135 terms, respectively). 
 
 Input D is further examined in two versions:
 
 1. Dv2 uses weights of 0.50 for both ESCOX and Lightcast.
-2. Dv3 uses weights 0.25 and 0.25 and, in addition, removes very common skills before the concatenation. The reason is that our initial runs of the concatenated embeddings, that included all the skills, showed that clusters were formed around single skills which were often generic (such as "assume responsibility", "meet commitments", "communicate with customers" or language skills). These generic skills reveal little about the actual role, but still result in joining those postings in the same clusters. To remove common skills, we followed the following steps:
+2. Dv3 uses weights 0.25 and 0.25 and, in addition, removes very common skills before the concatenation. The reason for the latter is that our initial runs of the concatenated embeddings, that included all the skills, showed that clusters were formed around single skills which were often generic (such as "assume responsibility", "meet commitments", "communicate with customers" or language skills). These generic skills reveal little about the actual role, but still resulted in joining those postings in the same clusters. To remove common skills, we followed the following steps:
 
-##### Removing generic skills (Dv3)
+##### Removing generic skills (Dv3) {#sec-removing-generic}
 
-**Step 1.** For each board, we count the share of its postings in which each ESCO skill appears (script 92 and 125). @tbl-esco-skills shows an example of ESCO skills for the lesjeudis board (18,625 postings, the corpus of the comparison). The share provided is the number of postings with the skill divided by all postings of the board (including postings without any skill) while the skill names in the table below have been shortened for clarity (e.g. "innovation processes The techniques, mod…" is given below as "innovation processes").
+**Step 1.** For each board, we count the share of its postings in which each ESCO skill appears (scripts 92 and 125). @tbl-esco-skills shows an example of ESCO skills for the lesjeudis board (18,625 postings, the corpus of the comparison). The share provided is the number of postings with the skill divided by all postings of the board (including postings without any skill) while the skill names in the table below have been shortened for clarity (e.g. "innovation processes The techniques, mod…" is given below as "innovation processes").
 
 | ESCO skill | Postings | Share |
 |:---|---:|---:|
@@ -153,16 +151,16 @@ Input D is further examined in two versions:
 
 : Selected ESCO skills and their posting shares {#tbl-esco-skills}
 
-**Step 2.** To identify which skills have a very high occurrence, and therefore have limited discriminatory value for distinguishing job roles, we need to examine their distribution. The approach we chose was to (a) calculate the share of postings in which each item appears (b) rank the items (skills or terms) by that share and (c) remove the outliers, which in this case are the most common terms.
+**Step 2.** To identify which skills have a very high occurrence, and therefore have limited discriminatory value for distinguishing job roles, we need to examine their distribution. To do so, we (a) calculate the share of postings in which each item appears (b) rank the items (skills or terms) by that share and (c) remove the outliers, which in this case are the most common terms.
 
 Plotting the distribution of skill occurrence, it was found to be right-skewed (@fig-tukey): most skills (inliers) appeared in relatively few postings, while only a small number (outliers) appeared in many of them. To account for this skewness, we applied a logarithmic transformation to the shares and then used the Tukey boxplot rule [@tukey1977exploratory] to identify the boundary between inliers and outliers. According to this, we considered a skill as unusually frequent if its log share exceeds the upper fence, calculated as Q3 + 1.5 × IQR, where Q3 and IQR are calculated from the distribution of log-transformed shares.
 
-The fence is computed over all skills of the board, and was estimated at 2.99% for the lesjeudis board (18,625 postings, the corpus of the comparison), 1.98% for jobs.de and 1.85% for jobbland. The result was that it removed 46, 23 and 51 skills, respectively. Recomputed on the extended Lesjeudis corpus (22,468 postings, 4,239 distinct skills), the fence is 3.18% and 41 skills lie above it; this is the version shown in @fig-tukey.
+The fence is computed over all skills of the board, and was estimated at 3.18% for the lesjeudis board (@fig-tukey), 1.98% for jobs.de and 1.85% for jobbland. The result was that it removed 46, 23 and 51 skills, respectively.
 
 ```{python}
 #| label: fig-tukey
 #| echo: false
-#| fig-cap: "Share of postings per ESCO skill on lesjeudis. The dashed line is the upper Tukey fence (3.18%, extended corpus of 22,468 postings); the 41 skills above it would be removed in version Dv3."
+#| fig-cap: "Share of postings per ESCO skill on lesjeudis. The dashed line is the upper Tukey fence (3.18%, corpus of 22,468 postings); the 41 skills above it would be removed in version Dv3."
 #| out-width: 100%
 #| fig-align: center
 
@@ -179,11 +177,11 @@ It should be noted that the Tukey fence was applied to ESCO skills only, because
 
 For this purpose, we use the similarity between job titles as an indication of how closely related two postings are, represented in a k-nearest-neighbour (k-NN) graph. The graph forms a network of job postings in which each posting is connected to its k most similar postings, based on their title embeddings. We set k = 5, meaning that each posting is linked to its five most similar postings. We chose a small neighbourhood because we want to assess how closely a skill is associated with the most similar job titles, rather than with a broader set of jobs. A link exists if either posting is among the other's neighbours.
 
-To evaluate whether a skill tends to appear in similar job postings, we use the Laplacian Score [@NIPS2005_b5b03f06]. This is an unsupervised feature-selection method that scores each feature by how well its values agree with a neighbourhood graph of the samples. In our case the samples are the job postings, and each skill is a feature, i.e. a variable that is equal to 1 for the postings tagged with the skill and 0 for all others. We chose the method because we have no labels on the job postings - so an unsupervised method is needed - and because it measures directly, for each skill, whether the postings tagged with it are neighbours in the title embedding space.
+To evaluate whether a skill tends to occur in similar job postings, we use the Laplacian Score [@NIPS2005_b5b03f06]. This is an unsupervised feature-selection method that evaluates whether neighbouring samples tend to have similar values for each feature. In our case, the samples are job postings, and each skill is a binary feature, taking the value 1 for postings tagged with that skill and 0 otherwise. We chose the method because we have no labels on the job postings - so an unsupervised method is needed - and because it measures directly, for each skill, whether the postings tagged with it are neighbours in the title embedding space.
 
 The skills and terms that correspond to each posting were identified before the clustering, separately for each board. ESCO skills were extracted using an extractor [@kavargyris2025] that splits the full text (title and description) into short fragments and compares each fragment with the ESCO skill descriptions (script 69b); a skill is assigned to the posting when the similarity reaches 0.6.
 
-The Lightcast terms were assigned through a process of exact phrase matching of the terms selected from the Lightcast list on the same text (script 91): the text was lower-cased, hyphens and slashes were read as spaces, whole words were matched, and an optional plural ending (-s or -es) was allowed. Each term was matched independently, so e.g. a text in a posting that reads "supply chain management" will match both the "supply chain" and "supply chain management" skill. 
+The Lightcast terms were assigned through a process of exact phrase matching of the terms selected from the Lightcast list on the same text (script 91): the text was lower-cased, hyphens and slashes were read as spaces (`re.sub(r"[-‐-―/]", " ", s)`), and an optional plural ending (-s or -es) was allowed. Each term was matched independently, so e.g. a text in a posting that reads "supply chain management" will match both the "supply chain" and "supply chain management" skill. 
 
 The final result is, for each board, two files, containing a list of skills and a list of terms for each posting respectively, from which the vectors in step (a) are built, e.g.:
 
@@ -219,7 +217,9 @@ The final result is, for each board, two files, containing a list of skills and 
 :::
 :::
 
-For every item (ESCO skill or Lightcast term), we use the Laplacian score to assess how close the postings that carry it are in the k-NN graph. A low score means that the postings of the skill are neighbours of each other; a score of about 1 means that they are only randomly positioned in the graph. More specifically, the score is below 1 only when the postings that carry the skill have more links among themselves than expected by chance, and above 1 when they have fewer. A skill that occurs in a single posting has no links to other carriers and therefore scores just above 1; the same applies to most rare skills. The calculation involves the following steps:
+For every item (ESCO skill or Lightcast term), we use the Laplacian score to assess how close the postings that carry it are in the k-NN graph. A low score means that the postings of the skill are neighbours of each other; a score of about 1 means that they are only randomly positioned in the graph. 
+
+A low score indicates that two postings that either both or none have the skill tend to be neighbours of one another, while a high score indicates that the presence of the skill is less consistent across neighbouring postings. The calculation involves the following steps:
 
 \(a) For each item (skill or term), we create a vector with one entry per posting of the graph (n entries for n postings), which takes the value 1 if the posting carries the item and 0 if it doesn't. This vector is the feature $f$.
 
@@ -290,8 +290,6 @@ where:
 - $x_i$ is the binary skill indicator for posting $i$.
 - $\bar{x}_w$ is the weighted mean of the skill indicators across all postings.
 
-A lower score indicates that postings containing the skill tend to be connected to other postings containing the same skill. A higher score indicates that the skill is more spread out across the graph.
-
 In the below example, assuming that in the k-NN graph (a) Data Scientist, Data Analyst and ML Engineer job titles are closely connected and (b) HR Manager, Recruiter and HR Assistant are also closely connected, the "communication" skill appears in two technology-related postings, as well as two HR-related postings; as its occurrence is spread across different types of jobs, it is less closely aligned with the graph structure and we would expect it to receive a higher Laplacian Score than e.g. "Python", which appears only in  technology-related postings.
 
 | Sample (job posting) | Python | Data analysis | Communication |
@@ -305,19 +303,27 @@ In the below example, assuming that in the k-NN graph (a) Data Scientist, Data A
 
 : Binary representation of skills across job postings {#tbl-sample-features}
 
-**Step 4.**In the original Laplacian Score paper, the algorithm calculates a score for every feature and sorts the features from the lowest score (best) to the highest; it is then left to the user to keep the top m features. Therefore, in order to determine the threshold m for deciding which features to keep, we compared the clustering for thresholds 0.7, 0.8, 0.9 and 1.0 on lesjeudis, using as criteria the silhouette score and the noise. 
+**Step 4.**In the original Laplacian Score paper, the algorithm calculates a score for every feature and sorts the features from the lowest score (best) to the highest; it is then left to the user to keep the top m features. Therefore, in order to determine the threshold m for deciding which features to keep in our study, we compared the clustering for thresholds 0.7, 0.8, 0.9 and 1.0 on lesjeudis, using as criteria the silhouette score and the noise for each. 
 
-The results showed that a Laplacian score threshold of 1.0 kept about half of the ESCO skills (49% to 50%): these are the skills whose postings have more links among themselves than expected by chance, whereas the other half, mostly rare skills whose postings are not linked to each other, score just above 1. The threshold 0.8 gave the lowest noise and the highest silhouette in the UMAP space for Dv2, and it was therefore decided to be used for both versions and all boards. This keeps 518 (Dv2) and 500 (Dv3) of the ESCO skills on lesjeudis, 382 and 369 on jobs.de, and 465 and 458 on jobbland. Regarding Lightcast, it kept 6 terms on lesjeudis, 0 on jobs.de and 1 on jobbland.
+The results showed that a Laplacian Score threshold of 1.0 retained approximately half of the ESCO skills (49%–50%). These are the skills whose presence is relatively consistent across neighbouring job postings in the title embedding space, as was described earlier. The remaining skills, which mostly have low occurrence frequencies, are less consistent, and vary more across neighbouring postings. The threshold 0.8 gave the lowest noise and the highest silhouette in the UMAP space for Dv2, and it was therefore decided to be used for both versions and all boards. This keeps 518 (Dv2) and 500 (Dv3) of the ESCO skills on lesjeudis, 382 and 369 on jobs.de, and 465 and 458 on jobbland. Regarding Lightcast, it kept 6 terms on lesjeudis, 0 on jobs.de and 1 on jobbland.
 
-The tables in @sec-appendix-ls show the 15 skills with the lowest score and the 15 most frequent skills for the jobbland board. The lowest scores belong mostly to skills with few postings whose postings carry similar titles, for example mystery shopping. Of the 15 most frequent skills, only one ("sales activities") is kept in Dv2: these skills are spread over many titles and their scores lie between 0.76 and 0.93. 
+The tables in @sec-appendix-ls show the 15 skills with the lowest score and the 15 most frequent skills for the jobbland board. It is important to note that the score measures whether the postings of a skill are concentrated among similar titles, not whether the skill was assigned correctly. A wrongly assigned skill whose postings happen to share similar titles also scores low (for example "improve chemical processes", whose most common job ad assignment is "junior audit consultants"). We therefore use the score as a filter for skills that are concentrated among similar titles, and not as a check of the skill tagging process itself. The frequency cut and the Laplacian score also act on different skills; for example, "give interviews to media" (1,379 postings) is kept by the Laplacian score but removed by the Tukey frequency cut in Dv3 as it is too common (its occurence is above the defined threshold). Such skills can come from generic wording (for example "improvements that can develop their processes" returning "improve chemical processes") or from the hiring-process text of advertisements (the word "interviews" returning "give interviews to media"), which is why a low score does not mean that the skill was assigned correctly.
 
-It is important to note that the score measures whether the postings of a skill are concentrated among similar titles, not whether the skill was assigned correctly. A wrongly assigned skill whose postings happen to share similar titles also scores low (for example "improve chemical processes", whose most common job ad assignment is "junior audit consultants", see @sec-appendix-ls for more details). We therefore use the score as a filter for skills that are concentrated among similar titles, and not as a check of the skill tagging process itself. The frequency cut and the Laplacian score also act on different skills; for example, "give interviews to media" (1,379 postings) is kept by the Laplacian score but removed by the Tukey frequency cut in Dv3 as it is too common (its occurence is above the defined threshold). Such skills can come from generic wording (for example "improvements that can develop their processes" returning "improve chemical processes") or from the hiring-process text of advertisements (the word "interviews" returning "give interviews to media"), which is why a low score does not mean that the skill was assigned correctly.
-
-**Step 5.** The remaining skills / terms were finally weighted with TF-IDF and reduced with TruncatedSVD, to 100 dimensions for ESCO and 20 for Lightcast (see also @sec-input-representations). Each block (ESCO and Lightcast) was normalised to unit length, multiplied by its weight, concatenated with the title embedding (weight 1) and normalised again. A posting that loses all its items gets zeros in the skill embeddings, so it is clustered on its title alone. On jobs.de and jobbland, where the Lightcast terms were reduced to 1 and 0 respectively through the Laplacian scorre filter, only the original title embedding plus the ESCO skills was used.
+**Step 5.** The remaining skills / terms were finally weighted with TF-IDF and reduced with TruncatedSVD, to 100 dimensions for ESCO and 20 for Lightcast (see also @sec-input-representations). Each block (ESCO and Lightcast) was normalised to unit length, multiplied by its weight, concatenated with the title embedding (weight 1) and normalised again. A posting that loses all its items gets zeros in the skill embeddings, so it is clustered on its title alone. On jobs.de and jobbland, only 1 and 0 Lightcast terms were left following the Laplacian score filter, only the original title embedding plus the ESCO skills was used.
 
 #### Title language and translation {#sec-title-translation}
 
-Before running HDBSCAN, we examined the language of job titles and descriptions in the raw corpora: the descriptions on test samples, and the titles with a language detector applied to every posting. The results (@tbl-board-languages) reveal a common pattern across all three boards: titles in the board's language are substantially more prevalent in 2024-Q4 and 2025-Q1, whereas titles were predominantly in English in the surrounding quarters. Descriptions, by contrast, were almost entirely in English. This suggests that the API translates descriptions consistently, but does not translate titles consistently over time.
+Before running HDBSCAN, we examined the language of job titles in the raw data of the Skillab API (script 90b) using lingua [@stahl_lingua_2026], a natural language detection library which combines a rule-based engine with statistical n-gram models, and compares English against the title's language. The lingua library gives a confidence value for the languages set (English vs the respective local language for each board). We used a probability threshold of 0.7, which means that the confidence assigned to the local language must be more than twice that assigned to English:
+
+$$
+\frac{P(\text{local})}{P(\text{English})}
+=
+\frac{0.7}{0.3}
+=
+2.33
+$$
+
+The results (@tbl-board-languages) show that there is a common pattern across all three boards: the titles were usually in the board's native language in 2024-Q4 and 2025-Q1, but mostly in English in the other quarters. On the other hand, descriptions were almost entirely in English. This suggests that the API translates descriptions consistently, but does not translate titles consistently over time.
 
 | Job board | Description language | Titles in the board's language, before translation |
 |:---|:---|:---|
@@ -325,15 +331,13 @@ Before running HDBSCAN, we examined the language of job titles and descriptions 
 | Lesjeudis | 100% English in every quarter | French: 4.9% (2024-Q3), 38.0% (2024-Q4), 56.4% (2025-Q1), 5.4% to 5.6% in the four quarters from 2025-Q2 |
 | Jobbland | 99–100% English in every quarter | Swedish: 9.0% (2024-Q1), 4.1% (2024-Q2), 5.3% (2024-Q3), 45.5% (2024-Q4), 42.4% (2025-Q1), 2.9% to 3.5% in 2025-Q2 to 2026-Q2, 7.8% (2026-Q3) |
 
-: Language of job descriptions (test samples) and of job titles (share of titles that the language detector reads as the board's language, before translation, by quarter). {#tbl-board-languages}
+: Language of job descriptions (test samples) and of job titles (share of titles that lingua classifies as non-English, by quarter). {#tbl-board-languages}
 
-This inconsistency affects input A, which uses job titles alone as input to multilingual-e5-large. Although the embedding model can place translations close together, HDBSCAN may still assign them to separate clusters. For example, in the clustering before translation, Teacher grades 4–6 and Lärare åk 4–6 were assigned to different Jobbland clusters (166 and 192 in that run). Consequently, some occupations may be represented by separate language-specific clusters, meaning that differences between clusters may partly reflect changes in title language rather than changes in occupational demand.
+This inconsistency affects input A, which uses job titles alone as input to multilingual-e5-large. Although the embedding model can place translations close together, HDBSCAN may still assign them to separate clusters. For example, in the clustering before translation, Teacher grades 4–6 and Lärare åk 4–6 were assigned to different Jobbland clusters (166 and 192 in that run). As a result, some occupations may be represented by separate clusters, meaning that differences between clusters may be the result of changes in title language.
 
-**Title translation.** To address this issue, titles identified as remaining in the original board language were translated into English using machine translation models (Helsinki-NLP opus-mt for French, German and Swedish; script 90b). A language detector (lingua, English against the board's language) was used to identify titles requiring translation, considering both the main occupational title (excluding capitalised names) and the full title in lower case. A title was treated as untranslated if the detector assigned a probability of at least 0.7 to the board's language. This threshold was chosen by us rather than derived from the data. In total, 4,588 of the 22,468 Lesjeudis postings (20%), 4,789 of the 12,243 Jobs.de postings (39%) and 10,096 of the 53,959 Jobbland postings (19%) were translated. After translation, the same detector still reads 0.5% to 2.1% of the titles of a quarter as the board's language on Lesjeudis, 0.6% to 2.5% on Jobs.de and 3.2% to 6.2% on Jobbland (names and words that are the same in both languages, such as Swedish place and employer names), with no clear difference between the quarters with and without untranslated titles in the raw data.
+**Title translation.** To address this issue, non-English titles were translated into English using machine translation models (Helsinki-NLP opus-mt for French, German and Swedish; script 90b). In total, 4,588 of the 22,468 Lesjeudis postings (20%), 4,789 of the 12,243 Jobs.de postings (39%) and 10,096 of the 53,959 Jobbland postings (19%) were translated. After translation, the same detector still showed that 0.5% to 2.1% of the titles of a quarter as non-English on Lesjeudis, 0.6% to 2.5% on Jobs.de and 3.2% to 6.2% on Jobbland.
 
-Translation reduces, but does not eliminate, the language-related inconsistencies. Approximately 1% of Lesjeudis postings still contain French keywords that fall just below the detection threshold and therefore remain untranslated. Furthermore, even after translation, titles for the same occupation may be worded differently and assigned to separate clusters (e.g. Computer technician and IT support technician). Machine translation can also distort individual words, mostly in very short titles: among the most frequent translated titles, "Kock" (cook) became "Cock" and "Undersköterska" (assistant nurse) "Substance" on Jobbland, and "Lagerist" (warehouse clerk) became "Camper" and "Bürokraft" (office clerk) "Office machinery" on Jobs.de. Such titles are still embedded close to each other because identical titles are translated identically, but they no longer sit next to the correct English title.
-
-These limitations do not affect the emergence results for Lesjeudis, as no clusters qualify as new. However, they affect the growth analysis: 8 of the 21 clearly changing Lesjeudis clusters are identified as language or translation artefacts and flagged accordingly in the results tables (@tbl-growth). Lesjeudis growth results are therefore reported as indicative only.
+It's important to note that, even after translation, titles for the same occupation may have different wording and therefore be assigned to separate clusters (e.g. Computer technician and IT support technician). Machine translation can also distort individual words, mostly in very short titles: for example, "Kock" (cook) became "Cock" and "Undersköterska" (assistant nurse) "Substance" on Jobbland, and "Lagerist" (warehouse clerk) became "Camper" and "Bürokraft" (office clerk) "Office machinery" on Jobs.de.
 
 ##### Results {#sec-input-evaluation}
 
@@ -538,7 +542,7 @@ In this section we investigate the presence in the job ads of the seven occupati
 
 The results show that only 5 postings on Lesjeudis, 3 on Jobs.de and 19 on Jobbland were found to match the titles given in the brief. An occupation cluster needs at least 40 postings to be formed (`min_cluster_size = 40`), so no title suffices to form one. The matched postings were classified either as noise (12 of the 19 matches on Jobbland, 4 of the 5 on Lesjeudis) or are allocated to clusters of more general occupations. For example, "PMO Import-Export Control" is in a Project Management Office (PMO) cluster (Lesjeudis, cluster 42), "Maintenance engineer in the semiconductor industry" gets allocated in a cluster of mechatronics and electronics engineers (Jobs.de, cluster 77) and "Battery mechanic/Technician" in a cluster of maintenance technicians (Jobbland, cluster 299).
 
-@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations).
+@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations). This map is a different, indicative projection of the original embeddings for visualization purposes, and therefore the distance between two clusters on the map is not evidence of how close they are in the ten-dimensional space the were actually clustered.
 
 ::: {#fig-umap-named layout-ncol=1}
 ![Lesjeudis](../docs/fig/umap_lesjeudis.png){#fig-umap-lesjeudis}
@@ -547,10 +551,10 @@ The results show that only 5 postings on Lesjeudis, 3 on Jobs.de and 19 on Jobbl
 
 ![Jobbland](../docs/fig/umap_jobbland_inf.png){#fig-umap-jobbland}
 
-Two-dimensional UMAP of the title embeddings (input A). Postings whose cleaned title matches a named occupation are marked in black. The clusters selected in the regional analysis are coloured (Lesjeudis cluster 110, Jobbland clusters 187 and 16); the board name on the Jobbland panel (jobbland_inf) refers to Jobbland clustered with the inferred titles.
+Two-dimensional UMAP of the title embeddings (input A). Postings whose cleaned title matches a named occupation are marked in black. The clusters selected in the regional analysis are coloured (Lesjeudis cluster 110, Jobbland clusters 187 and 16).
 :::
 
-We conclude that none of the seven occupations appears as a distinct cluster in these three boards and periods. Because the list is indicative and the search is limited to job titles, this shows that the occupations do not appear as clusters in the titles. It does not show that the occupations do not exist.
+The grey points in the figure are a random sample of the board's postings, and the coloured points are the postings of the clusters selected for illustration. As a reference, the postings whose cleaned title matches the pattern of one of the seven occupations that were listed indicatively in the brief are also displayed. We conclude that none of the seven occupations appears as a distinct cluster in these three boards and periods. 
 
 #### Time series and Occupation Emergence Rate {#sec-oer}
 
@@ -741,9 +745,9 @@ For jobs.de, the two comparison windows consist of single quarters from differen
 
 ## Appendix A: Laplacian Score of the ESCO skills on jobbland {#sec-appendix-ls}
 
-This appendix shows the Laplacian Score of the ESCO skills on the Swedish board (53,959 postings), computed with the graph and the score defined in the section "Removing generic skills (Dv3)" on the title embeddings of the final input (titles translated into English and, for Jobbland, completed with the inferred titles; k = 5 nearest neighbours by title embedding, heat-kernel constant t = 0.1360). All 6,539 skills that occur in at least one posting are scored. A skill is kept when its score is below 0.8; 465 skills (7.1%) are kept. The median score is 1.000, that is, for most skills the postings that carry the skill are no closer to one another on the graph than postings drawn at random. A skill that occurs in one posting always scores about 1 and is never kept; skills with two or more postings can be kept.
+This appendix shows the Laplacian Score of the ESCO skills on the Swedish board (53,959 postings), which were calculated with the graph and the score defined in @sec-removing-generic on the title embeddings of the final input (which included titles translated into English and, for the Jobbland board, completed with the inferred titles; k = 5 nearest neighbours by title embedding, heat-kernel constant t = 0.1360). All 6,539 skills that occur in at least one posting are scored. A skill is kept when its score is below 0.8; 465 skills (7.1%) are kept. The median score is 1.000, that is, for most skills the postings that carry the skill are no closer to one another on the graph than postings drawn at random. A skill that occurs in one posting always scores about 1 and isn't kept.
 
-| postings per skill | skills | below threshold | median score | median share of the most common title | median distinct titles per posting |
+| postings per skill | skills | below threshold (kept) | median score | median share of the most common title | median distinct titles per posting |
 |---|---|---|---|---|---|
 | 1 to 2 | 2,028 | 2% | 1.000 | 100% | 1.00 |
 | 3 to 4 | 847 | 9% | 1.000 | 33% | 1.00 |
@@ -753,13 +757,13 @@ This appendix shows the Laplacian Score of the ESCO skills on the Swedish board 
 | 50 to 199 | 701 | 11% | 0.920 | 4% | 0.92 |
 | 200 or more | 299 | 18% | 0.886 | 2% | 0.89 |
 
-: Skills by number of postings: how many are scored, the share kept (score below 0.8), the median score, the median share of the most common title among the postings that carry the skill, and the median number of distinct titles per posting. {#tbl-ls-bands}
+: Skills by number of postings. {#tbl-ls-bands}
 
-The share of skills that are kept rises with the number of postings, from 2% for skills with one or two postings to 18% for skills with 200 or more (@tbl-ls-bands). Skills with one to four postings are 2,875 of the 6,539 scored skills (44%) and, from the rounded shares in the table, about 117 of the 465 kept skills.
+The share of skills that are kept rises with the number of postings per skill, from 2% for skills with one or two postings to 18% for skills with 200 or more (@tbl-ls-bands). Skills with one to four postings are 2,875 of the 6,539 scored skills (44%) and, from the rounded shares in the table, about 117 of the 465 kept skills.
 
 ### Lowest scores
 
-@tbl-ls-lowest lists the 15 lowest scores. These are skills whose postings concentrate on a few neighbouring titles, for example "station manager", "medical nurse", "mystery shopper" and "optician". The score measures concentration, not correctness: a skill is kept when the postings that carry it have similar titles, whether or not the skill is really required in them. Eight of the 15 skills have 10 or fewer postings, and for some the most common title accounts for a large share of the postings (100% for "transfer animal embryos"), which is consistent with repeated advertisements.
+@tbl-ls-lowest lists the 15 lowest scores. Eight of the 15 skills have 10 or fewer postings, and for some the most common title accounts for a large share of the postings (100% for "transfer animal embryos"), which is consistent with repeated advertisements.
 
 | # | skill | postings | score | most common title (share of these postings) | decision |
 |---|---|---|---|---|---|
@@ -783,18 +787,18 @@ The share of skills that are kept rises with the number of postings, from 2% for
 
 #### Comments
 
-The score cannot remove a wrong skill that is repeated across similar postings, because such a skill looks like a specific one. We checked two skills in detail (script 127), where each sentence was given as input to the extractor separately. The results were:
+The score cannot remove a wrong skill that is repeated across similar postings, because such a skill still looks like it is specific to certain jobs. We checked two skills in detail (script 127), where each sentence was given as input to the extractor separately. The results were:
 
 - Skill "give interviews to media" (found in 1,379 postings, with 1,179 distinct titles in total, Laplacian score 0.496). In all sampled postings the match comes from the word "interviews" in a sentence about the hiring process.
-- Skill "improve chemical processes" (found in 37 postings, Laplacian score 0.245). In this case, there are four postings from one firm (EY) that have a (boilerplate) sentence about "providing suggestions on improvements that can develop their processes". In another example, a data analyst ad describes "automates and enhances processes", which also leads to the specific skill assignment. Of the postings examined, only one was found to be a true match.
+- Skill "improve chemical processes" (found in 37 postings, Laplacian score 0.245). In this case, there are four postings from one firm (EY) that have a (boilerplate) sentence about "providing suggestions on improvements that can develop their processes". In another example, a data analyst ad describes "automates and enhances processes", which also (wrongfully) leads to the specific skill assignment.
 
 We conclude that both skills come from generic wording that the extractor (threshold 0.6) maps to a specific ESCO skill. A low Laplacian Score in this case therefore is not evidence that the skill was extracted correctly.
 
 ### Most frequent skills
 
-The highest scores cannot be ranked meaningfully: more than half of the scored skills have a score of 1.000, and the differences in the third decimal are noise. We therefore show the 15 most frequent skills instead (@tbl-ls-frequent-v2 and @tbl-ls-frequent-v3).
+The highest scores cannot be ranked meaningfully: more than half of the scored skills have a score of 1.000, with only differences in the third decimal. We therefore show the 15 most frequent skills instead (@tbl-ls-frequent-v2 and @tbl-ls-frequent-v3).
 
-In D v2 (@tbl-ls-frequent-v2) only two of the 15 most frequent skills, "sales activities" (0.772) and "maintain relationship with customers" (0.792), are kept. "Swedish" occurs in 11,168 postings (20.7%) and scores 0.828, just above the threshold. In D v3 the Tukey frequency cut first removes the 51 skills above the fence (the most frequent remaining skill has 957 postings, 1.77%), of which 7 would have been kept by the score; the table shows the most frequent skills after the cut (@tbl-ls-frequent-v3). Three of these 15 are kept, two of them with scores close to the threshold (0.759 and 0.776) and "accounting" with 0.543; "design customer experiences" (0.800) is just above the threshold. One of them, "macro-regional strategy" (863 postings, most common title "nurse"), is not a plausible requirement of the postings that carry it.
+In D v2 (@tbl-ls-frequent-v2) only two of the 15 most frequent skills, "sales activities" (0.772) and "maintain relationship with customers" (0.792), are kept. "Swedish" occurs in 11,168 postings (20.7%) and scores 0.828, just above the threshold. In Dv3 the Tukey frequency cut first removes the 51 skills above the fence (the most frequent remaining skill has 957 postings, 1.77%), of which 7 would have been kept by the score; the table shows the most frequent skills after the cut (@tbl-ls-frequent-v3). Three of these 15 are kept, two of them with scores close to the threshold (0.759 and 0.776) and "accounting" with 0.543; "design customer experiences" (0.800) is just above the threshold. One of them, "macro-regional strategy" (863 postings, most common title "nurse"), is not a reasonable requirement of the postings that carry it, so it has been wrongly assigned.
 
 | # | skill | postings | score | most common title (share of these postings) | decision |
 |---|---|---|---|---|---|
