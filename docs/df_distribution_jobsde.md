@@ -4,7 +4,18 @@
 
 ## esco: 3,635 distinct items, 47,568 mentions, 10,985 postings with at least one item (89.7%)
 
-Median share of an item that appears in at least 5 postings (1,415 items): 0.098%
+Median share of an item that appears in at least 1 postings (3,635 items): 0.025%
+
+Items by number of postings (how many items and mentions lie below the minimums of script 92: 5 / 20 for ESCO skills, 3 / 10 for Lightcast terms):
+
+| postings per item | items | share of items | share of all mentions |
+|---|---|---|---|
+| 1 to 2 | 1,660 | 45.7% | 4.6% |
+| 3 to 4 | 560 | 15.4% | 4.0% |
+| 5 to 9 | 575 | 15.8% | 7.9% |
+| 10 to 19 | 355 | 9.8% | 10.1% |
+| 20 to 49 | 299 | 8.2% | 18.6% |
+| 50 or more | 186 | 5.1% | 54.7% |
 
 | share of postings above | items | share of items | share of all mentions | postings with at least one such item |
 |---|---|---|---|---|
@@ -16,11 +27,11 @@ Median share of an item that appears in at least 5 postings (1,415 items): 0.098
 
 | rule | cut (share of postings) | items above | share of all mentions | postings left with no item |
 |---|---|---|---|---|
-| knee of the rank-frequency curve | 0.727% | 88 | 41.0% | 13.3% |
-| Tukey upper fence (Q3 + 1.5 IQR of log share) | 1.520% | 31 | 25.5% | 6.9% |
+| knee of the rank-frequency curve | 0.449% | 159 | 51.7% | 18.9% |
+| Tukey upper fence (Q3 + 1.5 IQR of log share) | 1.985% | 23 | 21.7% | 5.8% |
 | current choice (5%) | 5.000% | 4 | 7.0% | 1.3% |
 
-The knee is at rank 89 of 1,415 items.
+The knee is at rank 160 of 3,635 items.
 
 Most common items removed by: knee of the rank-frequency curve
 
@@ -67,7 +78,18 @@ Most common items removed by: current choice (5%)
 
 ## lightcast: 12 distinct items, 120 mentions, 93 postings with at least one item (0.8%)
 
-Median share of an item that appears in at least 3 postings (5 items): 0.163%
+Median share of an item that appears in at least 1 postings (12 items): 0.012%
+
+Items by number of postings (how many items and mentions lie below the minimums of script 92: 5 / 20 for ESCO skills, 3 / 10 for Lightcast terms):
+
+| postings per item | items | share of items | share of all mentions |
+|---|---|---|---|
+| 1 to 2 | 7 | 58.3% | 6.7% |
+| 3 to 4 | 0 | 0.0% | 0.0% |
+| 5 to 9 | 2 | 16.7% | 8.3% |
+| 10 to 19 | 0 | 0.0% | 0.0% |
+| 20 to 49 | 2 | 16.7% | 40.8% |
+| 50 or more | 1 | 8.3% | 44.2% |
 
 | share of postings above | items | share of items | share of all mentions | postings with at least one such item |
 |---|---|---|---|---|
@@ -79,12 +101,14 @@ Median share of an item that appears in at least 3 postings (5 items): 0.163%
 
 | rule | cut (share of postings) | items above | share of all mentions | postings left with no item |
 |---|---|---|---|---|
-| knee of the rank-frequency curve | 0.237% | 1 | 44.2% | 0.3% |
-| Tukey upper fence (Q3 + 1.5 IQR of log share) | 3.309% | 0 | 0.0% | 0.0% |
+| knee of the rank-frequency curve | 0.041% | 3 | 85.0% | 0.6% |
+| Tukey upper fence (Q3 + 1.5 IQR of log share) | 1.086% | 0 | 0.0% | 0.0% |
 | current choice (5%) | 5.000% | 0 | 0.0% | 0.0% |
 
-The knee is at rank 2 of 5 items.
+The knee is at rank 4 of 12 items.
 
 Most common items removed by: knee of the rank-frequency curve
 
 - Supply Chain (0.4%)
+- Production Planning (0.2%)
+- Supply Chain Management (0.2%)

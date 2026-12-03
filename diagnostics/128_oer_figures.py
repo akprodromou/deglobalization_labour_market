@@ -18,11 +18,13 @@ from pathlib import Path
 
 def read_table(path):
     s = open(path, encoding="utf-8").read()
-    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|.*?\n\|[-| ]+\n(.*?)\n\n", s, re.S)
+    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|(.*?)\n\|[-| ]+\n(.*?)\n\n", s, re.S)
+    head = [x.strip() for x in m.group(1).split("|")]
+    j = head.index("newly crossing (share)")      # read the column by its name
     rows = []
-    for line in m.group(1).split("\n"):
+    for line in m.group(2).split("\n"):
         c = [x.strip() for x in line.strip("|").split("|")]
-        rows.append((c[0], int(c[4])))             # quarter, newly crossing (share line)
+        rows.append((c[0], int(c[j])))             # quarter, newly crossing (share line)
     n_base = 4
     mb = re.search(r"first (\d+) usable periods", s)
     if mb:

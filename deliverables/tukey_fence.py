@@ -43,7 +43,12 @@ def make_tukey_fence_plot():
     ax.set_xlim(left=0)
     ax.set_ylim(bottom=0)
     ax.grid(False)
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(
+        frameon=False,
+        fontsize=8,
+        loc="upper right",
+        bbox_to_anchor=(0.95, 1.0)
+    )
     fig.tight_layout()
     # print(f"skills: {len(shares)}, median share {np.median(shares):.3f}%, fence {fence_pct:.3f}%, removed {n_removed}")
     return fig

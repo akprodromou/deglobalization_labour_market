@@ -46,17 +46,21 @@ def fnum(x):
 
 
 def oer_table(md_path):
-    """The Occupation Emergence Rate table of the emergence report: quarter -> (newly crossing the count line, clearly new, returning, newly crossing the share line)."""
+    """The Occupation Emergence Rate table of the emergence report: quarter -> (None, clearly new, returning, newly crossing the share line).
+    Columns are read by their header names (the report uses the share line only)."""
     if not Path(md_path).exists():
         return {}
     s = open(md_path, encoding="utf-8").read()
-    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|.*?\n\|[-| ]+\n(.*?)\n\n", s, re.S)
+    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|(.*?)\n\|[-| ]+\n(.*?)\n\n", s, re.S)
     out = {}
     if m:
-        for line in m.group(1).split("\n"):
+        head = [x.strip() for x in m.group(1).split("|")]
+        j_s = head.index("newly crossing (share)")
+        j_r = head.index("returning after a dip")
+        for line in m.group(2).split("\n"):
             c = [x.strip() for x in line.strip("|").split("|")]
-            if len(c) >= 8:
-                out[c[0]] = (int(c[2]), int(c[6]), int(c[7]), int(c[4]))
+            if len(c) > max(j_s, j_r):
+                out[c[0]] = (None, 0, int(c[j_r]), int(c[j_s]))
     return out
 
 

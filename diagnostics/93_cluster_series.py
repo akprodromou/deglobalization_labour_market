@@ -21,10 +21,9 @@ Emergence (docs/emergence_<board>_<input>.md)
     cluster not at or above the line in any earlier period can be new later. Occupation Emergence Rate = clusters newly
     crossing per quarter, next to the number of active clusters. Summary column new_share = 1 for clusters whose first
     share crossing is a new one in this sense.
-    Clearly new (default, --new-rule all): interval C wholly above the threshold now AND wholly below it in EVERY earlier usable
-    quarter. Clusters that were above the line earlier, dipped, and came back are listed apart as "returning after a dip"
-    (the old rule, --new-rule previous, looked only at the previous quarter and counted such returns as new).
-    Joint dips: per quarter, the clusters that were clearly above the line in an earlier quarter and are wholly below it now. When
+    No interval is used to assess emergence: a crossing is judged on the point estimate of the share against the line. Clusters
+    that were at or above the line earlier, dipped, and came back are listed apart as "returning after a dip" (not new).
+    Joint dips: per quarter, the clusters that were at or above the line in an earlier quarter and are below it now. When
     at least --dip-min of them (and --dip-share of those clusters) drop in the same quarter, the report flags the quarter: a common
     cause (a thin quarter, one source missing) is more likely than separate occupations declining.
 
@@ -294,39 +293,32 @@ def main():
             continue
         for q in fullq:
             r = by[c][q]
-            if c not in first_cross and r["weighted_adjusted"] >= a.threshold:
-                first_cross[c] = q
             if c not in first_cross_s and r["share"] >= a.share_threshold:
                 first_cross_s[c] = q
+                first_cross[c] = q          # the share line is the only line used for assessment
     emerg = []
-    newlist = []     # (cluster, period index, period): clearly new under --new-rule
-    retlist = []     # clearly above now, wholly below in the previous quarter but above the line earlier ("returning after a dip")
-    diplist = {}     # period -> clusters that were clearly above earlier and are wholly below now
+    newlist = []     # (cluster, period index, period): first time at or above the line, after the baseline
+    retlist = []     # at or above the line now, below it in the previous quarter, at or above it in an earlier one
+    diplist = {}     # period -> clusters that were at or above the line earlier and are below it now
     real = [c for c in clusters if c >= 0]
+    sh = lambda c, e: by[c][e]["share"]
     for qn, q in enumerate(fullq):
-        act = sum(by[c][q]["weighted_adjusted"] >= a.threshold for c in real)
-        act_s = sum(by[c][q]["share"] >= a.share_threshold for c in real)
-        new = sum(v == q and qn >= a.min_history for v in first_cross.values())
+        act_s = sum(sh(c, q) >= a.share_threshold for c in real)
         new_s = sum(v == q and qn >= a.min_history for v in first_cross_s.values())
-        clear = sum(by[c][q]["adjusted_lo_C"] >= a.threshold for c in real)
-        n_new = n_ret = 0
+        n_ret = 0
         for c in real:
-            if qn == 0 or by[c][q]["adjusted_lo_C"] < a.threshold:
+            if qn == 0:
                 continue
-            below_prev = by[c][fullq[qn - 1]]["adjusted_hi_C"] < a.threshold
-            below_all = all(by[c][e]["adjusted_hi_C"] < a.threshold for e in fullq[:qn])
-            if below_all:
-                n_new += qn >= a.min_history      # baseline periods cannot show new clusters
-            elif below_prev:
-                n_ret += 1
-            if (below_all if a.new_rule == "all" else below_prev) and qn >= a.min_history:
+            if first_cross_s.get(c) == q and qn >= a.min_history:
                 newlist.append((c, qn, q))
-            if below_prev and not below_all:
+            elif sh(c, q) >= a.share_threshold and sh(c, fullq[qn - 1]) < a.share_threshold \
+                    and any(sh(c, e) >= a.share_threshold for e in fullq[:qn - 1]):
+                n_ret += 1
                 retlist.append((c, qn, q))
-        was = [c for c in real if any(by[c][e]["adjusted_lo_C"] >= a.threshold for e in fullq[:qn])]
-        dips = [c for c in was if by[c][q]["adjusted_hi_C"] < a.threshold] if qn > 0 else []
+        was = [c for c in real if any(sh(c, e) >= a.share_threshold for e in fullq[:qn])]
+        dips = [c for c in was if sh(c, q) < a.share_threshold] if qn > 0 else []
         diplist[q] = (dips, len(was))
-        emerg.append((q, act, new, act_s, new_s, clear, n_new, n_ret, len(dips)))
+        emerg.append((q, act_s, new_s, n_ret, len(dips)))
 
     # ---- growth of clusters present from the start (pooled windows; no minimum count)
     growth, gmeta = {}, {}
@@ -519,21 +511,21 @@ def main():
           f"{len(rows):,} postings after {dup:,} duplicates; {nclu} clusters plus noise; {unl} postings without a label. "
           f"Noise holds {summ[clusters.index(-1)]['taken'] / len(rows):.1%} of the postings." if -1 in clusters else
           f"{len(rows):,} postings after {dup:,} duplicates; {nclu} clusters.", "",
-          f"Threshold: {a.threshold:g} weighted postings a quarter (adjusted to all calendar days of the quarter) and, as a share version, {a.share_threshold:.2%} of the quarter. "
-          f"Eligible = crosses the threshold and its largest template group holds under {a.max_template:.0%} of its postings and at most {a.max_titleless:.0%} of its postings lack a title. "
+          f"Line: {a.share_threshold:.2%} of the quarter's weighted postings (the only line used to assess emergence). "
+          f"Eligible = crosses the line and its largest template group holds under {a.max_template:.0%} of its postings and at most {a.max_titleless:.0%} of its postings lack a title. "
           f"Eligible clusters: {len(el)} of {nclu}.", "",
           "## Coverage per quarter", "", "| quarter | sampled days | calendar days | weighted postings (sampled days) | usable |", "|---|---|---|---|---|"]
     md += [f"| {q} | {v['days']} | {v['cal']} | {v['pop']:,.0f} | {'yes' if v['full'] else 'no'} |" for q, v in qinfo.items()]
     md += ["", "## Occupation Emergence Rate", "",
-           "| quarter | at or above threshold | newly crossing | at or above share threshold | newly crossing (share) | clearly above (interval C) | clearly new (below the line in every earlier quarter) | returning after a dip | clearly below now, clearly above earlier |",
-           "|---|---|---|---|---|---|---|---|---|"]
-    md += [f"| {q} | {x} | {nw} | {xs} | {ns} | {cl_} | {st} | {rt} | {dp} |" for q, x, nw, xs, ns, cl_, st, rt, dp in emerg]
-    md += ["", "Clearly above = the lower end of interval C is at or above the threshold. Clearly new = clearly above now and the upper end of interval C was below the threshold in every earlier usable quarter "
-           "(with --new-rule previous: in the previous quarter only). Returning after a dip = clearly above now, wholly below in the previous quarter, but above the line in an earlier one: not an emerging occupation. "
-           "The count version moves with the weighted population of the board (see the coverage table); the share version does not."]
+           "| quarter | at or above the share line | newly crossing (share) | returning after a dip | below the line now, at or above it earlier |",
+           "|---|---|---|---|---|"]
+    md += [f"| {q} | {xs} | {ns} | {rt} | {dp} |" for q, xs, ns, rt, dp in emerg]
+    md += ["", "Every test uses the point estimate of the share against the line (no interval is used to assess emergence). Newly crossing = at or above the line for the first time, in a quarter after the baseline. "
+           "Returning after a dip = at or above the line now, below it in the previous quarter, at or above it in an earlier one: not an emerging occupation. "
+           "The count of weighted postings is not used to assess emergence, because it moves with the weighted population of the board (see the coverage table)."]
     joint = [(q, d, n) for q, (d, n) in diplist.items() if len(d) >= a.dip_min and n and len(d) / n >= a.dip_share]
     for q, d, n in joint:
-        md += ["", f"**Joint dip in {q}.** {len(d)} of the {n} clusters that were clearly above the line earlier are wholly below it in {q} "
+        md += ["", f"**Joint dip in {q}.** {len(d)} of the {n} clusters that were at or above the line earlier are below it in {q} "
                f"({qinfo[q]['days']} of {qinfo[q]['cal']} days sampled; clusters {', '.join(str(c) for c in d[:15])}). When many clusters drop in the same quarter, suspect the quarter "
                "(thin or unusual sampling, one source missing) before reading the drops as declines, and do not read the returns the quarter after as emergence."]
     if len(fullq) > a.min_history:
@@ -559,32 +551,29 @@ def main():
         return (f"| {c} | {x['taken']} | {extra} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {x['titleless_share']:.0%} | "
                 f"{'eligible' if x['eligible'] else 'not eligible'} | {x['top_titles'][:90]} |")
 
-    md += ["", "## Clearly new clusters (interval C wholly above the threshold now, wholly below it in " + ("every earlier usable period" if a.new_rule == "all" else "the previous usable period") + ")", "",
+    md += ["", "## Newly crossing clusters (at or above the share line for the first time, after the baseline)", "",
            "Candidates for emerging occupations. Read the share in the next periods too: a real new occupation stays above the line.", "",
-           "| cluster | taken | first clearly new | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|"]
+           "| cluster | taken | first crossing | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|"]
     seen = set()
     for c, qn, q in sorted(newlist, key=lambda t: (t[1], -sm[t[0]]["peak_adjusted"])):
         if c in seen:
             continue
         seen.add(c)
-        later = [r_ for r_ in fullq[qn:] if by[c][r_]["adjusted_lo_C"] >= a.threshold]
-        md.append(srow(c, f"{q}; stays clearly above in {len(later)} of {len(fullq) - qn} periods from then on"))
+        later = [r_ for r_ in fullq[qn:] if sh(c, r_) >= a.share_threshold]
+        md.append(srow(c, f"{q}; at or above the line in {len(later)} of {len(fullq) - qn} periods from then on"))
     if not seen:
         md.append("| - | | none | | | | | |")
     seen_r = set()
     ret_rows = []
     for c, qn, q in sorted(retlist, key=lambda t: (t[1], -sm[t[0]]["peak_adjusted"])):
-        if c in seen_r or (a.new_rule == "previous" and c in seen):
+        if c in seen_r:
             continue
         seen_r.add(c)
-        earlier = [e for e in fullq[:qn] if by[c][e]["adjusted_lo_C"] >= a.threshold]
-        reach = [e for e in fullq[:qn] if e not in earlier and by[c][e]["adjusted_hi_C"] >= a.threshold]
-        note = (f"clearly above earlier in {', '.join(earlier)}" if earlier else "") + ("; " if earlier and reach else "") + \
-               (f"interval C reaches the line in {', '.join(reach)}" if reach else "")
-        ret_rows.append(srow(c, f"returns {q}; {note}"))
+        earlier = [e for e in fullq[:qn - 1] if sh(c, e) >= a.share_threshold]
+        ret_rows.append(srow(c, f"returns {q}; at or above the line earlier in {', '.join(earlier)}"))
     if ret_rows:
         md += ["", "## Returning after a dip (not counted as new)", "",
-               "Clearly above the line now and wholly below it in the previous quarter, but clearly above it in an earlier quarter, or with an interval that reaches the line there: a gap in the series, not a new occupation.", "",
+               "At or above the line now, below it in the previous quarter, and at or above it in an earlier quarter: a gap in the series, not a new occupation.", "",
                "| cluster | taken | returns | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|"] + ret_rows
     if len(fullq) >= 2:
         f0, f1 = fullq[0], fullq[-1]

@@ -14,11 +14,13 @@ NAMES = {"lesjeudis": "Lesjeudis", "jobbland": "Jobbland", "jobsde": "Jobs.de"}
 
 def _read(path):
     s = open(path, encoding="utf-8").read()
-    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|.*?\n\|[-| ]+\n(.*?)\n\n", s, re.S)
+    m = re.search(r"## Occupation Emergence Rate\s*\n\n\|(.*?)\n\|[-| ]+\n(.*?)\n\n", s, re.S)
+    head = [x.strip() for x in m.group(1).split("|")]
+    j = head.index("newly crossing (share)")          # read the column by its name, not by its position
     rows = []
-    for line in m.group(1).split("\n"):
+    for line in m.group(2).split("\n"):
         c = [x.strip() for x in line.strip("|").split("|")]
-        rows.append((c[0], int(c[4])))
+        rows.append((c[0], int(c[j])))
     return rows, "no crossing can be called new" in s
 
 
@@ -30,7 +32,7 @@ def make_oer_figure(board, tag=None, docs=None, min_history=4):
     fig, ax = plt.subplots(figsize=(7, 3.2))
     ax.bar(range(len(q)), v, 0.6, color="#40798C")
     nb = len(q) if short else min(min_history, len(q))
-    ax.axvspan(-0.5, nb - 0.5, color="#bbbbbb", alpha=0.35, linewidth=0)
+    ax.axvspan(-0.5, nb - 0.5, color="#767676", alpha=0.35, linewidth=0)
     top = max(v + [1])
     ax.set_ylim(0, top * 1.25 + 0.5)
     ax.text((nb - 1) / 2, ax.get_ylim()[1] * 0.92,
