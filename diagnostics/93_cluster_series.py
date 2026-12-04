@@ -33,13 +33,12 @@ period. --window-days 0 uses the whole board on each side.
 
 Channel mix: weighted share of the cluster's postings carrying a Month 3 flag, and its largest channel.
 Template check: share of the cluster's taken postings in its largest group of postings with the same first 80
-description characters. A cluster dominated by one group (default above 30%) is not eligible: it describes one
-employer's batch, not an occupation.
+description characters (same-text ads). It is reported, not used to exclude clusters.
 
 Regional HHI (data/cluster/hhi_<board>_<input>.csv): sum of squared weighted regional shares over postings placed in a
 NUTS-2 region; unplaced postings (vague, outside, unmatched) are left out and their weighted share is reported. Normalised
 HHI = (HHI - 1/R) / (1 - 1/R), R = regions of the country (SE 8, FR 22, DE 38 in the NUTS 2021 files). Compare clusters within a
-board, not across boards. Rows under --min-placed placed postings are marked unreliable.
+board, not across boards. The number of placed postings is shown next to each HHI; no reliability cut-off is applied.
 
 Run (project root, venv active), jobbland example:
     python -m diagnostics.93_cluster_series --board jobbland --country SE --input A --event AccelerateEU=2026-04-22 --corpus data/raw/corpus_jobbland.se_2024-01_2024-12.jsonl data/raw/corpus_jobbland.se_2025-01_2025-12.jsonl data/raw/corpus_jobbland.se_2026-01_2026-08.jsonl data/raw/corpus_jobbland.se_2026-09_2026-09.jsonl --tags data/tagged/tags_v12_jobbland.final.post.jsonl
@@ -135,14 +134,9 @@ def main():
     ap.add_argument("--threshold", type=float, default=None, help="weighted postings per period; default 100 a quarter, 33.3 a month")
     ap.add_argument("--share-threshold", type=float, default=0.001)
     ap.add_argument("--min-days", type=int, default=None, help="sampled days a period needs to be used; default 1 (any period with data). The days are reported in the coverage table instead of a cut-off")
-    ap.add_argument("--min-placed", type=int, default=50)
-    ap.add_argument("--max-template", type=float, default=0.30)
-    ap.add_argument("--max-titleless", type=float, default=0.50, help="clusters made mostly of postings without a title are not eligible")
     ap.add_argument("--new-rule", choices=["all", "previous"], default="all",
                     help="all = clearly new only if wholly below the threshold in every earlier usable quarter (default); previous = only the previous quarter (old rule, counts returns after a dip as new)")
-    ap.add_argument("--dip-min", type=int, default=3, help="flag a quarter when at least this many clusters drop wholly below the threshold together")
-    ap.add_argument("--dip-share", type=float, default=0.3, help="... and at least this share of the clusters that were clearly above the line earlier")
-    ap.add_argument("--boot", type=int, default=500)
+    ap.add_argument("--boot", type=int, default=1000, help="bootstrap draws (1,000 or more for percentile intervals)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--min-history", type=int, default=None,
                     help="usable periods that must precede a period before a crossing in it counts as new; the first periods are a baseline "
@@ -467,8 +461,7 @@ def main():
             h = hhi_of(vec)
             hrows.append({"cluster": name, "quarter": q, "placed_taken": int(npl), "hhi": h,
                           "hhi_norm": (h - 1 / Rn) / (1 - 1 / Rn) if h == h else float("nan"),
-                          "unplaced_share": 1 - vec.sum() / wa if wa > 0 else float("nan"),
-                          "reliable": int(npl >= a.min_placed)})
+                          "unplaced_share": 1 - vec.sum() / wa if wa > 0 else float("nan")})
     with open(f"data/cluster/hhi_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(hrows[0].keys()))
         wr.writeheader()
@@ -483,7 +476,6 @@ def main():
         topg = tg[k].most_common(1)[0][1] / max(sum(tg[k].values()), 1)
         topch = ch_w[k].most_common(1)[0] if ch_w[k] else ("", 0.0)
         tl_share = nt[k] / max(C[k].sum(), 1)
-        eligible = c >= 0 and c in first_cross and topg < a.max_template and tl_share <= a.max_titleless
         summ.append({"cluster": c, "taken": int(C[k].sum()), "weighted_total": cl_w[k],
                      "peak_quarter": pk["quarter"] if pk else "", "peak_adjusted": pk["weighted_adjusted"] if pk else 0,
                      "peak_share": pk["share"] if pk else 0, "first_cross": first_cross.get(c, ""),
@@ -493,7 +485,7 @@ def main():
                      "top_channel_share_of_flagged": topch[1] / fl_w[k] if fl_w[k] else 0,
                      "top_template_share": topg, "template_groups": len(tg[k]), "titleless_share": tl_share,
                      "hhi_norm": hall[c]["hhi_norm"], "unplaced_share": hall[c]["unplaced_share"],
-                     "eligible": int(eligible),
+                     "placed_taken": int(hall[c]["placed_taken"]),
                      "pre": base.get(c, [None] * 6)[0], "post": base.get(c, [None] * 6)[1],
                      "diff": base.get(c, [None] * 6)[2], "ratio": base.get(c, [None] * 6)[3],
                      "diff_lo": base.get(c, [None] * 6)[4], "diff_hi": base.get(c, [None] * 6)[5],
@@ -506,14 +498,14 @@ def main():
 
     # ---- report
     nclu = sum(c >= 0 for c in clusters)
-    el = sorted((s for s in summ if s["eligible"]), key=lambda s: -s["peak_adjusted"])
+    el = sorted((s for s in summ if s["cluster"] in first_cross and s["cluster"] >= 0), key=lambda s: -s["peak_adjusted"])
     md = [f"# Cluster series: {a.board}, input {a.input}", "",
           f"{len(rows):,} postings after {dup:,} duplicates; {nclu} clusters plus noise; {unl} postings without a label. "
           f"Noise holds {summ[clusters.index(-1)]['taken'] / len(rows):.1%} of the postings." if -1 in clusters else
           f"{len(rows):,} postings after {dup:,} duplicates; {nclu} clusters.", "",
           f"Line: {a.share_threshold:.2%} of the quarter's weighted postings (the only line used to assess emergence). "
-          f"Eligible = crosses the line and its largest template group holds under {a.max_template:.0%} of its postings and at most {a.max_titleless:.0%} of its postings lack a title. "
-          f"Eligible clusters: {len(el)} of {nclu}.", "",
+          f"No cluster is excluded. 'Same-text ads' is the share of a cluster's postings whose descriptions begin with the same 80 characters (largest group); "
+          f"'inferred title' is the share of its postings whose title was inferred from the description.", "",
           "## Coverage per quarter", "", "| quarter | sampled days | calendar days | weighted postings (sampled days) | usable |", "|---|---|---|---|---|"]
     md += [f"| {q} | {v['days']} | {v['cal']} | {v['pop']:,.0f} | {'yes' if v['full'] else 'no'} |" for q, v in qinfo.items()]
     md += ["", "## Occupation Emergence Rate", "",
@@ -523,11 +515,6 @@ def main():
     md += ["", "Every test uses the point estimate of the share against the line (no interval is used to assess emergence). Newly crossing = at or above the line for the first time, in a quarter after the baseline. "
            "Returning after a dip = at or above the line now, below it in the previous quarter, at or above it in an earlier one: not an emerging occupation. "
            "The count of weighted postings is not used to assess emergence, because it moves with the weighted population of the board (see the coverage table)."]
-    joint = [(q, d, n) for q, (d, n) in diplist.items() if len(d) >= a.dip_min and n and len(d) / n >= a.dip_share]
-    for q, d, n in joint:
-        md += ["", f"**Joint dip in {q}.** {len(d)} of the {n} clusters that were at or above the line earlier are below it in {q} "
-               f"({qinfo[q]['days']} of {qinfo[q]['cal']} days sampled; clusters {', '.join(str(c) for c in d[:15])}). When many clusters drop in the same quarter, suspect the quarter "
-               "(thin or unusual sampling, one source missing) before reading the drops as declines, and do not read the returns the quarter after as emergence."]
     if len(fullq) > a.min_history:
         base_txt = (f"The first {a.min_history} usable periods ({', '.join(fullq[:a.min_history])}) are the baseline: crossings in them are not counted as new, "
                     f"and clusters above the line then count as present from the start. A crossing counts as new from {fullq[a.min_history]} on, "
@@ -536,24 +523,24 @@ def main():
         base_txt = (f"The board has {len(fullq)} usable periods, not more than the {a.min_history} that serve as baseline, so no crossing can be called new; "
                     "the counts above describe how many clusters are at the line, not how many appear.")
     md += ["", base_txt, "",
-           "## Eligible clusters (largest peak first)", "",
-           "| cluster | taken | peak quarter | peak adjusted | peak share | first crossing | flagged | top channel | top template | HHI norm | unplaced | change vs event (95% interval) | top titles |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "## Clusters that reach the share line (largest peak first)", "",
+           "| cluster | taken | peak quarter | peak adjusted | peak share | first crossing | flagged | top channel | same-text ads | HHI norm | placed postings | unplaced | change vs event (95% interval) | top titles |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in el[:40]:
         ch = f"{s['diff']:+.2%} ({s['diff_lo']:+.2%} to {s['diff_hi']:+.2%})" if s["diff"] is not None else "-"
         md.append(f"| {s['cluster']} | {s['taken']} | {s['peak_quarter']} | {s['peak_adjusted']:,.0f} | {s['peak_share']:.2%} | {s['first_cross']} | "
                   f"{s['flagged_share']:.0%} | {s['top_channel']} {s['top_channel_share_of_flagged']:.0%} | {s['top_template_share']:.0%} | "
-                  f"{s['hhi_norm']:.2f} | {s['unplaced_share']:.0%} | {ch} | {s['top_titles'][:90]} |")
+                  f"{s['hhi_norm']:.2f} | {s['placed_taken']} | {s['unplaced_share']:.0%} | {ch} | {s['top_titles'][:90]} |")
     sm = {x["cluster"]: x for x in summ}
 
     def srow(c, extra):
         x = sm[c]
         return (f"| {c} | {x['taken']} | {extra} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {x['titleless_share']:.0%} | "
-                f"{'eligible' if x['eligible'] else 'not eligible'} | {x['top_titles'][:90]} |")
+                f"{x['top_titles'][:90]} |")
 
     md += ["", "## Newly crossing clusters (at or above the share line for the first time, after the baseline)", "",
            "Candidates for emerging occupations. Read the share in the next periods too: a real new occupation stays above the line.", "",
-           "| cluster | taken | first crossing | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|"]
+           "| cluster | taken | first crossing | flagged | same-text ads | inferred title | top titles |", "|---|---|---|---|---|---|---|"]
     seen = set()
     for c, qn, q in sorted(newlist, key=lambda t: (t[1], -sm[t[0]]["peak_adjusted"])):
         if c in seen:
@@ -562,7 +549,7 @@ def main():
         later = [r_ for r_ in fullq[qn:] if sh(c, r_) >= a.share_threshold]
         md.append(srow(c, f"{q}; at or above the line in {len(later)} of {len(fullq) - qn} periods from then on"))
     if not seen:
-        md.append("| - | | none | | | | | |")
+        md.append("| - | | none | | | | |")
     seen_r = set()
     ret_rows = []
     for c, qn, q in sorted(retlist, key=lambda t: (t[1], -sm[t[0]]["peak_adjusted"])):
@@ -574,7 +561,7 @@ def main():
     if ret_rows:
         md += ["", "## Returning after a dip (not counted as new)", "",
                "At or above the line now, below it in the previous quarter, and at or above it in an earlier quarter: a gap in the series, not a new occupation.", "",
-               "| cluster | taken | returns | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|"] + ret_rows
+               "| cluster | taken | returns | flagged | same-text ads | inferred title | top titles |", "|---|---|---|---|---|---|---|"] + ret_rows
     if len(fullq) >= 2:
         f0, f1 = fullq[0], fullq[-1]
         rise = []
@@ -586,27 +573,21 @@ def main():
         rise.sort(key=lambda t: -t[0])
         md += ["", f"## Largest rise in share, first usable period ({f0}) to last ({f1})", "",
                "Both ends are weighted shares of the whole board with interval C. Clear = the lower end at the last period is above the upper end at the first.", "",
-               "| cluster | taken | share first (interval C) | share last (interval C) | clear | flagged | top template | without title | eligible | top titles |", "|---|---|---|---|---|---|---|---|---|---|"]
+               "| cluster | taken | share first (interval C) | share last (interval C) | clear | flagged | same-text ads | inferred title | top titles |", "|---|---|---|---|---|---|---|---|---|"]
         for d_, c, r0, r1 in rise[:15]:
             x = sm[c]
             md.append(f"| {c} | {x['taken']} | {r0['share']:.2%} ({r0['share_lo_C']:.2%} to {r0['share_hi_C']:.2%}) | {r1['share']:.2%} ({r1['share_lo_C']:.2%} to {r1['share_hi_C']:.2%}) | "
                       f"{'yes' if r1['share_lo_C'] > r0['share_hi_C'] else 'no'} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {x['titleless_share']:.0%} | "
-                      f"{'eligible' if x['eligible'] else 'not eligible'} | {x['top_titles'][:80]} |")
-    fl_rank = sorted((s for s in summ if s["cluster"] >= 0 and s["flagged_taken"] >= 10 and s["top_template_share"] < a.max_template and s["titleless_share"] <= a.max_titleless),
-                     key=lambda s: -s["flagged_share"])
-    md += ["", "## Clusters with the largest flagged share (at least 10 flagged postings taken, not template-dominated)", "",
-           "| cluster | taken | flagged taken | flagged share (weighted) | top channel | peak share | first crossing | top template | HHI norm | unplaced | change vs event (95% interval) | top titles |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                      f"{x['top_titles'][:80]} |")
+    board_fl = float(sum(fl_w)) / float(sum(cl_w)) if sum(cl_w) else 0.0
+    fl_rank = sorted((s for s in summ if s["cluster"] >= 0 and s["flagged_share"] > board_fl), key=lambda s: -s["flagged_share"])
+    md += ["", f"## Clusters with a flagged share above the board's overall flagged share ({board_fl:.1%}), largest first", "",
+           "| cluster | taken | flagged taken | flagged share (weighted) | top channel | peak share | first crossing | same-text ads | HHI norm | placed postings | unplaced | change vs event (95% interval) | top titles |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     md += [f"| {s['cluster']} | {s['taken']} | {s['flagged_taken']} | {s['flagged_share']:.0%} | {s['top_channel']} {s['top_channel_share_of_flagged']:.0%} | "
-           f"{s['peak_share']:.2%} | {s['first_cross']} | {s['top_template_share']:.0%} | {s['hhi_norm']:.2f} | {s['unplaced_share']:.0%} | "
+           f"{s['peak_share']:.2%} | {s['first_cross']} | {s['top_template_share']:.0%} | {s['hhi_norm']:.2f} | {s['placed_taken']} | {s['unplaced_share']:.0%} | "
            + (f"{s['diff']:+.2%} ({s['diff_lo']:+.2%} to {s['diff_hi']:+.2%})" if s["diff"] is not None else "-") + f" | {s['top_titles'][:90]} |"
            for s in fl_rank[:25]]
-    tpl = sorted((s for s in summ if s["cluster"] >= 0 and s["cluster"] in first_cross and not s["eligible"]),
-                 key=lambda s: -s["peak_adjusted"])
-    if tpl:
-        md += ["", "## Crossing the threshold but not eligible (one template or mostly title-less)", "",
-               "| cluster | taken | peak adjusted | top template | without title | unplaced | top titles |", "|---|---|---|---|---|---|---|"]
-        md += [f"| {s['cluster']} | {s['taken']} | {s['peak_adjusted']:,.0f} | {s['top_template_share']:.0%} | {s['titleless_share']:.0%} | {s['unplaced_share']:.0%} | {s['top_titles'][:90]} |" for s in tpl[:20]]
     if growth:
         g_in = {c: g for c, g in growth.items() if g["growth_in_scope"]}
         ups = sorted((c for c, g in g_in.items() if g["growth_dir"] == "up"), key=lambda c: -(g_in[c]["growth_rate"] if g_in[c]["growth_rate"] is not None else 9))
@@ -623,12 +604,12 @@ def main():
         for title, lst in (("Clearly up", ups), ("Clearly down", dns)):
             if not lst:
                 continue
-            md += [f"### {title}", "", "| cluster | taken first | taken last | share first (interval C) | share last (interval C) | rate per period | flagged | top template | eligible | top titles |", "|---|---|---|---|---|---|---|---|---|---|"]
+            md += [f"### {title}", "", "| cluster | taken first | taken last | share first (interval C) | share last (interval C) | rate per period | flagged | same-text ads | top titles |", "|---|---|---|---|---|---|---|---|---|"]
             for c in lst:
                 g, x = g_in[c], sm[c]
                 rt = f"{g['growth_rate']:+.0%}" if g["growth_rate"] is not None else "n/a"
                 md.append(f"| {c} | {g['taken_base']} | {g['taken_last']} | {g['share_base']:.2%} ({g['base_lo_C']:.2%} to {g['base_hi_C']:.2%}) | {g['share_last']:.2%} ({g['last_lo_C']:.2%} to {g['last_hi_C']:.2%}) | "
-                          f"{rt} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {'eligible' if x['eligible'] else 'not eligible'} | {x['top_titles'][:80]} |")
+                          f"{rt} | {x['flagged_share']:.0%} | {x['top_template_share']:.0%} | {x['top_titles'][:80]} |")
             md.append("")
     md += ["", "## Reading notes", "",
            "- Report interval C (weeks redrawn) when judging a change; A is optimistic when postings of a day are clumped.",

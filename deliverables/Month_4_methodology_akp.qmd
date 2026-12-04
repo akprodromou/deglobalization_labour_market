@@ -115,6 +115,18 @@ The text was then encoded using SentenceTransformers, which is a Python framewor
 Two different UMAP transformations were applied to the 1,024-dimension title embeddings, at different stages:
 
 (a) In the clustering pipeline (script 92), UMAP reduced the embeddings to 10 dimensions, using cosine distance, `n_neighbors = 30` and `min_dist = 0`. The reduction to ten dimensions took place in order to make clustering on the basis of density more effective than applying the clustering algorithms that followed directly to the original 1,024-dimensional embeddings; setting `min_dist = 0` allows UMAP to place similar observations more closely together, which can make it easier for HDBSCAN to identify dense areas.
+
+The choice of n_neighbors = 30 was decided based on the comparison of clustering results across three values, presented in @tbl-clustering-runs-umap. The results show that n_neighbors = 15 and n_neighbors = 30 produce similar noise shares and relative validity scores, although the latter results to slightly fewer clusters. Increasing the value to 45 results in a higher noise share, despite an improvement in relative validity. We therefore kept n_neighbors = 30 as a compromise between cluster granularity and the proportion of observations assigned to noise.
+
+| `n_neighbors` | Clusters | Noise | Relative validity |
+|---:|---:|---:|---:|
+| 15 | 371 | 34.3% | 0.266 |
+| 30 | 340 | 34.4% | 0.266 |
+| 45 | 331 | 37.1% | 0.297 |
+
+: Clustering diagnostics across `n_neighbors` values {#tbl-clustering-runs-umap}
+
+
 (b) At a later stage, for visualisation only, a separate two-dimensional UMAP was applied to the original 1,024-dimensional title embeddings (@sec-named-occupations).
 
 ### Comparison of input representations {#sec-input-representations}
