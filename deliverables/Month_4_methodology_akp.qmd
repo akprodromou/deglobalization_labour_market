@@ -116,15 +116,15 @@ Two different UMAP transformations were applied to the 1,024-dimension title emb
 
 (a) In the clustering pipeline (script 92), UMAP reduced the embeddings to 10 dimensions, using cosine distance, `n_neighbors = 30` and `min_dist = 0`. The reduction to ten dimensions took place in order to make clustering on the basis of density more effective than applying the clustering algorithms that followed directly to the original 1,024-dimensional embeddings; setting `min_dist = 0` allows UMAP to place similar observations more closely together, which can make it easier for HDBSCAN to identify dense areas.
 
-The choice of n_neighbors = 30 was decided based on the comparison of clustering results across three values, presented in @tbl-clustering-runs-umap. The results show that n_neighbors = 15 and n_neighbors = 30 produce similar noise shares and relative validity scores, although the latter results to slightly fewer clusters. Increasing the value to 45 results in a higher noise share, despite an improvement in relative validity. We therefore kept n_neighbors = 30 as a compromise between cluster granularity and the proportion of observations assigned to noise.
+To check how the clustering depends on the number of neighbours used by UMAP, we reran the clustering of Jobbland (input A, with the inferred titles) with `n_neighbors` = 15, 30 and 45, keeping the embeddings, the other settings and the three seeds unchanged (@tbl-clustering-runs-umap). With 15 neighbours the noise is lowest (33.1%), but the relative validity is also clearly lowest (0.224). With 30 and 45 the relative validity is similar (0.266 and 0.271), and the noise is 35.1% and 36.3%. The number of clusters is similar in the three runs (347 to 361). We kept 30, because it has a similar relative validity to 45 with less noise, and a higher validity than 15.
 
-| `n_neighbors` | Clusters | Noise | Relative validity |
-|---:|---:|---:|---:|
-| 15 | 371 | 34.3% | 0.266 |
-| 30 | 340 | 34.4% | 0.266 |
-| 45 | 331 | 37.1% | 0.297 |
+| `n_neighbors` | Clusters | Noise | Relative validity | 
+|---:|---:|---:|---:|---:|
+| 15 | 361 | 33.1% | 0.224 | 
+| 30 | 347 | 35.1% | 0.266 | 
+| 45 | 353 | 36.3% | 0.271 | 
 
-: Clustering diagnostics across `n_neighbors` values {#tbl-clustering-runs-umap}
+: Clustering of Jobbland (input A) for three values of the UMAP `n_neighbors`. {#tbl-clustering-runs-umap}
 
 
 (b) At a later stage, for visualisation only, a separate two-dimensional UMAP was applied to the original 1,024-dimensional title embeddings (@sec-named-occupations).
@@ -576,7 +576,7 @@ The grey points in the figure are a random sample of the board's postings, and t
 
 ### Clusters linked to the deglobalisation channels {#sec-flagged-clusters}
 
-To evaluate the nature of the occupation clusters with regards to the deglobalization channels established, we use the tagging of Month 3 (script 58), which assigns a posting to one of the six deglobalisation channels. For every cluster, we use script 93 to get the weighted share of its postings that are tagged to a channel, and list the clusters with at least 10 tagged postings in our sample, as a rough filter for more targeted clusters. It should be noted that the share is the tagger's label for the postings of the cluster; it does not mean that the occupation itself is tied to deglobalisation.
+To evaluate the nature of the occupation clusters with regards to the deglobalization channels established, we use the tagging of Month 3 (script 58), which assigns a posting to one of the six deglobalisation channels. For every cluster, we use script 93 to get the weighted share of its postings that are tagged to a channel, and list the clusters whose share is above the share of tagged postings of the whole board". It should be noted that the share is the tagger's label for the postings of the cluster; it does not mean that the occupation itself is tied to deglobalisation.
 
 | Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Titles |
 |---:|---:|---:|---:|:---|:---|
@@ -1024,34 +1024,34 @@ Based on the above, job postings in the API appear to be less independently draw
 
 ## Appendix E: LesJeudis clusters and their share of postings flagged to the deglobalization channels {#sec-lesjeudis-clusters}
 
-On Lesjeudis, 25 clusters meet the condition of at least 10 tagged postings in our sample (@tbl-flagged-lesjeudis). In all of them the leading channel is defense, and in the first eleven it takes up more than 40% of the total postings in the cluster: IVVQ, radar, embedded software, validation, electronics and mechanical design engineers, and a PMO cluster. It should be noted that the tag refers to the topic of the posting, and defense postings may come from a small number of firms that post many job ads. 
+On Lesjeudis, 47 clusters have a share of tagged postings above the share of the whole board, which is 14.0% of the weighted postings. @tbl-flagged-lesjeudis shows the 25 with the largest share. The column "Same-text ads" gives the share of a cluster's postings whose descriptions begin with the same 80 characters; it reaches 47% in cluster 128 and is 32% or 33% in clusters 127 and 111. In all 47 clusters the leading channel is defense, and it takes more than 40% of the tagged postings of the cluster; in the 25 clusters shown it takes at least 52%. 
 
-| Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Titles |
-|---:|---:|---:|---:|:---|:---|
-| 9 | 101 | 93 | 93% | defense 100% | IVVQ engineer |
-| 113 | 69 | 52 | 70% | defense 97% | Radar systems engineer |
-| 118 | 147 | 102 | 67% | defense 100% | Engineering manager, electronic products |
-| 107 | 207 | 120 | 60% | defense 92% | Embedded software engineer |
-| 68 | 126 | 67 | 60% | defense 96% | Software validation engineer |
-| 114 | 132 | 79 | 55% | defense 85% | Electronics engineer |
-| 106 | 191 | 105 | 50% | defense 87% | Mechanical design engineer |
-| 108 | 71 | 29 | 46% | defense 89% | System engineer |
-| 42 | 97 | 40 | 42% | defense 99% | PMO |
-| 156 | 133 | 50 | 42% | defense 89% | Cybersecurity engineer |
-| 112 | 52 | 21 | 40% | defense 93% | Electronic quality engineer |
-| 149 | 58 | 22 | 39% | defense 54% | Cybersecurity auditor |
-| 76 | 53 | 20 | 34% | defense 90% | Software development engineer |
-| 93 | 41 | 15 | 33% | defense 100% | Systems engineer |
-| 143 | 49 | 15 | 33% | defense 54% | IT project head |
-| 141 | 40 | 13 | 33% | defense 52% | Cloud project manager |
-| 115 | 41 | 13 | 32% | defense 77% | AI engineer |
-| 147 | 113 | 36 | 29% | defense 59% | Cybersecurity consultant (GRC) |
-| 168 | 119 | 37 | 28% | defense 92% | Project manager |
-| 104 | 194 | 57 | 27% | defense 80% | C++ developer |
-| 136 | 49 | 11 | 25% | defense 85% | Operations technician |
-| 119 | 748 | 173 | 24% | defense 92% | Enterprise architect |
-| 165 | 110 | 29 | 24% | defense 96% | Technical project manager |
-| 148 | 54 | 10 | 22% | defense 100% | SOC analyst |
-| 47 | 90 | 22 | 21% | defense 79% | Systems integration engineer |
+| Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Same-text ads | Titles |
+|---:|---:|---:|---:|:---|---:|:---|
+| 127 | 66 | 61 | 94% | defense (98%) | 32% | Chef.fe de projet delivery - Défense & Sécurité / Air Traffic Management Project Manager |
+| 128 | 99 | 92 | 94% | defense (100%) | 47% | Systems Engineer - Defense & Security / Experienced Developer Engineer C/C++/Qt |
+| 9 | 101 | 93 | 93% | defense (100%) | 19% | IVVQ Engineer / Ingénieur IVVQ |
+| 111 | 91 | 71 | 77% | defense (84%) | 33% | Satellite cuisine chef / Satellite kitchen manager |
+| 113 | 69 | 52 | 70% | defense (97%) | 19% | Radar Systems Engineer / Design Engineer - Tracking - Radar |
+| 118 | 147 | 102 | 67% | defense (100%) | 11% | Engineering Manager / Engineering Delivery Manager |
+| 107 | 207 | 120 | 60% | defense (92%) | 8% | Embedded Software Engineer / Embedded C++/QT Software Architect |
+| 68 | 126 | 67 | 60% | defense (96%) | 7% | Software validation engineer / Ingénieur validation software |
+| 114 | 132 | 79 | 55% | defense (85%) | 8% | Electronics Engineer / Electronic Methods Engineer |
+| 106 | 191 | 105 | 50% | defense (87%) | 9% | Mechanical development engineer / Ingénieur conception mécanique |
+| 108 | 71 | 29 | 46% | defense (89%) | 4% | System Engineer / Ingénieur Système |
+| 42 | 97 | 40 | 42% | defense (99%) | 13% | PMO / Project Management Officer |
+| 156 | 133 | 50 | 42% | defense (89%) | 14% | Cybersecurity engineer / Pentester expérimenté |
+| 112 | 52 | 21 | 40% | defense (93%) | 10% | Ingénieur Qualité électronique / Electronic Quality Engineer |
+| 149 | 58 | 22 | 39% | defense (54%) | 10% | Expert cybersecurity auditor / Cybersecurity Auditor |
+| 76 | 53 | 20 | 34% | defense (90%) | 6% | Software Development Engineer |
+| 93 | 41 | 15 | 33% | defense (100%) | 10% | Systems Engineer / Ingénieur Systèmes |
+| 143 | 49 | 15 | 33% | defense (54%) | 4% | Chief the project IT / Boss / chiefs the project IT |
+| 141 | 40 | 13 | 33% | defense (52%) | 8% | Cloud project manager / Solution Manager Cloud |
+| 115 | 41 | 13 | 32% | defense (77%) | 10% | Artificial Intelligence Engineer / AI Engineer |
+| 87 | 43 | 14 | 30% | defense (100%) | 35% | Embedded Linux development engineer |
+| 147 | 113 | 36 | 29% | defense (59%) | 12% | Consultant GRC / IAM Cybersecurity Consultant |
+| 168 | 119 | 37 | 28% | defense (92%) | 4% | Project manager |
+| 104 | 194 | 57 | 27% | defense (80%) | 4% | C++ Developer / Embedded C/C++ Developer |
+| 7 | 100 | 23 | 26% | defense (72%) | 37% | Consultant(e) - SAP - Aeroline / Chef(fe) de projet - Aeroline |
 
-: Lesjeudis clusters with at least 10 tagged postings (not template-dominated), by weighted share of tagged postings. {#tbl-flagged-lesjeudis}
+: The 25 Lesjeudis clusters with the largest share of tagged postings among the 47 above the board's overall share (14.0%), by weighted share of tagged postings. "Postings" is the number of postings of the cluster, "Tagged postings" the number of them that are tagged. {#tbl-flagged-lesjeudis}

@@ -1,0 +1,77 @@
+﻿board,direction,cluster,code,reason
+lesjeudis,up,143,L,"""Chief the project IT"" = translated ""Chef de projet IT""; pairs with 151/162"
+lesjeudis,up,141,R,cloud project/solution manager; flagged 16-22%
+lesjeudis,up,12,R,Product Owner
+lesjeudis,up,43,R,senior data scientist
+lesjeudis,up,60,L,"""IT support technician"" wording vs ""Computer technician"" (38) and ""Technicien support IT"" (79): split by translation"
+lesjeudis,up,89,R,data engineer GCP
+lesjeudis,up,35,R,full-stack engineer
+lesjeudis,up,27,R,lead data engineer/scientist
+lesjeudis,up,11,R,product owner
+lesjeudis,down,38,L,"""Computer technician"": translated wording; mirror of 60"
+lesjeudis,down,13,L,"""Technico-commercial"" left in French/ translated"
+lesjeudis,down,162,L,"""IT Project Leader"" vs ""IT Project Manager"" (151)"
+lesjeudis,down,28,E,template 34%
+lesjeudis,down,32,L,"""Supplier | Server"": single-word mistranslation"
+lesjeudis,down,15,E,template 53%
+lesjeudis,down,140,R,systems and networks engineer
+lesjeudis,down,157,R,e-commerce manager
+lesjeudis,down,6,L,"""Technicien helpdesk N2"" French leftover vs ""Support Technician Level 2"""
+lesjeudis,down,156,R,cybersecurity engineer; flagged 35-42%
+lesjeudis,down,79,L,"""IT Support Technician"" / ""Technicien support IT"""
+lesjeudis,down,30,R,systems and networks administrator
+lesjeudis,down_to_zero,2,E,"hairdresser; small, template"
+lesjeudis,down_to_zero,3,L,"""Support Technician Level 2*"" variant of 6"
+jobbland,up,139,R,unit manager elderly care
+jobbland,up,61,R,teachers wood/metal craft (school)
+jobbland,up,71,R,school assistants
+jobbland,up,79,R,teachers grades 4-6
+jobbland,up,59,R,leisure-centre teachers
+jobbland,up,117,R,personal assistant (extra job)
+jobbland,up,284,E,"airbase/Armed Forces ads, flagged 35%"
+jobbland,up,72,R,teachers Swedish
+jobbland,up,90,R,biomedical analyst
+jobbland,up,78,R,teachers grades 7-9
+jobbland,up,158,R,summer worker; both windows hold both summers
+jobbland,up,43,E,babysitter template 36%
+jobbland,up,148,R,summer personal assistant
+jobbland,up,70,R,special teacher
+jobbland,up,138,R,social secretary
+jobbland,up,52,R,school counsellor
+jobbland,up,189,R,forklift driver
+jobbland,up,132,R,physiotherapist
+jobbland,up,153,R,summer substitute
+jobbland,up,101,R,seasonal staff
+jobbland,up,149,R,personal assistant to a woman
+jobbland,down,116,E,Almia/AnnSam nurse staffing ads
+jobbland,down,91,R,degree projects
+jobbland,down,31,E,HVDC project ads
+jobbland,down,330,E,mixed Tietoevry titles
+jobbland,down,322,R,software developer
+jobbland,down,14,E,spontaneous application
+jobbland,down,326,R,C++ developer
+jobbland,down,167,R,application engineer
+jobbland,down,317,R,system developer
+jobbland,down,87,R,project manager
+jobbland,down,315,R,electronics engineer
+jobbland,down,15,L,"""Retailers/Marketers"" mistranslation of Swedish sales titles"
+jobbland,down,212,R,account manager
+jobbland,down,81,R,production manager
+jobbland,down,294,R,test engineer
+jobbland,down,328,R,senior developer
+jobbland,down,241,R,product developer
+jobbland,down,320,R,backend developer
+jobbland,down,325,R,.NET developer
+jobbland,down,265,R,business controller
+jobbland,down,247,R,Norwegian-speaking customer service
+jobbland,down,301,R,electrical designer
+jobbland,down,290,R,quality engineer
+jobbland,down,331,R,network/IT consultant
+jobbland,down,277,R,accounting consultant
+jobbland,down,22,R,pharmacy technician
+jobbland,down,304,R,embedded developer
+jobbland,down,305,R,business/data analyst
+jobbland,down,102,R,automation engineer
+jobbland,down,314,R,system engineer
+jobbland,down,219,R,production planner
+jobbland,down,296,R,technical project manager
