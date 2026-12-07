@@ -1,6 +1,6 @@
 # Named occupations, direct check: jobsde, input A
 
-12,243 postings; 79 clusters. A cluster needs at least 40 postings, so a count below 40 cannot form one.
+12,243 postings; 82 clusters. A cluster needs at least 40 postings, so a count below 40 cannot form one.
 
 ## trade compliance officer
 
@@ -12,7 +12,7 @@
 
 | day | cleaned title | cluster (size) |
 |---|---|---|
-| 2024-12-04 | Sachbearbeiter Zollabwicklung und Exportkontrolle | C49 (848) |
+| 2024-12-04 | Customs clearance and export control | C59 (786) |
 
 ## supply chain resilience analyst
 
@@ -24,8 +24,8 @@
 
 | day | cleaned title | cluster (size) |
 |---|---|---|
-| 2024-08-23 | Maintenance engineer in the semiconductor industry | C77 (205) |
-| 2024-08-26 | Development engineer III-V semiconductor-based lasers and detectors (m⁠/⁠f⁠/⁠d) (engineer nanotechnology, opto | C77 (205) |
+| 2024-08-23 | Maintenance engineer in the semiconductor industry | C79 (196) |
+| 2024-08-26 | Development engineer III-V semiconductor-based lasers and detectors (m⁠/⁠f⁠/⁠d) (engineer nanotechnology, opto | C79 (196) |
 
 ## battery cell technician
 

@@ -4,19 +4,19 @@ Reference corpus: 53,955 titles with a title (boolean document co-occurrence, on
 
 | input | clusters | noise (postings with a title) | median C_NPMI | mean C_NPMI weighted by postings | topic diversity |
 |---|---|---|---|---|---|
-| A | 348 | 34.7% | -0.393 | -0.278 | 0.606 |
+| A | 344 | 33.2% | -0.388 | -0.279 | 0.602 |
 
 ### A: the 10 clusters with the lowest C_NPMI
 
 | cluster | titles | C_NPMI | top words |
 |---|---|---|---|
-| 78 | 55 | -0.966 | homework companion understanding colleague associate consigne founders explorers assistants consignee |
-| 10 | 73 | -0.863 | substance farmaceut explosives discourse pharmaceut heading constitution logoped advertisement temp |
-| 247 | 74 | -0.799 | logistics logistic inventory logistician sigma flow logistical stab mitsubishi logisnext |
-| 5 | 139 | -0.788 | seller lessor pools sellers gästrikland trader recovery curve film king |
-| 59 | 49 | -0.772 | developer developers land quantexa debugger miner rpa bearing ict library |
-| 252 | 203 | -0.755 | coordinator koordinator servicekoordinator office administrative quality demant obsolescence gym iws |
-| 275 | 72 | -0.708 | salesperson store needed shopping maser optimize svh costco eurosko serviceminded |
-| 285 | 78 | -0.679 | driven salespeople advertising salesperson motivated company prospective telesales salesmen tre |
-| 233 | 49 | -0.673 | support customer victoriat arento lely sms business loyalty steam check |
-| 107 | 45 | -0.664 | group leader activity passalen leaders head collective fpocha pluton havoring |
+| 46 | 55 | -0.966 | companion understanding colleague homework associate colleagues assistants founders explorers consignee |
+| 56 | 72 | -0.804 | purchaser buyer buyers timber projectbuyer objective wine mro capex ncc |
+| 45 | 81 | -0.782 | employees billionaires everyday employee dagti superhero kajen kolonial vas personnel |
+| 36 | 48 | -0.774 | developer developers land quantexa debugger miner rpa bearing ict talent |
+| 303 | 53 | -0.710 | train track technician technicians station trainer cutter crossrail bant turners |
+| 187 | 126 | -0.692 | receptionist receptionists reception administrator info assistent wtc polykemi ambulant piccoline |
+| 264 | 226 | -0.673 | coordinator koordinator administrative office broker quality apl demant gym iws |
+| 300 | 115 | -0.671 | installer electrician installation installers appliance cable whiteware hmp lighting electro |
+| 113 | 41 | -0.669 | engineering bygghemma avanza web tink recommendation nextory spe batroom caspeco |
+| 51 | 47 | -0.649 | researcher research scientist coding user first video midplex biologics inmate |

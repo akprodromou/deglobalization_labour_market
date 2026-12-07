@@ -9,9 +9,12 @@ clusters, one per language, and a cluster can 'appear' or 'disappear' only becau
 What it does. Reads data/tagged/titles_<board>.jsonl (script 90), finds the titles written in the board's local language and translates
 only those, with a local machine-translation model (Helsinki-NLP opus-mt, <language> -> English; no API, no cost). All other titles are
 left exactly as they are. A title is translated when a two-language detector (lingua, English against the board's language only) gives the
-local language a probability of at least 0.7 (--p-local), reading the title in two ways and taking the larger probability: without its capitalised names after the first word (so that "Dentist at Lövånger Dentistry" is not read as Swedish) and the whole title in lower case (so that Title Case French such as "Chef de Projet IT" is still read as French). The second reading was added after the first pass left about 430 French titles of 2024-Q4 and 2025-Q1 untranslated on Lesjeudis (--core-only gives the first rule). Two candidates make short titles reliable ("Taxi driver" 0.46 and "Controller" stay, "Sjuksköterska"
-1.0 is translated); a title that is English with a local place name ("Dentist at Lövånger Dentistry") can still be translated, which does
-no harm because the model leaves names and English words as they are. Titles shorter than 4 characters and postings without a title are
+local language a probability of at least 0.5 (--p-local): with two languages, 0.5 is the detector's own majority decision (the local language is
+more likely than English), so the rule has no free parameter. Earlier versions used 0.7, a value set by hand that a check of 100 titles per 0.1 band
+between 0.5 and 0.9 (docs/translation_model_check.csv, script 131) did not support. The detector reads the title in two ways and takes the larger probability: without its capitalised names after the first word (so that "Dentist at Lövånger Dentistry" is not read as Swedish) and the whole title in lower case (so that Title Case French such as "Chef de Projet IT" is still read as French). The second reading was added after the first pass left about 430 French titles of 2024-Q4 and 2025-Q1 untranslated on Lesjeudis (--core-only gives the first rule). Two candidates make short titles reliable ("Taxi driver" 0.46 and "Controller" stay, "Sjuksköterska"
+1.0 is translated); a title that is English with a local place name ("Dentist at Lövånger Dentistry") can still be translated. This is NOT harmless: the
+translation model sometimes alters English titles, above all on jobbland, where English and Swedish share words ("Store employee" -> "Great employer");
+see docs/translation_model_check.csv and the check in Appendix F. Titles shorter than 4 characters and postings without a title are
 never translated. The report lists 30 borderline titles (probability 0.3 to the limit) that were left alone.
 Needs: pip install lingua-language-detector sentencepiece transformers sacremoses
 
@@ -51,7 +54,7 @@ def main():
     ap.add_argument("--titles", default=None, help="default data/tagged/titles_<board>.jsonl")
     ap.add_argument("--model", default=None, help="default Helsinki-NLP/opus-mt-<lang>-en")
     ap.add_argument("--batch", type=int, default=64)
-    ap.add_argument("--p-local", type=float, default=0.7)
+    ap.add_argument("--p-local", type=float, default=0.5, help="0.5 = the detector's majority decision between English and the local language")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--core-only", action="store_true", help="old rule: read the title without its capitalised names only (misses French titles written in Title Case)")
     ap.add_argument("--mock", action="store_true", help="no model: translation = '[T] ' + title (tests the plumbing)")

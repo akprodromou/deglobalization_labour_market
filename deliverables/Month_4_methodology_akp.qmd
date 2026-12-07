@@ -298,19 +298,6 @@ where:
 - $x_i$ is the binary skill indicator for posting $i$.
 - $\bar{x}_w$ is the weighted mean of the skill indicators across all postings.
 
-<!-- In the below example, assuming that in the k-NN graph (a) Data Scientist, Data Analyst and ML Engineer job titles are closely connected and (b) HR Manager, Recruiter and HR Assistant are also closely connected, the "communication" skill appears in two technology-related postings, as well as two HR-related postings; as its occurrence is spread across different types of jobs, it is less closely aligned with the graph structure and we would expect it to receive a higher Laplacian Score than e.g. "Python", which appears only in  technology-related postings.
-
-| Sample (job posting) | Python | Data analysis | Communication |
-|:---|---:|---:|---:|
-| Data Scientist | 1 | 1 | 1 |
-| Data Analyst | 1 | 1 | 1 |
-| ML Engineer | 1 | 0 | 0 |
-| HR Manager | 0 | 0 | 1 |
-| Recruiter | 0 | 0 | 1 |
-| HR Assistant | 0 | 0 | 0 |
-
-: Binary representation of skills across job postings {#tbl-sample-features} -->
-
 **Step 4.**In the original Laplacian Score paper, the algorithm calculates a score for every feature and sorts the features from the lowest score (best) to the highest; it is then left to the user to keep the top m features. Therefore, in order to determine the threshold m for deciding which features to keep in our study, we compared the clustering for thresholds 0.7, 0.8, 0.9 and 1.0 on lesjeudis, using as criteria the silhouette score and the noise for each. 
 
 The results showed that a Laplacian Score threshold of 1.0 kept approximately half of the ESCO skills (49%-50%). These are the skills whose presence is relatively consistent across neighbouring job postings in the title embedding space, as was described earlier. The remaining skills, which mostly have low occurrence frequencies, are less consistent, and vary more across neighbouring postings. The threshold 0.8 gave the lowest noise and the highest silhouette in the UMAP space for Dv2, and it was therefore decided to be used for both versions and all boards. This keeps 518 (Dv2) and 500 (Dv3) of the ESCO skills on lesjeudis, 382 and 369 on jobs.de, and 465 and 458 on jobbland. Regarding Lightcast, it kept 6 terms on lesjeudis, 0 on jobs.de and 1 on jobbland.
@@ -1017,7 +1004,7 @@ We then compare the resulting interval widths of confidence intervals (Interval 
 **Results**
 
 - Jobbland board: The results (presented in detail in @sec-app-independence) show that we have similar widths (between 0.81-1.23) of confidence intervals in 7 of 11 quarters. However, C has a clearly wider confidence interval in four quarters: 2024-Q1 (1.41), 2024-Q4 (1.54), 2025-Q4 (1.87) and 2025-Q2 (3.94). In 2025-Q2 in particular, the week confidence interval is 9.1 points wide corresponding to a share of tagged posts of 4.6%, which means that the finding of tagged posts is uninformative. This is the result of one week (14 to 20 April) which has a weekly share of 17.9% tagged postings against 4.6% for the quarter.
-- Lesjeudis board: In all five quarters, the week CI is 2.2 to 2.8 times wider than the CI at posting level. <!-- CHECK: Lesjeudis now has seven usable quarters (2024-Q3 to 2026-Q1); recompute --> The posting-level interval is therefore far too narrow, and we use the week-block one.
+- Lesjeudis board: In all seven quarters, the week CI is 2.2 to 2.8 times wider than the CI at posting level. The posting-level interval is therefore far too narrow, and we use the week-block one.
 - Jobs.de board: The two intervals are similar (ratio 0.7 to 1.2), but we should also note that the tagged share is very small, 0.7 to 1.4% of postings.
 
 Based on the above, job postings in the API appear to be less independently drawn than the sampling with bootstrap at job posting level assumes. Since we want to avoid artificially narrow confidence intervals that would make our results appear more certain than they really are, we will use the week-level bootstrap instead. By resampling entire weeks, we account for variation between weeks and keep the potential grouping of job postings within the same week (e.g. from the same employer), rather than treating every posting as an independent observation.

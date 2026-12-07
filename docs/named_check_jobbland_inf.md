@@ -1,6 +1,6 @@
 # Named occupations, direct check: jobbland_inf, input A
 
-53,959 postings; 348 clusters. A cluster needs at least 40 postings, so a count below 40 cannot form one.
+53,959 postings; 344 clusters. A cluster needs at least 40 postings, so a count below 40 cannot form one.
 
 ## trade compliance officer
 
@@ -8,10 +8,10 @@
 
 | day | cleaned title | cluster (size) |
 |---|---|---|
-| 2024-01-23 | Trade Compliance Officer & Project Support | C291 (94) |
+| 2024-01-23 | Trade Compliance Officer & Project Support | C245 (102) |
 | 2024-03-19 | Trade Compliance Representative | noise |
-| 2024-12-15 | Global Trade Compliance Leader | C291 (94) |
-| 2025-12-23 | Trade Compliance Officer | C291 (94) |
+| 2024-12-15 | Global Trade Compliance Leader | C245 (102) |
+| 2025-12-23 | Trade Compliance Officer | C245 (102) |
 | 2026-07-21 | Global Trade Compliance - Project Manager - epiroc | noise |
 
 ## export control specialist
@@ -20,7 +20,7 @@
 
 | day | cleaned title | cluster (size) |
 |---|---|---|
-| 2024-08-21 | TULL24STO, Export Control, 10Yhp, v18-19, VT25 | C18 (59) |
+| 2024-08-21 | CUSTOMS24STO, Export Control, 10Yhp, v18-19, VT25 | C14 (58) |
 | 2025-05-09 | Consultant within export control and regulatory requirements | noise |
 | 2025-08-15 | Customs and Export Control Specialist | noise |
 | 2025-10-19 | Authority officer responsible for export control to nuclear ver | noise |
@@ -35,7 +35,7 @@
 
 | day | cleaned title | cluster (size) |
 |---|---|---|
-| 2026-06-24 | Doctoral student in Supply Chain Management - resilience and networks | C97 (184) |
+| 2026-06-24 | Doctoral student in Supply Chain Management - resilience and networks | C55 (148) |
 
 ## semiconductor process engineer
 
@@ -50,8 +50,8 @@
 | 2024-05-06 | Machine Vision Engineer - Battery Cell Process & Equipment Engineering | noise |
 | 2024-08-14 | Automation Engineer - Battery Cell Process & Equipment Engineering | noise |
 | 2024-08-18 | Manager Engineering - Battery Cell Process & Equipment Engineering | noise |
-| 2024-09-28 | Battery mechanic/Technician | C299 (524) |
-| 2024-12-18 | Battery Manufacturing Operator Technician | C259 (57) |
+| 2024-09-28 | Battery mechanic/Technician | C304 (529) |
+| 2024-12-18 | Battery Manufacturing Operator Technician | C204 (60) |
 
 ## critical materials specialist
 
