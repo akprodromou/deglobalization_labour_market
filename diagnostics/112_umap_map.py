@@ -126,7 +126,8 @@ def main():
             )
 
     # Named occupations
-    markers = ["o", "s", "^", "D", "v", "P", "X"]
+    # one colour per named occupation (Okabe-Ito, colour-blind safe, none close to the grey background)
+    named_colors = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#332288"]
 
     md = [
         f"# Named occupations on the UMAP map: {a.board}",
@@ -143,12 +144,13 @@ def main():
         if n:
             ax.scatter(
                 xy[m, 0], xy[m, 1],
-                s=34,
-                marker=markers[j % len(markers)],
-                facecolors=palette[j % len(palette)],
-                edgecolors=palette[j % len(palette)],
-                linewidths=0.9,
+                s=30,
+                marker="o",
+                c=named_colors[j % len(named_colors)],
+                edgecolors="white",
+                linewidths=0.5,
                 alpha=0.95,
+                label=f"{k} (n={n})",
             )
 
             cs = allc[m]
