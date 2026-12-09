@@ -1,0 +1,528 @@
+---
+title: "Month 2: data access, schema exploration and quality audit"
+author: "Antonis Prodromou"
+date: today
+bibliography: references.bib
+number-sections: true
+number-depth: 3
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: body
+    embed-resources: true
+    format-links: false
+    fontsize: 1rem
+    include-in-header:
+      text: |
+        <style>
+          table { font-size: 0.85em; }
+          .quarto-title-meta { grid-template-columns: 1fr !important; }
+        </style>
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrartcl
+    classoption:
+      - sfdefaults=false
+    toc: false
+    colorlinks: true
+    geometry:
+      - margin=25mm
+    include-in-header:
+      text: |
+        \AtBeginEnvironment{tabular}{\small}
+        \AtBeginEnvironment{longtable}{\small}
+        \setkomafont{captionlabel}{\bfseries}
+        \usepackage{xcolor}
+        \usepackage{colortbl}
+
+editor:
+  render-on-save: true
+---
+
+
+# Month 2: data access, schema exploration and quality audit
+
+This part of the project describes how we access the Skillab Tracker, which data we collected from it, as well as an explanatory analysis of that data. More specifically:
+
+(a) We connect to the Tracker API, pull a sample of candidate profiles and job postings from every available source, and examine the completeness of the fields the thesis depends on (skills, occupations, description, location, date, source), by source, country and sector 
+(b) We implement the four-tier fallback chain that decides which profiles can be used for skill-based analyses, tag every profile in the sample with a `data_completeness` label, and check how reliable the inferred skills of Tier 2 are (@sec-fallback).
+(c) We measure the date coverage of every posting source, to identify the pre-shock baseline window of the brief (2019 to 2020) and to check that the corpus has enough postings in it. This check changed the study period, which now starts in 2024 (@sec-coverage).
+(d) We examine the skill, occupation and sector tags of the postings, assess which of the candidate policy events the data can support (@sec-tags and @sec-events).
+(e) We state the data-quality policy that follows from these findings, in the form in which it is used in the methods section of the thesis (@sec-policy).
+
+The main findings are:
+
+- The data are not always provided complete as some fields exist almost only in one source (@sec-completeness).
+- No source except the Eurostat Online Job Advertisement collection (OJA) provides postings in 2019 to 2020
+- The Tracker doesn't provide career history data in profiles, so analyses of individual career transitions cannot be built from it (@sec-career). 
+- Job posting volumes defer per month, so any comparisons should be maded on the basis of shares and on the content of the postings (@sec-coverage and @sec-policy).
+
+## Data source and sample {#sec-data-source}
+
+The data to be used in this thesis are provided by the Skillab Tracker, a research data platform. It is accessed through a REST API, with HTTP Basic Authentication in the request headers. The Tracker holds over 13 million candidate profiles across Europe and millions of job postings across sectors and countries from 16 sources (@tbl-posting-fields).
+
+To draw the profiles working sample, we first used the Tracker API's GET /profiles/sources endpoint to identify the profile sources. It returned 30 source labels which included 'linkedin', 'revelio', and 28 STACK labels. The latter are user profiles from the Stack Exchange question-and-answer forum websites. Each STACK label is one Stack Exchange site (e.g. law, math, biology etc.) and each record has the forum user's name, location, a profile text and the tags of their questions. Both STACK labels for each subject were retained in the sampling procedure to establish whether they represented duplicate records, separate versions of the same source, or distinct datasets.
+
+In order to examine an equal number of postings across all available sources we decided to draw 250 samples from each, with the aim of achieving roughly 30 x 250 = 7500 samples. This means that the sample was not chosen in proportion to the sources' population, to reproduce the actual distribution of profiles in them; aggregate statistics calculated from it therefore describe the composition of the sample and not the population.
+
+### API queries and retrieval procedure
+
+Profiles were retrieved using the POST /profiles endpoint. Each request included a filter for one source at a time, passed as a one-item list in the request body. This filtering of sources was necessary because unfiltered requests against the large API tables had previously caused requests to time out.
+
+The API client specifies pagination through the URL parameters page and page_size, and has a default page size of 100 records. For each source, script 01 pulled successive pages until the target of 250 profiles had been reached. Therefore, to draw 250 profiles, three API pages are required (100 + 100 + 50 records). No additional sorting or random selection was applied by the sampling process. According to the API's retrieval behaviour, records are returned in ascending order of their record IDs. The resulting sample therefore consists of the first available records in ID order for each source, so it should not be considered as a random sample.
+
+For the Revelio source in specific, we found that requests without additional filters (i.e. using only the source) repeatedly failed, whereas requests restricted by country_codes were successful. We therefore queried Revelio for Germany (`DE`), which had the 250 records required to fill the sample and any commenting on the sample is therefore representative of the samples for the specific country.
+
+We implemented automatic retries for failed requests, allowing up to three attempts with longer waiting periods of 5, 10 and 15 seconds respectively. If a query still failed, the sampling script initiated one additional retry after a 60-second waiting period. All sources were successfully queried and contributed records to the sample, while only three `STACK` source labels contained fewer than the targeted 250 profiles, as can be seen in @fig-profile-fields below:
+
+![Share of non-empty values (%) of the main profile fields by source label in the working sample.](figures/profile_completeness.png){#fig-profile-fields}
+
+While the two STACK labels (small caps vs all caps) associated with each subject were sampled separately, an inspection showed that there are overlapping profile ids and duplicate profile content between some of them. The 28 labels should therefore not automatically be interpreted as 28 independent sources of unique individuals.
+
+
+
+
+
+## Completeness of profile and posting fields {#sec-completeness}
+
+### Aggregate completeness
+
+@tbl-aggregate-completeness shows the share of non-empty values of the fields the thesis depends on.
+
+| Records | Field | Completeness |
+|:---|:---|---:|
+| Profiles | `skills` | 62.7% |
+| Profiles | `occupation_uris` | 3.3% |
+| Profiles | `content` | 95.9% |
+| Profiles | `description` | 0.2% |
+| Profiles | `location` | 100.0% |
+| Profiles | `startdate` | 1.5% |
+| Postings | `skills` | 80.4% |
+| Postings | `occupations` | 83.0% |
+| Postings | `description` | 92.8% |
+| Postings | `location` | 99.3% |
+| Postings | `nuts1`, `nuts2`, `nuts3` | about 13% |
+| Postings | `upload_date` | 100.0% |
+
+: Completeness of the fields of the working sample (7,222 profiles and 6,723 postings). {#tbl-aggregate-completeness}
+
+Two conclusions follow from the aggregate alone. Profiles carry almost no usable date information (`startdate` 1.5%), so any analysis over time has to rest on postings. In addition, `description` is not a usable field for profiles; the free-text field is `content` (95.9%). The aggregate figures, however, hide how concentrated several of the fields are in specific sources. This is the more important finding of the audit, and it is detailed below.
+
+### Profiles: a field that exists in one source only {#sec-revelio}
+
+The aggregate completeness of `occupation_uris` (3.3%) is not an evenly distributed thinness. It is close to a binary split by source: the field is filled for 94.0% of the Revelio profiles and for none of the profiles of any other source (all `STACK` sources and `linkedin`). Revelio makes up about 3.5% of the sample (250 profiles). The second tier of the fallback chain (@sec-fallback), which infers skills from an occupation, can therefore be reached through this field only for Revelio profiles. For all other sources the field is absent at the source level and not missing at random.
+
+The skills field shows the opposite pattern. Revelio has the lowest skills completeness of all profile sources, 12.4%, against a mean of 64.1% and a median of 62.8% across the other sources, but it is the strongest source for three fields that are weak everywhere else (@tbl-revelio).
+
+| Field | Revelio | Other profile sources |
+|:---|---:|---:|
+| `skills` | 12.4% | 64.1% (mean) |
+| `occupation_uris` | 94.0% | 0.0% |
+| `sectors` | 91.6% | 1.2% on `linkedin`, 0.0% on every `STACK` source |
+| `startdate` | 42.0% | about 0% |
+
+: Completeness of four profile fields in Revelio and in the other profile sources. {#tbl-revelio}
+
+Revelio is therefore a structurally different kind of source, closer to a formal employment record than to a free-text profile, and its weaknesses and strengths complement those of the other sources. This supports the use of a fallback chain with several tiers: different sources carry different kinds of signal, and no single field or source can be relied upon alone. It also has a consequence for the third tier of the chain (@sec-fallback), because the field this tier needs to build its prior (`sectors`) and the field it needs to validate against (`skills`) are concentrated in the same source, and within it they are almost mutually exclusive.
+
+The role start dates (`startdate`) exist only in Revelio, with start years going back to the 1970s. A start date marks when the person's current role began. It could give a hiring-by-date series for people still in that role, with survivorship bias, because people who have left the role are absent. The profile filter of the API has no date field, so a population-level count would require paging through the whole source, which we have not done.
+
+### Greek profiles {#sec-greek-profiles}
+
+The brief asks whether Greek profiles are sparser than the rest. Profiles carry no country code, so we identified Greek profiles from the free-text `location`, as those whose location names Greece or a Greek city (accents ignored). The working sample holds **99 Greek profiles of 7,222 (1.4%)** (@tbl-greek-profiles). All 99 location strings contain "Greece" (58 are the bare country and 20 are "Athens, Greece"). None comes from Revelio: 95 come from 27 `STACK` sources and 4 from `linkedin`, at most 9 per source.
+
+| Field | Greek (n = 99) | Non-Greek, same sources (n = 6,373) |
+|:---|---:|---:|
+| `skills` | 64.6% (55% to 73%) | 66.1% |
+| `occupation_uris` | 0.0% | 0.0% |
+| `sectors` | 0.0% | 0.0% (3 of 6,373) |
+| `content` | 100.0% | 98.4% |
+| `startdate` | 0.0% | 0.0% |
+
+: Field completeness of Greek profiles and of the non-Greek profiles of the same sources. The interval is a 95% confidence interval. {#tbl-greek-profiles}
+
+Greek profiles are not sparser than comparable profiles: the skills share is 64.6% against 66.1% in the same sources, and the Greek interval contains the comparison value. The fallback tiers split as 64.6% in Tier 1 and 35.4% in neither Tier 1 nor Tier 2, against 66.1% and 33.9% for the same sources. Nevertheless, the profiles are a weak basis for a Greece panel, for three reasons. First, they come from question-and-answer forums and four LinkedIn records, so they describe forum users and not Greek workers. Second, they have no `occupation_uris`, `sectors` or `startdate`, so the second and third tiers are unreachable and no profile can be placed in time or in an occupation. Third, there are only 99 of them. The Greece panel therefore rests on postings from `kariera.gr`, which has 87,766 of the 91,670 postings with a Greek location code in the population (96%) (@sec-coverage).
+
+### No career history is available for profiles {#sec-career}
+
+The brief asks us to confirm the career history depth (multiple roles per profile, with dates) that a transition analysis needs. The answer is negative: the Tracker API does not provide multi-role career history for profiles. Three independent checks lead to this conclusion.
+
+1. Of all 27 fields of the 7,222 sample profiles, the only list-typed fields are `skills`, `occupation_uris` and `sectors`, and none of them is a role history. The three role-related fields (`company`, `occupation` and `startdate`) are scalar, so no profile carries more than one value under any of them, and they are themselves sparse (2.9%, 6.9% and 1.5%).
+2. The live API schema (`ProfileSchema`) has exactly the 27 fields seen in the sample, and none of the profile-related endpoints (`POST /api/profiles`, `GET /api/profiles/sources` and three analytics endpoints) exposes positions, experience or work history.
+3. As a rough upper bound of what could be recovered from prose, only 4.3% of the profiles with `content` mention two or more distinct years. This would need dedicated text extraction to verify, and it is not a confirmed count of narrated careers.
+
+Any analysis that depends on following an individual from role to role cannot therefore be built from the profile data of the Tracker. This is a scope-level finding and not something that better querying or additional fallback logic could resolve. The transition part of the analysis has to rest on posting-level signals (for example aggregate shifts in occupations and skills over time) or on a supplementary source.
+
+### Source naming and duplicate sources {#sec-duplicates}
+
+Both source lists contain what look like duplicates under inconsistent names. The `STACK` profile sources appear in 14 pairs (for example `stack-math` and `STACK-Mathematics`), whose paired completeness figures differ too much to be case variants of the same data (skills completeness of 60.4% against 96.8% for the mathematics pair). They may be two scrapes or processing passes of the same topic, and this has not been resolved. We flag it, because `source` cannot be treated as a clean categorical variable before it is normalised.
+
+For postings, four pairs of sources were found to hold largely the same postings under two names (@tbl-duplicates). The `id` is not shared across the aliases, so duplicates can be found only by content.
+
+| Pair | Shared by title, organisation, location and date | Shared by description |
+|:---|---:|---:|
+| `jobbguru` and `jobbguru.se` | 318 (99.7%) | 301 (94.4%) |
+| `jobbland` and `jobbland.se` | 451 (96.4%) | 434 (92.7%) |
+| `lesjeudis` and `lesjeudis.com` | 436 (93.2%) | 309 (66.0%) |
+| `jobmedic` and `jobmedic.co.uk` | not matched | 418 (89.3%) |
+
+: Overlap of the four pairs of posting sources in the working sample (percentages of the smaller sample). The content key of the `jobmedic` pair did not match, probably because titles, organisations or locations are formatted differently, while the descriptions do. {#tbl-duplicates}
+
+Merging the pairs removed 1,719 alias postings (319 from `jobbguru.se`, 468 from `jobbland.se`, 468 from `jobmedic.co.uk` and 464 from `lesjeudis.com`) and kept 4 postings of `lesjeudis.com` that are dated 2025 to 2026 and are not in `lesjeudis`. The sample fell from 6,723 to 5,004 postings. Within the sample the aliases are therefore essentially complete copies. The relation in the population is not confirmed: the larger member of a pair may be a superset of the smaller (for example 693,183 and 66,969 postings from 2024 for `jobbland.se` and `jobbland`). Because the pairs inflate country totals, population counts per country have to be read with this in mind (for example the Swedish postings of 2024 are `jobbland.se` 167,678, `jobbland` 66,969 and `jobbguru` and `jobbguru.se` 319 each). Within a source, 0.3% to 5.6% of the sample is repeated by title, organisation, location and date (most in `lesjeudis` and `lesjeudis.com`). Postings are de-duplicated by content for this reason (@sec-policy).
+
+### Fields of the postings by source {#sec-posting-fields}
+
+Every posting source returns exactly the documented set of keys, and no undocumented key appears. What differs between sources is how often the fields are filled (@tbl-posting-fields). We fetched evenly spaced pages from each source (5 pages, about 500 postings, per board; 35 pages for `eures` and 8 pages of 25 rows for `eures-escox`), so the shares are accurate to within a few to ten percentage points.
+
+| Source | Postings sampled | description | `location_code` | `nuts1` | occupations | sectors | skills | organization |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `kariera.gr` | 500 | 100% | 100% | 11% | 58% | 52% | 57% | 0% |
+| `kariera.fr` | 500 | 98% | 100% | 0% | 88% | 74% | 92% | 0% |
+| `jobs.de` | 500 | 100% | 100% | 0% | 83% | 77% | 80% | 0% |
+| `lesjeudis` | 500 | 100% | 100% | 0% | 98% | 96% | 99% | 0% |
+| `lesjeudis.com` | 500 | 100% | 100% | 3% | 96% | 93% | 99% | 0% |
+| `jobbguru`, `jobbguru.se` | 219 each | 100% | 100% | 0% | 19% | 18% | 16% | 0% |
+| `jobmedic` | 500 | 100% | 100% | 0% | 95% | 90% | 81% | 0% |
+| `jobmedic.co.uk` | 500 | 100% | 100% | 0% | 95% | 91% | 77% | 0% |
+| `jobbland` | 500 | 100% | 100% | 0% | 92% | 86% | 93% | 0% |
+| `jobbland.se` | 500 | 100% | 100% | 40% | 39% | 38% | 38% | 0% |
+| `jobscentral` | 500 | 100% | 0% | 0% | 94% | 89% | 96% | 0% |
+| `brightminds` | 1 | 100% | 0% | 0% | 100% | 100% | 100% | 0% |
+| `eures` | 3,500 | 98% | 100% | 93% | 86% | 71% | 60% | 96% |
+| `eures-escox` | 200 | 100% | 100% | 84% | 42% | 40% | 100% | 86% |
+
+: Share of non-empty values of the main posting fields by source, from evenly spaced pages (dated postings only for `eures` and `eures-escox`). {#tbl-posting-fields}
+
+Five points matter for the design.
+
+1. **Full text exists for every source other than OJA** (`description` 98% to 100%), which the lexicon work needs and which OJA lacks (@sec-oja).
+2. **`organization` is empty in every scraped board** and filled only in `eures` (96% of the dated postings). Employer-level analysis is therefore possible only with `eures`, and postings are de-duplicated by content.
+3. **Regional (NUTS) detail is a EURES feature.** In the working sample, `nuts1` to `nuts3` are filled for 95% to 96% of `eures` postings and 87% to 93% of `eures-escox` postings, and for none of the other 13 sources (the page samples of @tbl-posting-fields find a few, up to 40% of `jobbland.se` for `nuts1`). The other sources have `location` as free text (99% to 100%) and no usable structured regional breakdown. Structured regional analysis on all sources would need a geocoding step that derives NUTS codes from free text, which is a task of its own because the formats differ between boards.
+4. **Country is available more widely than region.** The `location_code` field follows the Eurostat convention (`EL` for Greece and `UK` for the United Kingdom, not `GR` and `GB`) and is filled for about 93% of the sampled postings. It is empty for `jobscentral` and `brightminds`. Country-level analysis therefore does not depend on geocoding.
+5. **Occupation, skill and sector tags are patchy**, and in some sources they are missing for whole periods (@sec-tags). The `eures` and `eures-escox` sources appear to be the same feed processed in two ways: `eures-escox` has 100% skills against 60% in `eures`, which fits its processing with the ESCOX extraction tool [@kavargyris2025escox].
+
+The working sample itself is not time-representative: all 468 sampled OJA postings are dated 2019 and all 468 of `eures-escox` are dated 2026, while every other source except `eures` is at least 96% dated 2024. Completeness figures from the sample therefore describe the sampled period of each source, and the figures by country and sector (@sec-app-breakdowns) follow the source composition of the sample and not the labour market.
+
+## Fallback chain and data-completeness tiers {#sec-fallback}
+
+Some profiles, especially those that arrive from Revelio, have no skills, no description and a missing occupation. This is an expected property of large scraped datasets and not an anomaly. We therefore apply a four-tier fallback chain to every profile before any skill-based analysis, and we tag each profile with a `data_completeness` label that is carried through all later analyses (@tbl-tiers).
+
+| Tier | Label | Condition | Action |
+|:---|:---|:---|:---|
+| 1 | Full | `skills` is populated | Use the self-reported skills directly |
+| 2 | Inferred | `skills` is empty, and the occupation is known, either from `occupation_uris` or from an exact match of the free-text `occupation` against ESCO occupation labels | Use the essential and optional ESCO skills of the occupation as an inferred skill set |
+| 3 | Weak | The occupation is also unknown | Use a prior built from the sector and the highest degree of Tier 1 profiles, flagged in every analysis |
+| 4 | Sparse | None of the above | Exclude from skill-based analyses; keep for geographic and demographic analyses |
+
+: The four-tier fallback chain. {#tbl-tiers}
+
+The brief uses two sets of names for the labels ("full text, skills only, occupation only, sparse" and "Full, Inferred, Weak, Sparse"). We use the second set, which describes how reliable the skill information is. The first set describes which fields exist and has no separate label, because "full text" is a property of the `content` field (95.9% filled) and not a tier. The chain is implemented as one function that combines the four tiers. The Tier 2 lookup uses the official ESCO occupation-skill relations (126,051 rows for 3,039 occupations). The free-text link uses an exact-substring match of the profile's occupation text against the ESCO occupation labels. We also built a TF-IDF fuzzy match as a fallback for this link, but it performed worse than chance (30% precision against hand labels) and is switched off.
+
+### Results on the working sample
+
+Applied to the 7,222 profiles of the working sample, the chain gives @tbl-tier-results.
+
+| Tier | Label | Profiles | Share of sample |
+|:---|:---|---:|---:|
+| 1 | Full | 4,526 | 62.7% |
+| 2 | Inferred | 224 | 3.1% |
+| 3 | Weak | 0 | 0.0% |
+| 4 | Sparse | 2,472 | 34.2% |
+
+: Data-completeness tiers of the 7,222 profiles of the working sample. {#tbl-tier-results}
+
+The share of Tier 1 (62.7%) equals the aggregate skills completeness of @tbl-aggregate-completeness, so the two independent measurements agree. Of the 224 profiles of Tier 2, 197 were resolved through `occupation_uris` and 27 through the free-text exact match.
+
+### Validation of Tier 2
+
+Tier 2 has two links, which we checked separately. The first is the skill set. Of the Revelio profiles, 31 have both an ESCO occupation URI and self-reported skills (89 skills in all, each matched to an ESCO skill), and all 31 occupations are in the ESCO table. For each of them we compared the default skill set of the occupation (on average 57 essential and optional skills) with the profile's own skills, and with the default set of a random other occupation from the same pool (@tbl-tier2-validation).
+
+| Measure | Own occupation | Random other occupation | Difference (95% bootstrap interval) |
+|:---|---:|---:|:---|
+| Recall, essential and optional skills (mean) | 8.9% | 1.5% | +7.5 points (−0.0 to +17.5) |
+| Recall, essential skills only (mean) | 1.1% | 0.0% | |
+| Precision (mean) | 0.3% | 0.1% | +0.2 points (−0.1 to +0.5) |
+| Recall (median) | 0.0% | 0.0% | |
+
+: Agreement of the inferred skill set of an occupation with the skills reported by profiles of that occupation (31 Revelio profiles). {#tbl-tier2-validation}
+
+The own occupation has the higher recall in 5 of the 31 profiles (16%), and in the other 26 the two are equal, mostly both at zero. The sample therefore does not show that the inferred skill sets resemble what people in these occupations report: the mean is higher than for a random occupation, but the interval reaches zero, the median is zero, and the gain comes from a handful of profiles. The test is weak in both directions. The profiles list about three skills each, so recall can only take a few values, and 31 profiles is a small number. Moreover, profiles that report skills are not the profiles that Tier 2 serves. The default sets are long and generic, and the precision of 0.3% shows that a profile reports almost none of them. Tier 2 skills are therefore a conservative imputation without demonstrated accuracy. Results are always reported separately for Tier 1 and Tier 2, so that the reader can see where the analysis rests on self-reported data and where it rests on inferred data, and Tier 2 is used only as a sensitivity check. The event analysis rests on postings and does not use Tier 2.
+
+The second link is the free-text one. We labelled 100 profile occupation texts by hand (one rater). The exact-substring match returned a match for 13 of them and was correct in all 12 that were labelled (100%; Wilson 95% interval 76% to 100%; one row was left unlabelled). The fuzzy fallback matched 20 texts and was correct in 6 (30%; interval 15% to 52%). Tier 2 through free text therefore reaches few profiles, with a high labelled precision on a small sample.
+
+### Tier 3 is structurally out of reach on this sample
+
+Tier 3 produced no assignment. We investigated why, instead of accepting the result at face value. The prior of Tier 3 is learnt from Tier 1 profiles that have a sector, grouped by sector and highest degree, and it is used only when a group holds at least 20 such profiles, as a guard against low-confidence inference. Only 31 profiles in the whole sample have both `sectors` and genuine Tier 1 skills, because both fields are concentrated in Revelio and are almost mutually exclusive there (91.6% against 12.4%, @tbl-revelio). These 31 profiles are spread over 48 sector categories, and the largest group holds 3. To bring the largest group to 20 we would need about 208 such profiles, and therefore on the order of 48,000 or more Revelio profiles, far beyond the 5,000 to 10,000 of the brief and from the one source that is slowest to pull in bulk. We kept the minimum of 20 and did not lower it to force output, because a prior built from three to six profiles would defeat the purpose of the guard. No result of the thesis depends on Tier 3.
+
+In practice the chain therefore works as Tier 1, then Tier 2, then Tier 4 on this sample. Tier 3 is implemented and was tested with synthetic cases covering all four tiers and both Tier 2 paths, against the real ESCO table, and is kept for later analyses should a substantially larger pull change the balance. This is a structural limitation of the data and not a defect of the pipeline, and it is stated as such in the methods section.
+
+## Date coverage and the study period {#sec-coverage}
+
+The brief requires a pre-shock baseline of 2019 to 2020. Saying that a source "has data from 2019 onward" is not the same as saying that it has data in that window, and most sources pass the first test and fail the second. We therefore measured the coverage of every posting source in time.
+
+### Method and its limits
+
+We counted postings with the `min_upload_date` and `max_upload_date` filters of the API, using the `count` that the API returns with a request of 100 rows (a count-only request of one row proved unreliable). We used open-ended windows (from a year start to today) at the checkpoints 2019, 2021, 2023, 2024, 2025 and 2026, and closed windows (calendar year, then calendar month) for OJA, whose open-ended requests timed out. The count never rises as the checkpoint year rises, so identical counts at consecutive checkpoints mean that no postings fall between them, and the counts of an interval are obtained by subtraction. Two limits apply throughout. First, the dataset is live, so counts taken on different days are snapshots, and a subtraction across snapshots is a derivation and not a measurement. Second, a timeout is not informative: empty windows are slow, but large windows also time out. We therefore report a window as empty only after a positive measurement of its complement, that is, a successful count for the neighbouring window that equals the known total.
+
+We checked the counts with a second method, the trend endpoint of the API (`GET /api/trend-analytics/jobs/skills-by-location`), which aggregates job counts per source, country and month on the server. For 13 of the 16 sources, and for OJA in every year except 2024, the two methods agree exactly or within a few dozen postings, so the empty years we report are in the data and are not the result of how we query. The endpoint omits postings that have no `location_code`, which explains the differences: the 2024 OJA gap of 32.2% (676,089 postings), the rows of `jobscentral` and `brightminds`, which have no country code, and a few postings of the EURES sources. A third check confirmed that the list of 16 posting sources is complete.
+
+### The meaning of the upload date
+
+The meaning of `upload_date` depends on the source. According to the Skillab team, on the scraped boards it is the date on which the posting was published on the portal. This does not remove a selection effect: if each collection run captures the postings still online at that time, the months just before a source's first run contain only postings that stayed online, which would explain the ramps in the monthly counts (for example 191, 246, 292 and 410 postings in January to April 2024 in `jobbland.se`, and 2,116 in May). This is an inference from the counts, and we cannot test it without first-seen dates. For the EURES family, the supervisor confirmed that `upload_date` is the insertion date, and we take it as given, with the insertion-date reading stated as a limitation. For OJA, the Eurostat Web Intelligence Hub documentation defines the corresponding source variable as the date a posting is first detected for a source, replaced by the publication date where the advertisement states one. If `upload_date` derives from that variable, the OJA dates are a mixture of both. We could not verify this mapping.
+
+### Coverage by source
+
+@tbl-coverage shows the postings by period, derived from the open-ended counts.
+
+| Source | 2019–2020 | 2021–2023 | 2024 | 2025 | 2026 to date | No `upload_date` |
+|:---|---:|---:|---:|---:|---:|---:|
+| `brightminds` | 0 | 0 | 1 | 0 | 0 | 0 |
+| `jobbguru`, `jobbguru.se` | 0 | 0 | 319 each | 0 | 0 | 0 |
+| `jobmedic`, `jobmedic.co.uk` | 0 | 0 | 1,010 and 1,448 | 0 | 0 | 0 |
+| `jobscentral` | 0 | 0 | 6,284 | 0 | 0 | 0 |
+| `lesjeudis` | 0 | 0 | 18,404 | 0 | 0 | 0 |
+| `lesjeudis.com` | 0 | 0 | 24,741 | 23,055 | 7,579 | 0 |
+| `kariera.gr` | 0 | 0 | 24,306 | 36,194 | 27,266 | 0 |
+| `kariera.fr` | 0 | 0 | 74,975 | 11,493 | 0 | 0 |
+| `jobs.de` | 0 | 0 | 27,680 | 6,550 | 0 | 0 |
+| `eures` | 0 | 444 | 136 | 41,090 | 359,841 | 158,689 |
+| `eures-escox` | 0 | 426 | 151 | 62,512 | 828,524 | 647,773 |
+| `jobbland.se` | 90 | about 1,550 | 167,678 | 138,867 | 386,638 | 0 |
+| `jobbland` | 9 | about 1,114 | 66,969 | 0 | 0 | 0 |
+
+: Postings by period and source (all postings of the source with an `upload_date`, except the last column, which counts those without). {#tbl-coverage}
+
+Three features stand out. First, no source other than OJA has a usable baseline of 2019 to 2020: the only non-zero values are 9 postings in `jobbland` and 90 in `jobbland.se`. Second, six boards are essentially one-year snapshots of 2024 (`brightminds`, `jobbguru`, `jobmedic`, `jobscentral`, `lesjeudis` and `jobbland`), and they support cross-sectional analysis of 2024 only. Third, the scraped boards start in August 2024 (`kariera.gr`, `jobs.de`, `kariera.fr`, `lesjeudis`, `lesjeudis.com`, `jobmedic` and `jobbguru`), and `jobbland.se` effectively in May 2024. For `kariera.gr`, `lesjeudis.com`, `jobs.de` and `kariera.fr`, the all-time total of postings with a location code equals the sum of the monthly counts exactly (87,766, 55,375, 34,230 and 86,468), so nothing lies outside August 2024 and the last month counted. Most boards stop within months: `jobbguru` in September 2024, `lesjeudis`, `jobmedic` and `jobbland` in November and December 2024, `kariera.fr` in March 2025 and `jobs.de` in April 2025. Only `lesjeudis.com` (to March 2026), `kariera.gr` (to April 2026) and `jobbland.se` (to September 2026, the last month incomplete) continue. The last column of @tbl-coverage counts postings that no date-filtered query can find, and it matters for the EURES family, discussed below.
+
+### OJA: the only baseline source {#sec-oja}
+
+OJA is the only source with substantial data in 2019 to 2020 (407,545 postings, and a further 123,200 before 2019). However, it cannot serve as a baseline, for four reasons (@tbl-oja).
+
+| Year | Postings | Eight core ISCO codes | Ten ISCO codes present only in 2024 | Other codes |
+|:---|---:|---:|---:|---:|
+| 2019 | 213,934 | 212,453 | 0 | 1,481 |
+| 2020 | 193,611 | 191,875 | 0 | 1,736 |
+| 2021 | 172,182 | 171,051 | 0 | 1,131 |
+| 2022 | 119,632 | 118,965 | 0 | 667 |
+| 2023 | 103,263 | 102,623 | 0 | 640 |
+| 2024 | 2,098,325 | 60,474 | 1,977,324 | 60,527 |
+| 2025 (January to March) | 23,288 | 23,159 | 0 | 129 |
+
+: OJA postings by year and ISCO group. The ten codes of 2024 are software and systems (ISCO 251x), marketing, finance, education and credit occupations. {#tbl-oja}
+
+1. **The records carry no text.** In every inspected OJA posting the title is empty and the description and organisation are null; each record has one ISCO-08 occupation, a list of ESCO skill URIs, an experience level, a location and a date. OJA postings therefore cannot be used with text methods.
+2. **Its occupation coverage is narrow and changes over time.** OJA in the Tracker looks like an extract restricted to a set of occupations. Eight ISCO codes, all in chemical and process industries, laboratory work and the environment, account for 99.1% to 99.5% of postings in every year from 2019 to 2023 and in January to March 2025. Ten further codes exist only in 2024, where they make up 94.2% of the postings. This causes a 51-fold step on 1 January 2024 (5,391 postings in December 2023 and 276,271 in January 2024). The step is not labour-market behaviour: the seven codes present in both months grow by 47% (5,381 to 7,933), and the step consists entirely of the entry of eleven codes that are absent in December 2023 (ten of them exist only in 2024), which make up 95.1% of January 2024. The monthly total of OJA therefore measures which occupations are covered and not labour demand.
+3. **It ends in March 2025.** April to October 2025 are measured as zero, without a gradual tail.
+4. **Its dates are not clean** (see above), and the Eurostat documentation warns that OJA draws on over 400 sources, some of them unstable, which the Tracker does not expose.
+
+The supervisor advised us to avoid OJA and to use the other sources of the Tracker, which hold millions of records and data for 2026. We do not use OJA.
+
+### The EURES family {#sec-eures}
+
+The EURES sources are almost entirely 2025 to 2026 and are highly clustered in time. Only about 0.14% of the `eures` postings and 0.06% of the `eures-escox` postings predate 2025, and they hold about 100 postings a month until August 2025. Then they rise steeply, and the 2026 postings fall in two months: 99,040 in January and 260,801 in February for `eures` (359,841 in total), and 130,336 and 698,188 for `eures-escox` (828,524). Nothing is dated later, and one month of `eures-escox` holds more than ten times the whole of 2025 (62,512). This pattern looks like a bulk load. It agrees with the supervisor's statement that for this family `upload_date` is the insertion date, and the date does not measure when employers posted the vacancy.
+
+In addition, 806,462 of the 2,099,586 postings of the two sources (38%) have no `upload_date` at all (28% of `eures` and 42% of `eures-escox`), and they fall outside every date-windowed query. We sampled 40 evenly spaced pages of the unfiltered result set of each source to see what they are. They are not an archive of older records: they lie in the same range of identifiers as the dated postings, whose dates are almost all in 2025 to 2026, and the sampled postings are live-looking vacancies whose text mentions 2026 far more than any other year. Missing dates are a property of the feed: whole ingestion batches arrive without a date, and some pages come from a single country. Undated records are also thinner than dated ones (non-empty skills 13% against 60% in `eures`). Consequently, the undated postings are not a source of 2019 to 2020 data, and country composition computed from dated postings alone is biased towards the countries whose feeds are dated.
+
+The EURES family therefore supports cross-sectional analysis (composition, skills) but not an analysis over time. No result of the thesis depends on its dates.
+
+### Monthly volumes follow collection
+
+In every source, monthly volumes follow the data-collection runs and bulk loads, and not the labour market (@tbl-monthly). The table counts postings with a country code, which are all postings for these boards.
+
+| Month | `kariera.gr` (GR) | `lesjeudis.com` (FR) | `jobbland.se` (SE) | `jobs.de` (DE) | `kariera.fr` (FR) |
+|:---|---:|---:|---:|---:|---:|
+| 2024-08 | 2,738 | 5,660 | 4,184 | 3,427 | 3,000 |
+| 2024-09 | 5,629 | 6,649 | 10,034 | 5,632 | 27,099 |
+| 2024-10 | 5,480 | 4,935 | 48,018 | 8,175 | 32,892 |
+| 2024-11 | 5,593 | 3,986 | 50,097 | 6,417 | 7,043 |
+| 2024-12 | 4,866 | 3,511 | 47,151 | 4,029 | 4,941 |
+| 2025-01 | 7,065 | 4,191 | 53,139 | 1,690 | 6,054 |
+| 2025-02 | 3,174 | 1,548 | 23,017 | 2,572 | 4,916 |
+| 2025-03 | 2,884 | 450 | 10,959 | 1,691 | 523 |
+| 2025-04 | 1,458 | 581 | 4,139 | 597 | 0 |
+| 2025-05 | 4,219 | 2,336 | 6,210 | 0 | 0 |
+| 2025-06 | 4,678 | 3,887 | 132 | 0 | 0 |
+| 2025-07 | 4,097 | 800 | 460 | 0 | 0 |
+| 2025-08 | 3,510 | 3,383 | 3,066 | 0 | 0 |
+| 2025-09 | 1,703 | 3,279 | 3,968 | 0 | 0 |
+| 2025-10 | 61 | 1,476 | 1,520 | 0 | 0 |
+| 2025-11 | 37 | 738 | 3,618 | 0 | 0 |
+| 2025-12 | 3,308 | 386 | 28,639 | 0 | 0 |
+| 2026-01 | 7,112 | 250 | 48,511 | 0 | 0 |
+| 2026-02 | 6,542 | 6,561 | 55,457 | 0 | 0 |
+| 2026-03 | 6,953 | 768 | 62,392 | 0 | 0 |
+| 2026-04 | 6,659 | 0 | 47,721 | 0 | 0 |
+| 2026-05 | 0 | 0 | 53,794 | 0 | 0 |
+| 2026-06 | 0 | 0 | 46,127 | 0 | 0 |
+| 2026-07 | 0 | 0 | 31,166 | 0 | 0 |
+| 2026-08 | 0 | 0 | 40,875 | 0 | 0 |
+| 2026-09 | 0 | 0 | 595 | 0 | 0 |
+
+: Monthly counts of dated postings, from August 2024. {#tbl-monthly}
+
+`jobbland.se` runs in two regimes: about 48,000 to 62,000 postings a month from October 2024 to January 2025 and from January to June 2026, and between 130 and 23,000 in the months in between (it then falls to 31,166 in July and 40,875 in August 2026). `kariera.gr` is stable at 5,000 to 5,600 a month from September to December 2024 and at 6,500 to 7,100 from January to April 2026, with a collection gap in between (61 and 37 postings in October and November 2025). `lesjeudis.com` declines through late 2024, is erratic in 2025 and has a one-month spike in February 2026. `kariera.fr` has a collection break in the autumn of 2024 (27,099 and 32,892 postings in September and October, then 7,043 in November), and `jobs.de` rises and then falls through the same months. A pre/post comparison of counts around any event would therefore be dominated by these swings, and counts cannot be compared over time. Shares and composition within a source are less exposed, but not immune: if collection changes which postings are captured, as it did in OJA, shares shift too.
+
+Country totals also double-count the duplicate pairs of @sec-duplicates. In the whole population, 5,519,045 postings have a location code, in 32 codes (DE 1,362,950, FR 1,064,855, SE 893,400, NL 469,833, UK 376,926, BE 336,967, AT 268,201, IT 146,039, PL 102,572 and EL 91,670). Greece is almost entirely `kariera.gr` (87,766 of 91,670, 96%), and Sweden is mostly `jobbland.se` (78% of the Swedish postings).
+
+### The study period {#sec-study-period}
+
+No source other than OJA holds data for 2019, 2020 or earlier, and OJA is not to be used. After we reported these findings, the supervisor decided on 13 October 2026 that the case study covers **2024 to date**, and that the thesis must state the data-availability findings and that the study period follows from them. The consequences are the following.
+
+- January to April 2024 is effectively uncovered outside OJA, so the usable window starts in August 2024 for most sources.
+- The reference period before the April 2025 tariff measures is about eight months long (August 2024 to March 2025). It exists only in `kariera.gr` (Greece), `lesjeudis.com` (France) and `jobbland.se` (Sweden) and, ending earlier, in `kariera.fr`, `jobs.de` and `jobbland`. Country coverage differs by source, and the sources cannot be pooled without a calibration, so every analysis is carried out within a source.
+- The validation windows of the brief for the 2022 energy crisis and the 2023 Chips Act cannot be tested. Eurostat labour force statistics, which the brief lists to validate a 2019 to 2020 baseline, are not used for the same reason.
+- Analyses use shares and composition within a source and country, never raw counts, and only after a check of the composition of the windows, which we examine with the event analysis in Month 3.
+
+## Tags, text and keyword filter {#sec-tags}
+
+### The tag outage {#sec-tag-outage}
+
+The Tracker attaches ESCO occupation, skill and sector tags to postings. We checked, month by month, whether the tags exist, with two methods: the share of tagged postings in a date-filtered page from the middle of each month (100 postings per month), and, for the whole population, the monthly share of postings carrying the most frequent ESCO skill ("communication") from the skills-by-location endpoint (@tbl-tag-outage). The second method relies on the inference that the `Freq` field of the endpoint counts postings, which is not documented but follows from the stable shares we find.
+
+| Source | Tagged period | After the outage |
+|:---|:---|:---|
+| `kariera.gr` | August 2024 to November 2025: occupations 85% to 99%, sectors 78% to 96%, skills 84% to 100%; "communication" in 10.6% to 13.7% of postings | December 2025 to April 2026: 0% in all three tags; "communication" in 0.4% of postings in December 2025 (12 of 3,308) and in none from March 2026 |
+| `jobbland.se` | To September 2025: "communication" in 5.2% to 9.3% of postings | From October 2025: no tag in any of the 600 postings sampled in each month of January to May 2026; at most 19 postings with that skill in any month of 2026 (19 of 55,457 in February) |
+| `lesjeudis.com` | 2024 and 2025: 94% to 99% tagged; "communication" in 5.4% to 7.6% | Still tagged to March 2026, but thinner: the share of postings carrying the single most frequent skill falls from 10.9% to 17.1% before December 2025 to 5.6% to 8.3% from December 2025 to March 2026 |
+| `jobs.de`, `kariera.fr` | Tagged in every month they cover ("communication" in 2.2% to 5.0% and in 1.5% to 3.4%) | |
+
+: Months in which the occupation, sector and skill tags exist. {#tbl-tag-outage}
+
+The outage is therefore specific to `kariera.gr` (from December 2025) and `jobbland.se` (from October 2025), and it is not a general stop of the tagging. The Skillab team has not explained its cause. It told us that the Tracker uses the ESCOX extractor with a similarity threshold of 0.5, which suggests that no skill may pass the threshold for the affected postings, but this is a hypothesis that we have not tested. The supervisor asked us to lower the threshold to 0.45 on a sample of untagged postings, as a diagnostic of the outage. We have not run this yet, and its output would not be mixed with the Tracker tags in any comparison. The thinning of the tags in `lesjeudis.com` also makes tag-based comparisons that cross December 2025 unsafe in that source.
+
+The consequences follow the policy of @sec-policy. Tags are used as supplied inside the tagged period. Events whose windows lie wholly after the outage use one text-based measure applied identically before and after, with sectors from a text classifier validated on a hand-labelled sample, which the supervisor accepted. No comparison crosses the outage boundary, and no tags are produced locally. The supervisor also confirmed that an English-only lexicon is valid for every country.
+
+### The keyword filter
+
+The `POST /jobs` endpoint has a `keywords` filter, which we first considered for counting postings of an exposure group. A series of experiments, in which we combined the `ids` and `keywords` filters so that the server states which of 100 postings match, showed that it behaves differently by source. In `jobbland.se` it matches whole words of the title or description exactly, with no stemming. In `kariera.gr` it behaves like a stemmed index with stop words: the plain word "engineer" returns none of the 100 postings tested, and the stem "engin" returns 43. A trailing asterisk is ignored and is not a wildcard. The Skillab team states that all sources use one retrieval mechanism, which does not account for this difference, and the supervisor judged that it need not be pursued. We therefore do not use the server filter for counting. Words are matched locally, on downloaded text, with one tokenizer and one stemmer for all sources (the lexicon of Month 3), and the filter is used only to pre-select postings for download.
+
+## Candidate events {#sec-events}
+
+### Exposure groups: a pilot
+
+A pilot of keyword-based exposure groups (on titles, and on titles plus the first 400 characters of the description) showed why the groups must be defined by a classifier. The matched postings describe the type of job and not the industry of the employer (the "automotive" group in `kariera.gr` is car rental and fleet driving), and matching on running text adds false positives. Hotel, resort and restaurant roles are 22% to 38% of the sampled `kariera.gr` postings from January to April 2026, which is consistent with seasonal recruiting and dominates any share computed on that source. The health and education group, a candidate control, is about 1% of Greek postings. Exposure therefore has to be defined by a classifier validated on a hand-labelled sample, which the supervisor accepted for the 2026 postings, or by the structured tags where they exist.
+
+### Candidate events
+
+The events were supplied on 13 October 2026, and we added two (the US tariffs of 2 April 2025 and the oil-price shock after the strikes on Iran of 28 February 2026). The test here is whether a source has usable and reasonably stable volume on both sides of the event (@tbl-events). The composition of the postings in the windows is not examined in this part; we return to it with the event analysis in Month 3. The dates of the 2026 events were not independently verified.
+
+| Event | Date | What the data show | Assessment |
+|:---|:---|:---|:---|
+| EU Critical Raw Materials Act in force | 23 May 2024 | Only `jobbland.se` has data before August 2024: 191, 246, 292 and 410 postings in January to April and 2,116 in May | Primary event, at risk: the pre-period is about 1,100 postings and is a collection ramp |
+| EU tariffs on Chinese electric vehicles | 30 Oct 2024 | `kariera.gr` stable from September to December; `lesjeudis.com` has about three pre-months and a downward trend; `jobbland.se` changes regime in October; `kariera.fr` breaks in the same months | Overall shares not testable in any of the three countries from volume alone; composition to be examined in Month 3 |
+| US tariffs ("Liberation Day") | 2 Apr 2025 | Volume moves by a factor of two or more within the window in every source | Doubtful: at most Greece, with April excluded and a check of the composition of the windows |
+| China rare-earth export controls; EU 19th sanctions package | Oct to Nov 2025 | `kariera.gr` 61 and 37 postings, all sources in a collection trough or ramp | Not testable |
+| EU CBAM definitive phase | 1 Jan 2026 | Every source is in transition at the date | Not testable |
+| Iran war and oil-price shock | 28 Feb 2026 | `kariera.gr` 7,112 and 6,542 before and 6,953 and 6,659 after; `jobbland.se` 48,511 and 55,457 before and 62,392 to 46,127 after | Testable in Greece and Sweden on text only; not selected as a primary event |
+| EU AccelerateEU strategy | 22 Apr 2026 | `jobbland.se` 62,392 and 47,721 before, 53,794 and 46,127 after; `kariera.gr` ends in April | Primary event; Sweden only, no tags after October 2025, so a validated text classifier is needed |
+| NATO summit; EU 21st sanctions package; EU public procurement proposal | Jul and Sep 2026 | `jobbland.se` only: 46,127 (June), 31,166, 40,875, then 595 in September | Doubtful or not testable: the two July dates cannot be separated, and a drop cannot be told apart from a change in collection |
+| EU Steel and Metals Action Plan | 19 Mar 2025 | In the same collection decline as the US tariffs | Dropped as a primary event on 27 October 2026 |
+| EU trade restrictions on Russia | 15 Mar 2022 | No source has data before 2024 | Outside the data window |
+
+: Candidate events and what the data can support. {#tbl-events}
+
+The EURES family offers no stable window around any of these events, because its dates are insertion dates and a bulk load falls in January and February 2026 (@sec-eures).
+
+### Primary events
+
+The choice of the primary events is ours, with policy relevance to a channel as the criterion, and the main test is a same-sector comparison of the skills and descriptions of postings, with overall sector shares as a secondary check (supervisor, 16 October 2026). We chose two: the EU Critical Raw Materials Act (23 May 2024, critical materials) and AccelerateEU (22 April 2026, energy security). We told the supervisor that these are the only two events with a window on both sides, both in `jobbland.se`, and the supervisor approved the approach. Four limits apply and have to be carried into the analysis.
+
+1. The Act has a pre-period only in `jobbland.se`, with about 1,100 postings in January to April 2024 before any split by sector, and these postings rise fivefold in the event month. If the scraped boards capture only the postings that are still online at the time of a run, which is what the posting-date definition of the Skillab team suggests, the pre-period holds a survivor-selected set of postings and is not comparable with the post-period. In a first look at the sectors, none of 12 reached 100 postings a month in the windows of the Act (100 was only a reading point and not the rule), so a sector-level result may not be estimable.
+2. AccelerateEU lies wholly in the untagged period, so it uses the text-based measure and the validated classifier.
+3. Both events are in one source. The results are results for that board's postings, and not for the national labour market.
+4. The minimum number of postings per sector-month, below which an event is downgraded to descriptive or dropped, has to be fixed before the results are seen (supervisor, 17 October 2026). It has not been fixed yet, and measuring the windows of both events is the first step of Month 3.
+
+Defence, trade compliance and the sanctions and tariff events are not primary events, so the thesis can say little about those channels. The Steel and Metals Action Plan (19 March 2025) was a communication, so it would have been tested only as a signal. We removed it as a primary event on 27 October 2026. The EU steel import regulation (which applies from 1 July 2026) is kept as a candidate, but it has data only in `jobbland.se` and falls in the same month as the NATO summit and the 21st sanctions package.
+
+For every policy event, the timeline of the project records separately the dates of the signal, the proposal, the adoption and the application, and its bindingness. A communication or a proposal is read only as a possible anticipatory response. An effect of the rule needs its adoption and application, and, for funding, the award or disbursement and not the announcement. A change point near any of these dates is not evidence of an effect on its own: it has to be compared with the collection swings of @tbl-monthly, with placebo dates, with exposed and less exposed sectors where a defensible comparison group exists, and with competing events in the same window. The dates were read from secondary sources (law-firm briefings, trade press and the pages of the institutions) and have to be checked against the Official Journal before submission.
+
+## Data-quality policy {#sec-policy}
+
+Every profile of the working sample is tagged with a `data_completeness` label (Full, Inferred, Weak or Sparse), produced by the four-tier fallback chain, and the tag determines which analyses the profile is eligible for. Applied to the 7,222 profiles of the Month 2 sample, the distribution is 62.7% Full (direct skills), 3.1% Inferred (ESCO occupation lookup, through `occupation_uris` for Revelio or through an exact free-text match for other sources), 0.0% Weak (prior from sector and degree) and 34.2% Sparse. **Skill-based analyses** (the deglobalization-exposure index, the task-content classification and any analysis that depends on the specific skill set of a profile) use Tiers 1 and 2 only (Full and Inferred, 65.8% of the sample together), since these are the only tiers grounded in directly observed or ESCO-validated skill data. Sparse profiles are excluded from these analyses entirely and are not imputed with a weak or arbitrary default, and Tier 2 is reported separately from Tier 1 (@sec-fallback). **Geographic and demographic analyses** (regional distribution, source-country composition, sectoral participation where sector tags exist) use all profiles regardless of tier, since location, source and demographic fields are independent of skill completeness, and excluding Sparse profiles would shrink the regional sample without any gain in the reliability of skill data. Tier 3 is implemented and validated but produced no assignments on this sample, because the two fields it depends on (`sectors` and `skills`) are concentrated in Revelio and are almost mutually exclusive within it, which leaves too small an overlap (31 profiles, spread over 48 sector categories) to reach the minimum of 20 profiles per group. We document this as a structural limitation of the data and not as a defect of the pipeline.
+
+The event analysis rests on job postings, which carry no tier label. Their quality policy has three rules. First, **tags are used as supplied inside the tagged period and are never mixed with text-derived measures in one comparison.** The skill, occupation and sector tags of the Tracker exist in `kariera.gr` up to November 2025, in `jobbland.se` up to September 2025 and in `lesjeudis.com` up to March 2026 (@sec-tag-outage). An event whose pre- and post-windows both lie before the outage (the Critical Raw Materials Act) uses the tags. An event whose windows both lie after it (AccelerateEU) uses one text-based measure applied identically to both windows, with sectors from a text classifier validated on a hand-labelled sample. No comparison crosses the outage boundary, and no tags are produced locally. Second, **comparisons are made within a source, a country and a sector, on shares and on the content of the postings (skills and descriptions), not on raw counts**, because the monthly volume of the scraped boards follows collection runs and bulk loads and not labour demand (@tbl-monthly), and only after a check of the composition of the windows, which is examined with the event analysis in Month 3. Postings are de-duplicated by content, because `organization` is empty in the scraped boards and `id` is not shared across aliases (@sec-duplicates). Third, **an event is analysed only if every sector-month of its windows holds enough postings**, with the minimum set once before the results are seen. Otherwise it is downgraded to descriptive or dropped. Every result states the data-cut date, since coverage end dates move as new bulk loads arrive. The `upload_date` of the scraped boards is the date on which the posting was published on the portal, and a posting appears in the data only if the scraper captured it while it was live (@sec-coverage).
+
+## Limitations and open issues {#sec-limitations}
+
+The following limitations carry into the later parts of the thesis, and open questions that we have not been able to settle with the data or with the supervising team are marked as such.
+
+- **Regional analysis.** Structured regional detail (NUTS) exists only for the EURES family, and the EURES dates cannot support an analysis over time. Regional analysis of the other sources would need a geocoding step from free text. The regional analysis of the Month 4 report assigns postings to regions with its own rules for `jobbland.se`.
+- **Tier 2 and Tier 3.** The inferred skill sets are not shown to match reported skills (31 profiles), the free-text link was labelled by one rater on a small sample, and Tier 3 is unreachable on this sample.
+- **Profiles.** The profiles describe forum users and Revelio records, they carry no career history and almost no dates, and the `STACK` duplicate pairs have not been resolved. They are not a basis for a Greece panel, which rests on postings.
+- **Dates.** The `upload_date` is an insertion date in the EURES family and a publication date, subject to capture selection, in the scraped boards. The collection end dates move, since the data are loaded in bulk, and we state the data-cut date and assume no new data.
+- **Tags.** The cause of the tag outage in `kariera.gr` and `jobbland.se` is unknown, the thinning of the tags in `lesjeudis.com` is unexplained, and the diagnostic at the lower threshold of 0.45 has not been run.
+- **Events.** The pre-period of the Critical Raw Materials Act is short and possibly survivor-selected, AccelerateEU is a one-source event, the minimum number of postings per sector-month has not been fixed, the composition of the windows has not yet been checked, and the exposed groups have not been sized.
+- **Language.** An English-only lexicon is valid for every country according to the supervisor. Whether and where translation takes place upstream was not answered. The titles of `eures` are not used for clustering, again by the supervisor's instruction.
+- **Sources.** Results are interpreted within a source and not across sources, and a result for one board is a result for the postings of that board and not for the labour market of its country.
+
+## Month 2 deliverables against the brief {#sec-deliverables}
+
+| Requirement of the brief | Status |
+|:---|:---|
+| Connect to the API and pull postings and profiles | Done: 7,222 profiles and 6,723 postings from all sources (@sec-data-source) |
+| Audit the completeness of the fields | Done (@sec-completeness); the occupation-group view covers only 3.3% of the profiles (Revelio) (@sec-app-breakdowns) |
+| Baseline window of 2019 to 2020 and coverage | Done (@sec-coverage). No usable baseline outside OJA, which is not used. The study period is 2024 to date by decision of the supervisor |
+| Four-tier fallback chain tested on 5,000 profiles or more | Done and applied to 7,222 profiles (@sec-fallback); Tier 2 validated with the limits stated; Tier 3 unreachable on this sample |
+| Career history depth | Done, negative (@sec-career) |
+| Greece panel reliability | Done (@sec-greek-profiles): the profiles are not sparser, but there are only 99 of them and they have no occupation, sector or date; the panel rests on postings |
+| Data coverage report (by year, country and sector) | Done at population level by source, year, country and month; sector is available only for the working sample (@sec-app-breakdowns) |
+| Profile completeness report (by source and occupation group) | Done (@sec-completeness and @sec-app-breakdowns) |
+| Data-quality policy (one paragraph for the methods section) | Done (@sec-policy) |
+| Eurostat labour force statistics (resource for baseline validation) | Not used: there is no 2019 to 2020 baseline to validate in the sources that may be used, and the study period is 2024 to date. Country-level validation of the series from 2024 is an option for Month 3 |
+| Schema documentation | Done: the schema is generated from the samples, and it matches the live API schema |
+
+: Status of the Month 2 deliverables. {#tbl-deliverables}
+
+## Appendix A: Breakdowns of the working sample {#sec-app-breakdowns}
+
+This appendix describes the 6,723 postings and 7,222 profiles of the working sample. The figures describe the sample, which is almost entirely 2024 for the scraped boards, 2019 for OJA and 2026 for `eures-escox`, and not the population.
+
+### Time, country and sector
+
+The country is almost a function of the source. Eleven of the 16 posting sources carry a single country code, `jobscentral` and `brightminds` carry none, and only OJA (15 codes), `eures` (11) and `eures-escox` (5) have several. Greece (EL) comes only from `kariera.gr`. The `location_code` is filled for 6,254 of the 6,723 postings (93.0%) of the raw sample and for 4,535 of the 5,004 (90.6%) after the duplicate pairs are merged (@tbl-app-country).
+
+| Code | Raw sample | Merged sample |
+|:---|---:|---:|
+| DE | 17.4% | 24.1% |
+| FR | 22.7% | 21.0% |
+| SE | 25.2% | 17.4% |
+| UK | 15.3% | 10.8% |
+| EL | 7.5% | 10.3% |
+| CZ | 4.4% | 6.0% |
+| AT | 4.2% | 5.8% |
+| BG | 1.4% | 2.0% |
+| 11 other codes | each 0.5% or less | each 0.7% or less |
+
+: Share of the postings with a country code, in the raw and in the merged sample. {#tbl-app-country}
+
+The shares reflect which boards were sampled. The merge reduced the Swedish share from 25.2% to 17.4% and the British from 15.3% to 10.8%, because the alias sources were counted twice.
+
+The `sectors` field is filled for 4,785 of the 6,723 postings (71.2%) of the raw sample and 3,528 of the 5,004 (70.5%) of the merged sample, by a definition that counts null, empty and the literal "empty" as missing. There are 539 distinct sector labels at mixed NACE levels (a section-level label such as "manufacturing" sits beside class-level labels), which have to be harmonised to one level before use. OJA has no sector information in the sample (0 of 468), so the baseline source could not have supported a sector analysis through `sectors`. Completeness elsewhere ranges from 18.8% (`jobbguru`) and 60.5% (`eures`) to 73% to 93% for the other boards. Sector shares largely reflect the specialised boards that were sampled (for example the medical board `jobmedic` drives the hospital and nursing labels), so they say little about the labour market as a whole.
+
+### Field completeness by country and sector
+
+@tbl-app-completeness-country shows the completeness of the main fields by country, in the sample without the four alias sources (5,000 postings; countries with fewer than 30 postings are not comparable).
+
+| Country (postings) | Title and description | Occupations | Skills | Sectors | Other |
+|:---|---:|---:|---:|---:|:---|
+| DE (989) | 88% | 99% | 96% | 79% | `experience_level` 5%; `nuts1` 40% |
+| FR (952) | 99% | 97% | 96% | 88% | `organization` 0%; `experience_level` 50% |
+| SE (788) | 100% | 56% | 55% | 51% | `organization` 0% |
+| UK (489) | 96% | 94% | 82% | 86% | `organization` 0% |
+| EL (468) | 100% | 90% | 91% | 83% | `experience_level` 91%; `organization` 0% |
+| BG (268) | 99% | 1% | 32% | 0% | `nuts1` 99% (EURES) |
+| AT (265) | 2% | 100% | 100% | 2% | OJA: no text |
+| CZ (227) | 99% and 93% | 100% | 68% | 52% | `experience_level` 0% |
+| No code (469) | 100% | 95% | 96% | 90% | `jobscentral` |
+
+: Field completeness by country in the working sample without the alias sources. {#tbl-app-completeness-country}
+
+Completeness follows the source. Greece is among the best-filled countries, which settles the concern of the brief about the Greek data for postings. The figures for `kariera.gr` here (90% occupations, 91% skills, 83% sectors) are higher than those of @tbl-posting-fields (58%, 57% and 52%) because the working sample for `kariera.gr` is dated 2024 and so lies wholly in the tagged period, while the pages of the other table also include the untagged months and average the two (@sec-tag-outage). Sweden is the weakest of the large countries (about 55% for occupations, skills and sectors), driven by `jobbguru` (sector completeness 18.8%).
+
+By sector, for the 25 most frequent sector labels, title, description and occupations are 100% filled and skills are 77% to 100%. The lowest skills are in health care (residential nursing care 77%, diagnostic imaging and medical laboratories 77%, nursing and midwifery 79%, hospitals 85%). The 1,617 postings with no sector (32% of the sample used) are less complete (title and description 71%, occupations 53%, skills 63%). A sector comparison therefore describes the labelled postings and not all postings, and a text classifier cannot label the postings that have no title or description (mostly OJA), which the validation sample has to account for.
+
+### Profiles by occupation group
+
+An ISCO major group can be derived for only 235 of the 7,222 profiles (3.3%), all from Revelio. Of these, 31 (13.2%) have skills. The cells are small (managers 10 of 66 with skills, professionals 17 of 107, technicians 2 of 30, and fewer than 20 profiles in each other group), and cells below 30 are not comparable. The view mainly restates the low skills rate of Revelio (12.4%) and says little about differences between occupations.
