@@ -19,7 +19,7 @@ import json
 import random
 from pathlib import Path
 
-from occupation_text_matcher import OccupationTextMatcher
+from diagnostics.occupation_text_matcher import OccupationTextMatcher
 
 PROFILES_PATH = Path("data/raw/profiles_sample.jsonl")
 OUTPUT_PATH = Path("data/raw/occupation_matcher_validation_sample.csv")

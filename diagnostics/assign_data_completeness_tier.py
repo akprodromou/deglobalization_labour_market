@@ -32,9 +32,9 @@ built from the OTHER profiles' confirmed Tier-1 data before it can be
 applied to any profile needing a fallback.
 """
 
-from occupation_skill_lookup import OccupationSkillLookup, tier2_lookup_skills_for_profile
-from occupation_text_matcher import OccupationTextMatcher
-from tier3_sector_degree_prior import SectorDegreePrior
+from diagnostics.occupation_skill_lookup import OccupationSkillLookup, tier2_lookup_skills_for_profile
+from diagnostics.occupation_text_matcher import OccupationTextMatcher
+from diagnostics.tier3_sector_degree_prior import SectorDegreePrior
 
 
 def _is_tier1(profile: dict) -> bool:

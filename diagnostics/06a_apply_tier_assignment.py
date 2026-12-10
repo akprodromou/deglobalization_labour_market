@@ -19,7 +19,7 @@ into the Week 4 data-quality policy paragraph.
 import json
 from pathlib import Path
 
-from assign_data_completeness_tier import run_full_pipeline, summarize_tier_distribution
+from diagnostics.assign_data_completeness_tier import run_full_pipeline, summarize_tier_distribution
 
 PROFILES_PATH = Path("data/raw/profiles_sample.jsonl")
 ESCO_CSV_PATH = Path("data/raw/occupationSkillRelations_en.csv")
