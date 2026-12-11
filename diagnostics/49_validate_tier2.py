@@ -247,7 +247,7 @@ def part_a(profiles, ess, opt, uri_of):
              "few profiles the interval is wide, and a profile that reports "
              "skills is not a typical Tier 2 profile (Tier 2 is for profiles "
              "without skills).\n")
-    return L
+    return L, pool
 
 
 def read_sheet(path: Path):
@@ -314,6 +314,30 @@ def part_b(path: Path):
              "interval is shown.\n")
     return L
 
+def occupation_labels(path: Path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return {r["occupationUri"]: r.get("occupationLabel", "")
+                for r in csv.DictReader(f)}
+
+
+def print_examples(pool, ess, opt, label_of, occ_label, n_esco=8):
+    """Console only: one profile with no overlap and one with overlap."""
+    rng = random.Random(SEED)
+    zero, hit = [], []
+    for occ, own in pool:
+        inferred = ess.get(occ, set()) | opt.get(occ, set())
+        (hit if own & inferred else zero).append((occ, own, inferred))
+    print(f"\n[examples] profiles with any overlap: {len(hit)}, with none: {len(zero)}")
+    picks = rng.sample(zero, min(1, len(zero))) + rng.sample(hit, min(1, len(hit)))
+    lab = lambda u: label_of.get(u, u)
+    for occ, own, inferred in picks:
+        e = sorted(ess.get(occ, set()))
+        print("\n---")
+        print("ESCO occupation:", occ_label.get(occ, occ))
+        print("Self-reported:  ", "; ".join(sorted(lab(u) for u in own)))
+        print("Overlap:        ", "; ".join(sorted(lab(u) for u in own & inferred)) or "none")
+        print(f"ESCO essential ({len(e)}), sample:",
+              "; ".join(lab(u) for u in rng.sample(e, min(n_esco, len(e)))))
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
@@ -323,6 +347,8 @@ def main():
                          "data/raw/ or the project root)")
     ap.add_argument("--matcher-sheet", default=None,
                     help="hand-labelled sheet (xlsx) from script 06")
+    ap.add_argument("--examples", action="store_true",
+                help="print example profiles to the console (not written to docs)")
     args = ap.parse_args()
 
     rel = find_relations(args.relations)
@@ -343,13 +369,16 @@ def main():
          "optional skills). Part A checks the skill sets against profiles "
          "that report their own skills; part B checks the free-text link "
          "that extends Tier 2 beyond Revelio. Aggregate numbers only.\n"]
-    L += part_a(profiles, ess, opt, uri_of)
+    part, pool = part_a(profiles, ess, opt, uri_of)
+    L += part
     if args.matcher_sheet:
         L += part_b(Path(args.matcher_sheet))
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
     print(f"Wrote {OUT_PATH}")
+    if args.examples:
+        print_examples(pool, ess, opt, label_of, occupation_labels(rel))
 
 
 if __name__ == "__main__":

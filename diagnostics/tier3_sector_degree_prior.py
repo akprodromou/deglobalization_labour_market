@@ -1,167 +1,190 @@
 """
 Tier 3 of the fallback chain (brief Section 4): for profiles with no
-skills AND no occupation_uris, use sector tags and highest degree as a
-"weak prior" -- explicitly lower-confidence than Tier 2's ESCO-grounded
+skills AND no resolvable occupation, use sector tags and highest degree as
+a "weak prior" -- explicitly lower-confidence than Tier 2's ESCO-grounded
 imputation, per the brief's own confidence label ("Weak: sector and
 education proxy").
 
 The brief specifies the INPUTS (sectors, highest_degree) but not the
 mechanism, since there is no official sector-to-skills table the way
 ESCO provides an occupation-to-skills one. This builds an EMPIRICAL prior
-instead: for each (sector, highest_degree) combination, find the skills
-most commonly self-reported by TIER 1 profiles (real, non-empty skills
-only -- never Tier 2/3 profiles, to avoid building an inference on top of
-another inference).
+instead: the skills most commonly self-reported by TIER 1 profiles (real,
+non-empty skills only -- never Tier 2/3 profiles, to avoid building an
+inference on top of another inference) that share the profile's sector
+and/or degree.
 
-Two bucket granularities, coarser used as a fallback:
-  1. (sector, highest_degree) -- most specific
-  2. (sector,) alone -- used when the specific (sector, degree) bucket is
-     too small to trust (MIN_BUCKET_SIZE)
-A profile's `sectors` field is a list (profiles can belong to more than
-one sector); matches across all of a profile's sectors are combined.
+Three bucket granularities, from most to least specific:
+  1. (sector, highest_degree) -- used for a sector when it holds data
+  2. (sector,) alone          -- when the profile has no degree, or no Tier 1
+                                 profile shares its (sector, degree)
+  3. (highest_degree,) alone  -- only when NONE of the profile's sectors has
+                                 any Tier 1 data (or it has no sectors)
+A profile's `sectors` field is a list; matches across all of its sectors
+are combined.
+
+No minimum bucket size is enforced by default. Every result reports
+`bucket_size` (the number of Tier 1 profiles behind it), so the low
+confidence of the prior is recorded per profile and can be filtered on
+downstream. `min_bucket_size` can be raised if a larger pull makes a
+threshold meaningful.
+
+Note: whether a profile IS Tier 3 is decided by the fields it has (see
+assign_data_completeness_tier.py), not by whether this prior returns
+skills. An empty result here means "Tier 3, no usable prior".
 """
 
 from collections import Counter
 
-MIN_BUCKET_SIZE = 20  # minimum Tier-1 profiles in a bucket before trusting it
-TOP_N_SKILLS = 10      # how many skills to return per bucket
+TOP_N_SKILLS = 10  # how many skills to return per profile
+MISSING = {"", "--", "-", "none", "null", "n/a", "na"}
+
+
+def skill_key(item):
+    """Skills may be plain strings or dicts (uri/label). Return a hashable key."""
+    if isinstance(item, dict):
+        return item.get("uri") or item.get("id") or item.get("label") or item.get("name")
+    return item
+
+
+def clean_degree(degree):
+    if degree is None:
+        return None
+    d = str(degree).strip()
+    return None if d.lower() in MISSING else d
+
+
+def clean_sectors(sectors):
+    if not isinstance(sectors, list):
+        return []
+    return [s for s in sectors if isinstance(s, str) and s.strip().lower() not in MISSING]
 
 
 class SectorDegreePrior:
-    def __init__(self):
-        self.sector_degree_buckets = {}  # (sector, degree) -> Counter(skill_uri)
-        self.sector_only_buckets = {}    # sector -> Counter(skill_uri)
-        self.sector_degree_counts = {}   # (sector, degree) -> n profiles
-        self.sector_only_counts = {}     # sector -> n profiles
+    def __init__(self, min_bucket_size: int = 1):
+        self.min_bucket_size = min_bucket_size
+        self.sector_degree_buckets = {}  # (sector, degree) -> Counter(skill)
+        self.sector_only_buckets = {}    # sector -> Counter(skill)
+        self.degree_only_buckets = {}    # degree -> Counter(skill)
+        self.sector_degree_counts = {}
+        self.sector_only_counts = {}
+        self.degree_only_counts = {}
 
     def fit(self, tier1_profiles: list):
-        """
-        tier1_profiles: profiles already confirmed to have a real,
-        non-empty `skills` list (Tier 1 only -- do not pass Tier 2/3
-        profiles here).
-        """
+        """tier1_profiles: profiles with a real, non-empty `skills` list only."""
         for profile in tier1_profiles:
-            skills = profile.get("skills") or []
+            skills = [k for k in (skill_key(s) for s in (profile.get("skills") or [])) if k]
             if not skills:
                 continue
-            sectors = profile.get("sectors") or []
-            degree = profile.get("highest_degree") or None
+            sectors = clean_sectors(profile.get("sectors"))
+            degree = clean_degree(profile.get("highest_degree"))
+
+            if degree:
+                self.degree_only_buckets.setdefault(degree, Counter()).update(skills)
+                self.degree_only_counts[degree] = self.degree_only_counts.get(degree, 0) + 1
 
             for sector in sectors:
                 self.sector_only_buckets.setdefault(sector, Counter()).update(skills)
                 self.sector_only_counts[sector] = self.sector_only_counts.get(sector, 0) + 1
-
                 if degree:
                     key = (sector, degree)
                     self.sector_degree_buckets.setdefault(key, Counter()).update(skills)
                     self.sector_degree_counts[key] = self.sector_degree_counts.get(key, 0) + 1
-
         return self
 
     def get_default_skills(self, sectors: list, highest_degree: str = None,
-                            top_n: int = TOP_N_SKILLS) -> dict:
+                           top_n: int = TOP_N_SKILLS) -> dict:
         """
-        Returns {"skills": [...], "bucket_type": "sector_degree" | "sector_only" | "mixed" | None,
-        "bucket_size": int, "sectors_used": [...]}
-
-        Tries the more specific (sector, degree) bucket first for each of
-        the profile's sectors; falls back to sector-only if that specific
-        bucket is too small or degree is missing; skips a sector entirely
-        if even the sector-only bucket is too small.
+        Returns {"skills": [...], "bucket_type": "sector_degree" | "sector_only" |
+        "mixed" | "degree_only" | None, "bucket_size": int, "sectors_used": [...]}
         """
-        if not sectors:
-            return {"skills": [], "bucket_type": None, "bucket_size": 0, "sectors_used": []}
+        empty = {"skills": [], "bucket_type": None, "bucket_size": 0, "sectors_used": []}
+        sectors = clean_sectors(sectors)
+        degree = clean_degree(highest_degree)
+        m = self.min_bucket_size
 
         combined = Counter()
-        bucket_types_used = set()
+        types_used = set()
         sectors_used = []
-        total_bucket_size = 0
+        total = 0
 
         for sector in sectors:
-            key = (sector, highest_degree) if highest_degree else None
-            if key and self.sector_degree_counts.get(key, 0) >= MIN_BUCKET_SIZE:
+            key = (sector, degree) if degree else None
+            if key and self.sector_degree_counts.get(key, 0) >= m:
                 combined.update(self.sector_degree_buckets[key])
-                bucket_types_used.add("sector_degree")
-                total_bucket_size += self.sector_degree_counts[key]
+                types_used.add("sector_degree")
+                total += self.sector_degree_counts[key]
                 sectors_used.append(sector)
-            elif self.sector_only_counts.get(sector, 0) >= MIN_BUCKET_SIZE:
+            elif self.sector_only_counts.get(sector, 0) >= m:
                 combined.update(self.sector_only_buckets[sector])
-                bucket_types_used.add("sector_only")
-                total_bucket_size += self.sector_only_counts[sector]
+                types_used.add("sector_only")
+                total += self.sector_only_counts[sector]
                 sectors_used.append(sector)
-            # else: this sector has too little Tier-1 data to trust; skipped
 
-        if not combined:
-            return {"skills": [], "bucket_type": None, "bucket_size": 0, "sectors_used": []}
+        if combined:
+            if types_used == {"sector_degree", "sector_only"}:
+                bucket_type = "mixed"
+            else:
+                bucket_type = types_used.pop()
+        elif degree and self.degree_only_counts.get(degree, 0) >= m:
+            combined.update(self.degree_only_buckets[degree])
+            bucket_type = "degree_only"
+            total = self.degree_only_counts[degree]
+        else:
+            return empty
 
-        bucket_type = "sector_degree" if "sector_degree" in bucket_types_used else "sector_only"
-        if "sector_degree" in bucket_types_used and "sector_only" in bucket_types_used:
-            bucket_type = "mixed"
-
-        top_skills = [skill for skill, _ in combined.most_common(top_n)]
         return {
-            "skills": top_skills, "bucket_type": bucket_type,
-            "bucket_size": total_bucket_size, "sectors_used": sectors_used,
+            "skills": [s for s, _ in combined.most_common(top_n)],
+            "bucket_type": bucket_type, "bucket_size": total,
+            "sectors_used": sectors_used,
         }
 
 
 if __name__ == "__main__":
-    # Quick smoke test with synthetic data, so this can be sanity-checked
-    # without needing a live API pull.
-    synthetic_tier1_profiles = []
-    for i in range(25):
-        synthetic_tier1_profiles.append({
-            "sectors": ["ICT"],
-            "highest_degree": "bachelor",
-            "skills": ["python", "sql", "communication"],
-        })
-    for i in range(25):
-        synthetic_tier1_profiles.append({
-            "sectors": ["ICT"],
-            "highest_degree": "master",
-            "skills": ["python", "machine_learning", "leadership"],
-        })
-    # Retail: split across two degree values (15 each) so that each
-    # specific (sector, degree) bucket is BELOW MIN_BUCKET_SIZE, but the
-    # sector-only aggregate (30) is above it -- this is the case that
-    # should trigger the sector-only fallback.
-    for i in range(15):
-        synthetic_tier1_profiles.append({
-            "sectors": ["Retail"],
-            "highest_degree": "bachelor",
-            "skills": ["customer_service", "sales"],
-        })
-    for i in range(15):
-        synthetic_tier1_profiles.append({
-            "sectors": ["Retail"],
-            "highest_degree": "master",
-            "skills": ["customer_service", "team_management"],
-        })
+    t1 = []
+    t1 += [{"sectors": ["ICT"], "highest_degree": "bachelor",
+            "skills": ["python", "sql", "communication"]} for _ in range(25)]
+    t1 += [{"sectors": ["ICT"], "highest_degree": "master",
+            "skills": ["python", "machine_learning", "leadership"]} for _ in range(25)]
+    t1 += [{"sectors": ["Retail"], "highest_degree": "bachelor",
+            "skills": ["customer_service", "sales"]} for _ in range(2)]
+    t1 += [{"sectors": ["Retail"], "highest_degree": "master",
+            "skills": [{"uri": "http://example/skill/team_management", "label": "team management"}]}]
+    t1 += [{"sectors": [], "highest_degree": "phd",
+            "skills": ["research", "writing"]} for _ in range(5)]
 
-    prior = SectorDegreePrior().fit(synthetic_tier1_profiles)
+    prior = SectorDegreePrior().fit(t1)
 
-    print("Case 1: ICT + bachelor (specific bucket has 25 profiles, >= MIN_BUCKET_SIZE)")
-    result = prior.get_default_skills(["ICT"], "bachelor")
-    print(" ", result)
-    assert result["bucket_type"] == "sector_degree"
-    assert result["bucket_size"] == 25
-    assert "python" in result["skills"]
+    r = prior.get_default_skills(["ICT"], "bachelor")
+    print("1 ICT+bachelor:", r)
+    assert r["bucket_type"] == "sector_degree" and r["bucket_size"] == 25
 
-    print("Case 2: Retail + bachelor (specific bucket only has 15 profiles, below MIN_BUCKET_SIZE, falls back to sector-only)")
-    result = prior.get_default_skills(["Retail"], "bachelor")
-    print(" ", result)
-    assert result["bucket_type"] == "sector_only"
-    assert result["bucket_size"] == 30
+    r = prior.get_default_skills(["Retail"], "bachelor")
+    print("2 Retail+bachelor (bucket of 2, no guard):", r)
+    assert r["bucket_type"] == "sector_degree" and r["bucket_size"] == 2
 
-    print("Case 3: unknown sector (no data at all)")
-    result = prior.get_default_skills(["Unknown Sector"], "bachelor")
-    print(" ", result)
-    assert result["bucket_type"] is None
-    assert result["skills"] == []
+    r = prior.get_default_skills(["Retail"], "phd")
+    print("3 Retail+phd -> sector only:", r)
+    assert r["bucket_type"] == "sector_only" and r["bucket_size"] == 3
 
-    print("Case 4: multiple sectors combined (ICT + Retail)")
-    result = prior.get_default_skills(["ICT", "Retail"], "bachelor")
-    print(" ", result)
-    assert result["bucket_type"] == "mixed"
+    r = prior.get_default_skills([], "phd")
+    print("4 no sector, phd -> degree only:", r)
+    assert r["bucket_type"] == "degree_only" and "research" in r["skills"]
+
+    r = prior.get_default_skills(["Unknown"], "bachelor")
+    print("5 unknown sector, bachelor -> degree only:", r)
+    assert r["bucket_type"] == "degree_only" and r["bucket_size"] == 27
+
+    r = prior.get_default_skills(["Unknown"], "--")
+    print("6 unknown sector, degree '--' -> nothing:", r)
+    assert r["bucket_type"] is None and r["skills"] == []
+
+    prior2 = SectorDegreePrior().fit(t1[:25] + t1[52:53])
+    r = prior2.get_default_skills(["ICT", "Retail"], "bachelor")
+    print("7 mixed:", r)
+    assert r["bucket_type"] == "mixed"
+
+    strict = SectorDegreePrior(min_bucket_size=20).fit(t1)
+    assert strict.get_default_skills(["Retail"], "phd")["skills"] == []
+    print("8 explicit guard still works")
 
     print("\nAll smoke-test assertions passed.")

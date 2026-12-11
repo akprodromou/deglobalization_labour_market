@@ -21,7 +21,3 @@ The own occupation has the higher recall in 5 of 31 profiles (16%).
 
 How to read it: recall says how much of what a person reports is covered by the default set; precision says how much of the default set the person reports (low by construction, since an ESCO occupation lists many optional skills). The result is informative only if the own-occupation values clearly exceed the random-occupation values and the interval excludes zero. With few profiles the interval is wide, and a profile that reports skills is not a typical Tier 2 profile (Tier 2 is for profiles without skills).
 
-## B. Free-text occupation matcher: hand-labelled precision
-
-The sheet could not be read (openpyxl missing, or columns 'method' and 'correct_y_n' not found).
-
