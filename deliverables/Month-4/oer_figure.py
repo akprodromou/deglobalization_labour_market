@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-TAGS = {"lesjeudis": "lesjeudis_A", "jobbland": "jobbland_inf_A", "jobsde": "jobsde_A_0000-00-00_2025-03-31"}
+TAGS = {"lesjeudis": "lesjeudis_A_wht", "jobbland": "jobbland_inf_A_wht", "jobsde": "jobsde_A_wht_0000-00-00_2025-03-31"}
 NAMES = {"lesjeudis": "Lesjeudis", "jobbland": "Jobbland", "jobsde": "Jobs.de"}
 
 

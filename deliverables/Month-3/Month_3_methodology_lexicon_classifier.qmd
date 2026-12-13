@@ -1,0 +1,483 @@
+---
+title: "Month 3: deglobalization lexicon and posting classifier"
+author: "Antonis Prodromou"
+date: today
+bibliography: references.bib
+number-sections: true
+number-depth: 3
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: body
+    embed-resources: true
+    format-links: false
+    fontsize: 1rem
+    include-in-header:
+      text: |
+        <style>
+          table { font-size: 0.85em; }
+          .quarto-title-meta { grid-template-columns: 1fr !important; }
+        </style>
+  pdf:
+    pdf-engine: lualatex
+    documentclass: scrartcl
+    classoption:
+      - sfdefaults=false
+    toc: false
+    colorlinks: true
+    geometry:
+      - margin=25mm
+    include-in-header:
+      text: |
+        \AtBeginEnvironment{tabular}{\small}
+        \AtBeginEnvironment{longtable}{\small}
+        \setkomafont{captionlabel}{\bfseries}
+        \usepackage{xcolor}
+        \usepackage{colortbl}
+
+editor:
+  render-on-save: true
+---
+
+
+# Month 3: deglobalization lexicon and posting classifier
+
+This part of the project identifies the job postings that relate to deglobalization and assigns each of them to a deglobalization channel with a large language model (LLM). It uses the data findings of Month 2, and more specifically:
+
+(a) We define six deglobalization channels and three intensity levels (@sec-channels).
+(b) We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity, and use it to flag the postings that contain at least one term (@sec-lexicon).
+(c) We tag every flagged posting with an LLM, assigning a channel and an intensity, and compare two models and several versions of the prompt (@sec-tagging).
+(d) We evaluate the tagging against postings annotated by the author (i.e. a human annotator), reporting precision, recall and F1 per channel, the agreement on intensity and the precision of the lexicon itself (@sec-evaluation-design and @sec-evaluation-results).
+(e) We apply the final tagger to the three boards, compute the share of postings in each channel around the policy events chosen in Month 2, as well as the Skill Surge Index of the brief, and add two supplementary indicators (@sec-channel-shares to @sec-indicators).
+
+The approach follows the methodological reference of the brief [@kavargyris2025algorithms], in which an LLM tags job postings, a human-annotated sample validates the tags, and several models are compared on that sample.
+
+The main findings are:
+
+- The final lexicon has 188 terms (@sec-lexicon).
+- No channel shows a change in its share of postings around the Critical Raw Materials Act (23 May 2024) or AccelerateEU (22 April 2026) on Jobbland, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on Lesjeudis (@sec-channel-shares and @sec-other-boards).
+- A single month can be driven by one employer or one recruitment campaign, as in the December 2025 rise in defense postings on Jobbland, so the monthly series have to be read together with checks of employer concentration (@sec-december and @sec-clumping).
+
+## Data used {#sec-data-used}
+
+### The dataset used
+
+Month 2 showed that only a few boards have postings over a long enough period around the events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
+
+| Board | Country | Period | Postings | Postings with a lexicon term |
+|:---|:---|:---|---:|---:|
+| `jobbland.se` | SE | January 2024 to September 2026 | 53,959 | 3,356 |
+| `lesjeudis.com` | FR | August 2024 to March 2026 | 22,468 | 3,906 |
+| `jobs.de` | DE | August 2024 to April 2025 | 12,243 | 450 |
+
+: The three datasets used in Month 3. {#tbl-corpora}
+
+Each board is analysed separately, as was decided in Month 2. Jobs.de is tagged in the same way as the other two boards, but it ends in April 2025 and cannot be used to test any event, so it is reported for comparison only.
+
+The skill, occupation and sector fields of the Tracker are empty in most of the months we use (they stop in autumn 2025 on Jobbland, see also the Month 2 report), so the lexicon and the tagger work only on the title and the description of each posting. In line with the Month 2 policy of not mixing pre-filled fields with values inferred from text, where we needed skills (@sec-skills-channel), we extracted them locally from the text of every posting with the ESCO skill extractor [@kavargyris2025escox], and never combined them with the Tracker skills.
+
+### Collection and weighted shares {#sec-weights}
+
+The corpora were downloaded with script 52. For each calendar day, the script reads the day's total number of postings from the Skillab API, and fetches one random page of about 100 postings of that day. Each record keeps the day total, so that each posting can be given a weight equal to the day total divided by the number of postings taken that day. The share of a channel in a period is then the sum of the weights of the channel's postings divided by the sum of the day totals of the period. This is the Horvitz-Thompson estimator [@horvitz1952generalization], applied within days [@cochran1977sampling]; the full treatment is given in the Month 4 report.
+
+Exact duplicate descriptions are dropped on loading (5.5% of the Jobbland download) by the module `corpus_io.py`, which every later script uses. Only exact duplicates are removed, so the population is treated as a set of distinct texts.
+
+All intervals in this report are 95% bootstrap intervals. One limitation needs to be noted here: a page of the API holds adjacent postings in the server's order, so the postings of one page may come in groups (for example several postings of one employer). Intervals that resample individual postings within each day may therefore be too narrow. This was tested in Month 4, which concluded that week-level resampling should be used (Month 4 report, Appendix D). The intervals of the event comparisons in this report resample postings within days, and should be read with that limitation in mind.
+
+### Language
+
+About 98% of the Jobbland postings are in English, while the titles are dominated by municipal, regional, nursing, teaching and manager roles. The Jobbland corpus is therefore an English-language slice of the board, and not a picture of the Swedish labour market. This confirms the observation of Month 2 that the job ads of the Tracker are mostly in English; the languages of the titles are examined in detail in the Month 4 report. The lexicon is in English only (@sec-lexicon), and the remaining 2% of the postings, in Swedish, are out of scope.
+
+## Deglobalization channels and intensity {#sec-channels}
+
+Each flagged posting is assigned to one of six deglobalization channels, which come from the event timeline of the literature review, or to `none` when it is not related to any of them. A seventh label, `unclear`, is used by the annotator only, for postings that cannot be decided from their text. The channels follow a "strategic-sector" view that was accepted by the supervisor on 27 October 2026, and the boundaries between them were refined during annotation (@tbl-channels).
+
+| Channel | Definition used | Boundary rules |
+|:---|:---|:---|
+| Reshoring | Firms moving production back from abroad | A posting cannot show the earlier offshoring, so the sectors are fixed in advance: space, aerospace, semiconductors and electronic components, and battery production. Wind and solar equipment manufacturing is energy security, never reshoring |
+| Defense | Work for the defense industry or the armed forces | Total-defence and security-clearance boilerplate is removed before matching. The academic "defense" of a doctoral thesis is not counted (@sec-lexicon-revisions). Cybersecurity is `none`, unless the posting is defense work |
+| Critical materials | Materials on the lists of Regulation (EU) 2024/1252, strategic (Annex I) and critical (Annex II) | Platinum-group metals count; gold and silver do not. Steel and general mining (iron ore, base metals) are outside the channel |
+| Energy security | Security of energy supply: nuclear, wind, solar, batteries and similar | Running the ordinary electricity grid is not energy security |
+| Trade compliance | Customs declarations, rules of origin, sanctions and export control | Routine customs and shipping paperwork, "exports" in a company description and a skill listed as "a plus" are `none`. Staff of customs authorities count only when their duties involve declarations, origin, sanctions or export control |
+| Diversification | Two subtypes: supply-side (dual or multiple sourcing, alternative suppliers, reducing dependence on a country) and sovereign-tech (work in the European sovereign cloud and AI sector) | European alternatives to US cloud providers (e.g. Outscale, Scaleway, OVHcloud) are coded at employer level. A SecNumCloud or EUCS mention in a role is sovereign-tech. "Sovereign" as a marketing word alone does not qualify a posting |
+
+: The six deglobalization channels and the rules applied to difficult cases. {#tbl-channels}
+
+The critical-materials definition was initially wider and counted the postings of mining companies such as LKAB and Boliden. On 31 October 2026 it was narrowed to the EU lists, with the supervisor's approval, and the postings already annotated were re-judged (@sec-critical-materials). The three diversification rules and the decision to keep trade compliance as a channel reported in counts only were accepted by the supervisor on 8 November 2026. Trade compliance is an ambiguous measure in any case, because routine customs work is created both by globalization and by deglobalization.
+
+::: {.callout-note}
+## Intensity
+
+The brief sets three intensity levels (low, medium, high) but does not define them. We will therefore use the following definitions:
+
+- High: the main duties of the role are related to deglobalization. 
+- Medium: when deglobalization work is part of a larget set of duties
+- Low: when the role is in a sector related to deglobalization but the duties are not related to it.
+:::
+
+## The deglobalization lexicon {#sec-lexicon}
+
+A posting is tagged only if it contains at least one term found in the lexicon we defined. The lexicon therefore decides which postings the tagger sees, and what it misses is the residual error named in the limitations of the brief. We measure that error in @sec-lexicon-precision.
+
+### Construction
+
+The lexicon was built in five steps:
+
+1. **Seed list.** We started from a list of 51 seed terms, 13 of which are the examples that had been given in the brief. Most are policy terms from the brief and the event timeline (e.g. "friend-shoring", "strategic autonomy", "export control").
+2. **Coverage and TF-IDF candidates** (script 55). We counted how often each seed term occurs in the corpus, and listed the uni-, bi- and tri-grams with the highest TF-IDF scores in the postings that contain a seed term. The script was set to stop if fewer than 50 postings contained a seed term, in which case the seeds or the corpus would have to be widened. This step also tests one of our main assumptions, that postings describe deglobalization-related work in task terms (customs declarations, export licences, sanctions screening) more than in policy terms.
+3. **Embedding candidates** (script 56). We embedded the candidate phrases and the seeds with multilingual-e5-base and used FAISS to find the phrases closest to each seed.
+4. **Review.** The author reviewed both candidate lists by hand and kept a term only after assigning it to one channel. Embedding similarity proposes candidates; it does not decide membership.
+5. **Build and freeze** (script 57). The kept terms were written to `lexicon/lexicon.csv` with a date and frozen before any posting was annotated, because the annotation sample depends on the lexicon.
+
+The matching uses regular expressions with plural, hyphen and spelling variants, instead of lemmatization with spaCy, which the brief suggests. This is simpler but less general, as a variant that is not written in the pattern is not matched.
+
+## LLM tagging {#sec-tagging}
+
+### Prompt and models
+
+Every flagged posting is sent to an LLM with a prompt that gives the channel definitions of @tbl-channels and the intensity levels, and asks for one channel (or `none`) and one intensity. The model reads the first 3,000 characters of the description, plus the passages around any lexicon term that occurs further in. The annotation guide carries the same wording as the prompt, so that the model and the annotator apply the same rules.
+
+We compared two models:
+
+- **Qwen 2.5 7B**, run locally through Ollama on a Google Colab GPU, at temperature 0 (script 58).
+- **Claude Haiku 4.5**, through the API. The installed API package rejected the temperature argument, so Haiku ran with its default sampling; two runs of the same prompt gave the same channel for 97% of the postings.
+
+The brief also names Mistral 7B, which was not run, and a run with a larger Claude model was cancelled to limit cost. An answer that is not a valid channel is counted as `none` in the tagged dataset and as a wrong prediction in the evaluation; this applied to 5 of the 618 annotated postings and 9 of the 2,792 postings of the first full Jobbland run.
+
+### Prompt versions
+
+The prompt was revised twelve times. The versions that matter for the results are shown in @tbl-prompts; all versions and their scores are kept in the prompt template library (`prompt_library.md`, `prompts/tagging_v1.txt` to `tagging_v12.txt`).
+
+| Version | Main change |
+|:---|:---|
+| v6 | Customs-authority rule; strategic-sector view of the channels |
+| v7 | Stricter rules for reshoring, trade compliance and intensity |
+| v8 | Boundary between reshoring and energy security (28 October 2026) |
+| v9 | EU definition of critical materials; a mining sector alone maps to `none` (31 October 2026) |
+| v12 | Two diversification subtypes and the rules for "sovereign" wording (final, 8 November 2026) |
+
+: Main prompt versions. {#tbl-prompts}
+
+### Rules applied after the model
+
+Some errors could not be removed by the prompt alone, so a few deterministic rules are applied to the model's answer. The model's own answer is kept beside every corrected tag, together with the rule that changed it:
+
+- **Critical-materials anchor** (script 71). A critical-materials tag is removed unless the posting contains an EU-anchored term (critical raw materials, rare earths, strategic raw materials, battery materials, lithium, raw materials security, critical metals, strategic resource, battery recycling). Without this rule the model kept labelling LKAB and Boliden postings as critical materials.
+- **Diversification corrections** R1 to R3 (script 82).
+- **Manual reading** of four Northvolt postings that the script 71 rule had set to `none` (script 87).
+
+The overall pipeline is summarised below:
+
+```{mermaid}
+flowchart LR
+  C["<b>Corpus</b><br/>day-stratified download<br/>(script 52)"] --> L["<b>Lexicon match</b><br/>188 terms<br/>(boilerplate and PhD rules)"]
+  L --> T["<b>LLM tagger</b><br/>Qwen 2.5 7B, prompt v12<br/>(script 58)"]
+  T --> R["<b>Rules</b><br/>scripts 71, 82, 87"]
+  R --> D["<b>Tagged dataset</b><br/>channel and intensity"]
+```
+
+## Evaluation design {#sec-evaluation-design}
+
+### Annotated samples
+
+The author annotated three samples (@tbl-annotation-samples). Annotation was blind to the model's answer, used the text of the posting only, and took place in sittings of up to about 100 postings. Knowledge about an employer from outside the posting was not used, and was marked in a note where it was.
+
+| Sample | Postings | How it was drawn | Labelled under |
+|:---|---:|:---|:---|
+| Round 1 | 472 | 322 lexicon-flagged postings, in strata by Qwen's predicted channel, and 150 postings without a lexicon term | Annotation guide v6, lexicon v1 |
+| Round 2 | 300 | A fresh sample of flagged postings, in strata by Haiku v7's predicted channel, leaving out every round-1 posting | Annotation guide v8 |
+| Critical materials | 98 | All 58 flagged postings with an EU-anchored term, and 40 drawn at random from the other 276 postings with a critical-materials term of lexicon v2 | EU definition (31 October 2026) |
+
+: The annotated samples. {#tbl-annotation-samples}
+
+Round 1 was used to develop the prompts, so its scores are optimistic, and its labels predate the final channel definitions. Round 2 is the test sample. Because round 1 used up nearly all postings of the rare channels, round 2 holds only 9 reshoring, 3 trade compliance and no critical-materials postings: it tests defense, energy security and the decision whether a posting is relevant at all, but not the rare channels. The critical-materials sample was added to cover the new EU definition.
+
+Rows 60 to 300 of round 2 were at first labelled by Claude under the v8 guide, at the author's request. Since labeller and tagger then belonged to the same model family, these labels could only serve as a consistency check, and the author later labelled all 300 rows. Only the human labels are used in the results below.
+
+The 300 postings of the brief are drawn here in strata and weighted back, so that rare channels have enough postings, and round 1 includes postings without a lexicon term, so that the limitation on lexicon completeness is measured and not only stated.
+
+### What is measured
+
+Every measure is computed against the author's annotation on weighted postings, with 95% bootstrap intervals that resample within each stratum (@tbl-measures). Postings marked `unclear` are left out. Following the methodological reference [@kavargyris2025algorithms], there is no pass or fail threshold: models are compared and reported with intervals.
+
+| Measure | Population | Definition |
+|:---|:---|:---|
+| Channel precision | Flagged postings | Of the postings the model put in a channel, the weighted share the annotator also put there |
+| Channel recall | Flagged postings | Of the postings the annotator put in a channel, the weighted share the model found |
+| F1, macro-F1 | Flagged postings | Harmonic mean of precision and recall; macro-F1 is its average over the channels present in the annotation |
+| Any channel against none | Flagged postings | The same measures after merging all channels, i.e. whether a posting relates to deglobalization at all |
+| Lexicon precision | Flagged postings | Share of flagged postings that the annotator judges relevant (not `none`) |
+| Residual lexicon error | All postings | Share of postings without a lexicon term that the annotator judges relevant |
+| Intensity agreement | Postings where model and annotator agree on a channel | Exact agreement and quadratic-weighted kappa on low, medium and high |
+| Annotator consistency | 50 postings annotated twice | Cohen's kappa for channel, weighted kappa for intensity |
+
+: Evaluation measures. {#tbl-measures}
+
+::: {.callout-note}
+Cohen's kappa measures the agreement between two sets of labels after removing the agreement expected by chance. It is 1 for perfect agreement and 0 for agreement at chance level. The quadratic-weighted version is used for ordered categories such as intensity, so that a disagreement between low and high counts more than one between low and medium.
+:::
+
+## Results of the evaluation {#sec-evaluation-results}
+
+### Comparison of models and prompts {#sec-model-choice}
+
+@tbl-round1-models shows the F1 per channel of the two models with three prompt versions, on round 1.
+
+| Run | Macro-F1 | Any vs none | Reshoring | Defense | Critical materials | Energy security | Trade compliance | Intensity kappa |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen 2.5 7B, v6 | 0.57 | 0.84 | 0.52 | 0.87 | 0.82 | 0.82 | 0.36 | 0.55 |
+| Qwen 2.5 7B, v7 | 0.53 | 0.82 | 0.43 | 0.85 | 0.72 | 0.73 | 0.45 | 0.61 |
+| Haiku 4.5, v6 | 0.65 | 0.89 | 0.81 | 0.92 | 0.90 | 0.84 | 0.43 | 0.64 |
+| Haiku 4.5, v7 | 0.66 | 0.88 | 0.84 | 0.92 | 0.89 | 0.79 | 0.53 | 0.58 |
+| Haiku 4.5, v8 | 0.64 | 0.88 | 0.80 | 0.90 | 0.82 | 0.82 | 0.51 | 0.58 |
+
+: F1 per channel on round 1 (472 postings, development sample); intensity as quadratic-weighted kappa. {#tbl-round1-models}
+
+The results show that:
+
+- Haiku is clearly ahead of Qwen, mostly on reshoring (0.80 to 0.84 against 0.43 to 0.52) and critical materials.
+- The differences between the Haiku prompts are within the intervals and within the run-to-run noise: 21 of 622 postings changed channel between v7 and v8, against 3% of postings between two runs of the same prompt.
+- Trade compliance is weak for both models. The model reads "responsible for customs procedures" as compliance work, which the guide does not.
+
+@tbl-qwen-haiku compares the two models with prompt v8 on the 618 annotated postings that both tagged.
+
+| Measure | Qwen v8 | Haiku v8 |
+|:---|---:|---:|
+| Round 1, defense | 0.87 | 0.90 |
+| Round 1, energy security | 0.76 | 0.82 |
+| Round 1, reshoring | 0.44 | 0.80 |
+| Round 1, macro-F1 | 0.53 | 0.64 |
+| Round 2, defense | 0.84 | 0.86 |
+| Round 2, energy security | 0.68 | 0.64 |
+| Round 2, reshoring | 0.03 | 0.23 |
+| Any channel vs none, rounds 1 and 2 | 0.82 and 0.82 | 0.88 and 0.84 |
+
+: Weighted F1 of Qwen 2.5 7B and Claude Haiku 4.5 with prompt v8. {#tbl-qwen-haiku}
+
+Haiku scored higher, but it costs about $3.50 per 1,000 postings, whereas Qwen runs free on a Colab GPU. Since Qwen is close to Haiku on defense, energy security and the relevant-or-not decision, we decided (29 October 2026) to tag the full corpus with Qwen and keep Haiku as a benchmark. Tagging with Haiku remains future work, if funding allows. The cost of this choice is reshoring: Qwen misses most reshoring postings in round 2, and it over-flags trade compliance (precision about 0.25).
+
+### Final scores {#sec-final-scores}
+
+The final tagger (Qwen 2.5 7B with prompt v12 and the rules of @sec-tagging) was compared with the v9 tagger on the 620 annotated Jobbland postings: no channel falls by more than 0.03, and exact channel agreement with the annotator rises from 466 to 480 postings. The detailed scores below are therefore those of v9, with the 154-term lexicon and the script 71 rule.
+
+**Round 2.** The annotation sheets showed the annotator the first 1,800 characters of each description, while the tagger reads 3,000 characters plus the passages around matched terms. For 158 of the 300 rows at least one matched term lay only after character 1,800 (script 74), so the annotator could have labelled a posting without seeing why the lexicon flagged it. These 158 rows were re-read with the full text and relabelled where the text changed the judgement (@tbl-round2).
+
+| Measure | As first labelled (300 rows) | After the full-text check (300 rows) | Fully visible rows only (142 rows) |
+|:---|---:|---:|---:|
+| Defense F1 (precision, recall) | 0.82 (0.76, 0.88) | 0.88 (0.88, 0.87) | 0.84 (0.83, 0.85) |
+| Energy security F1 (precision, recall) | 0.66 (0.75, 0.58) | 0.62 (0.75, 0.52) | 0.67 (0.77, 0.59) |
+| Any channel vs none, F1 | 0.81 | 0.85 | 0.79 |
+| Lexicon precision | 0.61 | 0.71 | 0.60 |
+| Intensity, quadratic-weighted kappa | 0.36 | 0.31 | 0.28 |
+
+: Round 2 scores of the v9 tagger, before and after the annotator read the full text. {#tbl-round2}
+
+We report the scores after the full-text check. The first column shows what the shorter view cost (defense precision 0.76 against 0.88, lexicon precision 0.61 against 0.71). The 142 fully visible rows are not a random subset, so the last column is a check and not an estimate. The 95% interval of defense F1 is 0.84 to 0.92, and of energy security 0.43 to 0.80 (43 postings). Reshoring is almost never found (recall 0.01, 11 postings), while critical materials, trade compliance and diversification have 0 to 2 postings each in this sample.
+
+**Round 1.** With the same tags, round 1 gives defense F1 0.85 (0.76 to 0.92; precision 0.79, recall 0.93), reshoring 0.52, critical materials 0.18 (precision 1.00, recall 0.10), trade compliance 0.42 (precision 0.27, recall 0.95, 15 postings), any channel against none 0.78 and intensity kappa 0.61. Energy security falls to 0.61 (precision 0.85, recall 0.47, 74 postings). The likely cause is the removal of the four grid terms: round 1 was labelled under guide v6, which may count grid-operation roles as energy security, while round 2 was labelled under the current guide, which does not. This has not been checked. The macro-F1 of the two rounds (0.43 and 0.40) is lower than that of v8, but this comes mainly from the critical-materials row and from channels with one or no annotated posting; it is not reported as a result.
+
+### Energy security {#sec-energy-security}
+
+In a human-labelled subset of round 2 (155 rows), the tagger assigned energy security to 29 postings: 17 correct and 12 labelled `none` by the annotator. Nine of the 12 were grid-operation roles of Vattenfall Eldistribution and Skanska, matched by "secure electricity", "safe electricity", "stable electricity" and "safe and stable electricity", which describe running the ordinary grid. The others were a nuclear decommissioning role at Ringhals, "produced in Sweden" in an asset-manager ad, and an electrician matched on "batteries". The four electricity terms were therefore removed from the lexicon (@tbl-lexicon-versions). This decision was taken on the same rows that were scored, so the energy-security F1 is not a clean test of the revised lexicon.
+
+The tagger's misses in energy security are mostly sales, recruiting and administrative roles at solar and battery firms, which the guide rates as low intensity and the model as `none`. Overall, energy security is reported as indicative only: round 1 gives 0.61 and round 2 gives 0.62.
+
+### Critical materials {#sec-critical-materials}
+
+The 20 critical-materials postings of round 1 were labelled under the old definition, which counted LKAB and Boliden. Under the EU definition, 14 of them could be re-judged: the v9 tags give 2 true positives, 0 false positives, 2 false negatives and 10 true negatives. The two misses contain only the term "precious metals", which does not by itself make a posting critical materials.
+
+To score the channel under the new definition, the author labelled the critical-materials sample of 98 postings (@tbl-annotation-samples). Twelve are critical materials (10 in the anchored stratum, 2 in the other) and 6 are unclear. The tagger marks 11 postings as critical materials, all in the anchored stratum, of which 6 agree with the author. In the anchored stratum precision is therefore 6 of 11 and recall 6 of 10; the two critical-materials postings of the other stratum (a control and automation engineer and a process engineer, both with battery terms) are missed. Half of the misses are doctoral or postdoctoral positions in battery and geochemistry research, where the channel is a matter of judgement. The same sample also shows how much the earlier labels depended on the old definition: of 14 postings labelled in round 1, 5 now carry a different label.
+
+With so few postings the channel is reported as counts, not as an F1. Under the final tags it holds 11 postings in the whole Jobbland corpus (about 100 in the population), so its time series is not interpreted.
+
+### Intensity and annotator consistency {#sec-intensity}
+
+The author annotated 50 postings of round 1 a second time, at least three days after the first. The two passes agree on the channel for 43 of the 50 postings (86%, Cohen's kappa 0.76), but on intensity the weighted kappa is only 0.11 (15 postings with an agreeing channel). The annotator is therefore less consistent on intensity than the model is with the annotator (kappa 0.58 for Haiku v8 on round 1).
+
+Agreement between the final tagger and the annotator on intensity is also weak: quadratic-weighted kappa 0.31 on round 2 after the full-text check, with the tagger rating 33 of 110 high-intensity postings as low. Intensity was kept at three levels as defined (decision of 28 October 2026), but it is treated as exploratory, and the analyses below use the channel.
+
+### Lexicon precision and residual error {#sec-lexicon-precision}
+
+The lexicon precision is 0.71 on round 2 after the full-text check, i.e. about 30% of the flagged postings are not about any channel. These are removed by the tagger and not by the lexicon. On the other side, of the 150 round-1 postings without a lexicon term, 2% were judged relevant (95% interval 0.00 to 0.04). This is the residual error of the lexicon. It was measured with lexicon v1, so it says nothing about the terms added later.
+
+### Summary {#sec-evaluation-summary}
+
+| Channel | Status | Basis |
+|:---|:---|:---|
+| Defense | Validated | F1 0.88 (0.84 to 0.92) on round 2, 0.85 on round 1 |
+| Energy security | Indicative | F1 0.62 (0.43 to 0.80) on round 2, 0.61 on round 1 |
+| Any channel against none | Validated | F1 0.85 on round 2, 0.78 on round 1 |
+| Reshoring | Counts only | Recall 0.01 on round 2 (11 postings) |
+| Critical materials | Counts only | 6 of 11 correct in the anchored stratum; 11 postings in the corpus |
+| Trade compliance | Counts only | Precision 0.27 on round 1; ambiguous as a measure |
+| Diversification | Counts only | One annotated posting in round 1; 79-posting check designed on the same postings |
+| Intensity | Exploratory | Kappa 0.31 (model), 0.11 (annotator with self) |
+
+: Status of each channel for the analyses that follow. {#tbl-channel-status}
+
+## Channel shares and policy events {#sec-channel-shares}
+
+### Jobbland
+
+Of the 53,959 Jobbland postings, 2,792 (5.2%) contained a term of lexicon v1, and 3,356 contain a term of the final lexicon. Defense is the largest channel, at about 2% to 3% of all postings from September 2024 on, and energy security is about 0.5%.
+
+For each of the two events chosen in Month 2, we compared the weighted share of all postings in each channel in the 90 days before and the 90 days after the event (@tbl-events-jobbland).
+
+| Channel | Critical Raw Materials Act (23 May 2024) | AccelerateEU (22 April 2026) |
+|:---|:---|:---|
+| Defense | -0.41 (-1.34 to +0.51) | +0.40 (-0.21 to +0.98) |
+| Energy security | +0.33 (-0.64 to +1.16) | +0.03 (-0.25 to +0.29) |
+| Reshoring | -0.12 (-0.61 to +0.33) | +0.04 (-0.02 to +0.11) |
+| Trade compliance | -0.16 (-0.35 to +0.00) | -0.03 (-0.18 to +0.13) |
+| Critical materials | -0.10 (-0.29 to +0.06) | -0.03 (-0.09 to +0.00) |
+
+: Change in the weighted share of Jobbland postings in each channel, 90 days after against 90 days before each event, in percentage points with 95% intervals (v9 tags, lexicon v2). {#tbl-events-jobbland}
+
+The results show that no channel changes significantly around either event; every interval includes zero. The final v12 tags give the same result, and the one interval whose lower end sits at zero is diversification around the Critical Raw Materials Act (0.00 to +0.11 points), which rests on a handful of postings. In the earlier v8 run, critical materials around AccelerateEU was the only interval out of 60 that excluded zero, which is what chance alone would produce. The intervals of defense are about half a percentage point wide on a share of about 2%, so a change of roughly a quarter of the share or more would have been detected; smaller changes cannot be ruled out.
+
+The window before the Critical Raw Materials Act is thin: about 2,100 postings in the population, of which 1,447 were taken, as Jobbland had only 190 to 410 postings a month before May 2024 (Month 2 report, table of monthly posting counts). This is why the intervals of that event are wider. In addition, after the EU definition was adopted, critical materials is essentially zero in every month (0.15% of postings or less), so the Critical Raw Materials Act can only be reported descriptively.
+
+### December 2025 {#sec-december}
+
+Defense reaches 6.67% of the Jobbland postings in December 2025, against 2.1% to 3.3% in the neighbouring months. We examined whether this can be attributed to the European Defence Industry Programme, which was adopted on 8 December 2025, and found that it cannot:
+
+- The data collection of the board restarts around 10 to 18 December 2025, so the month is not complete.
+- Mid-December is seasonally high. The difference-in-differences against December 2024 is +1.04 points (-0.53 to +2.64), which is not significant, although mid-December 2025 against mid-December 2024 alone gives +3.38 points (1.23 to 5.49).
+
+### Lesjeudis and Jobs.de
+
+On Lesjeudis, the precision of defense was checked separately and is lower than on Jobbland, 0.54 (0.41 to 0.67), so defense counts on this board are read for high and medium intensity only. Diversification is small and concentrated: 69 postings on Lesjeudis, all of the sovereign-tech subtype and about half of them from two employers, 5 on Jobbland and none on Jobs.de. The events tested on these two boards are presented in @sec-other-boards.
+
+## Skill Surge Index {#sec-ssi}
+
+The brief defines the Skill Surge Index of a skill (or a group of terms) as its share of postings in a period divided by its share in a baseline period:
+
+$$
+\text{SSI}_q = \frac{\hat p_q}{\hat p_{\text{baseline}}}
+$$
+
+where $\hat p_q$ is the weighted share of postings of quarter $q$ that contain the skill. An index of 1 means that the share is the same as in the baseline, and an index of 2 that it has doubled. We compute it for each channel in two forms: the lexicon series (postings with at least one term of the channel) and the model-tagged series (postings the tagger assigned to the channel). The index is computed with script 65.
+
+### Choice of baseline
+
+The baseline of the brief is 2019, but, as was shown in Month 2, the corpus starts in 2024. We therefore examined two baselines:
+
+- **January to April 2024**, before the Critical Raw Materials Act: 1,018 postings taken, of which 72 contain a lexicon term.
+- **September to December 2024**: 10,359 postings taken, of which 520 contain a term, but after the first event.
+
+The first baseline is too thin: only defense and the "any term" total have more than 16 baseline postings, and the model-tagged series have 14 or fewer in every channel. In addition, posting volume rose from 190 to 410 a month to over 2,000 from May 2024 onwards, and the flagged share of the baseline (7.6%) is above the corpus average (5.2%), so an index below 1 against it may reflect a change in the corpus and not in demand. We therefore use September to December 2024 as the baseline (decision of 31 October 2026). Quarters that contain baseline days are close to 1.00 by construction.
+
+### Results
+
+Against the September to December 2024 baseline (v9 tags):
+
+- **Defense.** The model-tagged series is 2.21 (1.64 to 2.94) in 2025Q4, which is the December effect (@sec-december), and 0.89 to 0.99 in 2026Q1 to 2026Q3. In the first half of 2024 defense stood at 0.55 to 0.61 of the late-2024 level, so the rise took place before the baseline.
+- **Energy security.** The model-tagged series falls to 0.38 (0.24 to 0.57) in 2026Q1 and 0.63 (0.40 to 0.94) in 2026Q3, while the lexicon series reads 1.56 (0.98 to 2.49) in 2026Q3. The two disagree, which is consistent with the weak recall of the tagger in this channel. These series were computed with the 158-term lexicon and are indicative until the corpus is re-flagged.
+- **Critical materials.** The lexicon series sits below the late-2024 level after 2025Q1 (0.26 to 0.69), led by battery terms. This decline has not been checked against any outside source.
+- **Reshoring.** The lexicon terms stand at 2.6 to 2.9 times the late-2024 level in 2026Q2 and 2026Q3, but the baseline holds 17 postings, and the model-tagged series (4 baseline postings, with a tagger that misses most reshoring) cannot confirm it. We therefore treat this as a lead to check by reading the postings, and not as a finding.
+- **Trade compliance.** No consistent pattern from 2025Q1 onwards.
+
+The model-tagged reshoring and critical-materials series before September 2024 rest on baselines of 6 and 2 postings and are not interpreted. Finally, terms that occur together in the same postings move together (for example, all defense terms dip in 2025Q2), so the indices of individual terms are not independent evidence.
+
+## Skills per channel {#sec-skills-channel}
+
+To describe the skills associated with each channel, we extracted ESCO skills from every Jobbland posting with the ESCO skill extractor [@kavargyris2025escox], using one similarity threshold (0.6) for all months (script 70). This gives about 5 to 6 skills per posting, the same volume as the Tracker tags in the months where these exist. For each channel we list the skills with the highest lift (the share of the channel's postings carrying the skill, divided by its share in all postings) and the share of the skill's postings that belong to the channel ("specific"). Skills with fewer than 5 postings are not listed (@tbl-skills-channel).
+
+| Channel (postings taken) | Most specific skills | Comment |
+|:---|:---|:---|
+| Defense (1,239) | develop defence policies, manage military logistics, military drill, manage troop deployment, unmanned air systems, signals intelligence | 62% to 100% of the postings with these skills are in the channel |
+| Energy security (447) | nuclear plant safety precautions, wind turbine maintenance, nuclear energy, wind energy, solar products and energy | 26% to 63% specific; the most common skills are generic (Swedish, project management) |
+| Trade compliance (126) | customs compliance for cargo (80%), international trade (36%), check shipments | The most specific skills match the channel definition |
+| Reshoring (63) | battery design (39%), aerospace engineering (25%) | Matches the fixed sectors; too few postings for more |
+| Critical materials (11) | No skill reaches 5 postings | - |
+
+: The most specific ESCO skills of each channel on Jobbland. {#tbl-skills-channel}
+
+The results show that the skills of the defense channel form a clear profile, and those of trade compliance and reshoring agree with the channel definitions. Before-and-after comparisons of individual skills around AccelerateEU rest on 5 to 10 postings per skill (for example, "identify digital competence gaps" in defense: 5 postings before and 5 after), so they are signals to follow up and not results.
+
+It should be noted that, as was found later in Month 4, the extractor can link generic sentences of an advertisement, or an employer's template, to unrelated skills (Month 4 report, section "Final clustering and description of the clusters"). The tables above have not yet been checked for this effect.
+
+## Other boards and events {#sec-other-boards}
+
+Following the decision to use any board that can help, we downloaded Jobs.de and Lesjeudis with script 52 (day-stratified, full text) and tested three events on them (@tbl-other-events).
+
+| Event and board | Data coverage | Finding |
+|:---|:---|:---|
+| EU definitive tariffs on Chinese electric vehicles, 30 October 2024, Jobs.de | Daily postings from 16 August 2024 to 17 March 2025; gaps from 18 March 2025 and nothing after April | Not interpretable; dropped with the supervisor's agreement |
+| InvestAI, 11 February 2025, Lesjeudis | Daily postings from 11 August 2024 to 16 February 2025; then 7 days with postings until 30 April | No effect distinguishable from the pre-existing trend |
+| AI Act obligations for general-purpose AI models, 2 August 2025, Lesjeudis | May to September 2025; no postings from 29 July to 7 August | No change |
+
+: Events tested on Jobs.de and Lesjeudis. {#tbl-other-events}
+
+**Electric-vehicle tariffs on Jobs.de.** The composition of the board changes too much around the event. Postings fall from 8,175 in October 2024 to 1,690 in January 2025, the fill rate of the sector tags dips to 71% in January and February, and the postal-activities sector falls from 11.6% to 0.6% of the sample. Health and education postings rise from 5.8% to 10.8% (24.7% in March), while vehicle, transport and manufacturing titles fall together. An exploratory count of German electric-vehicle terms in automotive and manufacturing postings falls from 7.5% to 2.1%, but this group of postings itself grows from about 2% to 8% to 10% of the board around 8 November 2024, and the share before the event rests on 93 postings. We therefore report this as a finding about the data, and not as an event analysis.
+
+**InvestAI on Lesjeudis.** InvestAI (EUR 200 billion of AI investment announced at the Paris AI Action Summit, including EUR 20 billion for AI gigafactories) is a digital-sovereignty measure rather than a trade measure; the event timeline lists it under diversification, the nearest of the six channels, and the author accepted that label. Only 13 days with postings follow the event (954 postings sampled), against 5,912 sampled in November to January. The share of postings with AI and machine-learning terms in their full text is 19.5% before and 24.9% after (+5.4 points, interval -1.2 to +11.8), but the same rise appears before the event: January to 10 February against November to December gives +5.9 points (+1.9 to +9.9). The step after the event is therefore no larger than the existing trend. After the collection gap the mix of the board also changes (the control and cloud shares rise as well), so March and April alone are not comparable with the earlier months.
+
+**AI Act on Lesjeudis.** We compared May and June 2025 with August and September 2025; July is left out, as it has only 8 days with postings. The full text of 5,879 sampled postings was searched for AI and machine-learning terms (including the standalone words AI and IA) and, separately, for cloud and data-centre terms, with developer and project-role titles as a control (@tbl-ai-act).
+
+| Term group | Before (May to June) | After (August to September) | Difference (points, 95% interval) |
+|:---|---:|---:|:---|
+| AI and machine learning | 33.3% | 32.8% | -0.5 (-4.6 to +3.7) |
+| Cloud and data centre | 41.3% | 35.9% | -5.3 (-13.0 to +1.0) |
+| Control (developer and project roles) | 27.0% | 27.2% | +0.3 (-3.5 to +3.7) |
+
+: Share of Lesjeudis postings with AI, cloud and control terms around the AI Act obligations of 2 August 2025. {#tbl-ai-act}
+
+No change is detectable; the intervals would have shown a shift of about 4 points or more in the AI share, which is stable at 32% to 34% in every month from May to September 2025. The composition check of the board (script 33) passes: occupation, sector, experience level, description length and title words all stay within normal month-to-month drift, and only the posting type shifts slightly beyond it. This is therefore a clean null result on this board. The AI Act was later dropped from the event list. Comparisons that cross the February to April 2025 collection gap are not valid: the AI share jumps from 17%-24% before the gap to 33% after it, which reflects a change in the mix of the board and not in demand.
+
+## Supplementary indicators {#sec-indicators}
+
+Two further indicators were computed on all three boards. Neither is a channel: both are upper bounds, and they are reported as context.
+
+**Sovereignty wording** (script 80). The weighted share of all postings that contain a term of four tiers: boilerplate, discourse, infrastructure and compliance. There are no Swedish terms.
+
+- On Jobbland it is close to zero: every month is at most 0.05%, with 4 "digital sovereignty", 1 "sovereign cloud" and 3 "sovereign AI" postings in the whole corpus, from a handful of employers.
+- On Jobs.de it is 2 postings, both the same advertisement of a federal audit office (December 2024).
+- On Lesjeudis it is 0.8% to 3.1% of postings per month, led by the boilerplate tier ("sovereign solutions", "sovereign and sustainable", "trusted and sovereign": 164, 24 and 28 postings), which is recruiting-page wording of defense groups and of Outscale. Single contexts carry up to 91% of a month's boilerplate postings. The 90 days after InvestAI show 0.84% (0.33 to 1.46) against 1.18% (0.92 to 1.48) before, i.e. no rise. September 2025 is the highest month (3.13%, 2.02 to 4.30), with infrastructure terms at 1.01% from 8 different employers. Twelve postings whose only "digital sovereignty" is the name of a ministry are excluded.
+
+**Firm watchlist** (script 88). The share of all postings that name one of 14 firms linked to the channels (for example Nexans, Airbus Defence and Space, Thales Alenia Space, Air Liquide, NXP, STMicroelectronics, Infineon). A posting may name a firm as a customer, partner or competitor, so this is an upper bound.
+
+- Jobbland: 10 postings, all tagged `none`, and every monthly share at most 0.14%.
+- Jobs.de: 2 postings, tagged `none`.
+- Lesjeudis: 87 postings, of which 53 are tagged `none`, 29 defense, 4 reshoring and 1 energy security. Most mentions are in employer descriptions or lists of customers and competitors. The 90 days after InvestAI show 1.59% (0.46 to 2.90) against 0.24% (0.10 to 0.40) before, driven by May and June 2025, but the firm counts behind it are small, so it is reported as a count and no event effect is inferred.
+
+## Employer concentration of the flagged postings {#sec-clumping}
+
+As explained in @sec-weights, a page of the API may hold several postings of one employer. We checked whether this is visible in the flagged postings. Since the employer field is empty on all three boards (see the Month 2 report, section "Fields of the postings by source"), we used the first 80 characters of the description as a proxy for the employer's template. On Jobbland, between 14 and 20 April 2025, 41 of the 56 flagged postings (73%) share one opening of the description, probably of one employer, and 47 of the 56 are energy security. A weekly or quarterly share can therefore move because one employer recruited in bulk. This finding led to the independence check of Month 4 (Month 4 report, Appendix D), where the same week makes the week-level interval of 2025-Q2 uninformative.
+
+## Deliverables {#sec-deliverables}
+
+The four deliverables of the brief are presented in @tbl-deliverables.
+
+| Deliverable | Status | Files |
+|:---|:---|:---|
+| Final lexicon | 188 active terms; 4 removed terms kept with their status | `deglobalization_lexicon_final.csv`, `lexicon_change_log.md` |
+| Tagged posting dataset | 7,705 rows on three boards, with the model's own answer and the rule that changed each tag | `tagged_postings_v12.csv`, `data_dictionary_tagged_postings.md` |
+| Classifier evaluation report | Sections @sec-evaluation-design and @sec-evaluation-results of this report | - |
+| Prompt template library | Versions v1 to v12 with their scores | `prompt_library.md`, `prompts/tagging_v1.txt` to `tagging_v12.txt` |
+
+: Month 3 deliverables. {#tbl-deliverables}
+
+## Differences from the brief {#sec-brief-differences}
+
+- The lexicon has 188 terms instead of 300 to 500, as agreed with the supervisor.
+- The brief fixes three intensity levels but does not define them; the definitions are ours (@sec-channels). The labels `none` and `unclear` are also additions, needed to measure false lexicon matches and postings that cannot be decided.
+- The 300 evaluation postings are drawn in strata and weighted, and a separate sample of postings without a lexicon term measures the residual error of the lexicon.
+- Matching uses regular expressions instead of spaCy lemmatization.
+- Mistral 7B was not run; Claude Haiku 4.5 was used as the second model.
+- The Skill Surge Index uses September to December 2024 as its baseline, because the corpus has no postings in 2019.
+
+## Limitations {#sec-limitations}
+
+Overall, the following limitations apply to the results of Month 3:
+
+- There is one annotator. The round-1 labels precede the final channel definitions, and the annotator's own consistency on intensity is low.
+- The annotated postings were drawn with lexicon v1, so the scores say nothing about the terms added afterwards. No held-out labelled sample exists for defense or diversification under prompt v12, and the diversification check is optimistic, because its rules were designed on the same postings.
+- The rare channels (reshoring, critical materials, trade compliance and diversification) have too few annotated postings for a score, and are reported as counts.
+- Claude Haiku ran with default sampling and not at temperature 0.
+- The lexicon is in English only, and each corpus is an English-language slice of its board.
+- The event comparisons use intervals that resample postings within days; Month 4 showed that week-level intervals are wider on Lesjeudis and in some quarters on Jobbland.
+- The Jobs.de and Lesjeudis downloads have collection gaps, and shares across these gaps are not comparable.
+- Skill-level results rest on 5 to 10 postings per skill and on an extractor whose matches have not been checked for template sentences.

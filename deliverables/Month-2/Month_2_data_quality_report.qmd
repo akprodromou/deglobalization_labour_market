@@ -242,7 +242,7 @@ The results show that:
 1. The `description` field is filled-in in every source except OJA.
 2. The `organization` field is empty in every scraped board apart from `eures` and `eures-escox`. Analysis of employers is therefore possible only using these sources.
 3. Regional NUTS information is similarly provided only for the two EURES boards. Most of the other sources have the `location` field filled-in, but no breakdown at region level.
-4. In the `eures-escox` board the skill field is field-in in all rows, compared to 39% in `eures`, which can be explained by the use of the ESCOX skill extraction tool [@kavargyris2025escox].
+4. In the `eures-escox` board the skill field is field-in in all rows, compared to 39% in `eures`, which can be explained by the use of the ESCOX skill extraction tool [@kavargyris2025].
 
 ## Fallback chain and data-completeness tiers for profiles {#sec-fallback}
 
