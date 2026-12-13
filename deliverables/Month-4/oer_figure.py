@@ -46,7 +46,7 @@ def make_oer_figure(board, tag=None, docs=None, min_history=4):
     ax.grid(False)
     ax.set_axisbelow(False)
     ax.set_ylabel("clusters newly crossing")
-    ax.set_title(f"{NAMES.get(board, board)}: clusters newly crossing 0.10% per quarter", fontsize=10)
+    ax.set_title(f"{NAMES.get(board, board)}: clusters crossing 0.10% per quarter for the first time", fontsize=10)
     fig.tight_layout()
     return fig
 
