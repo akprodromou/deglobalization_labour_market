@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Antonis Prodromou">
-<meta name="dcterms.date" content="2026-12-16">
+<meta name="dcterms.date" content="2026-12-17">
 
 <title>Month 3: deglobalization lexicon and posting classifier</title>
 <style>
@@ -5477,7 +5477,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 16, 2026</p>
+      <p class="date">December 17, 2026</p>
     </div>
   </div>
   
@@ -5549,26 +5549,20 @@ window.Quarto = {
 </nav>
 <section id="month-3-deglobalization-lexicon-and-posting-classifier" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Month 3: deglobalization lexicon and posting classifier</h1>
-<p>In this part of the project, we will focus on developing the methods to identify job postings that relate to deglobalization in the job boards examined, and then assign each of them to a deglobalization channel. We will use the findings of Month 2, and more specifically:</p>
+<p>In this part of the project, we will aim to develop methods to identify job postings that relate to deglobalization, using the data in the Skillab API job boards, and then assign each of them to a deglobalization channel. We will use the findings of Month 2, and more specifically:</p>
 <ol type="a">
-<li>We define six deglobalization channels and three intensity levels (<a href="#sec-channels" class="quarto-xref">Section 1.2</a>).</li>
-<li>We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity, and use it to flag the postings that contain at least one term (<a href="#sec-lexicon" class="quarto-xref">Section 1.3</a>).</li>
-<li>We tag every flagged posting with an LLM, assigning a channel and an intensity, and compare two models and several versions of the prompt (<a href="#sec-tagging" class="quarto-xref">Section 1.4</a>).</li>
-<li>We evaluate the tagging against postings annotated by the author (i.e. a human annotator), reporting precision, recall and F1 per channel, the agreement on intensity and the precision of the lexicon itself (<a href="#sec-evaluation-design" class="quarto-xref">Section 1.5</a> and <a href="#sec-evaluation-results" class="quarto-xref">Section 1.6</a>).</li>
-<li>We apply the final tagger to the three boards, compute the share of postings in each channel around the policy events chosen in Month 2, as well as the Skill Surge Index of the brief, and add two supplementary indicators (<a href="#sec-channel-shares" class="quarto-xref">Section 1.7</a> to <a href="#sec-indicators" class="quarto-xref">Section 1.11</a>).</li>
+<li>We define six deglobalization channels and three intensity levels of an occupation (low, medium, high) (<a href="#sec-channels" class="quarto-xref">Section 1.2</a>).</li>
+<li>We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity. We then use it to flag the postings that contain at least one term (<a href="#sec-lexicon" class="quarto-xref">Section 1.3</a>).</li>
+<li>We take each flagged posting and assign it a channel and an intensity (“tag”) (<a href="#sec-tagging" class="quarto-xref">Section 1.4</a>).</li>
+<li>We evaluate the tagging against postings annotated by the author (i.e. a human annotator), reporting precision, recall and F1 per channel, as well as the agreement on intensity (<a href="#sec-evaluation-design" class="quarto-xref">Section 1.5</a> and <a href="#sec-evaluation-results" class="quarto-xref">Section 1.6</a>).</li>
+<li>Finally, we apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after the policy events chosen in Month 2, as well as the Skill Surge Index of the brief (<a href="#sec-channel-shares" class="quarto-xref">Section 1.7</a> to <a href="#sec-indicators" class="quarto-xref">Section 1.11</a>).</li>
 </ol>
-<p>The approach follows the methodological reference of the brief <span class="citation" data-cites="kavargyris2025algorithms">(<a href="#ref-kavargyris2025algorithms" role="doc-biblioref">Kavargyris, Georgiou, Papaioannou, Moysiadis, et al. 2025</a>)</span>, in which an LLM tags job postings, a human-annotated sample validates the tags, and several models are compared on that sample.</p>
-<p>The main findings are:</p>
-<ul>
-<li>The final lexicon has 188 terms (<a href="#sec-lexicon" class="quarto-xref">Section 1.3</a>).</li>
-<li>No channel shows a change in its share of postings around the Critical Raw Materials Act (23 May 2024) or AccelerateEU (22 April 2026) on Jobbland, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on Lesjeudis (<a href="#sec-channel-shares" class="quarto-xref">Section 1.7</a> and <a href="#sec-other-boards" class="quarto-xref">Section 1.10</a>).</li>
-<li>A single month can be driven by one employer or one recruitment campaign, as in the December 2025 rise in defense postings on Jobbland, so the monthly series have to be read together with checks of employer concentration (<a href="#sec-december" class="quarto-xref">Section 1.7.2</a> and <a href="#sec-clumping" class="quarto-xref">Section 1.12</a>).</li>
-</ul>
+<p>The main conclusion is that we find no change in the share of the deglobalization channels when comparing the periods before and after the Critical Raw Materials Act (23 May 2024) and AccelerateEU (22 April 2026) on the Jobbland board, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on the Lesjeudis board (<a href="#sec-channel-shares" class="quarto-xref">Section 1.7</a> and <a href="#sec-other-boards" class="quarto-xref">Section 1.10</a>).</p>
 <section id="sec-data-used" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="sec-data-used"><span class="header-section-number">1.1</span> Data used</h2>
 <section id="the-dataset-used" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="the-dataset-used"><span class="header-section-number">1.1.1</span> The dataset used</h3>
-<p>Month 2 showed that only a few boards have postings over a long enough period around the events that were selected for the analysis. The three datasets used as a corpus are presented in <a href="#tbl-corpora" class="quarto-xref">Table 1</a> below:</p>
+<p>Our work in Month 2 showed that only a few boards have postings over enough months between 2024 and 2026 to cover the policy events that were selected for the analysis. The three datasets used as a corpus are presented in <a href="#tbl-corpora" class="quarto-xref">Table 1</a> below:</p>
 <div id="tbl-corpora" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-corpora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5612,24 +5606,42 @@ Table 1: The three datasets used in Month 3.
 </div>
 </figure>
 </div>
-<p>Each board is analysed separately, as was decided in Month 2. Jobs.de is tagged in the same way as the other two boards, but it ends in April 2025 and cannot be used to test any event, so it is reported for comparison only.</p>
-<p>The skill, occupation and sector fields of the Tracker are empty in most of the months we use (they stop in autumn 2025 on Jobbland, see also the Month 2 report), so the lexicon and the tagger work only on the title and the description of each posting. In line with the Month 2 policy of not mixing pre-filled fields with values inferred from text, where we needed skills (<a href="#sec-skills-channel" class="quarto-xref">Section 1.9</a>), we extracted them locally from the text of every posting with the ESCO skill extractor <span class="citation" data-cites="kavargyris2025escox">(<a href="#ref-kavargyris2025escox" role="doc-biblioref">Kavargyris, Georgiou, Papaioannou, Petrakis, et al. 2025</a>)</span>, and never combined them with the Tracker skills.</p>
+<p>The skill, occupation and sector fields of the Tracker are empty in most of the months we use (e.g. they stop in autumn 2025 in the Jobbland board, as was found in the data quality analysis of the project), so we use the lexicon and the tagging mechanism using only the title and the description of each posting. In cases where skills are used in the analysis, we don’t mix postings whose skill field was filled in the API with those whose skills where extracted using the ESCO skill extractor <span class="citation" data-cites="kavargyris2025escox">(<a href="#ref-kavargyris2025escox" role="doc-biblioref">Kavargyris, Georgiou, Papaioannou, Petrakis, et al. 2025</a>)</span> from the text descriptions (<a href="#sec-skills-channel" class="quarto-xref">Section 1.9</a>).</p>
 </section>
 <section id="sec-weights" class="level3" data-number="1.1.2">
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="sec-weights"><span class="header-section-number">1.1.2</span> Collection and weighted shares</h3>
-<p>The corpora were downloaded with script 52. For each calendar day, the script reads the day’s total number of postings from the Skillab API, and fetches one random page of about 100 postings of that day. Each record keeps the day total, so that each posting can be given a weight equal to the day total divided by the number of postings taken that day. The share of a channel in a period is then the sum of the weights of the channel’s postings divided by the sum of the day totals of the period. This is the Horvitz-Thompson estimator <span class="citation" data-cites="horvitz1952generalization">(<a href="#ref-horvitz1952generalization" role="doc-biblioref">Horvitz and Thompson 1952</a>)</span>, applied within days <span class="citation" data-cites="cochran1977sampling">(<a href="#ref-cochran1977sampling" role="doc-biblioref">Cochran 1977</a>)</span>; the full treatment is given in the Month 4 report.</p>
-<p>Exact duplicate descriptions are dropped on loading (5.5% of the Jobbland download) by the module <code>corpus_io.py</code>, which every later script uses. Only exact duplicates are removed, so the population is treated as a set of distinct texts.</p>
-<p>All intervals in this report are 95% bootstrap intervals. One limitation needs to be noted here: a page of the API holds adjacent postings in the server’s order, so the postings of one page may come in groups (for example several postings of one employer). Intervals that resample individual postings within each day may therefore be too narrow. This was tested in Month 4, which concluded that week-level resampling should be used (Month 4 report, Appendix D). The intervals of the event comparisons in this report resample postings within days, and should be read with that limitation in mind.</p>
+<p>To collect the data for the analysis, for each calendar day, we use a script (no. 52) to read the day’s total number of postings from the Skillab API, and fetch one random page of maximum 100 postings of that day. With each fetch, we also record the total number of postings on that day, so that each posting can be given a weight, which is equal to the day total divided by the number of postings taken that day:</p>
+<p><span class="math inline">\(u_d = W_d / n_d\)</span>,</p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(W_d\)</span> is the total number of postings published on that day</li>
+<li><span class="math inline">\(n_d\)</span> the number of postings we took from it</li>
+</ul>
+<p>The share of a channel in a given period (in this case, a quarter) is calculated by dividing the estimated total number of postings attributed to that channel (using the aforementioned weights) by the sum of the daily posting totals across the period. The script also removes duplicates in the pulled daily samples, which were found to be approcimately 5.5% in the case of the Jobbland board.</p>
+<p>The data collection method described has the limitation that a page of the API might not necessarily place job ads in random order, but in groups, such as e.g postings of one employer one after the other.</p>
 </section>
 <section id="language" class="level3" data-number="1.1.3">
 <h3 data-number="1.1.3" class="anchored" data-anchor-id="language"><span class="header-section-number">1.1.3</span> Language</h3>
-<p>About 98% of the Jobbland postings are in English, while the titles are dominated by municipal, regional, nursing, teaching and manager roles. The Jobbland corpus is therefore an English-language slice of the board, and not a picture of the Swedish labour market. This confirms the observation of Month 2 that the job ads of the Tracker are mostly in English; the languages of the titles are examined in detail in the Month 4 report. The lexicon is in English only (<a href="#sec-lexicon" class="quarto-xref">Section 1.3</a>), and the remaining 2% of the postings, in Swedish, are out of scope.</p>
+<p>We examined the language of the postings in the raw data of the Skillab API (script 90b) using Lingua <span class="citation" data-cites="stahl_lingua_2026">(<a href="#ref-stahl_lingua_2026" role="doc-biblioref"><strong>stahl_lingua_2026?</strong></a>)</span>, a natural language detection library (see Month 4 later on). We found that across all three job boards, job descriptions were almost entirely in English (99 to 100%), whereas job titles in other languages varied across quarters from 8 up to 66%. For the scope of this project, we decided to use a lexicon in English only (<a href="#sec-lexicon" class="quarto-xref">Section 1.3</a>), noting the resulting limitation in our findings.</p>
 </section>
 </section>
 <section id="sec-channels" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="sec-channels"><span class="header-section-number">1.2</span> Deglobalization channels and intensity</h2>
-<p>Each flagged posting is assigned to one of six deglobalization channels, which come from the event timeline of the literature review, or to <code>none</code> when it is not related to any of them. A seventh label, <code>unclear</code>, is used by the annotator only, for postings that cannot be decided from their text. The channels follow a “strategic-sector” view that was accepted by the supervisor on 27 October 2026, and the boundaries between them were refined during annotation (<a href="#tbl-channels" class="quarto-xref">Table 2</a>).</p>
-<p>The six channels are not taken from a single typology. They follow the definition of deglobalization in the literature review: it is a restructuring of value chains, not a fall in trade. That restructuring is driven by reshoring, export-control and strategic-autonomy policies from 2020 onwards (<strong>?@sec-lit-definition</strong>). The review describes how industrial policy since 2020 has moved from competitiveness towards resilience, security of supply and national security. It also finds that this policy is concentrated in a few strategic sectors. Four of the channels map onto those sectors directly. Critical materials comes from the Critical Raw Materials Act and the EU’s dependence on a few suppliers for its imports of these materials. Reshoring comes from the technology sector, where the Chips Act and the EU’s dependence on imported batteries and semiconductors are aimed at bringing production back. Energy security comes from low-carbon technologies, the Net-Zero Industry Act and the end of cheap Russian energy. Defense is the emerging fourth strategic sector, with NATO’s 5% target and the European Defence Union. The other two channels describe how firms and states respond across sectors, not a sector itself. Diversification covers the “de-risking”, nearshoring and friend-shoring of supply chains, which the review identifies as the main form deglobalization takes in the data. It also covers the EU’s reliance on foreign providers for over 80% of its digital products and services, which is the sovereign-tech subtype. Trade compliance covers the legal side of weaponised interdependence: export controls, sanctions, trade defence instruments and new trade rules such as CBAM, which create work in their own right. The channels were kept to those that can be seen in the text of a job posting. Macroeconomic, financial and legal-framework effects discussed in the review (inflation, capital markets, EU governance) are left out, because they do not show up as distinct duties in a job.</p>
+<p>As already described, each posting that is found to contain a lexicon term (hereinafter a “flagged” posting) is assigned to one of six deglobalization channels, or to <code>none</code> when it is not related to any of them.</p>
+<p>The six channels were decided based on the definition of deglobalization as a restructuring of value chains rather than a fall in trade (see the literature review section) in the EU. Our review found that industrial policy since 2020 has shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security. To achieve this, it requires, amongst others, reshoring of facilities and supply chains, export controls and strategic-autonomy policies.</p>
+<p>The literature review also found that this policy is concentrated in specific, strategic sectors, each of which constitutes a channel in our project:</p>
+<ol type="1">
+<li>Reshoring refers to the need of bringing production back to EU grounds, and is related mostly to the technology sector, where efforts are made to reduce the reliance on imported batteries and semiconductors.</li>
+<li>Defense refers to the increased need for defence capabilities and military investment, reflected in NATO’s 5% spending target and the EU’s efforts to strengthen defence cooperation through the European Defence Union.</li>
+<li>Critical materials, with the example of the Critical Raw Materials Act.</li>
+<li>Energy security, with the examples of the Net-Zero Industry Act and the limited energy sources as a result of the sactions to Russia.</li>
+</ol>
+<p>The other two channels describe how firms and states respond to deglobalization, raather than sector themselves:</p>
+<ol start="5" type="1">
+<li>Trade compliance refers the export controls, sanctions, trade defence instruments and new trade rules such as the Carbon Border Adjustment Mechanism (CBAM).</li>
+<li>Diversification refers to the “de-risking”, nearshoring and friend-shoring of supply chains. This relates to the EU’s reliance on foreign providers for over 80% of its digital products and services.</li>
+</ol>
+<p>The deglobalization channels and their definition are provided in <a href="#tbl-channels" class="quarto-xref">Table 2</a> below:</p>
 <div id="tbl-channels" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-channels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5667,8 +5679,8 @@ Table 2: The six deglobalization channels and the rules applied to difficult ca
 </tr>
 <tr class="even">
 <td style="text-align: left;">Energy security</td>
-<td style="text-align: left;">Security of energy supply: nuclear, wind, solar, batteries and similar</td>
-<td style="text-align: left;">Running the ordinary electricity grid is not energy security</td>
+<td style="text-align: left;">Security of energy supply: nuclear, wind, solar, hydro and thermal generation, energy storage and the electricity grid</td>
+<td style="text-align: left;">Building, operating and maintaining the electricity grid is energy security. Grid-scale energy storage is energy security, but battery production is reshoring, and using, installing or repairing batteries in another kind of job is <code>none</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Trade compliance</td>
@@ -6173,7 +6185,7 @@ Table 8: Round 2 scores of the v9 tagger, before and after the annotator read t
 </figure>
 </div>
 <p>We report the scores after the full-text check. The first column shows what the shorter view cost (defense precision 0.76 against 0.88, lexicon precision 0.61 against 0.71). The 142 fully visible rows are not a random subset, so the last column is a check and not an estimate. The 95% interval of defense F1 is 0.84 to 0.92, and of energy security 0.43 to 0.80 (43 postings). Reshoring is almost never found (recall 0.01, 11 postings), while critical materials, trade compliance and diversification have 0 to 2 postings each in this sample.</p>
-<p><strong>Round 1.</strong> With the same tags, round 1 gives defense F1 0.85 (0.76 to 0.92; precision 0.79, recall 0.93), reshoring 0.52, critical materials 0.18 (precision 1.00, recall 0.10), trade compliance 0.42 (precision 0.27, recall 0.95, 15 postings), any channel against none 0.78 and intensity kappa 0.61. Energy security falls to 0.61 (precision 0.85, recall 0.47, 74 postings). The likely cause is the removal of the four grid terms: round 1 was labelled under guide v6, which may count grid-operation roles as energy security, while round 2 was labelled under the current guide, which does not. This has not been checked. The macro-F1 of the two rounds (0.43 and 0.40) is lower than that of v8, but this comes mainly from the critical-materials row and from channels with one or no annotated posting; it is not reported as a result.</p>
+<p><strong>Round 1.</strong> With the same tags, round 1 gives defense F1 0.85 (0.76 to 0.92; precision 0.79, recall 0.93), reshoring 0.52, critical materials 0.18 (precision 1.00, recall 0.10), trade compliance 0.42 (precision 0.27, recall 0.95, 15 postings), any channel against none 0.78 and intensity kappa 0.61. Energy security falls to 0.61 (precision 0.85, recall 0.47, 74 postings). The likely cause is the removal of the four grid terms: round 1 was labelled under guide v6 and may count grid-operation roles as energy security, while in round 2 the annotator labelled these roles <code>none</code> (<a href="#sec-energy-security" class="quarto-xref">Section 1.6.3</a>). This has not been checked. The macro-F1 of the two rounds (0.43 and 0.40) is lower than that of v8, but this comes mainly from the critical-materials row and from channels with one or no annotated posting; it is not reported as a result.</p>
 </section>
 <section id="sec-energy-security" class="level3" data-number="1.6.3">
 <h3 data-number="1.6.3" class="anchored" data-anchor-id="sec-energy-security"><span class="header-section-number">1.6.3</span> Energy security</h3>
@@ -6612,12 +6624,6 @@ Table 14: Month 3 deliverables.
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-cochran1977sampling" class="csl-entry" role="listitem">
-Cochran, William G. 1977. <em>Sampling Techniques</em>. 3rd ed. John Wiley &amp; Sons.
-</div>
-<div id="ref-horvitz1952generalization" class="csl-entry" role="listitem">
-Horvitz, D. G., and D. J. Thompson. 1952. <span>“A Generalization of Sampling Without Replacement from a Finite Universe.”</span> <em>Journal of the American Statistical Association</em> 47 (260): 663–85. <a href="http://www.jstor.org/stable/2280784">http://www.jstor.org/stable/2280784</a>.
-</div>
 <div id="ref-kavargyris2025algorithms" class="csl-entry" role="listitem">
 Kavargyris, Dimitrios Christos, Konstantinos Georgiou, Eleanna Papaioannou, Theodoros Moysiadis, Nikolaos Mittas, and Lefteris Angelis. 2025. <span>“Future Skills in the <span>GenAI</span> Era: A Labor Market Classification System Using <span>Kolmogorov–Arnold</span> Networks and Explainable <span>AI</span>.”</span> <em>Algorithms</em> 18 (9): 554. <a href="https://doi.org/10.3390/a18090554">https://doi.org/10.3390/a18090554</a>.
 </div>

@@ -320,7 +320,7 @@ Before running HDBSCAN, we examined the language of job titles in the raw data o
 
 This inconsistency affects input A, which uses only job titles as input to multilingual-e5-large: although the multilingual-e5-large embedding model can place translations close together, HDBSCAN may still assign them to separate clusters if e.g. the distance between them is sufficient for it to identify separate clusters or other titles are concentrated around each of them, forming separate density structures. For example, in the clustering before translation, Teacher grades 4-6 and Lärare åk 4-6 were assigned to different Jobbland clusters (166 and 192 in that run).
 
-**Title translation.** To address this issue, non-English titles were translated into English using a machine translation model (Helsinki-NLP opus-mt for French, German and Swedish; script 90b). In total, 7,268 of the 22,468 Lesjeudis postings (32%), 5,048 of the 12,243 Jobs.de postings (41%) and 12,218 of the 53,959 Jobbland postings (23%) were translated. After translation, the lingua detector still classified 8.4% to 14.7% of the titles of a quarter as local-language on Lesjeudis, 2.6% to 5.1% on Jobs.de and 6.9% to 10.6% on Jobbland; these are mostly names and words that are the same in both languages.
+To address this issue, non-English titles were translated into English using a machine translation model (Helsinki-NLP opus-mt for French, German and Swedish; script 90b). In total, 7,268 of the 22,468 Lesjeudis postings (32%), 5,048 of the 12,243 Jobs.de postings (41%) and 12,218 of the 53,959 Jobbland postings (23%) were translated. After translation, the lingua detector still classified 8.4% to 14.7% of the titles of a quarter as local-language on Lesjeudis, 2.6% to 5.1% on Jobs.de and 6.9% to 10.6% on Jobbland; these are mostly names and words that are the same in both languages.
 
 It's important to note that, even after translation, titles for the same occupation may have different wording and therefore be assigned to separate clusters (e.g. Computer technician and IT support technician). Machine translation can also distort individual words, mostly in very short titles: for example, "Kock" (cook) became "Cock" and "Undersköterska" (assistant nurse) "Substance" on Jobbland, and "Lagerist" (warehouse clerk) became "Camper" and "Bürokraft" (office clerk) "Office machinery" on Jobs.de. The 0.5 threshold also sends some English titles to the model for translation, where it can change their meaning (on Jobbland, for example, "Store employee" became "Big employer" and "Seller solar" "Selling suns").
 
@@ -606,9 +606,9 @@ In this section, for each cluster found on each board, we will build a quarterly
 
 ### Data selection
 
-The process we follow is that for each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on day $d$ is given the weight $u_d = \lceil W_d / 100 \rceil$, where $W_d$ is the total number of postings published on that day. Because we collect one random page of 100 postings per day, a specific posting of day $d$ had a chance of about $100 / W_d$ of being on the page we drew, and we define $u_d$ as the inverse of that chance, rounded up to a whole number (i.e. a day with 100 postings or fewer has a weight of 1). For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. We decided to use weights, because otherwise the samples taken would not correspond to the population of postings on that day, as some days have more postings and others have less. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
+The process we follow is that for each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. Each taken posting therefore stands for $W_d / n_d$ postings of its day, and the weights of a day add up to the day total. For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. These are the same weights that were used in Month 3. We decided to use weights, because, since some days have more postings and others have less, the samples taken would otherwise not reflect to the difference in total population on each day. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
 
-The weighted share of tagged postings in the quarter is then defined as:
+The "weighted" share of tagged postings in the quarter is then defined as:
 
 $$
 \hat p = \frac{\sum_d u_d \, c_d}{\sum_d W_d}.
@@ -618,10 +618,11 @@ where:
 
 - $d$: stands for each sampled day of a quarter
 - $W_d$: the day total (the number of postings of that day, known from the API)
+- $n_d$: the number of postings taken from that day (at most 100, when available, after removing duplicates)
 - $c_d$: the number of tagged postings among them
-- $u_d = \lceil W_d / 100 \rceil$: the page weight of each taken posting of that day
+- $u_d = W_d / n_d$: the weight of each taken posting of that day
 
-In simple terms, the share of an occupation cluster is the sum of the weights of its postings divided by the sum of the day totals.
+In other words, the estimated share of an occupation cluster is calculated by dividing the sum of the estimated ("weighted") number of postings assigned to that cluster by the total number of postings recorded across all sampled days in that period.
 
 #### Job postings independence in the Skillab API
 

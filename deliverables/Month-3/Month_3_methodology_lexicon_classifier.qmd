@@ -44,27 +44,22 @@ editor:
 
 # Month 3: deglobalization lexicon and posting classifier
 
-In this part of the project, we will focus on developing the methods to identify job postings that relate to deglobalization in the job boards examined, and then assign each of them to a deglobalization channel. We will use the findings of Month 2, and more specifically:
+In this part of the project, we will aim to develop methods to identify job postings that relate to deglobalization, using the data in the Skillab API job boards, and then assign each of them to a deglobalization channel. We will use the findings of Month 2, and more specifically:
 
-(a) We define six deglobalization channels and three intensity levels (@sec-channels).
-(b) We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity, and use it to flag the postings that contain at least one term (@sec-lexicon).
-(c) We tag every flagged posting with an LLM, assigning a channel and an intensity, and compare two models and several versions of the prompt (@sec-tagging).
-(d) We evaluate the tagging against postings annotated by the author (i.e. a human annotator), reporting precision, recall and F1 per channel, the agreement on intensity and the precision of the lexicon itself (@sec-evaluation-design and @sec-evaluation-results).
-(e) We apply the final tagger to the three boards, compute the share of postings in each channel around the policy events chosen in Month 2, as well as the Skill Surge Index of the brief, and add two supplementary indicators (@sec-channel-shares to @sec-indicators).
+(a) We define six deglobalization channels and three intensity levels of an occupation (low, medium, high) (@sec-channels).
+(b) We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity. We then use it to flag the postings that contain at least one term (@sec-lexicon).
+(c) We take each flagged posting and assign it a channel and an intensity ("tag") (@sec-tagging).
+(d) We evaluate the tagging against postings annotated by the author (i.e. a human annotator), reporting precision, recall and F1 per channel, as well as the agreement on intensity (@sec-evaluation-design and @sec-evaluation-results).
+(e) Finally, we apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after the policy events chosen in Month 2, as well as the Skill Surge Index of the brief (@sec-channel-shares to @sec-indicators).
 
-The approach follows the methodological reference of the brief [@kavargyris2025algorithms], in which an LLM tags job postings, a human-annotated sample validates the tags, and several models are compared on that sample.
+The main conclusion is that we find no change in the share of the deglobalization channels when comparing the periods before and after the Critical Raw Materials Act (23 May 2024) and AccelerateEU (22 April 2026) on the Jobbland board, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on the Lesjeudis board (@sec-channel-shares and @sec-other-boards).
 
-The main findings are:
-
-- The final lexicon has 188 terms (@sec-lexicon).
-- No channel shows a change in its share of postings around the Critical Raw Materials Act (23 May 2024) or AccelerateEU (22 April 2026) on Jobbland, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on Lesjeudis (@sec-channel-shares and @sec-other-boards).
-- A single month can be driven by one employer or one recruitment campaign, as in the December 2025 rise in defense postings on Jobbland, so the monthly series have to be read together with checks of employer concentration (@sec-december and @sec-clumping).
 
 ## Data used {#sec-data-used}
 
 ### The dataset used
 
-Month 2 showed that only a few boards have postings over a long enough period around the events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
+Our work in Month 2 showed that only a few boards have postings over enough months between 2024 and 2026 to cover the policy events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
 
 | Board | Country | Period | Postings | Postings with a lexicon term |
 |:---|:---|:---|---:|---:|
@@ -74,27 +69,47 @@ Month 2 showed that only a few boards have postings over a long enough period ar
 
 : The three datasets used in Month 3. {#tbl-corpora}
 
-Each board is analysed separately, as was decided in Month 2. Jobs.de is tagged in the same way as the other two boards, but it ends in April 2025 and cannot be used to test any event, so it is reported for comparison only.
-
-The skill, occupation and sector fields of the Tracker are empty in most of the months we use (they stop in autumn 2025 on Jobbland, see also the Month 2 report), so the lexicon and the tagger work only on the title and the description of each posting. In line with the Month 2 policy of not mixing pre-filled fields with values inferred from text, where we needed skills (@sec-skills-channel), we extracted them locally from the text of every posting with the ESCO skill extractor [@kavargyris2025escox], and never combined them with the Tracker skills.
+The skill, occupation and sector fields of the Tracker are empty in most of the months we use (e.g. they stop in autumn 2025 in the Jobbland board, as was found in the data quality analysis of the project), so we use the lexicon and the tagging mechanism using only the title and the description of each posting. In cases where skills are used in the analysis, we don't mix postings whose skill field was filled in the API with those whose skills where extracted using the ESCO skill extractor [@kavargyris2025escox] from the text descriptions (@sec-skills-channel).
 
 ### Collection and weighted shares {#sec-weights}
 
-The corpora were downloaded with script 52. For each calendar day, the script reads the day's total number of postings from the Skillab API, and fetches one random page of about 100 postings of that day. Each record keeps the day total, so that each posting can be given a weight equal to the day total divided by the number of postings taken that day. The share of a channel in a period is then the sum of the weights of the channel's postings divided by the sum of the day totals of the period. This is the Horvitz-Thompson estimator [@horvitz1952generalization], applied within days [@cochran1977sampling]; the full treatment is given in the Month 4 report.
+To collect the data for the analysis, for each calendar day, we use a script (no. 52) to read the day's total number of postings from the Skillab API, and fetch one random page of maximum 100 postings of that day. With each fetch, we also record the total number of postings on that day, so that each posting can be given a weight, which is equal to the day total divided by the number of postings taken that day:
 
-Exact duplicate descriptions are dropped on loading (5.5% of the Jobbland download) by the module `corpus_io.py`, which every later script uses. Only exact duplicates are removed, so the population is treated as a set of distinct texts.
+$u_d = W_d / n_d$, 
 
-All intervals in this report are 95% bootstrap intervals. One limitation needs to be noted here: a page of the API holds adjacent postings in the server's order, so the postings of one page may come in groups (for example several postings of one employer). Intervals that resample individual postings within each day may therefore be too narrow. This was tested in Month 4, which concluded that week-level resampling should be used (Month 4 report, Appendix D). The intervals of the event comparisons in this report resample postings within days, and should be read with that limitation in mind.
+where:
+
+- $W_d$ is the total number of postings published on that day
+- $n_d$ the number of postings we took from it
+
+The share of a channel in a given period (in this case, a quarter) is calculated by dividing the estimated total number of postings attributed to that channel (using the aforementioned weights) by the sum of the daily posting totals across the period. The script also removes duplicates in the pulled daily samples, which were found to be approcimately 5.5% in the case of the Jobbland board.
+
+The data collection method described has the limitation that a page of the API might not necessarily place job ads in random order, but in groups, such as e.g postings of one employer one after the other.
 
 ### Language
 
-About 98% of the Jobbland postings are in English, while the titles are dominated by municipal, regional, nursing, teaching and manager roles. The Jobbland corpus is therefore an English-language slice of the board, and not a picture of the Swedish labour market. This confirms the observation of Month 2 that the job ads of the Tracker are mostly in English; the languages of the titles are examined in detail in the Month 4 report. The lexicon is in English only (@sec-lexicon), and the remaining 2% of the postings, in Swedish, are out of scope.
+We examined the language of the postings in the raw data of the Skillab API (script 90b) using Lingua [@stahl_lingua_2026], a natural language detection library (see Month 4 later on). We found that across all three job boards, job descriptions were almost entirely in English (99 to 100%), whereas job titles in other languages varied across quarters from 8 up to 66%. For the scope of this project, we decided to use a lexicon in English only (@sec-lexicon), noting the resulting limitation in our findings.
 
 ## Deglobalization channels and intensity {#sec-channels}
 
-Each flagged posting is assigned to one of six deglobalization channels, which come from the event timeline of the literature review, or to `none` when it is not related to any of them. A seventh label, `unclear`, is used by the annotator only, for postings that cannot be decided from their text. The channels follow a "strategic-sector" view that was accepted by the supervisor on 27 October 2026, and the boundaries between them were refined during annotation (@tbl-channels).
+As already described, each posting that is found to contain a lexicon term (hereinafter a "flagged" posting) is assigned to one of six deglobalization channels, or to `none` when it is not related to any of them.
 
-The six channels are not taken from a single typology. They follow the definition of deglobalization in the literature review: it is a restructuring of value chains, not a fall in trade. That restructuring is driven by reshoring, export-control and strategic-autonomy policies from 2020 onwards (@sec-lit-definition). The review describes how industrial policy since 2020 has moved from competitiveness towards resilience, security of supply and national security. It also finds that this policy is concentrated in a few strategic sectors. Four of the channels map onto those sectors directly. Critical materials comes from the Critical Raw Materials Act and the EU's dependence on a few suppliers for its imports of these materials. Reshoring comes from the technology sector, where the Chips Act and the EU's dependence on imported batteries and semiconductors are aimed at bringing production back. Energy security comes from low-carbon technologies, the Net-Zero Industry Act and the end of cheap Russian energy. Defense is the emerging fourth strategic sector, with NATO's 5% target and the European Defence Union. The other two channels describe how firms and states respond across sectors, not a sector itself. Diversification covers the "de-risking", nearshoring and friend-shoring of supply chains, which the review identifies as the main form deglobalization takes in the data. It also covers the EU's reliance on foreign providers for over 80% of its digital products and services, which is the sovereign-tech subtype. Trade compliance covers the legal side of weaponised interdependence: export controls, sanctions, trade defence instruments and new trade rules such as CBAM, which create work in their own right. The channels were kept to those that can be seen in the text of a job posting. Macroeconomic, financial and legal-framework effects discussed in the review (inflation, capital markets, EU governance) are left out, because they do not show up as distinct duties in a job.
+The six channels were decided based on the definition of deglobalization as a restructuring of value chains rather than a fall in trade (see the literature review section) in the EU. Our review found that industrial policy since 2020 has shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security. To achieve this, it requires, amongst others, reshoring of facilities and supply chains, export controls and strategic-autonomy policies.  
+
+The literature review also found that this policy is concentrated in specific, strategic sectors, each of which constitutes a channel in our project:
+
+1. Reshoring refers to the need of bringing production back to EU grounds, and is related mostly to the technology sector, where efforts are made to reduce the reliance on imported batteries and semiconductors.
+2. Defense refers to the increased need for defence capabilities and military investment, reflected in NATO's 5% spending target and the EU's efforts to strengthen defence cooperation through the European Defence Union.
+3. Critical materials, with the example of the Critical Raw Materials Act.
+4. Energy security, with the examples of the Net-Zero Industry Act and the limited energy sources as a result of the sactions to Russia.
+
+The other two channels describe how firms and states respond to deglobalization, raather than sector themselves:
+
+5. Trade compliance refers the export controls, sanctions, trade defence instruments and new trade rules such as the Carbon Border Adjustment Mechanism (CBAM).
+6. Diversification refers to the "de-risking", nearshoring and friend-shoring of supply chains. This relates to the EU's reliance on foreign providers for over 80% of its digital products and services.
+
+The deglobalization channels and their definition are provided in @tbl-channels below:
+
 
 | Channel | Definition used | Boundary rules |
 |:---|:---|:---|
