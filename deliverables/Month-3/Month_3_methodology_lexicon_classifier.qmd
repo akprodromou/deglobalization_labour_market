@@ -94,35 +94,32 @@ We examined the language of the postings in the raw data of the Skillab API (scr
 
 As already described, each posting that is found to contain a lexicon term (hereinafter a "flagged" posting) is assigned to one of six deglobalization channels, or to `none` when it is not related to any of them.
 
-The six channels were decided based on the definition of deglobalization as a restructuring of value chains rather than a fall in trade (see the literature review section) in the EU. Our review found that industrial policy since 2020 has shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security. To achieve this, it requires, amongst others, reshoring of facilities and supply chains, export controls and strategic-autonomy policies.  
+The six channels were decided based on the literature review that took place (see the literature review section) and the subsequent definition of deglobalization as a restructuring of value chains rather than a fall in trade in the EU. As the industrial policies worldwide since 2020 seem to have shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security, so has the need for reshoring of facilities and supply chains, export controls and strategic-autonomy policies. The literature review also found that this policy is concentrated in specific, strategic sectors. We selected the four main such sectors to comprise a separate channel in our project:
 
-The literature review also found that this policy is concentrated in specific, strategic sectors, each of which constitutes a channel in our project:
+1. The Reshoring channel refers to the relocation of production back to the EU, rather than relying on manufacturing facilities in non-EU countries. Nowadays, it is mostly related to the technology sector, where efforts are made to reduce the reliance on imported batteries and semiconductors.
+2. The Defense channel refers to the increased need for defence capabilities and military investment. In terms of policies, it is reflected in NATO's 5% spending target and the EU's efforts to strengthen defence cooperation through the European Defence Union.
+3. Critical materials refers to certain metals, minerals and natural materials that are essential to the production of widely used products and are also in supply risk. The Critical Raw Materials Act is an example of a EU regulation which came in force precisely to secure their supply to the region.
+4. Energy security issues arise from the energy shock due to Russis's invasion of Ukraine, changes in oil prices due to the USA's attack on Iran, and is related to policies such as the EU's Net-Zero Industry Act.
 
-1. Reshoring refers to the need of bringing production back to EU grounds, and is related mostly to the technology sector, where efforts are made to reduce the reliance on imported batteries and semiconductors.
-2. Defense refers to the increased need for defence capabilities and military investment, reflected in NATO's 5% spending target and the EU's efforts to strengthen defence cooperation through the European Defence Union.
-3. Critical materials, with the example of the Critical Raw Materials Act.
-4. Energy security, with the examples of the Net-Zero Industry Act and the limited energy sources as a result of the sactions to Russia.
-
-The other two channels describe how firms and states respond to deglobalization, raather than sector themselves:
+The other two channels we used describe how the EU responds to deglobalization, rather than sector themselves:
 
 5. Trade compliance refers the export controls, sanctions, trade defence instruments and new trade rules such as the Carbon Border Adjustment Mechanism (CBAM).
-6. Diversification refers to the "de-risking", nearshoring and friend-shoring of supply chains. This relates to the EU's reliance on foreign providers for over 80% of its digital products and services.
+6. Diversification refers to the "de-risking", nearshoring and friend-shoring of supply chains. 
 
-The deglobalization channels and their definition are provided in @tbl-channels below:
+The detailed deglobalization channels and their definition are provided in @tbl-channels below:
 
-
-| Channel | Definition used | Boundary rules |
+| Channel | Definition used | Assignment rules |
 |:---|:---|:---|
-| Reshoring | Firms moving production back from abroad | A posting cannot show the earlier offshoring, so the sectors are fixed in advance: space, aerospace, semiconductors and electronic components, and battery production. Wind and solar equipment manufacturing is energy security, never reshoring |
-| Defense | Work for the defense industry or the armed forces | Total-defence and security-clearance boilerplate is removed before matching. The academic "defense" of a doctoral thesis is not counted (@sec-lexicon-revisions). Cybersecurity is `none`, unless the posting is defense work |
-| Critical materials | Materials on the lists of Regulation (EU) 2024/1252, strategic (Annex I) and critical (Annex II) | Platinum-group metals count; gold and silver do not. Steel and general mining (iron ore, base metals) are outside the channel |
-| Energy security | Security of energy supply: nuclear, wind, solar, hydro and thermal generation, energy storage and the electricity grid | Building, operating and maintaining the electricity grid is energy security. Grid-scale energy storage is energy security, but battery production is reshoring, and using, installing or repairing batteries in another kind of job is `none` |
-| Trade compliance | Customs declarations, rules of origin, sanctions and export control | Routine customs and shipping paperwork, "exports" in a company description and a skill listed as "a plus" are `none`. Staff of customs authorities count only when their duties involve declarations, origin, sanctions or export control |
-| Diversification | Two subtypes: supply-side (dual or multiple sourcing, alternative suppliers, reducing dependence on a country) and sovereign-tech (work in the European sovereign cloud and AI sector) | European alternatives to US cloud providers (e.g. Outscale, Scaleway, OVHcloud) are coded at employer level. A SecNumCloud or EUCS mention in a role is sovereign-tech. "Sovereign" as a marketing word alone does not qualify a posting |
+| Reshoring | Moving production back to the EU from abroad | The sectors examined are: space, aerospace, semiconductors and electronic components, and battery production. Wind and solar equipment manufacturing fall into the energy security channel, rather than reshoring |
+| Defense | Work for the defense industry or the armed forces | References to security clearances or security services are excluded. Cybersecurity is not considered as defense, unless it is work for the defense sector (e.g. cybersecurity of the armed forces) |
+| Critical materials | It covers the materials on the lists of Regulation (EU) 2024/1252, strategic (Annex I) and critical (Annex II) | Gold, silver, steel and general mining (e.g. iron ore, base metals) are outside the scope of the channel |
+| Energy security | Achieving security of energy supply through nuclear, wind, solar, hydro and thermal generation, energy storage and the electricity grid | Building, operating and maintaining the electricity grid is considered energy security. Battery production is considered as reshoring. |
+| Trade compliance | The channel covers jobs related to customs declarations, rules of origin, sanctions and export controls | Routine customs and shipping paperwork, or a company exporting products are not included, unless the duties involve declarations, origin, sanctions or export controls. |
+| Diversification | The channel covers supply diversification (dual or multiple sourcing, alternative suppliers, reducing dependence on a country) and developing sovereign technology (work in the European sovereign cloud and AI sector) | "Sovereign" as a marketing word alone does not qualify a posting. The channel includes mentions to SecNumCloud [@ANSSI_cloud_hosting_2024] or EUCS [@ENISA_EUCS_2020] in a job description, as well as jobs in European alternatives to US cloud providers (e.g. Outscale, Scaleway, OVHcloud).  |
 
-: The six deglobalization channels and the rules applied to difficult cases. {#tbl-channels}
+: The six deglobalization channels and the rules for job ads to be assigned to each. {#tbl-channels}
 
-The critical-materials definition was initially wider and counted the postings of mining companies such as LKAB and Boliden. On 31 October 2026 it was narrowed to the EU lists, with the supervisor's approval, and the postings already annotated were re-judged (@sec-critical-materials). The three diversification rules and the decision to keep trade compliance as a channel reported in counts only were accepted by the supervisor on 8 November 2026. Trade compliance is an ambiguous measure in any case, because routine customs work is created both by globalization and by deglobalization.
+One limitation we should mention is that trade compliance is an ambiguous channel, because routine customs work is created both by globalization and by deglobalization. We nevertheless decided to track it, but a qualitative assessment of the tagged job postings in this channel will be especially required.
 
 ::: {.callout-note}
 ## Intensity
@@ -130,20 +127,76 @@ The critical-materials definition was initially wider and counted the postings o
 The brief sets three intensity levels (low, medium, high) but does not define them. We will therefore use the following definitions:
 
 - High: the main duties of the role are related to deglobalization. 
-- Medium: when deglobalization work is part of a larget set of duties
+- Medium: when deglobalization work is part of a larget set of duties.
 - Low: when the role is in a sector related to deglobalization but the duties are not related to it.
 :::
 
-## The deglobalization lexicon {#sec-lexicon}
+## Job postings flagging and tagging pipeline {#sec-lexicon}
 
-A posting is tagged only if it contains at least one term found in the lexicon we defined. The lexicon therefore decides which postings the tagger sees, and what it misses is the residual error named in the limitations of the brief. We measure that error in @sec-lexicon-precision.
+The process for tagging the job ads retrieved from the Skillab API comprises the following steps:
+
+1. For each calendar day we request the day's total and fetch one random page of up to 100 postings from the Skillab API (script 52). Each posting is assigned a day weight $W_d / n_d$, so that each day contribute its share relative to the counts of ads it has.
+2. We use regular expressions to read a the lexicon in csv format (`lexicon.csv`), where each term has columns with a channel and possible spelling variants. We create one regular expression for each term, where we ignore the case of the words and terms can be hypened or one word, e.g. "friend-shoring", "friend shoring", "friendshoring". The script returns every term found in a posting, and postings with at least one match ("flagged postings") are passed on to the next step.
+3. We then use an LLM (Qwen 2.5 7B), to pass each posting through Ollama at temperature 0 with a prompt (script 58). The model reads the description and returns one of the six deglobalization channels (or none) and an occupation intensity of low, medium or high.
+4. The output contains one row per posting, with its channel, intensity and day weight. The weighted shares of each deglobalization channel in later steps are calculated using this dataset.
+
+The pipeline is summarised below:
+
+```{mermaid}
+flowchart LR
+  C["<b>Corpus download</b><br/>100 job ads per day"] --> L["<b>Lexicon match</b><br/>188 terms"]
+  L --> T["<b>LLM tagger</b><br/>Qwen 2.5 7B<br/>"]
+  T --> D["<b>Tagged dataset</b><br/>channel and intensity"]
+```
+
+As the flowchart shows, for a job ad to be flagged, it needs to contain a term of the lexicon, in order for it to then be provided as input to the LLM tagger. The postings that are nevertheless found upon inspection to belong to the deglobalization process but had not been not flagged because they didn't contain a lexicon term in the first place are measured in @sec-lexicon-precision.
 
 ### Construction
 
 The lexicon was built in five steps:
 
-1. **Seed list.** We started from a list of 51 seed terms, 13 of which are the examples that had been given in the brief. Most are policy terms from the brief and the event timeline (e.g. "friend-shoring", "strategic autonomy", "export control").
-2. **Coverage and TF-IDF candidates** (script 55). We counted how often each seed term occurs in the corpus, and listed the uni-, bi- and tri-grams with the highest TF-IDF scores in the postings that contain a seed term. The script was set to stop if fewer than 50 postings contained a seed term, in which case the seeds or the corpus would have to be widened. This step also tests one of our main assumptions, that postings describe deglobalization-related work in task terms (customs declarations, export licences, sanctions screening) more than in policy terms.
+1. We started from a list of 51 seed terms, 13 of which are the examples that had been given in the brief. Most are policy terms identified in the literature review (e.g. "friend-shoring", "strategic autonomy", "export control").
+2. We then counted how often each seed term occurs in the corpus (script 55). Postings that contain a seed term form the flagged set and all other postings the other set. For every uni-, bi- and tri-gram found in at least 3 flagged postings, we compared its document frequency in the two sets with a log odds ratio, divided by its standard error.
+
+::: {.callout-tip}
+## TF-IDF vs Log-odds
+
+TF-IDF (Term Frequency–Inverse Document Frequency) measures how important or distinctive a word is within a document relative to the entire corpus.
+
+It combines two components:
+- Term Frequency (TF): How frequently a term appears in a particular document.
+- Inverse Document Frequency (IDF): How uncommon that term is across the corpus.
+
+In practice, using TF-IDF we would be able to identify terms or expressions in job advertisements, that appear many times, concentrated in relatively few postings. 
+
+However, that would not necessarily mean that these terms are associated with deglobalization; it would be more useful to compare the frequency of terms between (a) flagged postings (i.e. those containing at least one lexicon term) and (b) non-flagged postings. An n-gram should be considered to be added to the lexicon if it appears disproportionately often in flagged postings compared with non-flagged postings. This can be assessed using log odds, which measures how strongly an n-gram is associated with one group rather than another, and is often the preferred method in literature in text analysis between different corpora [@Monroe_Colaresi_Quinn_2017]. To avoid adding terms that might appear in only a few postings, we also calculate the z-score of each log-odds ratio by dividing it by its standard error.
+:::
+
+
+$$
+z = \frac{\log\frac{a}{b} - \log\frac{c}{d}}{\sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}}
+$$
+
+where:
+
+- $a$ and $b$ are the numbers of flagged postings that do and do not contain the n-gram
+- $c$ and $d$ the same for the other postings, each plus 0.5 (the Haldane-Anscombe correction). 
+
+Candidates were ranked by $z$. Next to it we report the mean TF-IDF weight of the n-gram in the flagged postings,
+
+$$
+\text{tf-idf}(t, p) = \left(1 + \ln \text{tf}(t, p)\right) \times \left(\ln \frac{N + 1}{\text{df}(t) + 1} + 1\right)
+$$
+
+where:
+
+- $\text{tf}(t, p)$ is the number of times n-gram $t$ occurs in posting $p$
+- $N$ the number of postings in the corpus
+- $\text{df}(t)$ the number of postings that contain $t$. 
+
+N-grams that begin or end with a stop word, overlap a seed term, or occur under fewer than two distinct posting titles were dropped. The last rule keeps one employer's repeated advertisement from dominating the list. The ranking only orders the list for review: no term was added to the lexicon automatically.
+
+If fewer than 50 postings had contained a seed term, the script would have flagged the expansion as resting on too little text, and the seed list or the corpus would have had to be widened.
 3. **Embedding candidates** (script 56). We embedded the candidate phrases and the seeds with multilingual-e5-base and used FAISS to find the phrases closest to each seed.
 4. **Review.** The author reviewed both candidate lists by hand and kept a term only after assigning it to one channel. Embedding similarity proposes candidates; it does not decide membership.
 5. **Build and freeze** (script 57). The kept terms were written to `lexicon/lexicon.csv` with a date and frozen before any posting was annotated, because the annotation sample depends on the lexicon.
@@ -185,15 +238,7 @@ Some errors could not be removed by the prompt alone, so a few deterministic rul
 - **Diversification corrections** R1 to R3 (script 82).
 - **Manual reading** of four Northvolt postings that the script 71 rule had set to `none` (script 87).
 
-The overall pipeline is summarised below:
 
-```{mermaid}
-flowchart LR
-  C["<b>Corpus</b><br/>day-stratified download<br/>(script 52)"] --> L["<b>Lexicon match</b><br/>188 terms<br/>(boilerplate and PhD rules)"]
-  L --> T["<b>LLM tagger</b><br/>Qwen 2.5 7B, prompt v12<br/>(script 58)"]
-  T --> R["<b>Rules</b><br/>scripts 71, 82, 87"]
-  R --> D["<b>Tagged dataset</b><br/>channel and intensity"]
-```
 
 ## Evaluation design {#sec-evaluation-design}
 
@@ -297,7 +342,7 @@ We report the scores after the full-text check. The first column shows what the 
 
 ### Energy security {#sec-energy-security}
 
-In a human-labelled subset of round 2 (155 rows), the tagger assigned energy security to 29 postings: 17 correct and 12 labelled `none` by the annotator. Nine of the 12 were grid-operation roles of Vattenfall Eldistribution and Skanska, matched by "secure electricity", "safe electricity", "stable electricity" and "safe and stable electricity", which describe running the ordinary grid. The others were a nuclear decommissioning role at Ringhals, "produced in Sweden" in an asset-manager ad, and an electrician matched on "batteries". The four electricity terms were therefore removed from the lexicon (@tbl-lexicon-versions). This decision was taken on the same rows that were scored, so the energy-security F1 is not a clean test of the revised lexicon.
+In a human-labelled subset of round 2 (155 rows), the tagger assigned energy security to 29 postings: 17 correct and 12 labelled `none` by the annotator. Nine of the 12 were grid-operation roles of Vattenfall Eldistribution and Skanska, matched by "secure electricity", "safe electricity", "stable electricity" and "safe and stable electricity", which describe running the ordinary grid. The others were a nuclear decommissioning role at Ringhals, "produced in Sweden" in an asset-manager ad, and an electrician matched on "batteries". The four electricity terms were therefore removed from the lexicon. This decision was taken on the same rows that were scored, so the energy-security F1 is not a clean test of the revised lexicon.
 
 The tagger's misses in energy security are mostly sales, recruiting and administrative roles at solar and battery firms, which the guide rates as low intensity and the model as `none`. Overall, energy security is reported as indicative only: round 1 gives 0.61 and round 2 gives 0.62.
 
