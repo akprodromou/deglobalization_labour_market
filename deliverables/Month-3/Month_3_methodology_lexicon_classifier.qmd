@@ -317,7 +317,7 @@ We repeated this process 1,000 times (B = 1,000, script 84) and calculated a 95%
 
 The results are presented in @tbl-events-jobbland:
 
-| Channel | Critical Raw Materials Act (23 May 2024) | AccelerateEU (22 April 2026) |
+| Channel | Critical Raw Materials Act (23 May 2024) - % share change per sector | AccelerateEU (22 April 2026) - % share change per sector |
 |:---|:---|:---|
 | Defense | -0.41 (-1.34 to +0.51) | +0.40 (-0.21 to +0.98) |
 | Energy security | +0.33 (-0.64 to +1.16) | +0.03 (-0.25 to +0.29) |
@@ -338,7 +338,7 @@ For the Lesjeudis board, given that it focuses on IT, digital and technology occ
 
 The idea was to identify potential changes in demand for roles associated with diversifying the EU's supply of AI and cloud services, areas identified as strategically important in the Draghi report [@draghi2024futureA]. Following the same process that was described for the Jobbland board, the weighted share of all postings in each channel during the 90 days before and the 90 days after the two events for the LesJeudis board are presented below:
 
-| Channel | InvestAI (11 February 2025) | AI Act obligations (2 August 2025) |
+| Channel | InvestAI (11 February 2025) - % share change per sector | AI Act obligations (2 August 2025) - % share change per sector |
 |:---|:---|:---|
 | Defense | +4.93 (+2.32 to +7.77) | -2.86 (-4.80 to -1.01) |
 | Energy security | -0.44 (-0.72 to -0.17) | -0.18 (-0.45 to +0.10) |
@@ -348,22 +348,22 @@ The idea was to identify potential changes in demand for roles associated with d
 
 : Change in the weighted share of Lesjeudis postings in each channel, in the 90 days before and after the two events, in percentage points with 95% intervals. {#tbl-lesjeudis-events}
 
-The results show that on the Lesjeudis board, the share of defense postings rises significantly after InvestAI (+4.93 points). However, we found that the 90-day period after the event has only 14 days with postings (967 postings), and most of the rise is noted in April 2025, when the defense share reaches 18.5% on 306 postings, against 6-9% in the preceding months (script 84). In addition, we found that job ads appear on only a few days after February 17 2005, and monthly total counts fall from about 4,000 to 450 (March) and 581 (April), so we should treat this rise in shares with caution. 
+The results show that on the Lesjeudis board, the share of defense postings rises significantly after InvestAI (+4.93 points). However, we found that the 90-day period after the event has only 14 days with postings (967 postings), and most of the rise is noted in April 2025, when the defense share reaches 18.5% on 306 postings, against 6-9% in the preceding weeks (script 84). In addition, the monthly total counts fall from about 4,000 to 450 (March) and 581 (April), so we should treat this rise in shares with caution. 
 
-The channel that corresponds to diversifying the EU's supply of AI and cloud services is diversification. Its share does not change after InvestAI (-0.15 points, -0.43 to +0.19). After the AI Act obligations it rises from 0.41% to 1.02% of postings (+0.60 points, +0.07 to +1.13). However, we should take into account that (a) there are only 69 postings tagged as diversification on the whole board, about half of them from two employers (Scaleway and Outscale).
+The channel that corresponds to diversifying the EU's supply of AI and cloud services is diversification. Its share does not change after InvestAI (-0.15 points, with a 95% interval of -0.43 to +0.19). After the AI Act obligations it rises from 0.41% to 1.02% of postings (+0.60 points, with 95% interval of +0.07 to +1.13). However, we should take into account that (a) there are only 69 postings tagged as diversification on the whole board, about half of them from two employers (Scaleway and Outscale).
 
 ### Jobs.de board {#sec-jobsde-results}
 
-Regarding the Jobs.de board, the monthly count of job postings showed that it only has postings from August 2024 to April 2025. This means that the Critical Raw Materials Act (May 2024), AccelerateEU (April 2026) and AI Act (August 2025) events are not covered by the data, while only a few days are contained after the InvestAI (February 2025) event, for an analysis to be meaningful. Therefore, we decided to examine the EU tariffs on Chinese electric vehicles (30 October 2024), taking into account Germany's strong automotive industry that could mean more ads related to it.
+Regarding the Jobs.de board, the monthly count of job postings showed that it only has postings from August 2024 to April 2025. This means that the Critical Raw Materials Act (May 2024), AccelerateEU (April 2026) and AI Act (August 2025) events are not covered by the data, while only a few days are contained after the InvestAI (February 2025) event, for an analysis to be meaningful. Therefore, we decided to examine the EU tariffs on Chinese electric vehicles (30 October 2024), taking into account Germany's strong automotive industry that could result to more job ads related to the policy event.
 
-| Channel | EU tariffs on Chinese electric vehicles (30 October 2024) |
+| Channel | EU tariffs on Chinese electric vehicles (30 October 2024) - % share change per sector |
 |:---|:---|
 | Defense | +0.09 (-0.01 to +0.21) |
 | Energy security | -0.34 (-0.95 to +0.15) |
 | Reshoring | +0.00 (-0.05 to +0.06) |
 | Trade compliance | +0.13 (+0.01 to +0.27) |
 
-: Change in the weighted share of Jobs.de postings in each channel, in the days before and after the event, in percentage points with 95% intervals. Critical materials and diversification are zero in both time windows. {#tbl-jobsde-events}
+: Change in the weighted share of Jobs.de postings in each channel, in the days before and after the event, with 95% intervals. Critical materials and diversification are zero in both time windows. {#tbl-jobsde-events}
 
 The results show that no channel changes significantly around the event. Every channel remains below a 1% share of total postings, and only trade compliance rises with an interval that excludes zero (+0.13 points, +0.01 to +0.27). 
 
@@ -372,37 +372,80 @@ The results show that no channel changes significantly around the event. Every c
 The brief defines the Skill Surge Index of a skill (or a group of terms) as its share of postings in a period divided by its share in a baseline period:
 
 $$
-\text{SSI}_q = \frac{\hat p_q}{\hat p_{\text{baseline}}}
+\text{SSI}_q = \frac{\tilde p_q}{\tilde p_{\text{baseline}}}
 $$
 
-where $\hat p_q$ is the weighted share of postings of quarter $q$ that contain a skill.
+where $\hat p$ is the weighted share of postings of the period. To calculate it, we added one tagged and one untagged posting to each period, to avoid having an undefined SSI in the cases where the baseline has 0 tagged postings:
 
-As an example, an index of 1 means that the share is the same as in the baseline, and an index of 2 that it has doubled. We calculate it (script 65) for each deglobalization channel in two forms: the lexicon series (postings with at least one term of the channel) and the model-tagged series (postings the tagger assigned to the channel). 
+$$
+\qquad \tilde p = \frac{n\,\hat p + 1}{n + 2}
+$$
+
+This is a modification similar to Laplace smoothing and an index of 1 still means that the share is the same as in the baseline. 
+
+The period in our case is defined as a quarter. We calculate the index (script 65b) by estimating one value of share per channel per calendar quarter (2024Q1, 2024Q2 etx.), each divided by the share in the event's baseline. As an example, an index of 2 means that the share has doubled compared to the baseline.
+
+To measure the Skill Surge Index uncertainty we use a bootstrap at the level of weeks. The reason is that a week can have many postings from the same employer - as has already been discussed - and are therefore not independent. We therefore resample whole calendar weeks (Monday to Sunday) with replacement, separately within each quarter and within the baseline, and re-calculate both shares and their ratio. We repeat this B = 1,000 times and take the 2.5th and 97.5th percentiles of the resulting indices as the 95% percentile interval. An interval that excludes 1 indicates a change from the baseline larger than the variation expected from the composition of the sampled postings. 
+
+It should also be noted that there are quarters whose Skill Surge Index we estimate that partly overlap with the baseline itself; since they have job postings - and the respective tagged shares - in common, their index value is expected to be close to 1. 
 
 ### Choice of baseline
 
-The baseline of the brief is 2019, but, as was shown in Month 2, the corpus starts in 2024. We therefore examined two baselines:
+Given that the available data in the corpus for the various job boards are mostly available from 2024 onwards, we defined one baseline for each policy event examined, which are provided below:
 
-- January to April 2024, before the Critical Raw Materials Act: 1,018 postings taken, of which 72 contain a lexicon term.
-- September to December 2024: 10,359 postings taken, of which 520 contain a term.
+#### Jobbland board
 
-The first baseline is too thin: only defense and the "any term" total have more than 16 baseline postings, and the model-tagged series have 14 or fewer in every channel. In addition, posting volume rose from 190 to 410 a month to over 2,000 from May 2024 onwards, and the flagged share of the baseline (7.6%) is above the corpus average (5.2%), so an index below 1 against it may reflect a change in the corpus and not in demand. We therefore use September to December 2024 as the baseline (decision of 31 October 2026). Quarters that contain baseline days are close to 1.00 by construction.
+- Critical Raw Materials Act (23 May 2024): The baseline is set from January to April 2024 (4 months), with a total of 1,018 postings taken, of which 49 were tagged to a channel.
+- AccelerateEU (22 April 2026): The baseline is set from September to December 2024 (4 months), with 10,359 postings taken, of which 393 were tagged to a channel.
+
+A point should be made about the few tagged postings in the first baseline: during the months it covers, the defense channel has 22 tagged postings, energy security has 16, trade compliance 6, reshoring 5, and critical materials and diversification none. A low number of postings means that the baseline share (i.e. the denominator of the index), is very uncertain as a change in one or two postings would change it by a large fractiont. This is evident in the bootstrap intervals that are calculated: for example, for the defense channel, the upper bound of the interval ranges from 1.75 to 7.04 after the event. For channels with no tagged postings in the baseline, the index cannot be computed at all, since the baseline share is zero (@tbl-ssi-jobbland-crma).
+
+#### Lesjeudis board
+
+- InvestAI (11 February 2025): August 2024 to January 2025 (inclusive), with 11,049 postings taken, of which 1,440 were tagged to a channel.
+- AI Act obligations for general-purpose AI models (2 August 2025): August 2024 to July 2025 (inclusive), with 16,059 postings taken, of which 2,191 were tagged to a channel.
+
+Apart from critical materials (1 tagged posting), every channel has at least 25 tagged postings in both baselines, while defense has more than 1,000. 
 
 ### Results
 
-Against the September to December 2024 baseline (v9 tags):
+The Skill Surge Index (SSI) of each deglobalization channel in every quarter against the baseline of each event are provided in @fig-ssi-jobbland-crma to @fig-ssi-lesjeudis-aiact. The full figures are given in @sec-appendix-skill-surge (@tbl-ssi-jobbland-crma to @tbl-ssi-lesjeudis-aiact). 
 
-- **Defense.** The model-tagged series is 2.21 (1.64 to 2.94) in 2025Q4, which is the December effect (@sec-december), and 0.89 to 0.99 in 2026Q1 to 2026Q3. In the first half of 2024 defense stood at 0.55 to 0.61 of the late-2024 level, so the rise took place before the baseline.
-- **Energy security.** The model-tagged series falls to 0.38 (0.24 to 0.57) in 2026Q1 and 0.63 (0.40 to 0.94) in 2026Q3, while the lexicon series reads 1.56 (0.98 to 2.49) in 2026Q3. The two disagree, which is consistent with the weak recall of the tagger in this channel. These series were computed with the 158-term lexicon and are indicative until the corpus is re-flagged.
-- **Critical materials.** The lexicon series sits below the late-2024 level after 2025Q1 (0.26 to 0.69), led by battery terms. This decline has not been checked against any outside source.
-- **Reshoring.** The lexicon terms stand at 2.6 to 2.9 times the late-2024 level in 2026Q2 and 2026Q3, but the baseline holds 17 postings, and the model-tagged series (4 baseline postings, with a tagger that misses most reshoring) cannot confirm it. We therefore treat this as a lead to check by reading the postings, and not as a finding.
-- **Trade compliance.** No consistent pattern from 2025Q1 onwards.
+The visuals follow the below rules:
 
-The model-tagged reshoring and critical-materials series before September 2024 rest on baselines of 6 and 2 postings and are not interpreted. Finally, terms that occur together in the same postings move together (for example, all defense terms dip in 2025Q2), so the indices of individual terms are not independent evidence.
+- Every channel is displayed, regardless of whether they might have only a few postings, and thus high uncertainy in the calculated indexes. To show the associated uncertainty, the number of tagged postings in the baseline are also noted in the title of each chart, as well as the 95% intervals for each figure.
+- In each chart, the dashed line marks an index of 1 (the share of the baseline), the shaded band is the 95% interval, and a filled marker means that the interval lies wholly above or below 1. The grey area shows the quarters that have days that overlap with the baseline, and the dotted line the quarter of the event under examination.
+- Job postings of all intensities (low, medium, high) are included.
+
+#### Jobbland board, Critical Raw Materials Act event
+
+The chart in @fig-ssi-jobbland-crma shows the only the defense deglobalization channel (which had 22 baseline postings) keeps a skills index above 1 throughout the period examined, ranging between 1.03 and 1.46 in every quarter up to 2026Q3, except 2025Q4, where it reaches 2.92. We also notice that the intervals are generally wide (e.g. for defense, the upper bound ranges from 1.75 to 7.04) which, as discussed earlier, is due to the low number of job ads that form the baseline. Reshoring, trade compliance and energy security (from 2025Q2 onwards) show a drop rather than rise, falling below 1 in several quarters (with intervals that exclude 1), but since we use only 5, 6 and 16 baseline postings for the calculations, these results should be examined with caution.
+
+![Skill Surge Index variation over time for the Jobbland board and the Critical Raw Materials Act. The full figures are provided in @tbl-ssi-jobbland-crma.](figures/ssi_jobbland.se_CRMA.png){#fig-ssi-jobbland-crma width=100%}
+
+#### Jobbland board, AccelerateEU event
+
+The chart in @fig-ssi-jobbland-accelerateeu shows that, against the AccelerateEU baseline, no channel rises after the event. The defense channel Skill Surge Index (229 baseline postings) stays near 1 in most quarters. Its only high value is again 2025Q4 (2.32), and even there the interval includes 1. The energy security channel (133 postings) falls to about 0.5 in 2026Q2 and 2026Q3, with intervals below 1. The decline, however, starts before the event: the index is already 0.72 in 2025Q1 and 0.75 in 2026Q1, so it cannot be attributed to AccelerateEU. Trade compliance (24 postings) drops below 1 in 2025Q4 and returns close to 1 (0.93 and 0.96) after the event. 
+
+As a whole, the intervals of these channels are much narrower than compared to the Critical Raw Materials Act baseline, because this baseline has about ten times as many postings. The exceptions are reshoring (6 baseline postings), critical materials (1) and diversification (0). Their indices reach 5, and some intervals exclude 1, but these values reflect a very small baseline share rather than a surge, as even a single posting in a quarter is enough to produce them. 
+
+![Skill Surge Index on Jobbland against the AccelerateEU baseline (September to December 2024).The full figures are provided in @tbl-ssi-jobbland-accelerateeu.](figures/ssi_jobbland.se_AccelerateEU.png){#fig-ssi-jobbland-accelerateeu width=100%}
+
+#### Lesjeudis board, InvestAI event
+
+The chart in @fig-ssi-lesjeudis-investai shows that on the Lesjeudis board the defense channel rises to 1.45 in 2025Q2 and 1.76 in 2026Q1, with intervals above 1, but falls to 0.26 in 2025Q4. Diversification (25 postings in the baseline), the channel under which InvestAI is mostly associated with, stays close to 1 in 2025Q1 and 2025Q2 and only rises clearly from 2025Q3, to about 4, with intervals above 1. Reshoring (38 postings in the baseline) reaches 2.18 in 2025Q2, and trade compliance (26 postings in the baseline) rises to about 4 in 2026Q1, which is based however on very few postings. 
+
+![Skill Surge Index on Lesjeudis against the InvestAI baseline (August 2024 to January 2025). The full figures are provided in @tbl-ssi-lesjeudis-investai.](figures/ssi_lesjeudis.com_InvestAI.png){#fig-ssi-lesjeudis-investai width=100%}
+
+#### Lesjeudis board, AI Act event
+
+The chart in @fig-ssi-lesjeudis-aiact shows that there are only two quarters covered after the event. In the first of them (2025Q4), defense falls to 0.24 returns above the baseline in 2026Q1 (1.63). A fall and a recovery of this size within two quarters, in a quarter with only 1,536 postings taken, could signify a change in the job postings collected rather than in demand. The diversification channel (46 postings) has an SSI of 2.22 in 2025Q4 and 3.43 in 2026Q1, with intervals above 1. Its rise is already evident in the quarter of the event (3.62 in 2025Q3, which also holds July, a baseline month), which could indicate the anticipation of employers for the AI act to come into force. Trade compliance (36 job postings in the baseline) reaches an index of about 4 in 2026Q1, albeit on very few postings, while reshoring (66 postings) and energy security (89 postings) stay close to 1 with intervals that include 1.
+
+![Skill Surge Index on Lesjeudis against the AI Act baseline (August 2024 to July 2025). The full figures are provided in @tbl-ssi-lesjeudis-aiact.](figures/ssi_lesjeudis.com_AIAct.png){#fig-ssi-lesjeudis-aiact width=100%}
 
 ## Skills per channel {#sec-skills-channel}
 
-To describe the skills associated with each channel, we extracted ESCO skills from every Jobbland posting with the ESCO skill extractor [@kavargyris2025escox], using one similarity threshold (0.6) for all months (script 70). This gives about 5 to 6 skills per posting, the same volume as the Tracker tags in the months where these exist. For each channel we list the skills with the highest lift (the share of the channel's postings carrying the skill, divided by its share in all postings) and the share of the skill's postings that belong to the channel ("specific"). Skills with fewer than 5 postings are not listed (@tbl-skills-channel).
+To describe the skills associated with each channel, we extracted ESCO skills from every Jobbland posting with the ESCO skill extractor [@kavargyris2025escox], using one similarity threshold (0.6) for all months (script 70). This gives about 5 to 6 skills per posting, which is close to the number of the Tracker tags in the months where these exist. For each channel we list the skills with the highest lift (the share of the channel's postings carrying the skill, divided by its share in all postings) and the share of the skill's postings that belong to the channel ("specific"). Skills with fewer than 5 postings are not listed (@tbl-skills-channel).
 
 | Channel (postings taken) | Most specific skills | Comment |
 |:---|:---|:---|
@@ -418,87 +461,10 @@ The results show that the skills of the defense channel form a clear profile, an
 
 It should be noted that, as was found later in Month 4, the extractor can link generic sentences of an advertisement, or an employer's template, to unrelated skills (Month 4 report, section "Final clustering and description of the clusters"). The tables above have not yet been checked for this effect.
 
-## Other boards and events {#sec-other-boards}
-
-Following the decision to use any board that can help, we downloaded Jobs.de and Lesjeudis with script 52 (day-stratified, full text) and tested three events on them (@tbl-other-events).
-
-| Event and board | Data coverage | Finding |
-|:---|:---|:---|
-| EU definitive tariffs on Chinese electric vehicles, 30 October 2024, Jobs.de | Daily postings from 16 August 2024 to 17 March 2025; gaps from 18 March 2025 and nothing after April | Not interpretable; dropped with the supervisor's agreement |
-| InvestAI, 11 February 2025, Lesjeudis | Daily postings from 11 August 2024 to 16 February 2025; then 7 days with postings until 30 April | No effect distinguishable from the pre-existing trend |
-| AI Act obligations for general-purpose AI models, 2 August 2025, Lesjeudis | May to September 2025; no postings from 29 July to 7 August | No change |
-
-: Events tested on Jobs.de and Lesjeudis. {#tbl-other-events}
-
-**Electric-vehicle tariffs on Jobs.de.** The composition of the board changes too much around the event. Postings fall from 8,175 in October 2024 to 1,690 in January 2025, the fill rate of the sector tags dips to 71% in January and February, and the postal-activities sector falls from 11.6% to 0.6% of the sample. Health and education postings rise from 5.8% to 10.8% (24.7% in March), while vehicle, transport and manufacturing titles fall together. An exploratory count of German electric-vehicle terms in automotive and manufacturing postings falls from 7.5% to 2.1%, but this group of postings itself grows from about 2% to 8% to 10% of the board around 8 November 2024, and the share before the event rests on 93 postings. We therefore report this as a finding about the data, and not as an event analysis.
-
-**InvestAI on Lesjeudis.** InvestAI (EUR 200 billion of AI investment announced at the Paris AI Action Summit, including EUR 20 billion for AI gigafactories) is a digital-sovereignty measure rather than a trade measure; the event timeline lists it under diversification, the nearest of the six channels, and the author accepted that label. Only 13 days with postings follow the event (954 postings sampled), against 5,912 sampled in November to January. The share of postings with AI and machine-learning terms in their full text is 19.5% before and 24.9% after (+5.4 points, interval -1.2 to +11.8), but the same rise appears before the event: January to 10 February against November to December gives +5.9 points (+1.9 to +9.9). The step after the event is therefore no larger than the existing trend. After the collection gap the mix of the board also changes (the control and cloud shares rise as well), so March and April alone are not comparable with the earlier months.
-
-**AI Act on Lesjeudis.** We compared May and June 2025 with August and September 2025; July is left out, as it has only 8 days with postings. The full text of 5,879 sampled postings was searched for AI and machine-learning terms (including the standalone words AI and IA) and, separately, for cloud and data-centre terms, with developer and project-role titles as a control (@tbl-ai-act).
-
-| Term group | Before (May to June) | After (August to September) | Difference (points, 95% interval) |
-|:---|---:|---:|:---|
-| AI and machine learning | 33.3% | 32.8% | -0.5 (-4.6 to +3.7) |
-| Cloud and data centre | 41.3% | 35.9% | -5.3 (-13.0 to +1.0) |
-| Control (developer and project roles) | 27.0% | 27.2% | +0.3 (-3.5 to +3.7) |
-
-: Share of Lesjeudis postings with AI, cloud and control terms around the AI Act obligations of 2 August 2025. {#tbl-ai-act}
-
-No change is detectable; the intervals would have shown a shift of about 4 points or more in the AI share, which is stable at 32% to 34% in every month from May to September 2025. The composition check of the board (script 33) passes: occupation, sector, experience level, description length and title words all stay within normal month-to-month drift, and only the posting type shifts slightly beyond it. This is therefore a clean null result on this board. The AI Act was later dropped from the event list. Comparisons that cross the February to April 2025 collection gap are not valid: the AI share jumps from 17%-24% before the gap to 33% after it, which reflects a change in the mix of the board and not in demand.
-
-## Supplementary indicators {#sec-indicators}
-
-Two further indicators were computed on all three boards. Neither is a channel: both are upper bounds, and they are reported as context.
-
-**Sovereignty wording** (script 80). The weighted share of all postings that contain a term of four tiers: boilerplate, discourse, infrastructure and compliance. There are no Swedish terms.
-
-- On Jobbland it is close to zero: every month is at most 0.05%, with 4 "digital sovereignty", 1 "sovereign cloud" and 3 "sovereign AI" postings in the whole corpus, from a handful of employers.
-- On Jobs.de it is 2 postings, both the same advertisement of a federal audit office (December 2024).
-- On Lesjeudis it is 0.8% to 3.1% of postings per month, led by the boilerplate tier ("sovereign solutions", "sovereign and sustainable", "trusted and sovereign": 164, 24 and 28 postings), which is recruiting-page wording of defense groups and of Outscale. Single contexts carry up to 91% of a month's boilerplate postings. The 90 days after InvestAI show 0.84% (0.33 to 1.46) against 1.18% (0.92 to 1.48) before, i.e. no rise. September 2025 is the highest month (3.13%, 2.02 to 4.30), with infrastructure terms at 1.01% from 8 different employers. Twelve postings whose only "digital sovereignty" is the name of a ministry are excluded.
-
-**Firm watchlist** (script 88). The share of all postings that name one of 14 firms linked to the channels (for example Nexans, Airbus Defence and Space, Thales Alenia Space, Air Liquide, NXP, STMicroelectronics, Infineon). A posting may name a firm as a customer, partner or competitor, so this is an upper bound.
-
-- Jobbland: 10 postings, all tagged `none`, and every monthly share at most 0.14%.
-- Jobs.de: 2 postings, tagged `none`.
-- Lesjeudis: 87 postings, of which 53 are tagged `none`, 29 defense, 4 reshoring and 1 energy security. Most mentions are in employer descriptions or lists of customers and competitors. The 90 days after InvestAI show 1.59% (0.46 to 2.90) against 0.24% (0.10 to 0.40) before, driven by May and June 2025, but the firm counts behind it are small, so it is reported as a count and no event effect is inferred.
-
-## Employer concentration of the flagged postings {#sec-clumping}
-
-As explained in @sec-weights, a page of the API may hold several postings of one employer. We checked whether this is visible in the flagged postings. Since the employer field is empty on all three boards (see the Month 2 report, section "Fields of the postings by source"), we used the first 80 characters of the description as a proxy for the employer's template. On Jobbland, between 14 and 20 April 2025, 41 of the 56 flagged postings (73%) share one opening of the description, probably of one employer, and 47 of the 56 are energy security. A weekly or quarterly share can therefore move because one employer recruited in bulk. This finding led to the independence check of Month 4 (Month 4 report, Appendix D), where the same week makes the week-level interval of 2025-Q2 uninformative.
-
-## Deliverables {#sec-deliverables}
-
-The four deliverables of the brief are presented in @tbl-deliverables.
-
-| Deliverable | Status | Files |
-|:---|:---|:---|
-| Final lexicon | 188 active terms; 4 removed terms kept with their status | `deglobalization_lexicon_final.csv`, `lexicon_change_log.md` |
-| Tagged posting dataset | 7,705 rows on three boards, with the model's own answer and the rule that changed each tag | `tagged_postings_v12.csv`, `data_dictionary_tagged_postings.md` |
-| Classifier evaluation report | Sections @sec-evaluation-design and @sec-evaluation-results of this report | - |
-| Prompt template library | Versions v1 to v12 with their scores | `prompt_library.md`, `prompts/tagging_v1.txt` to `tagging_v12.txt` |
-
-: Month 3 deliverables. {#tbl-deliverables}
-
-## Differences from the brief {#sec-brief-differences}
-
-- The lexicon has 188 terms instead of 300 to 500, as agreed with the supervisor.
-- The brief fixes three intensity levels but does not define them; the definitions are ours (@sec-channels). The labels `none` and `unclear` are also additions, needed to measure false lexicon matches and postings that cannot be decided.
-- The 300 evaluation postings are drawn in strata and weighted, and a separate sample of postings without a lexicon term measures the residual error of the lexicon.
-- Matching uses regular expressions instead of spaCy lemmatization.
-- Mistral 7B was not run; Claude Haiku 4.5 was used as the second model.
-- The Skill Surge Index uses September to December 2024 as its baseline, because the corpus has no postings in 2019.
-
-## Conclusions
-
-The main conclusion is that we find no change in the share of the deglobalization channels when comparing the periods before and after the Critical Raw Materials Act (23 May 2024) and AccelerateEU (22 April 2026) on the Jobbland board, nor around InvestAI (11 February 2025) or the AI Act obligations (2 August 2025) on the Lesjeudis board (@sec-channel-shares and @sec-other-boards).
 
 ## Limitations {#sec-limitations}
 
 Overall, the following limitations apply to the results of Month 3:
-
-- There is one annotator. The round-1 labels precede the final channel definitions, and the annotator's own consistency on intensity is low.
-- The annotated postings were drawn with lexicon v1, so the scores say nothing about the terms added afterwards. No held-out labelled sample exists for defense or diversification under prompt v12, and the diversification check is optimistic, because its rules were designed on the same postings.
-- The rare channels (reshoring, critical materials, trade compliance and diversification) have too few annotated postings for a score, and are reported as counts.
 - Claude Haiku ran with default sampling and not at temperature 0.
 - The lexicon is in English only, and each corpus is an English-language slice of its board.
 - The event comparisons use intervals that resample postings within days; Month 4 showed that week-level intervals are wider on Lesjeudis and in some quarters on Jobbland.
@@ -556,3 +522,62 @@ Job title: {title}
 Terms from the lexicon found in the posting: {terms}
 
 Posting text (may be shortened):
+
+
+## Appendix-B {#sec-appendix-skill-surge}
+
+| Quarter | Period | Postings taken | Reshoring (5) | Defense (22) | Critical materials (0) | Energy security (16) | Trade compliance (6) | Diversification (0) | Any channel (49) |
+|:---|:---|---:|---|---|---|---|---|---|---|
+| 2024Q1 | Baseline | 701 | 0.54 [0.15, 1.63] | 1.25 [0.90, 1.39] | 1.45 [1.27, 1.66] | 1.36 [1.07, 1.65] | 1.08 [0.60, 1.63] | 1.45 [1.27, 1.66] | 1.13 [0.83, 1.45] |
+| **2024Q2** | Baseline (April); event (23 May) | 2,417 | 0.82 [0.41, 3.72] | 0.70 [0.40, 1.64] | 0.94 [0.42, 1.68] | 0.98 [0.61, 1.86] | 0.15 [0.08, 0.32] | 0.98 [0.36, 2.22] | 0.78 [0.58, 1.21] |
+| 2024Q3 |  | 5,369 | 0.55 [0.22, 2.60] | 1.00 [0.58, 2.19] | 0.55 [0.18, 1.13] | 1.25 [0.73, 2.49] | 0.11 [0.03, 0.28] | 0.19 [0.15, 0.24] | 0.94 [0.65, 1.54] |
+| 2024Q4 |  | 8,172 | 0.10 [0.02, 0.51] | 1.22 [0.71, 2.71] | 0.12 [0.10, 0.16] | 0.74 [0.44, 1.49] | 0.47 [0.24, 1.02] | 0.12 [0.10, 0.16] | 0.84 [0.57, 1.36] |
+| 2025Q1 |  | 5,515 | 0.15 [0.05, 0.72] | 1.11 [0.68, 2.54] | 0.46 [0.15, 1.13] | 0.58 [0.34, 1.11] | 0.54 [0.23, 1.30] | 0.18 [0.13, 0.29] | 0.77 [0.55, 1.21] |
+| 2025Q2 |  | 2,010 | 0.10 [0.03, 0.75] | 1.17 [0.30, 2.92] | 0.51 [0.30, 1.05] | 1.12 [0.25, 5.55] | 0.69 [0.28, 1.80] | 0.51 [0.30, 1.05] | 0.95 [0.35, 2.30] |
+| 2025Q3 |  | 2,900 | 0.06 [0.02, 0.33] | 1.41 [0.81, 3.41] | 0.35 [0.25, 0.53] | 0.77 [0.39, 1.65] | 0.66 [0.25, 1.70] | 0.35 [0.25, 0.53] | 0.94 [0.66, 1.57] |
+| 2025Q4 |  | 5,405 | 0.24 [0.02, 1.17] | 2.80 [1.09, 6.45] | 0.19 [0.15, 0.23] | 0.78 [0.26, 1.60] | 0.21 [0.08, 0.49] | 0.46 [0.18, 0.80] | 1.56 [0.71, 2.63] |
+| 2026Q1 |  | 7,944 | 0.07 [0.02, 0.38] | 1.14 [0.72, 2.55] | 0.48 [0.11, 1.00] | 0.60 [0.21, 1.52] | 0.27 [0.11, 0.62] | 0.13 [0.10, 0.16] | 0.74 [0.51, 1.23] |
+| 2026Q2 |  | 7,744 | 0.07 [0.02, 0.39] | 1.12 [0.68, 2.68] | 0.33 [0.11, 0.78] | 0.42 [0.24, 0.84] | 0.41 [0.19, 0.97] | 0.14 [0.11, 0.18] | 0.69 [0.50, 1.11] |
+| 2026Q3 |  | 5,782 | 0.17 [0.05, 0.91] | 1.21 [0.71, 2.78] | 0.18 [0.14, 0.22] | 0.41 [0.22, 0.83] | 0.43 [0.10, 1.32] | 0.47 [0.15, 1.05] | 0.75 [0.52, 1.22] |
+
+: Skill Surge Index on Jobbland against the Critical Raw Materials Act baseline (January to April 2024), with 95% week-level bootstrap intervals in brackets. Any intensity. Shares are add-one (Laplace) smoothed. The number after each channel is the number of tagged postings taken in the baseline. The event quarter is in bold. {#tbl-ssi-jobbland-crma}
+
+| Quarter | Period | Postings taken | Reshoring (6) | Defense (229) | Critical materials (1) | Energy security (133) | Trade compliance (24) | Diversification (0) | Any channel (393) |
+|:---|:---|---:|---|---|---|---|---|---|---|
+| 2024Q1 |  | 701 | 5.62 [1.25, 18.38] | 1.03 [0.35, 1.82] | 11.97 [7.87, 17.50] | 1.73 [0.86, 2.96] | 2.48 [0.96, 5.08] | 14.74 [11.92, 18.57] | 1.32 [0.78, 1.91] |
+| 2024Q2 |  | 2,417 | 8.58 [3.56, 25.42] | 0.58 [0.39, 0.86] | 7.72 [3.35, 14.64] | 1.25 [0.94, 1.73] | 0.35 [0.16, 0.75] | 9.97 [3.66, 22.00] | 0.91 [0.72, 1.19] |
+| 2024Q3 | Baseline (September) | 5,369 | 5.79 [2.65, 16.34] | 0.82 [0.60, 1.11] | 4.53 [1.89, 7.39] | 1.60 [1.08, 2.31] | 0.24 [0.07, 0.55] | 1.93 [1.66, 2.28] | 1.10 [0.85, 1.43] |
+| 2024Q4 | Baseline | 8,172 | 0.99 [0.80, 1.09] | 1.01 [0.98, 1.03] | 1.03 [0.74, 1.35] | 0.95 [0.88, 0.99] | 1.07 [1.04, 1.11] | 1.27 [1.15, 1.39] | 0.99 [0.96, 1.02] |
+| 2025Q1 |  | 5,515 | 1.57 [0.56, 4.92] | 0.92 [0.69, 1.24] | 3.83 [1.16, 10.08] | 0.73 [0.52, 0.99] | 1.23 [0.50, 2.38] | 1.88 [1.34, 2.90] | 0.90 [0.70, 1.15] |
+| 2025Q2 |  | 2,010 | 1.09 [0.40, 6.00] | 0.97 [0.23, 1.64] | 4.18 [2.31, 9.62] | 1.43 [0.35, 6.24] | 1.57 [0.67, 3.23] | 5.15 [3.14, 10.92] | 1.11 [0.42, 2.52] |
+| 2025Q3 |  | 2,900 | 0.59 [0.26, 1.96] | 1.17 [0.79, 1.67] | 2.90 [1.84, 4.90] | 0.98 [0.57, 1.60] | 1.51 [0.62, 3.34] | 3.57 [2.60, 5.36] | 1.11 [0.84, 1.49] |
+| 2025Q4 |  | 5,405 | 2.52 [0.24, 7.60] | 2.32 [0.94, 3.32] | 1.56 [1.03, 2.20] | 0.99 [0.32, 1.62] | 0.48 [0.19, 0.92] | 4.70 [1.91, 8.05] | 1.83 [0.84, 2.50] |
+| 2026Q1 |  | 7,944 | 0.73 [0.18, 2.53] | 0.94 [0.75, 1.24] | 3.98 [0.92, 8.98] | 0.76 [0.31, 1.59] | 0.61 [0.25, 1.24] | 1.30 [1.08, 1.56] | 0.87 [0.67, 1.13] |
+| **2026Q2** | Event (22 April) | 7,744 | 0.77 [0.18, 2.80] | 0.93 [0.69, 1.26] | 2.75 [0.81, 6.98] | 0.53 [0.37, 0.79] | 0.94 [0.48, 1.81] | 1.42 [1.15, 1.76] | 0.81 [0.65, 1.03] |
+| 2026Q3 |  | 5,782 | 1.73 [0.58, 5.56] | 1.01 [0.68, 1.44] | 1.45 [0.98, 2.08] | 0.52 [0.32, 0.79] | 0.98 [0.24, 2.72] | 4.75 [1.54, 10.33] | 0.88 [0.66, 1.13] |
+
+: Skill Surge Index on Jobbland against the AccelerateEU baseline (September to December 2024), with 95% week-level bootstrap intervals in brackets. Any intensity. Shares are add-one (Laplace) smoothed. The number after each channel is the number of tagged postings taken in the baseline. The event quarter is in bold. {#tbl-ssi-jobbland-accelerateeu}
+
+| Quarter | Period | Postings taken | Reshoring (38) | Defense (medium/high) (1,000) | Critical materials (1) | Energy security (70) | Trade compliance (26) | Diversification (25) | Any channel (1,440) |
+|:---|:---|---:|---|---|---|---|---|---|---|
+| 2024Q3 | Baseline | 3,566 | 1.10 [0.46, 1.47] | 1.31 [1.11, 1.71] | 2.59 [2.07, 4.04] | 1.03 [0.74, 1.45] | 1.35 [1.03, 1.84] | 1.25 [0.47, 1.75] | 1.26 [1.09, 1.59] |
+| 2024Q4 | Baseline | 5,691 | 0.88 [0.47, 1.37] | 0.77 [0.61, 0.95] | 0.63 [0.26, 2.12] | 0.96 [0.64, 1.30] | 0.84 [0.54, 1.17] | 0.72 [0.25, 1.31] | 0.79 [0.66, 0.94] |
+| **2025Q1** | Baseline (January); event (11 February) | 2,985 | 1.15 [0.62, 1.94] | 0.76 [0.48, 1.12] | 1.21 [0.47, 4.85] | 0.85 [0.34, 1.57] | 0.85 [0.41, 1.67] | 1.52 [0.89, 2.93] | 0.80 [0.60, 1.11] |
+| 2025Q2 |  | 3,213 | 2.20 [1.22, 4.44] | 1.46 [1.13, 1.98] | 1.12 [0.43, 4.68] | 0.80 [0.37, 1.48] | 0.65 [0.22, 1.36] | 1.35 [0.46, 2.88] | 1.37 [1.09, 1.82] |
+| 2025Q3 |  | 3,170 | 1.36 [0.69, 2.64] | 1.34 [0.85, 1.80] | 1.14 [0.43, 4.56] | 0.70 [0.34, 1.27] | 2.52 [1.06, 4.10] | 4.02 [1.74, 8.04] | 1.35 [0.95, 1.71] |
+| 2025Q4 |  | 1,536 | 1.25 [0.37, 2.85] | 0.27 [0.15, 0.41] | 2.35 [0.91, 10.42] | 0.80 [0.36, 1.35] | 1.03 [0.43, 1.87] | 2.63 [1.46, 5.46] | 0.39 [0.26, 0.52] |
+| 2026Q1 |  | 2,307 | 1.01 [0.59, 1.97] | 1.76 [1.31, 2.55] | 1.56 [0.52, 9.21] | 0.52 [0.15, 1.61] | 4.02 [1.24, 7.64] | 3.86 [1.75, 7.99] | 1.55 [1.21, 2.15] |
+
+: Skill Surge Index on Lesjeudis against the InvestAI baseline (August 2024 to January 2025), with 95% week-level bootstrap intervals in brackets. Defense at medium or high intensity, the other series at any intensity. Shares are add-one (Laplace) smoothed. The number after each channel is the number of tagged postings taken in the baseline. The event quarter is in bold. {#tbl-ssi-lesjeudis-investai}
+
+| Quarter | Period | Postings taken | Reshoring (66) | Defense (medium/high) (1,548) | Critical materials (1) | Energy security (89) | Trade compliance (36) | Diversification (46) | Any channel (2,191) |
+|:---|:---|---:|---|---|---|---|---|---|---|
+| 2024Q3 | Baseline | 3,566 | 0.92 [0.33, 1.28] | 1.21 [1.02, 1.60] | 3.55 [2.75, 6.16] | 1.13 [0.79, 1.58] | 1.37 [0.97, 1.96] | 1.13 [0.36, 1.67] | 1.19 [1.02, 1.52] |
+| 2024Q4 | Baseline | 5,691 | 0.74 [0.39, 1.16] | 0.71 [0.56, 0.87] | 0.87 [0.34, 3.10] | 1.05 [0.68, 1.44] | 0.85 [0.51, 1.26] | 0.65 [0.22, 1.13] | 0.75 [0.61, 0.88] |
+| 2025Q1 | Baseline | 2,985 | 0.96 [0.54, 1.49] | 0.71 [0.45, 1.04] | 1.66 [0.65, 6.85] | 0.93 [0.37, 1.70] | 0.86 [0.40, 1.65] | 1.38 [0.85, 2.32] | 0.76 [0.56, 1.05] |
+| 2025Q2 | Baseline | 3,213 | 1.85 [1.21, 3.02] | 1.35 [1.10, 1.75] | 1.54 [0.58, 6.42] | 0.87 [0.44, 1.46] | 0.65 [0.23, 1.30] | 1.22 [0.49, 1.99] | 1.29 [1.08, 1.65] |
+| **2025Q3** | Baseline (July); event (2 August) | 3,170 | 1.14 [0.57, 2.00] | 1.24 [0.80, 1.63] | 1.56 [0.58, 6.46] | 0.76 [0.37, 1.35] | 2.55 [1.16, 3.83] | 3.65 [1.63, 6.60] | 1.28 [0.91, 1.58] |
+| 2025Q4 |  | 1,536 | 1.05 [0.31, 2.19] | 0.25 [0.14, 0.38] | 3.21 [1.19, 15.13] | 0.87 [0.39, 1.45] | 1.04 [0.44, 1.91] | 2.38 [1.42, 4.39] | 0.37 [0.25, 0.49] |
+| 2026Q1 |  | 2,307 | 0.85 [0.50, 1.42] | 1.63 [1.23, 2.33] | 2.14 [0.68, 12.90] | 0.57 [0.16, 1.71] | 4.06 [1.32, 7.76] | 3.50 [1.65, 6.31] | 1.46 [1.15, 2.01] |
+
+: Skill Surge Index on Lesjeudis against the AI Act baseline (August 2024 to July 2025), with 95% week-level bootstrap intervals in brackets. Defense at medium or high intensity, the other series at any intensity. Shares are add-one (Laplace) smoothed. The number after each channel is the number of tagged postings taken in the baseline. The event quarter is in bold. {#tbl-ssi-lesjeudis-aiact}
