@@ -52,7 +52,7 @@ In this part of the project, our goal is to develop methods to identify job post
 (d) We then use it to flag the postings that contain at least one term (@sec-flagging).
 (e) We take each flagged posting and assign it a channel and an intensity ("tag") (@sec-tagging).
 (f) We evaluate the tagging manually, reporting precision, recall and F1 per channel, as well as the agreement on intensity (@sec-evaluation-design and @sec-evaluation-results). The scripts are adjusted and fine-tuned based on the evaluation.
-(g) Finally, we re-apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after the policy events chosen in Month 2, as well as the Skill Surge Index of the brief (@sec-channel-shares to @sec-indicators).
+(g) Finally, we re-apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after the policy events chosen in Month 2, as well as the Skill Surge Index of the brief (@sec-channel-shares).
 
 The pipeline is summarised below:
 
@@ -81,11 +81,11 @@ flowchart TB
 
 Our work in Month 2 showed that only a few boards have postings over enough months between 2024 and 2026 to cover the policy events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
 
-| Board | Country | Period | Postings | Postings with a lexicon term |
+| Board | Country | Period | Postings | 
 |:---|:---|:---|---:|---:|
-| `jobbland.se` | SE | January 2024 to September 2026 | 53,959 | 3,356 |
-| `lesjeudis.com` | FR | August 2024 to March 2026 | 22,468 | 3,906 |
-| `jobs.de` | DE | August 2024 to April 2025 | 12,243 | 450 |
+| `jobbland.se` | SE | January 2024 to September 2026 | 53,959 | 
+| `lesjeudis.com` | FR | August 2024 to March 2026 | 22,468 | 
+| `jobs.de` | DE | August 2024 to April 2025 | 12,243 | 
 
 : The three datasets used in Month 3. {#tbl-corpora}
 
@@ -245,16 +245,16 @@ The output is one row for each posting, with its channel, intensity and day weig
 
 ### Annotated samples
 
-The evaluation design was conducted by manually annotating two samples of job ads that had been flagged and tagged by the process described above (@tbl-annotation-samples). To ensure that the manual annotation was unbiased (a) the model's answer was hidden and only the text of the posting was presented to the annotator and (b) as a rule, previous knowledge about an employer was not taken into account, meaning that the assessment relied only on the occupation duties in the ad description itself.
+The evaluation design was conducted by manually annotating two samples (@tbl-annotation-samples) of job ads that had been flagged and tagged by the process described above. To ensure that the manual annotation was unbiased (a) the model's answer was hidden and only the text of the posting was presented to the annotator and (b) as a rule, previous knowledge about an employer was not taken into account, meaning that the assessment relied only on the occupation duties in the ad description itself.
 
 | Sample | Postings | How it was drawn | 
 |:---|---:|:---|
 | Sample 1 | 472 | 322 flagged postings, provided by Qwen randomly mixed with 150 non-flagged postings | 
-| Sample 2 | 300 | Flagged postings by Haiku v7 | 
+| Sample 2 | 300 | Flagged postings by Haiku | 
 
 : The annotated samples. {#tbl-annotation-samples}
 
-The evaluation criteria are presented in @tbl-measures:
+The options for the evaluation criteria to be used are presented in @tbl-measures:
 
 | Measure | Population | Definition |
 |:---|:---|:---|
@@ -268,11 +268,7 @@ The evaluation criteria are presented in @tbl-measures:
 
 : Evaluation measures. {#tbl-measures}
 
-## Results of the evaluation {#sec-evaluation-results}
-
-### Comparison of models and prompts {#sec-model-choice}
-
-To evaluate the models, we first need to establish the evaluation metric to be used. The typical metric of Accuracy could be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels or "none" (approximately 30%), while some channels are only rarely assigned (e.g. the reshoring, critical materials, trade compliance and diversification channels have between 0 to 2 postings each in the samples). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
+To establish which evaluation metric we should use, we first consider Accuracy, which can be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels or "none" (approximately 30%), while some channels are only rarely assigned (e.g. the reshoring, critical materials, trade compliance and diversification channels have between 0 to 2 postings each in the samples). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
 
 For this reason, we decided to use the F1 metric for each channel. The F1 score (also called the F-measure) is a classification metric that takes values between 0 to 1 and combines precision and recall using their harmonic mean. Low precision means the model mistakenly assigns postings to a channel, so a channel's share would increase. Low recall means that it misses postings that should have been assigned to a channel, so its share would appear lower that it is. As the F1 metric examines both precision and recall, it can only be high when both of them are, too:
   $$\text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
@@ -282,7 +278,11 @@ where:
 - Precision measures how often a model's positive predictions are correct.
 - Recall is the proportion of actual positive cases that a model correctly identifies.
 
-@tbl-round1-models shows the F1 metric per deglobalization channel of the two models with three prompt versions.
+## Results of the evaluation {#sec-evaluation-results}
+
+### Comparison of models and prompts {#sec-model-choice}
+
+Based on the aforementioned evaluation criteria, @tbl-round1-models shows the F1 metric per deglobalization channel of the two models with three prompt versions.
 
 | Run | Macro-F1 | Any vs none | Reshoring | Defense | Critical materials | Energy security | Trade compliance | Intensity agreement |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -300,18 +300,61 @@ However, while Haiku scored higher, running it in practice cost us about €3.50
 
 ## Tagging the full corpus {#sec-channel-shares}
 
-In this section, we examined the flagged and tagged postings in the job boards that form our dataset, i.e. Jobbland, Lesjeudis and Jobs.de, focusing on how these change before and after the two policy events that were decided to be used in the analysis: 
+In this section, we flagged and tagged the postings in the job boards that form the full corpus (i.e. Jobbland, Lesjeudis and Jobs.de) for the time periods set in @sec-data-used. 
+
+### Flagging
+
+The results of the flagging are presented in @tbl-flagging-corpus below:
+
+| Board | Country | Period | Postings | Postings with a lexicon term | Share (%) |
+| --- | --- | --- | --- | --- | --- |
+| `jobbland.se` | SE | January 2024 to September 2026 | 53,959 | 3,356 | 6.2% |
+| `lesjeudis.com` | FR | August 2024 to March 2026 | 22,468 | 3,906 | 17.4% |
+| `jobs.de` | DE | August 2024 to April 2025 | 12,243 | 450 | 3.7% |
+
+: The three datasets used in Month 3. {#tbl-flagging-corpus}
+
+Of the 53,959 Jobbland postings, 3,356 (6.2%) were flagged, since they contained at least one term from the lexicon. 
+
+### Tagging 
+
+The results of the tagging are shown in @tbl-final-tags. 
+
+| Channel | Jobbland | Lesjeudis | Jobs.de |
+|:---|---:|---:|---:|
+| Defense | 1,254 (37.4%) | 2,365 (60.5%) | 13 (2.9%) |
+| Energy security | 571 (17.0%) | 100 (2.6%) | 103 (22.9%) |
+| Trade compliance | 137 (4.1%) | 45 (1.2%) | 20 (4.4%) |
+| Reshoring | 79 (2.4%) | 80 (2.0%) | 4 (0.9%) |
+| Critical materials | 8 (0.2%) | 1 (<0.1%) | 0 |
+| Diversification | 5 (0.1%) | 69 (1.8%) | 0 |
+| `none` | 1,302 (38.8%) | 1,246 (31.9%) | 310 (68.9%) |
+| **Flagged postings** | **3,356** | **3,906** | **450** |
+
+: Final channel tags of the flagged postings per board (Qwen 2.5 7B, prompt v12, after the correction rules). Unweighted counts, with the share of the board's flagged postings in brackets. One invalid answer on Lesjeudis is counted as `none`. {#tbl-final-tags}
+
+Defense is the largest channel on Jobbland and Lesjeudis, and energy security on Jobs.de, while some channels are only rarely assigned: critical materials and diversification have 8 and 5 postings on Jobbland, and none on Jobs.de.
+
+::: {.callout-note}
+A large part of the flagged postings is assigned to `none` (39% on Jobbland, 32% on Lesjeudis and 69% on Jobs.de), i.e. they contain a lexicon term but are not related to deglobalization. For example, the lecixon term "defense" flagged postings related to the academic defense of a doctoral thesis; "exports" often appears only in the company activities of an ad, not the duties themselved; and "precious metals" might match postings that don't fall under critical materials, as those are defined by the EU.
+
+This is an important finding, as it shows that selecting job ads on the basis of the lexicon alone for analysis related to deglobalization is not accurate enough. Flitering those ads through the LLM tagging process removes between 32-69% of them. This is the reason why in the skill index calculation that follows in @sec-ssi we use tagged rather than simply lexicon-flagged postings, and therefore we deviate from the brief, which required the latter.
+:::
+
+### Change in the share of deglobalization channels before and after policy events
+
+We next focused on how the tagged job ads change before and after specific policy events. For each event chosen per board, we compared the weighted share of all postings in each channel during the 90 days before and the 90 days after the event. 
+
+### Jobbland
+
+Based on the available data and the event policy timeline constructed, the two policy events that were decided to be used in the Jobbland analysis are: 
 
 - The EU Critical Raw Materials Act (23 May 2024).
 - AccelerateEU (22 April 2026).
 
-### Jobbland
+To obtain our estimates, we used all job ads available through the Skillab API before and after each event. However, as discussed earlier, these advertisements do not necessarily represent a random sample of job postings: for example, the data may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for given days.
 
-Of the 53,959 Jobbland postings, 3,356 (6.2%) were flagged, since they contained at least one term from the lexicon. For each of the two events, we compared the weighted share of all postings in each channel during the 90 days before and the 90 days after the event.
-
-To obtain our estimates, we used all job advertisements available through the Skillab API before and after each event. However, as discussed earlier, these advertisements do not necessarily represent a random sample of job postings: for example, the data may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for given days.
-
-To deal with this uncertainty, we decided to use bootstrap resampling, drawing job advertisements separately for each day. This means that, for example, on a day with 100 postings, we randomly draw 100 postings with replacement. In other words, the same advertisement can be selected more than once, while others may not be selected at all. This process is repeated for every day, so that the original number of postings per day is maintained while varying their composition. Each bootstrap iteration therefore produces a slightly different estimate of the weighted share in each channel.
+To provided an estimate of this uncertainty alongside our results, we decided to also use bootstrap resampling, drawing job advertisements separately for each day. This means that, for example, on a day with 100 postings, we randomly draw 100 postings with replacement. In other words, the same advertisement can be selected more than once, while others may not be selected at all. This process is repeated for every day, so that the original number of postings per day is maintained while varying their composition. Each bootstrap iteration therefore produces a slightly different estimate of the weighted share in each channel.
 
 We repeated this process 1,000 times (B = 1,000, script 84) and calculated a 95% bootstrap percentile confidence interval for each estimated share, using the 2.5th and 97.5th percentiles of the resulting distribution. These intervals provide an indication of the uncertainty surrounding our estimates and help assess whether observed differences between the periods are large relative to the variation in the composition of the available job advertisements.
 
@@ -327,7 +370,7 @@ The results are presented in @tbl-events-jobbland:
 
 : Change in the weighted share of Jobbland postings in each channel, in the 90 days before and after the two policy events, with 95% intervals. {#tbl-events-jobbland}
 
-The results show that at a 5% significance level (\(\alpha = 0.05\)) no channel changes significantly around either event, since every interval in the table includes zero in its range. We notice that the intervals of the Critical Raw Materials Act are wider. The reason is that there are only about 2,100 postings in the total population before the event, compared to 8,400 after it; this smaller sample size results in greater uncertainty in the estimated shares.
+The results show that at a 5% significance level (\alpha = 0.05\) no channel changes significantly around either event, since every interval in the table includes zero in its range. We notice that the intervals of the Critical Raw Materials Act are wider. The reason is that there are only about 2,100 postings in the total population before the event, compared to 8,400 after it; this smaller sample size results in greater uncertainty in the estimated shares.
 
 ### Lesjeudis board {#sec-lesjeudis-results}
 
@@ -375,13 +418,17 @@ $$
 \text{SSI}_q = \frac{\tilde p_q}{\tilde p_{\text{baseline}}}
 $$
 
-where $\hat p$ is the weighted share of postings of the period. To calculate it, we added one tagged and one untagged posting to each period, to avoid having an undefined SSI in the cases where the baseline has 0 tagged postings:
+where $\hat p$ is the weighted share of postings of the period.
+
+To calculate it, we added one tagged and one untagged posting to each period, to avoid having an undefined SSI in the cases where the baseline has 0 tagged postings:
 
 $$
 \qquad \tilde p = \frac{n\,\hat p + 1}{n + 2}
 $$
 
-This is a modification similar to Laplace smoothing and an index of 1 still means that the share is the same as in the baseline. 
+This is a modification similar to Laplace smoothing and an index of 1 still means that the share is the same as in the baseline.
+
+As explained in @sec-channel-shares, we decided to use tagged rather than simply flagged postings for its calculation, as a large part of the flagged postings (between 32-69%) doesn't actually belong to a deglobalization channel. An index based on lexicon terms would count all of these as demand for deglobalization skills and they would therefore result to a miscalculated Skill Surge Index.
 
 The period in our case is defined as a quarter. We calculate the index (script 65b) by estimating one value of share per channel per calendar quarter (2024Q1, 2024Q2 etx.), each divided by the share in the event's baseline. As an example, an index of 2 means that the share has doubled compared to the baseline.
 
@@ -445,7 +492,9 @@ The chart in @fig-ssi-lesjeudis-aiact shows that there are only two quarters cov
 
 ## Skills per channel {#sec-skills-channel}
 
-To describe the skills associated with each channel, we extracted ESCO skills from every Jobbland posting with the ESCO skill extractor [@kavargyris2025escox], using one similarity threshold (0.6) for all months (script 70). This gives about 5 to 6 skills per posting, which is close to the number of the Tracker tags in the months where these exist. For each channel we list the skills with the highest lift (the share of the channel's postings carrying the skill, divided by its share in all postings) and the share of the skill's postings that belong to the channel ("specific"). Skills with fewer than 5 postings are not listed (@tbl-skills-channel).
+To identify the skills associated with the evolution of each deglobalization channel found in the previous section, we extracted ESCO skills from job postings with the ESCO skill extractor [@kavargyris2025escox], using one similarity threshold (0.6) for all months (script 70). We ran the extractor on the Jobbland board, but this could also extend to the other boards as necessary. 
+
+The extractor gave us about 5 to 6 skills per posting, which is close to the number of the Tracker tags in the months where these exist. For each channel we list the skills with the highest lift (the share of the channel's postings carrying the skill, divided by its share in all postings) and the share of the skill's postings that belong to the channel ("specific"). Skills with fewer than 5 postings are not listed (@tbl-skills-channel).
 
 | Channel (postings taken) | Most specific skills | Comment |
 |:---|:---|:---|
@@ -461,7 +510,6 @@ The results show that the skills of the defense channel form a clear profile, an
 
 It should be noted that, as was found later in Month 4, the extractor can link generic sentences of an advertisement, or an employer's template, to unrelated skills (Month 4 report, section "Final clustering and description of the clusters"). The tables above have not yet been checked for this effect.
 
-
 ## Limitations {#sec-limitations}
 
 Overall, the following limitations apply to the results of Month 3:
@@ -473,6 +521,8 @@ Overall, the following limitations apply to the results of Month 3:
 
 
 ## Appendix A - LLM tagging prompt {#sec-appendix-prompt}
+
+::: {.callout-note appearance="simple" icon=false}
 
 ### SYSTEM
 You are a labour-market analyst. You read ONE job posting and decide whether, and how strongly, the work it describes relates to one of the channels through which deglobalisation (the fragmentation of trade and the shift from sourcing abroad to national and local capacity in strategically important sectors) shows up in jobs.
@@ -522,6 +572,7 @@ Job title: {title}
 Terms from the lexicon found in the posting: {terms}
 
 Posting text (may be shortened):
+:::
 
 
 ## Appendix-B {#sec-appendix-skill-surge}
