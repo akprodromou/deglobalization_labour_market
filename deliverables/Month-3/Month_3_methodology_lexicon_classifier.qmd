@@ -51,8 +51,8 @@ In this part of the project, our goal is to develop methods to identify job post
 (c) We build a lexicon of deglobalization terms, starting from a seed list and expanding it with TF-IDF n-grams and multilingual-e5 embedding similarity (@sec-lexicon). 
 (d) We then use it to flag the postings that contain at least one term (@sec-flagging).
 (e) We take each flagged posting and assign it a channel and an intensity ("tag") (@sec-tagging).
-(f) We evaluate the tagging manually, reporting precision, recall and F1 per channel, as well as the agreement on intensity (@sec-evaluation-design and @sec-evaluation-results). The scripts are adjusted and fine-tuned based on the evaluation.
-(g) Finally, we re-apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after the policy events chosen in Month 2, as well as the Skill Surge Index of the brief (@sec-channel-shares).
+(f) We evaluate the tagging manually, reporting F1 per deglobalization channel (@sec-evaluation-design and @sec-evaluation-results). The scripts are adjusted and fine-tuned based on the evaluation.
+(g) Finally, we re-apply the tagging pipeline to the job boards selected, calculate the share of postings related to deglobalization in each channel before and after specific policy events, as well as the Skill Surge Index (@sec-channel-shares).
 
 The pipeline is summarised below:
 
@@ -79,7 +79,7 @@ flowchart TB
 
 ### The dataset used
 
-Our work in Month 2 showed that only a few boards have postings over enough months between 2024 and 2026 to cover the policy events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
+Our work in Month 2 showed that only a few boards have job postings for enough months between 2024 and 2026 to cover the policy events that were selected for the analysis. The three datasets used as a corpus are presented in @tbl-corpora below:
 
 | Board | Country | Period | Postings | 
 |:---|:---|:---|---:|---:|
@@ -89,7 +89,7 @@ Our work in Month 2 showed that only a few boards have postings over enough mont
 
 : The three datasets used in Month 3. {#tbl-corpora}
 
-The skill, occupation and sector fields of the Tracker are empty in most of the months we use (e.g. they stop in autumn 2025 in the Jobbland board, as was found in the data quality analysis of the project), so we use the lexicon and the tagging mechanism using only the title and the description of each posting. In cases where skills are used in the analysis, we don't mix postings whose skill field was filled in the API with those whose skills where extracted using the ESCO skill extractor [@kavargyris2025escox] from the text descriptions (@sec-skills-channel).
+The skill, occupation and sector fields of the Tracker are empty in most of the months we use (e.g. they stop in autumn 2025 in the Jobbland board, as was found in the data quality analysis of the project), so for the lexicon and the tagging mechanism we use only the title and the description of each posting. In cases where skills are required in the analysis, we don't mix postings that had the skill field filled in the API with those whose skills where extracted using the ESCO skill extractor [@kavargyris2025escox] from the text descriptions (@sec-skills-channel).
 
 ### Collection and weighted shares {#sec-weights}
 
@@ -102,9 +102,9 @@ where:
 - $W_d$ is the total number of postings published on that day
 - $n_d$ the number of postings we took from it
 
-The share of a channel in a given period (in this case, a quarter) is calculated by dividing the estimated total number of postings attributed to that channel (using the aforementioned weights) by the sum of the daily posting totals across the period. The script also removes duplicates in the pulled daily samples, which were found to be approcimately 5.5% in the case of the Jobbland board.
+The share of a channel in a given period (in this case, a quarter) is calculated by dividing the estimated total number of postings attributed to that channel (using the aforementioned weights) by the sum of the daily posting totals across the period. The script also removes duplicates in the pulled daily samples, which were found to be approximately 5.5% in the case of the Jobbland board.
 
-The data collection method described has the limitation that a page of the API might not necessarily place job ads in random order, but in groups, such as e.g postings of one employer one after the other.
+The data collection method described has the limitation that a page of the API might not necessarily place job ads in random order, but in groups, such as postings from the same employer one after another; the uncertainty associated with such a case is addressed using bootstrapping and confidence intervals, as detailed later on.
 
 ### Language
 
@@ -112,11 +112,11 @@ We examined the language of the postings in the raw data of the Skillab API (scr
 
 ## Deglobalization channels and intensity {#sec-channels}
 
-The six aspects of deglobalization we examined (the "channels" hereinafter) were decided based on the literature review that took place (see the literature review section) and the subsequent definition of deglobalization as a restructuring of value chains rather than a fall in trade in the EU. As the industrial policies worldwide since 2020 seem to have shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security, so has the need for reshoring of facilities and supply chains, export controls and strategic-autonomy policies. The literature review also found that this policy is concentrated in specific, strategic sectors. We selected the four main such sectors to comprise a separate channel in our project:
+The six aspects of deglobalization we examined (the "channels" hereinafter) were decided based on the literature review that took place (see the literature review section) and the subsequent definition of deglobalization as a "restructuring of value chains" rather than a fall in trade in the EU. As the industrial policies worldwide since 2020 seem to have shifted from increasing competitiveness towards achieving higher resilience, security of supply and national security, so has the need for reshoring of facilities and supply chains, export controls and strategic-autonomy policies. The literature review also found that this policy is concentrated in specific, strategic sectors. We selected the four main such sectors to comprise a separate channel in our project:
 
-1. The Reshoring channel refers to the relocation of production back to the EU, rather than relying on manufacturing facilities in non-EU countries. Nowadays, it is mostly related to the technology sector, where efforts are made to reduce the reliance on imported batteries and semiconductors.
+1. The Reshoring channel refers to the relocation of production back to the EU, rather than relying on manufacturing facilities in non-EU countries. Nowadays, it is mostly related to the technology sector, where efforts are made e.g. to reduce the reliance on imported batteries and semiconductors.
 2. The Defense channel refers to the increased need for defence capabilities and military investment. In terms of policies, it is reflected in NATO's 5% spending target and the EU's efforts to strengthen defence cooperation through the European Defence Union.
-3. Critical materials refers to certain metals, minerals and natural materials that are essential to the production of widely used products and are also in supply risk. The Critical Raw Materials Act is an example of a EU regulation which came in force precisely to secure their supply to the region.
+3. Critical materials refers to certain metals, minerals and natural materials that are essential to the production of widely used products and are also facing supply risks. The Critical Raw Materials Act is an example of a EU regulation which came in force precisely to secure their supply to the region.
 4. Energy security issues arise from the energy shock due to Russis's invasion of Ukraine, changes in oil prices due to the USA's attack on Iran, and is related to policies such as the EU's Net-Zero Industry Act.
 
 The other two channels we used describe how the EU responds to deglobalization, rather than sector themselves:
@@ -128,12 +128,12 @@ The detailed deglobalization channels and their definition are provided in @tbl-
 
 | Channel | Definition used | Assignment rules |
 |:---|:---|:---|
-| Reshoring | Moving production back to the EU from abroad | The sectors examined are: space, aerospace, semiconductors and electronic components, and battery production. Wind and solar equipment manufacturing fall into the energy security channel, rather than reshoring |
-| Defense | Work for the defense industry or the armed forces | References to security clearances or security services are excluded. Cybersecurity is not considered as defense, unless it is work for the defense sector (e.g. cybersecurity of the armed forces) |
-| Critical materials | It covers the materials on the lists of Regulation (EU) 2024/1252, strategic (Annex I) and critical (Annex II) | Gold, silver, steel and general mining (e.g. iron ore, base metals) are outside the scope of the channel |
-| Energy security | Achieving security of energy supply through nuclear, wind, solar, hydro and thermal generation, energy storage and the electricity grid | Building, operating and maintaining the electricity grid is considered energy security. Battery production is considered as reshoring. |
-| Trade compliance | The channel covers jobs related to customs declarations, rules of origin, sanctions and export controls | Routine customs and shipping paperwork, or a company exporting products are not included, unless the duties involve declarations, origin, sanctions or export controls. |
-| Diversification | The channel covers supply diversification (dual or multiple sourcing, alternative suppliers, reducing dependence on a country) and developing sovereign technology (work in the European sovereign cloud and AI sector) | "Sovereign" as a marketing word alone does not qualify a posting. The channel includes mentions to SecNumCloud [@ANSSI_cloud_hosting_2024] or EUCS [@ENISA_EUCS_2020] in a job description, as well as jobs in European alternatives to US cloud providers (e.g. Outscale, Scaleway, OVHcloud).  |
+| Reshoring | Moving production back to the EU from abroad. | The sectors examined are: space, aerospace, semiconductors and electronic components, and battery production. Wind and solar equipment manufacturing fall into the energy security channel, rather than reshoring. |
+| Defense | Work for the defense industry or the armed forces. | References to security clearances or security services are excluded. Cybersecurity is not considered as defense, unless it is work for the defense sector (e.g. cybersecurity of the armed forces). |
+| Critical materials | It covers the materials on the lists of Regulation (EU) 2024/1252, strategic (Annex I) and critical (Annex II). | Gold, silver, steel and general mining (e.g. iron ore, base metals) are outside the scope of the channel. |
+| Energy security | Achieving security of energy supply through nuclear, wind, solar, hydro and thermal generation, energy storage and the electricity grid. | Building, operating and maintaining the electricity grid is considered energy security. Battery production is considered as reshoring. |
+| Trade compliance | The channel covers jobs related to customs declarations, rules of origin, sanctions and export controls. | Routine customs and shipping paperwork, or a company exporting products are not included, unless the duties involve declarations, origin, sanctions or export controls. |
+| Diversification | The channel covers supply diversification (dual or multiple sourcing, alternative suppliers, reducing dependence on a country) and developing sovereign technology (work in the European sovereign cloud and AI sector). | "Sovereign" as a marketing word alone does not qualify a posting. The channel includes mentions to SecNumCloud [@ANSSI_cloud_hosting_2024] or EUCS [@ENISA_EUCS_2020] in a job description, as well as jobs in European alternatives to US cloud providers (e.g. Outscale, Scaleway, OVHcloud).  |
 
 : The six deglobalization channels and the rules for job ads to be assigned to each. {#tbl-channels}
 
@@ -173,38 +173,42 @@ $$
 
 where $t$ is a term (word) and $d$ is a document in the corpus.
 
-In practice, we would get a higher TF-IDF for the terms or expressions contained in job advertisements that appear in relatively few postings of the corpus, but in the ads that they do, they appear many times. 
+In practice, we would get a higher TF-IDF for the terms or expressions contained in job advertisements that appear in relatively few postings of the corpus, but in the ads that they do, they are repeated many times. 
 
-However, that would not necessarily mean that these terms are associated with deglobalization; it would be more useful to compare the frequency of terms between (a) flagged postings (i.e. those containing at least one lexicon term) and (b) non-flagged postings. The idea is that an n-gram should be considered to be added to the lexicon if it appears more often in flagged postings compared with non-flagged postings. 
+However, that would not necessarily mean that these terms are associated with deglobalization; what we are more interested in is to compare the frequency of terms between (a) flagged postings (i.e. those containing at least one lexicon term) and (b) non-flagged postings. The idea is that an n-gram should be considered to be added to the lexicon if it appears more often in flagged postings compared with non-flagged postings. 
 
 This can be assessed using log odds, which measures how strongly an n-gram is associated with one group rather than another, and is often the preferred method in literature in text analysis between different corpora [@Monroe_Colaresi_Quinn_2017]. 
 
 $$
-\text{Log-Odds}(t) = \log \left( \frac{P(t \mid \text{flagged})}{P(t \mid \text{non-flagged})} \right)
+\text{Log-Odds}(t) = \log \left( \frac{a/b}{c/d} \right)
 $$
 
 where:
 
-- $P(t \mid \text{flagged})$ is the relative frequency (or smoothed probability) of term $t$ in the flagged postings.
-- $P(t \mid \text{non-flagged})$ stand for the relative frequency (or smoothed probability) of term $t$ in the non-flagged postings.
+- $a$ is the number of flagged postings that contain term $t$, and $b$ the number of flagged postings that do not.
+- $c$ is the number of non-flagged postings that contain term $t$, and $d$ the number of non-flagged postings that do not.
 
-To avoid adding terms that might appear in only a few postings, we also calculate the z-score of each log-odds ratio by dividing it by its standard error. A z-score measures how many standard errors (or standard deviations) an estimate is away from a reference value. The standard error measures the uncertainty of the difference, and it is larger when there are fewer observations and smaller when there are more observations. In our case, it helps determine whether an n-gram's higher presence in flagged postings is large relative to the uncertainty of that estimate.
+And a positive log-odds value is interpreted as that a term is relatively more frequent in flagged postings; a negative value means that the term is relatively more frequent in non-flagged postings; and a value close to zero means that the term has a similar relative frequency in both groups.
+
+However, using log-odds scores has a drawback: terms that occur in very few postings may receive high log-odds scores, even though they are less useful (due to their limited frequency of occurence) for our lexicon. One solution is to divide the log-odds score by its standard error, which quantifies the uncertainty surrounding the estimated log-odds and generally decreases as the number of observations increases. 
 
 $$
-z = \frac{\text{log-odds difference}}{\text{standard error}}
-= \frac{\log\frac{a}{b} - \log\frac{c}{d}}{\sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}}
+\text{SE}(t) = \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}
 $$
 
-where:
+As the formula shows, low values in any of the four denominators increase the standard error, and it means that there is greater uncertainty in the estimated log odds ratio. The z-score is then calculated by dividing the log-odds by this standard error:
 
-- $a$ and $b$ are the numbers of flagged postings that do and do not contain the n-gram
-- $c$ and $d$ the same for the other postings
+$$
+z(t) = \frac{\text{Log-Odds}(t)}{\text{SE}(t)}
+$$
+
+In practice, this means that for two terms that have similar log-odds but the one appears in more postings than the other one, the former one would get a higher z score.
 
 Candidate terms were then ranked by $z$, manually reviewed and, if kept, they were assigned to one channel. The outcome is a list of the lexicon terms, written to `lexicon/lexicon.csv`, where each term has columns with a channel and possible spelling variants.
 
 ## Job postings flagging {#sec-flagging}
 
-We read the lexicon (`lexicon.csv`) and build one regular expression per term and per spelling variant to read the lexicon. The expression ignores the case of the words and terms appear in variations with regards to hypens, one word, etc. For example "friend-shoring" becomes `(?<!\w)friend[-\s]?shoring(?:e?s)?(?!\w)` so finding any of "friend-shoring", "friend shoring", "friendshoring" will also be flagged.
+In the next step, we read the lexicon (`lexicon.csv`) and build one regular expression per term and per spelling variant to read the lexicon. The expression ignores the case of the words and terms appear in variations with regards to hypens, one word, etc. For example "friend-shoring" becomes `(?<!\w)friend[-\s]?shoring(?:e?s)?(?!\w)` so finding any of "friend-shoring", "friend shoring", "friendshoring" will also be flagged.
 
 We then try every term's regex on a posting and return each term that matches, with the exact text it matched (`lexicon_io.py`), and do that for every job posting in the corpus (script 58). Any posting with at least one found term is saved into a json file (`flagged_<corpus>.jsonl`), along with the terms that were matched.
 
@@ -268,7 +272,7 @@ The options for the evaluation criteria to be used are presented in @tbl-measure
 
 : Evaluation measures. {#tbl-measures}
 
-To establish which evaluation metric we should use, we first consider Accuracy, which can be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels or "none" (approximately 30%), while some channels are only rarely assigned (e.g. the reshoring, critical materials, trade compliance and diversification channels have between 0 to 2 postings each in the samples). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
+To establish which evaluation metric we should use, we first consider accuracy, which can be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels or "none" (approximately 30%), while some channels are only rarely assigned (e.g. the reshoring, critical materials, trade compliance and diversification channels have between 0 to 2 postings each in the samples). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
 
 For this reason, we decided to use the F1 metric for each channel. The F1 score (also called the F-measure) is a classification metric that takes values between 0 to 1 and combines precision and recall using their harmonic mean. Low precision means the model mistakenly assigns postings to a channel, so a channel's share would increase. Low recall means that it misses postings that should have been assigned to a channel, so its share would appear lower that it is. As the F1 metric examines both precision and recall, it can only be high when both of them are, too:
   $$\text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
@@ -282,7 +286,7 @@ where:
 
 ### Comparison of models and prompts {#sec-model-choice}
 
-Based on the aforementioned evaluation criteria, @tbl-round1-models shows the F1 metric per deglobalization channel of the two models with three prompt versions.
+Based on the aforementioned evaluation criteria, @tbl-round1-models shows the F1 metric per deglobalization channel of the two models:
 
 | Run | Macro-F1 | Any vs none | Reshoring | Defense | Critical materials | Energy security | Trade compliance | Intensity agreement |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -296,7 +300,7 @@ The results show that:
 - Claude Haiku 4.5 has a better F1 score than Qwen, mostly on the reshoring channel (F1 score 0.80 against 0.43) and critical materials.
 - Both models have low F1 score in predicting the trade compliance deglobalization channel. 
 
-However, while Haiku scored higher, running it in practice cost us about €3.50 per 1,000 postings, whereas Qwen ran without any costs on a Google Colab GPU during our experiment. For the needs of this thesus, we therefore decided to tag the full corpus using Qwen and use Haiku in future work, if required.
+However, while Haiku scored higher, running it in practice cost us about €3.50 per 1,000 postings, whereas Qwen ran without any costs on a Google Colab GPU during our experiment. For the needs of this thesis, we therefore decided to tag the full corpus using Qwen and use Haiku in future work, if required.
 
 ## Tagging the full corpus {#sec-channel-shares}
 
@@ -307,14 +311,14 @@ In this section, we flagged and tagged the postings in the job boards that form 
 The results of the flagging are presented in @tbl-flagging-corpus below:
 
 | Board | Country | Period | Postings | Postings with a lexicon term | Share (%) |
-| --- | --- | --- | --- | --- | --- |
+| :--- | --- | --- | --- | --- | --- |
 | `jobbland.se` | SE | January 2024 to September 2026 | 53,959 | 3,356 | 6.2% |
 | `lesjeudis.com` | FR | August 2024 to March 2026 | 22,468 | 3,906 | 17.4% |
 | `jobs.de` | DE | August 2024 to April 2025 | 12,243 | 450 | 3.7% |
 
 : The three datasets used in Month 3. {#tbl-flagging-corpus}
 
-Of the 53,959 Jobbland postings, 3,356 (6.2%) were flagged, since they contained at least one term from the lexicon. 
+The results show that the flagged postings share differs significantly between the boards: it is highest on Lesjeudis (17.4%), almost three times that of Jobbland (6.2%), and lowest on Jobs.de (3.7%). The high share on Lesjeudis is mostly linked to defense-related postings, as is shown later on (@tbl-final-tags). The shares do not necessarily indicate differences between the three countries, since the boards refer to different types of jobs.
 
 ### Tagging 
 
@@ -331,19 +335,19 @@ The results of the tagging are shown in @tbl-final-tags.
 | `none` | 1,302 (38.8%) | 1,246 (31.9%) | 310 (68.9%) |
 | **Flagged postings** | **3,356** | **3,906** | **450** |
 
-: Final channel tags of the flagged postings per board (Qwen 2.5 7B, prompt v12, after the correction rules). Unweighted counts, with the share of the board's flagged postings in brackets. One invalid answer on Lesjeudis is counted as `none`. {#tbl-final-tags}
+: Final channel tags of the flagged postings per board (Qwen 2.5). The share of each channel relative to the board's total flagged postings are given in parenthesis. {#tbl-final-tags}
 
 Defense is the largest channel on Jobbland and Lesjeudis, and energy security on Jobs.de, while some channels are only rarely assigned: critical materials and diversification have 8 and 5 postings on Jobbland, and none on Jobs.de.
 
 ::: {.callout-note}
-A large part of the flagged postings is assigned to `none` (39% on Jobbland, 32% on Lesjeudis and 69% on Jobs.de), i.e. they contain a lexicon term but are not related to deglobalization. For example, the lecixon term "defense" flagged postings related to the academic defense of a doctoral thesis; "exports" often appears only in the company activities of an ad, not the duties themselved; and "precious metals" might match postings that don't fall under critical materials, as those are defined by the EU.
+A large part of the flagged postings is assigned to `none` (39% on Jobbland, 32% on Lesjeudis and 69% on Jobs.de), i.e. they contain a lexicon term but are not related to deglobalization. For example, the lexicon term "defense" flagged postings related to the academic defense of a doctoral thesis; "exports" often appears only in the company activities of an ad, not the duties themselves; and "precious metals" was found to match postings that don't fall under critical materials, as those are defined by the EU.
 
 This is an important finding, as it shows that selecting job ads on the basis of the lexicon alone for analysis related to deglobalization is not accurate enough. Flitering those ads through the LLM tagging process removes between 32-69% of them. This is the reason why in the skill index calculation that follows in @sec-ssi we use tagged rather than simply lexicon-flagged postings, and therefore we deviate from the brief, which required the latter.
 :::
 
 ### Change in the share of deglobalization channels before and after policy events
 
-We next focused on how the tagged job ads change before and after specific policy events. For each event chosen per board, we compared the weighted share of all postings in each channel during the 90 days before and the 90 days after the event. 
+We next focused on how the share of tagged job ads in the job boards change before and after specific policy events. For each event chosen per board, we compared the weighted share of all postings in each channel during the 90 days before and the 90 days after the event. 
 
 ### Jobbland
 
@@ -352,11 +356,11 @@ Based on the available data and the event policy timeline constructed, the two p
 - The EU Critical Raw Materials Act (23 May 2024).
 - AccelerateEU (22 April 2026).
 
-To obtain our estimates, we used all job ads available through the Skillab API before and after each event. However, as discussed earlier, these advertisements do not necessarily represent a random sample of job postings: for example, the data may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for given days.
+To obtain our estimates, we used all job ads available through the Skillab API before and after each event. However, as discussed earlier, these advertisements do not necessarily represent a random sample of job postings: for example, the new postings on a certain day may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for those days.
 
-To provided an estimate of this uncertainty alongside our results, we decided to also use bootstrap resampling, drawing job advertisements separately for each day. This means that, for example, on a day with 100 postings, we randomly draw 100 postings with replacement. In other words, the same advertisement can be selected more than once, while others may not be selected at all. This process is repeated for every day, so that the original number of postings per day is maintained while varying their composition. Each bootstrap iteration therefore produces a slightly different estimate of the weighted share in each channel.
+To provided an estimate of this uncertainty alongside our results, we decided to also use bootstrap resampling, drawing job advertisements separately for each day. This means that, for example, on a day with 100 postings, we randomly draw 100 postings with replacement and re-calculate the shares based on those. In other words, the same advertisement can be selected more than once, while others may not be selected at all. This process is repeated for every day, so that the original number of postings per day is maintained while varying their composition. Each bootstrap iteration therefore produces a slightly different estimate of the weighted share in each channel.
 
-We repeated this process 1,000 times (B = 1,000, script 84) and calculated a 95% bootstrap percentile confidence interval for each estimated share, using the 2.5th and 97.5th percentiles of the resulting distribution. These intervals provide an indication of the uncertainty surrounding our estimates and help assess whether observed differences between the periods are large relative to the variation in the composition of the available job advertisements.
+We repeated this process 1,000 times (B = 1,000, script 84) and calculated a 95% bootstrap confidence interval for each estimated share, using the 2.5th and 97.5th percentiles of the resulting distribution. These intervals provide an indication of the uncertainty surrounding our estimates and help assess whether observed differences between the periods are large relative to the variation in the composition of the available job ads.
 
 The results are presented in @tbl-events-jobbland:
 
@@ -370,7 +374,7 @@ The results are presented in @tbl-events-jobbland:
 
 : Change in the weighted share of Jobbland postings in each channel, in the 90 days before and after the two policy events, with 95% intervals. {#tbl-events-jobbland}
 
-The results show that at a 5% significance level (\alpha = 0.05\) no channel changes significantly around either event, since every interval in the table includes zero in its range. We notice that the intervals of the Critical Raw Materials Act are wider. The reason is that there are only about 2,100 postings in the total population before the event, compared to 8,400 after it; this smaller sample size results in greater uncertainty in the estimated shares.
+The results show that at a 5% significance level ($\alpha = 0.05$) no channel changes significantly around either event, since every interval in the table includes zero in its range, with the exception of the trade compliance channel (-0.35 to +0.00). We also notice that the intervals of the postings around the Critical Raw Materials Act are wider. The reason is that there are only about 2,100 postings in the total population before the event, compared to 8,400 after it; this smaller sample size results in greater uncertainty in the estimated shares.
 
 ### Lesjeudis board {#sec-lesjeudis-results}
 
@@ -391,13 +395,13 @@ The idea was to identify potential changes in demand for roles associated with d
 
 : Change in the weighted share of Lesjeudis postings in each channel, in the 90 days before and after the two events, in percentage points with 95% intervals. {#tbl-lesjeudis-events}
 
-The results show that on the Lesjeudis board, the share of defense postings rises significantly after InvestAI (+4.93 points). However, we found that the 90-day period after the event has only 14 days with postings (967 postings), and most of the rise is noted in April 2025, when the defense share reaches 18.5% on 306 postings, against 6-9% in the preceding weeks (script 84). In addition, the monthly total counts fall from about 4,000 to 450 (March) and 581 (April), so we should treat this rise in shares with caution. 
+The results show that on the Lesjeudis board, the share of defense postings rises significantly after InvestAI (+4.93 points). However, we found that the 90-day period after the event has only 14 days with postings (967 postings), and most of the rise is noted in April 2025, when the defense share reaches 18.5% on 306 postings, against 6-9% in the preceding weeks (script 84). In addition, the monthly total counts fall from about 4,000 to 450 (March 2025) and 581 (April 2025), so we should treat this rise in shares with caution. 
 
 The channel that corresponds to diversifying the EU's supply of AI and cloud services is diversification. Its share does not change after InvestAI (-0.15 points, with a 95% interval of -0.43 to +0.19). After the AI Act obligations it rises from 0.41% to 1.02% of postings (+0.60 points, with 95% interval of +0.07 to +1.13). However, we should take into account that (a) there are only 69 postings tagged as diversification on the whole board, about half of them from two employers (Scaleway and Outscale).
 
 ### Jobs.de board {#sec-jobsde-results}
 
-Regarding the Jobs.de board, the monthly count of job postings showed that it only has postings from August 2024 to April 2025. This means that the Critical Raw Materials Act (May 2024), AccelerateEU (April 2026) and AI Act (August 2025) events are not covered by the data, while only a few days are contained after the InvestAI (February 2025) event, for an analysis to be meaningful. Therefore, we decided to examine the EU tariffs on Chinese electric vehicles (30 October 2024), taking into account Germany's strong automotive industry that could result to more job ads related to the policy event.
+Regarding the Jobs.de board, the monthly count of job postings showed that it only has postings from August 2024 to April 2025. This means that the Critical Raw Materials Act (May 2024), AccelerateEU (April 2026) and AI Act (August 2025) events are not covered by the data, while only a few days are contained after the InvestAI (February 2025) event for an analysis to be meaningful. Therefore, we decided to use this board to examine the EU tariffs on Chinese electric vehicles (30 October 2024), taking into account Germany's strong automotive industry that could result to more job ads related to this policy event.
 
 | Channel | EU tariffs on Chinese electric vehicles (30 October 2024) - % share change per sector |
 |:---|:---|
@@ -430,9 +434,9 @@ This is a modification similar to Laplace smoothing and an index of 1 still mean
 
 As explained in @sec-channel-shares, we decided to use tagged rather than simply flagged postings for its calculation, as a large part of the flagged postings (between 32-69%) doesn't actually belong to a deglobalization channel. An index based on lexicon terms would count all of these as demand for deglobalization skills and they would therefore result to a miscalculated Skill Surge Index.
 
-The period in our case is defined as a quarter. We calculate the index (script 65b) by estimating one value of share per channel per calendar quarter (2024Q1, 2024Q2 etx.), each divided by the share in the event's baseline. As an example, an index of 2 means that the share has doubled compared to the baseline.
+The period in our case is defined as a quarter. We calculate the index (script 65b) by estimating one value of share per channel per calendar quarter (2024Q1, 2024Q2 etc.), each divided by the share in the event's baseline. As an example, an index of 2 means that the share has doubled compared to the baseline.
 
-To measure the Skill Surge Index uncertainty we use a bootstrap at the level of weeks. The reason is that a week can have many postings from the same employer - as has already been discussed - and are therefore not independent. We therefore resample whole calendar weeks (Monday to Sunday) with replacement, separately within each quarter and within the baseline, and re-calculate both shares and their ratio. We repeat this B = 1,000 times and take the 2.5th and 97.5th percentiles of the resulting indices as the 95% percentile interval. An interval that excludes 1 indicates a change from the baseline larger than the variation expected from the composition of the sampled postings. 
+To measure the Skill Surge Index uncertainty we use a bootstrap procedure by repeatedly resampling the available data in groups of weeks and recalculating it. The reason is that a week can have many postings from the same employer - as has already been discussed in @sec-weights - and are therefore not independent. To quantify this effect, we resample whole calendar weeks (Monday to Sunday) with replacement, separately within each quarter and within the baseline, and re-calculate both shares and their ratio. We repeat this B = 1,000 times and take the 2.5th and 97.5th percentiles of the resulting indices as the 95% interval. An interval that excludes 1 indicates a change from the baseline larger than the variation expected from the composition of the sampled postings.
 
 It should also be noted that there are quarters whose Skill Surge Index we estimate that partly overlap with the baseline itself; since they have job postings - and the respective tagged shares - in common, their index value is expected to be close to 1. 
 
