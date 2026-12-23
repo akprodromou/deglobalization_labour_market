@@ -204,7 +204,46 @@ $$
 
 In practice, this means that for two terms that have similar log-odds but the one appears in more postings than the other one, the former one would get a higher z score.
 
-Candidate terms were then ranked by $z$, manually reviewed and, if kept, they were assigned to one channel. The outcome is a list of the lexicon terms, written to `lexicon/lexicon.csv`, where each term has columns with a channel and possible spelling variants.
+Candidate terms were then ranked by $z$, manually reviewed and, if kept, they were assigned to one channel. The outcome is a list of the lexicon terms (`lexicon.csv`), where each term has columns with a channel and possible spelling variants. As shown in @tbl-ngram-candidates in @sec-appendix-lexicon-candidates, for the candidate terms extracted from the three boards, only a small subset of the highest-ranked candidates was retained in the lexicon.
+
+### Expansion with embedding similarity {#sec-lexicon-embeddings}
+
+To also find phrases that are similar in meaning to a seed term, we used sentence embeddings (script 56), as required by the brief. The candidate phrases were extracted from the title and the description of the original postings, following these rules:
+
+- They have a length of one to four words.
+- They occur in at least five postings.
+- They do not cross a sentence, comma or bracket.
+- They do not start or end with a stop word (e.g. the, is, and, in, or to). 
+
+Phrases that overlap with a seed term (i.e. contain it, are part of it, or share words with it) were removed, since the aim was to find new terms.
+
+Each candidate phrase $c$ and each seed term $s$, including its spelling variants, is then converted into a vector (an embedding), $\mathbf{e}_c$ and $\mathbf{e}_s$, with the multilingual-e5-base model. This is a family of open-source text embedding models designed for cross-lingual semantic search, information retrieval, and text representation. They are built on the XLM-RoBERTa architecture, while the model sized used has 560M parameters and a 1024-dimensional embedding space.
+
+For every seed term and variant, the FAISS library retrieves the 30 phrases with the highest cosine similarity which is calculated as:
+
+$$
+\text{sim}(c, s) = \frac{\mathbf{e}_c \cdot \mathbf{e}_s}{\lVert \mathbf{e}_c \rVert \, \lVert \mathbf{e}_s \rVert}
+$$
+
+Therefore, for each seed term (and each variant) we retrieve its 30 closest phrases, which form a list; a phrase retrieved by several seeds appears once, only with its closest seed, whose channel was also listed in a separate column, as a suggestion. The list is then sorted by similarity for the review. This means that we can have multiple suggestions from a seed or none at all; for example, the seed "Military equipment" gave (amongst others) the candidate phrases "protective equipment" and "defense materiel". 
+
+The vectors are normalised to unit length, so the cosine similarity is equal to their inner product. The phrases were ranked by their highest similarity, and the first 1,500 were kept for the manual review. As an example, the five phrases with the highest similarity are shown in @tbl-embedding-candidates.
+
+| Seed term | Candidate phrase | Suggested channel | Similarity | Postings |
+|:---|:---|:---|---:|---:|
+| defence industrial base | defense sector | Defense | 0.957 | 29 |
+| military equipment | protective equipment | Defense | 0.949 | 48 |
+| security of supply | secure electricity | Energy security | 0.947 | 16 |
+| supply chain due diligence | CSRD | Trade compliance | 0.945 | 7 |
+| military equipment | defense materiel | Defense | 0.944 | 20 |
+
+: The five candidate phrases with the highest similarity to a seed term. "Postings" is the number of postings that contain the phrase. {#tbl-embedding-candidates}
+
+The table also shows why a high similarity is not enough to include a term. "Protective equipment" is close to "military equipment", but in the postings it can refer to ordinary work safety equipment, e.g. in the job ad of a supplier of tools and fasteners. Similarly, "secure electricity" can describe the ordinary operation of the electricity grid.
+
+### Manual review and final lexicon {#sec-lexicon-review}
+
+As a final step, we reviewed both candidate lists manually, and each term that was kept was assigned to one channel. The outcome is the lexicon (`lexicon.csv`, built with script 57), where each term has a channel, its possible spelling variants and its source. The lexicon is provided in @sec-full-lexicon.
 
 ## Job postings flagging {#sec-flagging}
 
@@ -214,7 +253,7 @@ We then try every term's regex on a posting and return each term that matches, w
 
 ## Job postings tagging {#sec-tagging}
 
-Every flagged posting is then passed through to an LLM. We use a prompt that has two parts:
+Every flagged posting is then passed through to an LLM. We use a ppt that has two parts:
 
 (a) The instructions, which are the six channel defined in the literature and the intensity levels from the annotation guide, and an order to answer only in JSON.
 (b) A template with three slots that the script fills in for each job posting: {title}, {terms} (the lexicon terms matched) and {text}.
@@ -249,7 +288,7 @@ The output is one row for each posting, with its channel, intensity and day weig
 
 ### Annotated samples
 
-The evaluation design was conducted by manually annotating two samples (@tbl-annotation-samples) of job ads that had been flagged and tagged by the process described above. To ensure that the manual annotation was unbiased (a) the model's answer was hidden and only the text of the posting was presented to the annotator and (b) as a rule, previous knowledge about an employer was not taken into account, meaning that the assessment relied only on the occupation duties in the ad description itself.
+The evaluation was conducted by manually annotating two samples (@tbl-annotation-samples) of job ads that had been flagged and tagged by the process described above. To ensure that the manual annotation was unbiased (a) the model's answer was hidden and only the text of the posting was presented to the annotator and (b) as a rule, previous knowledge about an employer was not taken into account, meaning that the assessment relied only on the occupation duties in the ad description itself.
 
 | Sample | Postings | How it was drawn | 
 |:---|---:|:---|
@@ -264,6 +303,7 @@ The options for the evaluation criteria to be used are presented in @tbl-measure
 |:---|:---|:---|
 | Channel precision | Flagged postings | Of the postings the model put in a channel, the weighted share the manual annotation also assigned there |
 | Channel recall | Flagged postings | Of the postings the manual annotation assigned to a channel, the weighted share the model found |
+| Accuracy |	Flagged postings |	Weighted share of postings where the model and manual annotation agree on both channel assignments (true positives) and non-assignments (true negatives) |
 | F1, macro-F1 | Flagged postings | Harmonic mean of precision and recall; macro-F1 is its average over the channels present in the annotation |
 | Any channel against none | Flagged postings | The same measures after merging all channels, i.e. whether a posting relates to deglobalization at all |
 | Lexicon precision | Flagged postings | Share of flagged postings that the manual annotation judges relevant (not `none`) |
@@ -272,7 +312,7 @@ The options for the evaluation criteria to be used are presented in @tbl-measure
 
 : Evaluation measures. {#tbl-measures}
 
-To establish which evaluation metric we should use, we first consider accuracy, which can be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels or "none" (approximately 30%), while some channels are only rarely assigned (e.g. the reshoring, critical materials, trade compliance and diversification channels have between 0 to 2 postings each in the samples). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
+To establish which evaluation metric we should use, we first consider accuracy, which can be used to examine how many of the positive (i.e. predicting a deglobalization channel) and negative assessments were correct. However, the results showed that most flagged postings in the samples we examined were assigned to specific channels (e.g. energy security) or "none" (approximately 30%), while some channels are only rarely assigned (e.g. reshoring has 18 postings, critical materials 20, trade compliance 15, and diversification 1). A model would therefore have high accuracy simply by predicting the most common classes, i.e. defense, energy security and "none". 
 
 For this reason, we decided to use the F1 metric for each channel. The F1 score (also called the F-measure) is a classification metric that takes values between 0 to 1 and combines precision and recall using their harmonic mean. Low precision means the model mistakenly assigns postings to a channel, so a channel's share would increase. Low recall means that it misses postings that should have been assigned to a channel, so its share would appear lower that it is. As the F1 metric examines both precision and recall, it can only be high when both of them are, too:
   $$\text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
@@ -284,16 +324,16 @@ where:
 
 ## Results of the evaluation {#sec-evaluation-results}
 
-### Comparison of models and prompts {#sec-model-choice}
+### Comparison of models {#sec-model-choice}
 
-Based on the aforementioned evaluation criteria, @tbl-round1-models shows the F1 metric per deglobalization channel of the two models:
+@tbl-round1-models shows the F1 metric per deglobalization channel of the two models:
 
-| Run | Macro-F1 | Any vs none | Reshoring | Defense | Critical materials | Energy security | Trade compliance | Intensity agreement |
-|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Qwen 2.5 7B | 0.53 | 0.82 | 0.43 | 0.85 | 0.72 | 0.73 | 0.45 | 0.61 |
-| Haiku 4.5 | 0.64 | 0.88 | 0.80 | 0.90 | 0.82 | 0.82 | 0.51 | 0.58 |
+| Run | Macro-F1 | Reshoring<br>(n=18) | Defense<br>(n=56) | Critical materials<br>(n=20) | Energy security<br>(n=74) | Trade compliance<br>(n=15) | Intensity agreement |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen 2.5 7B | 0.53 | 0.43 | 0.85 | 0.72 | 0.73 | 0.45 | 0.61 |
+| Haiku 4.5 | 0.64 | 0.80 | 0.90 | 0.82 | 0.82 | 0.51 | 0.58 |
 
-: F1 per channel on round 1 (472 postings). {#tbl-round1-models}
+: Weighted F1 per channel on round 1 (472 postings). The value in parenthesis next to each channel gives the number of postings the manual annotation assigned to each channel. {#tbl-round1-models}
 
 The results show that:
 
@@ -318,7 +358,7 @@ The results of the flagging are presented in @tbl-flagging-corpus below:
 
 : The three datasets used in Month 3. {#tbl-flagging-corpus}
 
-The results show that the flagged postings share differs significantly between the boards: it is highest on Lesjeudis (17.4%), almost three times that of Jobbland (6.2%), and lowest on Jobs.de (3.7%). The high share on Lesjeudis is mostly linked to defense-related postings, as is shown later on (@tbl-final-tags). The shares do not necessarily indicate differences between the three countries, since the boards refer to different types of jobs.
+The results show that the flagged postings share differs significantly between the boards: it is highest on Lesjeudis (17.4%), almost three times that of Jobbland (6.2%), and lowest on Jobs.de (3.7%). The high share on Lesjeudis is mostly linked to defense-related postings, as is shown later on (@tbl-final-tags).
 
 ### Tagging 
 
@@ -340,7 +380,7 @@ The results of the tagging are shown in @tbl-final-tags.
 Defense is the largest channel on Jobbland and Lesjeudis, and energy security on Jobs.de, while some channels are only rarely assigned: critical materials and diversification have 8 and 5 postings on Jobbland, and none on Jobs.de.
 
 ::: {.callout-note}
-A large part of the flagged postings is assigned to `none` (39% on Jobbland, 32% on Lesjeudis and 69% on Jobs.de), i.e. they contain a lexicon term but are not related to deglobalization. For example, the lexicon term "defense" flagged postings related to the academic defense of a doctoral thesis; "exports" often appears only in the company activities of an ad, not the duties themselves; and "precious metals" was found to match postings that don't fall under critical materials, as those are defined by the EU.
+A large part of the flagged postings is assigned to `none` (39% on Jobbland, 32% on Lesjeudis and 69% on Jobs.de), which means that they contain a lexicon term but are not related to deglobalization. For example, the lexicon term "defense" flagged postings related to the academic defense of a doctoral thesis; "exports" often appears only in the company activities of an ad, not the duties themselves; and "precious metals" was found to match postings that don't fall under critical materials, as those are defined by the EU.
 
 This is an important finding, as it shows that selecting job ads on the basis of the lexicon alone for analysis related to deglobalization is not accurate enough. Flitering those ads through the LLM tagging process removes between 32-69% of them. This is the reason why in the skill index calculation that follows in @sec-ssi we use tagged rather than simply lexicon-flagged postings, and therefore we deviate from the brief, which required the latter.
 :::
@@ -578,8 +618,316 @@ Terms from the lexicon found in the posting: {terms}
 Posting text (may be shortened):
 :::
 
+## Appendix-B {#sec-appendix-lexicon-candidates}
 
-## Appendix-B {#sec-appendix-skill-surge}
+| Rank | Term | Postings | Z-score | Kept | Channel or reason |
+|---:|:---|---:|---:|:---:|:---|
+| 1 | citizenship | 62 | 13.87 | No | Requirement or recruitment boilerplate |
+| 2 | technology | 126 | 13.65 | No | Generic or boilerplate |
+| 3 | defense secrecy | 17 | 13.62 | Yes | Defense |
+| 4 | armed forces | 25 | 13.40 | Yes | Defense |
+| 5 | verification | 33 | 13.22 | No | Generic or boilerplate |
+| 6 | engineering | 75 | 13.14 | No | Generic or boilerplate |
+| 7 | complex | 91 | 13.11 | No | Generic or boilerplate |
+| 8 | certain citizenship | 17 | 13.10 | No | Requirement or recruitment boilerplate |
+| 9 | requirements management | 16 | 12.85 | No | Generic or boilerplate |
+| 10 | technically advanced | 22 | 12.76 | No | Generic or boilerplate |
+| 11 | advanced | 64 | 12.60 | No | Generic or boilerplate |
+| 12 | saab | 20 | 12.40 | No | Employer or place |
+| 13 | swedish and english | 86 | 12.18 | No | Generic or boilerplate |
+| 14 | systems | 112 | 12.15 | No | Generic or boilerplate |
+| 15 | fmv | 13 | 12.08 | No | Employer or place |
+| 16 | technical | 106 | 11.98 | No | Generic or boilerplate |
+| 17 | engineering education | 18 | 11.57 | No | Generic or boilerplate |
+| 18 | swedish citizenship | 36 | 11.55 | No | Requirement or recruitment boilerplate |
+| 19 | technically | 38 | 11.44 | No | Generic or boilerplate |
+| 20 | english | 120 | 11.41 | No | Generic or boilerplate |
+| 21 | aviation | 17 | 10.98 | No | Generic or boilerplate |
+| 22 | defense materiel | 10 | 10.87 | Yes | Defense |
+| 23 | create innovation | 16 | 10.68 | No | Generic or boilerplate |
+| 24 | karlskoga | 13 | 10.61 | No | Employer or place |
+| 25 | complex technical | 18 | 10.51 | No | Generic or boilerplate |
+| 26 | ils | 9 | 10.38 | No | Employer or place |
+| 27 | group saab | 9 | 10.34 | No | Employer or place |
+| 28 | approved according | 13 | 10.32 | No | Generic or boilerplate |
+| 29 | combitech | 9 | 10.31 | No | Employer or place |
+| 30 | high technology | 9 | 10.24 | No | Generic or boilerplate |
+| 31 | undergo | 31 | 10.16 | No | Requirement or recruitment boilerplate |
+| 32 | products and systems | 9 | 10.11 | No | Generic or boilerplate |
+| 33 | sensitive activities | 9 | 10.06 | No | Generic or boilerplate |
+| 34 | analysis | 53 | 10.02 | No | Generic or boilerplate |
+| 35 | research and job | 8 | 9.82 | No | Generic or boilerplate |
+| 36 | foundation of high | 8 | 9.82 | No | Generic or boilerplate |
+| 37 | saab as owner | 8 | 9.82 | No | Employer or place |
+| 38 | bae systems | 8 | 9.82 | No | Employer or place |
+| 39 | brain and heart | 8 | 9.80 | No | Generic or boilerplate |
+| 40 | life cycle | 19 | 9.80 | No | Generic or boilerplate |
+| 41 | located in stockholm | 15 | 9.79 | No | Generic or boilerplate |
+| 42 | work with everyday | 8 | 9.77 | No | Generic or boilerplate |
+| 43 | work in technically | 9 | 9.76 | No | Generic or boilerplate |
+| 44 | design | 60 | 9.75 | No | Generic or boilerplate |
+| 45 | complete and pass | 8 | 9.74 | No | Requirement or recruitment boilerplate |
+| 46 | involves work | 14 | 9.73 | No | Generic or boilerplate |
+| 47 | requirements | 109 | 9.71 | No | Generic or boilerplate |
+| 48 | projects | 82 | 9.70 | No | Generic or boilerplate |
+| 49 | swedish armed forces | 15 | 9.67 | No | Generic or boilerplate |
+| 50 | position involves work | 11 | 9.67 | No | Generic or boilerplate |
+| 51 | weapons | 14 | 9.63 | Yes | Defense |
+| 52 | hardware | 22 | 9.57 | No | Generic or boilerplate |
+| 53 | forefront of technology | 14 | 9.55 | No | Generic or boilerplate |
+| 54 | innovation and embrace | 11 | 9.52 | No | Generic or boilerplate |
+| 55 | happens when bold | 11 | 9.52 | No | Generic or boilerplate |
+| 56 | embrace creative solutions | 11 | 9.52 | No | Generic or boilerplate |
+| 57 | bold ideas come | 11 | 9.52 | No | Generic or boilerplate |
+| 58 | believe that change | 11 | 9.48 | No | Generic or boilerplate |
+| 59 | sensors | 15 | 9.48 | No | Generic or boilerplate |
+| 60 | good understanding | 39 | 9.42 | No | Generic or boilerplate |
+| 61 | change happens | 11 | 9.41 | No | Generic or boilerplate |
+| 62 | consulting | 53 | 9.38 | No | Generic or boilerplate |
+| 63 | bold | 16 | 9.38 | No | Generic or boilerplate |
+| 64 | civilian | 14 | 9.35 | No | Generic or boilerplate |
+| 65 | allies | 8 | 9.30 | No | Generic or boilerplate |
+| 66 | analytical | 50 | 9.28 | No | Generic or boilerplate |
+| 67 | difference we believe | 8 | 9.24 | No | Generic or boilerplate |
+| 68 | engineers | 31 | 9.23 | No | Generic or boilerplate |
+| 69 | robust | 22 | 9.23 | No | Generic or boilerplate |
+| 70 | refrain from recruitment | 7 | 9.22 | No | Requirement or recruitment boilerplate |
+| 71 | class placement | 12 | 9.20 | No | Generic or boilerplate |
+| 72 | recruitment collaborations | 7 | 9.16 | No | Requirement or recruitment boilerplate |
+| 73 | mechanical engineering | 17 | 9.11 | No | Generic or boilerplate |
+| 74 | manufacturing | 36 | 9.11 | No | Generic or boilerplate |
+| 75 | travel | 54 | 9.10 | No | Requirement or recruitment boilerplate |
+| 76 | civil engineering education | 8 | 9.08 | No | Generic or boilerplate |
+| 77 | certificates in swedish | 7 | 9.03 | No | Requirement or recruitment boilerplate |
+| 78 | competence and assess | 7 | 9.03 | No | Generic or boilerplate |
+| 79 | providing the swedish | 7 | 8.98 | No | Generic or boilerplate |
+| 80 | defend our country | 7 | 8.98 | Yes | Defense |
+| 81 | technology and knowledge | 7 | 8.98 | No | Generic or boilerplate |
+| 82 | making sweden | 8 | 8.98 | No | Generic or boilerplate |
+| 83 | club afry | 7 | 8.98 | No | Employer or place |
+| 84 | reached | 29 | 8.96 | No | Generic or boilerplate |
+| 85 | electronics | 21 | 8.96 | No | Generic or boilerplate |
+| 86 | placement | 35 | 8.93 | No | Generic or boilerplate |
+| 87 | easy to combine | 8 | 8.92 | No | Generic or boilerplate |
+| 88 | equivalent | 77 | 8.92 | No | Generic or boilerplate |
+| 89 | requirements for certain | 8 | 8.87 | No | Generic or boilerplate |
+| 90 | grades and certificates | 13 | 8.86 | No | Requirement or recruitment boilerplate |
+| 91 | deployed | 20 | 8.84 | No | Generic or boilerplate |
+| 92 | operations are covered | 7 | 8.81 | No | Generic or boilerplate |
+| 93 | requirements for experience | 7 | 8.75 | No | Generic or boilerplate |
+| 94 | global reach | 11 | 8.73 | No | Generic or boilerplate |
+| 95 | descriptionafry offers services | 9 | 8.72 | No | Generic or boilerplate |
+| 96 | company descriptionafry offers | 9 | 8.72 | No | Generic or boilerplate |
+| 97 | better job | 8 | 8.72 | No | Generic or boilerplate |
+| 98 | relevant | 91 | 8.71 | No | Generic or boilerplate |
+| 99 | solutions | 97 | 8.68 | No | Generic or boilerplate |
+| 100 | classified | 22 | 8.62 | No | Requirement or recruitment boilerplate |
+
+: Top 100 n-gram candidates ranked by z-score, with manual inclusion decisions. {#tbl-ngram-candidates}
+
+## Appendix C - Deglobalization lexicon {#sec-full-lexicon}
+
+@tbl-full-lexicon lists the 188 terms of the final lexicon, with the channel each was assigned to, its spelling variants and its source. The channel was assigned manually. The sources are:
+
+- Seed: the initial list of seed terms.
+- N-grams: candidates ranked by $z$ (script 55).
+- Embeddings: candidates close in meaning to a seed term (script 56).
+
+| Channel | Term | Spelling variants | Source |
+|:-----------|:-----------------|:--------------------------|:-----------|
+| Reshoring | battery manufacturing | battery production, battery cell production, gigafactory, battery factory, cell manufacturing | Literature review |
+| Reshoring | China plus one | China+1, China +1, China plus 1 | Seed |
+| Reshoring | de-risking | derisking, de-risk | Seed |
+| Reshoring | deglobalization |  | Seed |
+| Reshoring | dual sourcing | dual-sourcing, multi-sourcing | Seed |
+| Reshoring | friend-shoring | friendshoring, ally-shoring | Seed |
+| Reshoring | iris² | iris2, iris squared | Named projects |
+| Reshoring | made in Europe | buy European, European preference | Seed |
+| Reshoring | nearshoring | near-shoring, near shoring | Seed |
+| Reshoring | northvolt | northvolt ett, northvolt labs, northvolt ab, northvolt revolt | Named projects |
+| Reshoring | onshoring | on-shoring | Seed |
+| Reshoring | produced in sweden |  | Embeddings |
+| Reshoring | reliable supplier |  | Embeddings |
+| Reshoring | reshoring | re-shoring | Seed |
+| Reshoring | semiconductor sovereignty | chip sovereignty, technological sovereignty | Seed |
+| Reshoring | semiconductors |  | Embeddings |
+| Reshoring | strategic autonomy | open strategic autonomy, economic security | Seed |
+| Reshoring | strategic sourcing |  | Embeddings |
+| Reshoring | supplier base |  | Embeddings |
+| Reshoring | supply chain diversification | diversify supply chains, diversified supply chain | Seed |
+| Reshoring | supply chain resilience | resilient supply chains, supply-chain resilience | Seed |
+| Reshoring | supply chain security | secure supply chains | Seed |
+| Defense | aeronautical |  | N-grams |
+| Defense | aeronautics sector |  | N-grams |
+| Defense | aerospace |  | N-grams |
+| Defense | air base |  | N-grams |
+| Defense | ammunition production | munitions production, munitions | Seed |
+| Defense | armament | armaments | Seed |
+| Defense | armed forces |  | N-grams |
+| Defense | armed forces commissariat |  | N-grams |
+| Defense | armed forces logistics |  | Embeddings |
+| Defense | armed forces materiel |  | Embeddings |
+| Defense | armies |  | N-grams |
+| Defense | armored |  | N-grams |
+| Defense | army |  | N-grams |
+| Defense | army commissariat |  | N-grams |
+| Defense | army commissariat service |  | N-grams |
+| Defense | army materiel |  | N-grams |
+| Defense | artillery |  | Embeddings |
+| Defense | civil defence and resilience |  | Embeddings |
+| Defense | combat vehicles |  | N-grams |
+| Defense | defence industrial base | defense industrial base, defence industry, defense industry | Seed |
+| Defense | defence procurement | defense procurement, military procurement | Seed |
+| Defense | defence supply chain | defense supply chain, defence supply chains | Seed |
+| Defense | defend our country |  | N-grams |
+| Defense | defense | defence | Seed |
+| Defense | defense agency |  | Embeddings |
+| Defense | defense and security company |  | Embeddings |
+| Defense | defense and security solutions |  | Embeddings |
+| Defense | defense authorities |  | N-grams |
+| Defense | defense branches |  | Embeddings |
+| Defense | defense capabilities |  | N-grams |
+| Defense | defense facilities |  | Embeddings |
+| Defense | defense forces |  | Embeddings |
+| Defense | defense logistics |  | Embeddings |
+| Defense | defense materiel |  | N-grams |
+| Defense | defense policy |  | Embeddings |
+| Defense | defense research |  | Embeddings |
+| Defense | defense research institute |  | Embeddings |
+| Defense | defense secrecy |  | N-grams |
+| Defense | defense sector |  | N-grams |
+| Defense | defense systems |  | N-grams |
+| Defense | deployed for war |  | N-grams |
+| Defense | explosives |  | Embeddings |
+| Defense | firearms |  | Embeddings |
+| Defense | forces commissariat service |  | N-grams |
+| Defense | forces in mainland |  | N-grams |
+| Defense | fortifications |  | Embeddings |
+| Defense | french navy |  | N-grams |
+| Defense | military capability |  | N-grams |
+| Defense | military equipment | defence equipment, defense equipment | Seed |
+| Defense | military helicopters |  | N-grams |
+| Defense | military infrastructure |  | N-grams |
+| Defense | military operations |  | N-grams |
+| Defense | military personnel |  | N-grams |
+| Defense | military unit |  | Embeddings |
+| Defense | military vehicles |  | N-grams |
+| Defense | missile |  | Embeddings |
+| Defense | national navy |  | N-grams |
+| Defense | nato |  | N-grams |
+| Defense | naval |  | N-grams |
+| Defense | naval base |  | N-grams |
+| Defense | overseas and abroad |  | N-grams |
+| Defense | submarines |  | N-grams |
+| Defense | total defense authority |  | N-grams |
+| Defense | total military duty |  | N-grams |
+| Defense | warfare |  | Embeddings |
+| Defense | weapon |  | Embeddings |
+| Defense | weapon systems |  | N-grams |
+| Defense | weapons |  | N-grams |
+| Critical materials | batteries |  | N-grams |
+| Critical materials | battery materials | battery raw materials | Seed |
+| Critical materials | battery recycling | recycling of batteries | Literature review |
+| Critical materials | battery storage |  | Embeddings |
+| Critical materials | critical metals | strategic metals | Seed |
+| Critical materials | critical raw materials | critical minerals, CRMA, Critical Raw Materials Act | Seed |
+| Critical materials | lithium |  | Seed |
+| Critical materials | mining and mineral |  | Embeddings |
+| Critical materials | precious metals |  | Embeddings |
+| Critical materials | rare earths | rare earth elements, rare earth metals | Seed |
+| Critical materials | raw materials security | security of raw materials, raw material supply | Seed |
+| Critical materials | strategic raw materials | strategic materials | Seed |
+| Critical materials | strategic resource |  | Embeddings |
+| Energy security | carbon capture | CCS, CCUS, carbon capture and storage, bio-CCS | Literature review |
+| Energy security | critical infrastructure protection |  | Seed |
+| Energy security | electrolyser | electrolyzer, electrolysis | Literature review |
+| Energy security | energy security | energy independence, energy sovereignty | Seed |
+| Energy security | energy storage | grid-scale storage, battery energy storage, BESS | Literature review |
+| Energy security | gas supply diversification | diversification of gas supply, LNG supply | Seed |
+| Energy security | grid resilience | resilient energy system | Seed |
+| Energy security | hybrit | hybrit project, hydrogen breakthrough ironmaking technology | Named projects |
+| Energy security | hydrogen | green hydrogen, hydrogen production, hydrogen storage | Literature review |
+| Energy security | nuclear |  | N-grams |
+| Energy security | nuclear power |  | N-grams |
+| Energy security | nuclear power plant |  | N-grams |
+| Energy security | security of supply | supply security, secure energy supply | Seed |
+| Energy security | solar power | solar energy, solar cells, solar panels, solar module, photovoltaic, solar park | Literature review |
+| Energy security | stegra | h2 green steel, h2gs | Named projects |
+| Energy security | wind power | wind turbine, wind farm, offshore wind, onshore wind, wind energy | Literature review |
+| Trade compliance | air freight |  | N-grams |
+| Trade compliance | anti-dumping | anti dumping, trade defence instruments | Seed |
+| Trade compliance | CBAM | carbon border adjustment mechanism, carbon border adjustment | Seed |
+| Trade compliance | creating shipping documents |  | N-grams |
+| Trade compliance | customs administration |  | Embeddings |
+| Trade compliance | customs agency |  | N-grams |
+| Trade compliance | customs board |  | Embeddings |
+| Trade compliance | customs clearance |  | N-grams |
+| Trade compliance | customs compliance | customs regulations, customs legislation | Seed |
+| Trade compliance | customs crime |  | Embeddings |
+| Trade compliance | customs declarations |  | N-grams |
+| Trade compliance | customs documentation |  | Embeddings |
+| Trade compliance | customs documents |  | N-grams |
+| Trade compliance | customs handling |  | N-grams |
+| Trade compliance | customs management |  | N-grams |
+| Trade compliance | customs office |  | Embeddings |
+| Trade compliance | customs procedures |  | Embeddings |
+| Trade compliance | customs processing |  | N-grams |
+| Trade compliance | customs service |  | Embeddings |
+| Trade compliance | deforestation regulation | EUDR | Seed |
+| Trade compliance | dual-use goods | dual use items, dual-use items, dual use goods | Seed |
+| Trade compliance | ESG sourcing | responsible sourcing, sustainable sourcing, ethical sourcing | Seed |
+| Trade compliance | export controls | export control, export licensing | Seed |
+| Trade compliance | export documentation |  | Embeddings |
+| Trade compliance | exports |  | Embeddings |
+| Trade compliance | global value chains |  | Seed |
+| Trade compliance | incoterms |  | N-grams |
+| Trade compliance | proliferation |  | N-grams |
+| Trade compliance | rules of origin | preferential origin, origin rules | Seed |
+| Trade compliance | sanctions compliance | economic sanctions, EU sanctions | Seed |
+| Trade compliance | supply chain due diligence | CSDDD, corporate sustainability due diligence | Seed |
+| Trade compliance | swedish customs administration |  | N-grams |
+| Trade compliance | telemigration |  | Seed |
+| Trade compliance | trade compliance | global trade compliance, international trade compliance | Seed |
+| Trade compliance | transport logistics |  | N-grams |
+| Trade compliance | wholesale and foreign |  | N-grams |
+| Diversification | ai gigafactory | AI gigafactories, AI factory, AI factories | InvestAI seed |
+| Diversification | aleph alpha |  | Provider review |
+| Diversification | alternative to american | alternative to US, alternative to the american | Embeddings (Lesjeudis) |
+| Diversification | bleu | (capitalised and only near a cloud-related word) | Provider review |
+| Diversification | challenges of sovereignty |  | Embeddings (Lesjeudis) |
+| Diversification | cloud de confiance |  | Provider review |
+| Diversification | cloud temple |  | Provider review |
+| Diversification | data sovereignty | sovereignty of data, data residency | Lightcast review |
+| Diversification | delos cloud |  | Provider review |
+| Diversification | digital sovereignty | sovereign digital, digital autonomy | InvestAI seed |
+| Diversification | eucs | European Cybersecurity Certification Scheme for Cloud Services, EU cloud certification scheme | Provider review |
+| Diversification | european cloud | european cloud provider, EU cloud | Embeddings (Lesjeudis) |
+| Diversification | eurostack |  | Provider review |
+| Diversification | free trade agreement | free trade agreements | Seed |
+| Diversification | gaia-x | gaia x | Provider review |
+| Diversification | guarantee the sovereignty |  | Embeddings (Lesjeudis) |
+| Diversification | market diversification | export market diversification, diversification of export markets | Seed |
+| Diversification | national sovereignty |  | Embeddings (Lesjeudis) |
+| Diversification | numspot |  | Provider review |
+| Diversification | outscale |  | Provider review |
+| Diversification | ovhcloud |  | Provider review |
+| Diversification | s3ns |  | Provider review |
+| Diversification | scaleway |  | Provider review |
+| Diversification | secnumcloud | secnum cloud, secnumcloud 3.2 | Provider review |
+| Diversification | secure sovereign cloud security |  | Embeddings (Lesjeudis) |
+| Diversification | sovereign ai | sovereign artificial intelligence | InvestAI seed |
+| Diversification | sovereign and sustainable |  | Embeddings (Lesjeudis) |
+| Diversification | sovereign capabilities |  | Embeddings (Lesjeudis) |
+| Diversification | sovereign capacities |  | Embeddings (Lesjeudis) |
+| Diversification | sovereign cloud | sovereign cloud provider, EU sovereign cloud | InvestAI seed |
+| Diversification | sovereign solutions |  | Embeddings (Lesjeudis) |
+| Diversification | stackit |  | Provider review |
+| Diversification | trade diversification | diversification of trade | Seed |
+
+: The terms of the deglobalization lexicon (188 terms), by channel. {#tbl-full-lexicon}
+
+
+## Appendix-D {#sec-appendix-skill-surge}
 
 | Quarter | Period | Postings taken | Reshoring (5) | Defense (22) | Critical materials (0) | Energy security (16) | Trade compliance (6) | Diversification (0) | Any channel (49) |
 |:---|:---|---:|---|---|---|---|---|---|---|
@@ -636,3 +984,5 @@ Posting text (may be shortened):
 | 2026Q1 |  | 2,307 | 0.85 [0.50, 1.42] | 1.63 [1.23, 2.33] | 2.14 [0.68, 12.90] | 0.57 [0.16, 1.71] | 4.06 [1.32, 7.76] | 3.50 [1.65, 6.31] | 1.46 [1.15, 2.01] |
 
 : Skill Surge Index on Lesjeudis against the AI Act baseline (August 2024 to July 2025), with 95% week-level bootstrap intervals in brackets. Defense at medium or high intensity, the other series at any intensity. Shares are add-one (Laplace) smoothed. The number after each channel is the number of tagged postings taken in the baseline. The event quarter is in bold. {#tbl-ssi-lesjeudis-aiact}
+
+
