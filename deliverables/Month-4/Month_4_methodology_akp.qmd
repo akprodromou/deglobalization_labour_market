@@ -95,7 +95,8 @@ Our work therefore focuses on three boards, with different periods for each: the
 
 The clustering methodology was developed in two stages:
 
-1. We first compared clustering algorithms and input representations, to identify an appropriate approach for grouping job postings.
+1. We first generated the title embeddings using a pretrained multilingual-e5 model.
+2. We then compared clustering algorithms and input representations, to identify an appropriate approach for grouping job postings.
 2. Based on the results (see below) HDBSCAN was selected. We then conducted a sensitivity analysis to determine the HDBSCAN hyperparameter values that lead to the best clusters, i.e. a clustering configuration that produces coherent and interpretable groups of job postings, while avoiding (a) too narrow definitions and (b) the exclusion of a large proportion of observations.
 
 The detailed description the comparisons between input representations, algorithms and hyperparameters are presented below.
@@ -104,7 +105,10 @@ The detailed description the comparisons between input representations, algorith
 
 The initial title representations were generated using the pretrained multilingual-e5-large model (`intfloat/multilingual-e5-large`). The model produces a 1,024-dimensional vector for each input text; this dimensionality is the model's output size, and it was used in its pretrained form.
 
-The first stage of the process was to clean the job titles using a python script (script 90). This process removed employer names, location information, gender markers (such as `(m/w/d)`) and any job reference codes, as we want the clustering to take place only based on the occupation itself. The resulting cleaned titles (`title_clean`) were stored for each board in `data/tagged/titles_<board>.jsonl`. Titles that were not in English were then translated into it (script 90b, @sec-title-translation), and each cleaned (and, where needed, translated) title was used as the embedding input (`text_a`) (script 92). In cases where a posting had no title (1,389 postings, all on Jobbland), a title was inferred from the description of the ad, using the Qwen 2.5 7B model (script 99). To check the accuracy of this process, we examined a sample of generated titles against the true titles, and it was found that 88% of them were accurate, which was deemed satisfactory.
+The first stage of the process was to clean the job titles using a python script (script 90). This process removed employer names, location information, gender markers (such as `(m/w/d)`) and any job reference codes, as we want the clustering to take place only based on the occupation itself. The resulting cleaned titles (`title_clean`) were stored for each board in `data/tagged/titles_<board>.jsonl`. We removed sector and business-unit names appended to the titles, because they describe the employer's or client's branch of activity and not the occupation. Products and materials that form part of the occupation, as in "semiconductor process engineer", were kept. This is consistent with the example occupations in the project brief, which are defined by function or product and not by sector.
+
+
+Titles that were not in English were then translated into it (script 90b, @sec-title-translation), and each cleaned (and, where needed, translated) title was used as the embedding input (`text_a`) (script 92). In cases where a posting had no title (1,389 postings, all on Jobbland), a title was inferred from the description of the ad, using the Qwen 2.5 7B model (script 99). To check the accuracy of this process, we examined a sample of generated titles against the true titles, and it was found that 88% of them were accurate, which was deemed satisfactory.
 
 Finally, the prefix `query: ` was added to each input, as required by the model's input convention.
 
@@ -454,6 +458,8 @@ The combinations were compared using several criteria:
 - Number of small clusters: the number of clusters containing fewer than 60 postings (chosen as a rough threshold), providing an indication of how many relatively small groups were produced.
 - Relative validity: HDBSCAN's internal density-based validity measure, used as an additional indicator of clustering quality.
 
+<---CHECK Each cluster is drawn at the median of the x and y coordinates of its postings, which is less sensitive to outlying postings than the mean. This position is used for display only. ----->
+
 The objective was not simply to maximise the number of clusters or minimise the proportion of noise, but to identify a balance between cluster detail, cluster size, the observations retained and the quality of internal clusters. Particular attention was paid to avoiding creating excessive small (and therefore numerous) clusters, as less clusters will facilitate the occupational analysis that follows.
 
 #### Hyperparameter sensitivity results
@@ -547,7 +553,33 @@ In this section we investigate the presence in the job ads of the seven occupati
 
 The results show that only 5 postings on Lesjeudis, 3 on Jobs.de and 19 on Jobbland were found to match the titles given in the brief. An occupation cluster needs at least 40 postings to be formed (`min_cluster_size = 40`), so no title forms one. The matched postings were classified either as noise (12 of the 19 matches on Jobbland, 4 of the 5 on Lesjeudis) or are allocated to clusters of more general occupations. For example, "PMO Import-Export Control" is in a Project Management Office (PMO) cluster (Lesjeudis, cluster 27), "Maintenance engineer in the semiconductor industry" gets allocated in a cluster of mechatronics and electronics engineers (Jobs.de, cluster 79) and "Battery mechanic/Technician" in a cluster of maintenance technicians (Jobbland, cluster 304).
 
-@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations). As has already been noted, this map is a different, indicative projection of the original embeddings for visualization purposes, and therefore the distance between two clusters on the map is not evidence of how close they are in the ten-dimensional space the were actually clustered.
+## Visualization of occupations and deglobalization
+
+What I'm interested in order of priority is:
+1. First to see where the new (or growing in demand) occupations are positioned in relation to existing ones, in terms of job duties and skills. For example, are Mechatronics engineers in growing demand because deglobalization weaponises technology progress and therefore will studying the asdjacent fields of automation or electric engineering help job seekers? Are the new or growing in demand occupations found in a few, distinct clusters? This is the most important finding: does deglobalization require specialization or does a strategic choice of studies help keep one's options open? In a UMAP or LDA-based 2D projections we would only color new or growing occupation clusters related to deglobalization, not all 350 clusters.
+2. At a second levels come the edges that connect these jobs, which can be used to show the strength of affiliation of the above grouping of jobs.
+3. What distinguishes the groups I believe will come from a more qualitative representation of the above, it could be e.g. list of skills or word-cloud like visuals with what is new in terms of skills.
+4. A heatmap could work in the inverse: for a given skill, to look-up which occupations (or clusters) contain / require it.
+
+The aim of the visualization is to show:
+
+- Position: what kind of job it is. Multilingual-e5 was trained on large amounts of text to place phrases with similar meaning close together, even when they share no words or are in different languages. So "Software Developer" and "Programmer" should land close to each other. Position comes from all its postings. Each posting already has a point on your Month 4 UMAP, based on its own title. I'd place the cluster's dot at the median of those points, so a few odd titles don't shift it.
+
+- Colour: how much of its demand is linked to deglobalisation.
+
+Would "IT Project Manager" and "Java Engineer" sit close together? Not because they work together. The title map only knows how similar the wording and meaning of titles are. "IT Project Manager" would probably sit near "Digital Project Manager", and "Java Engineer" near "Java Developer". They may be loosely near each other because both are IT.
+
+If deglobalisation affects both, they would share a dark colour but could be far apart. So the two things read separately:
+
+
+
+@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations). As has already been noted, this map is a different, indicative projection of the original embeddings for visualization purposes, and therefore the distance between two clusters on the map is not evidence of how close they are in the ten-dimensional space the were actually clustered. The map was produced with script 112, separately for each board, as follows:
+
+1. The input is the 1,024-dimensional, L2-normalised embedding of each posting's title (input A, `multilingual-e5-large`).
+2. A separate UMAP reduces these embeddings to two dimensions, using cosine distance, `n_neighbors = 30`, `min_dist = 0.1`. It does not start from the ten-dimensional UMAP used for the clustering, which has `min_dist = 0`. All postings of the board are used to calculate the map.
+3. Each point is one posting, not a cluster. The axes have no unit or meaning of their own.
+
+As has already been noted, this map is an indicative projection for visualisation purposes only. The distance between two groups of points is therefore not evidence of how close they are in the ten-dimensional space in which they were actually clustered.
 
 ::: {#fig-umap-named layout-ncol=1}
 ![Lesjeudis](../docs/fig/umap_lesjeudis.png){#fig-umap-lesjeudis}

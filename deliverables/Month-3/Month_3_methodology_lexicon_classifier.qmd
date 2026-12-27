@@ -733,196 +733,197 @@ Posting text (may be shortened):
 - N-grams: candidates ranked by $z$ (script 55).
 - Embeddings: candidates close in meaning to a seed term (script 56).
 
-| Channel | Term | Spelling variants | Source |
-|:-----------|:-----------------|:--------------------------|:-----------|
-| Reshoring | battery manufacturing | battery production, battery cell production, gigafactory, battery factory, cell manufacturing | Literature review |
-| Reshoring | China plus one | China+1, China +1, China plus 1 | Seed |
-| Reshoring | de-risking | derisking, de-risk | Seed |
-| Reshoring | deglobalization |  | Seed |
-| Reshoring | dual sourcing | dual-sourcing, multi-sourcing | Seed |
-| Reshoring | friend-shoring | friendshoring, ally-shoring | Seed |
-| Reshoring | iris² | iris2, iris squared | Named projects |
-| Reshoring | made in Europe | buy European, European preference | Seed |
-| Reshoring | nearshoring | near-shoring, near shoring | Seed |
-| Reshoring | northvolt | northvolt ett, northvolt labs, northvolt ab, northvolt revolt | Named projects |
-| Reshoring | onshoring | on-shoring | Seed |
-| Reshoring | produced in sweden |  | Embeddings |
-| Reshoring | reliable supplier |  | Embeddings |
-| Reshoring | reshoring | re-shoring | Seed |
-| Reshoring | semiconductor sovereignty | chip sovereignty, technological sovereignty | Seed |
-| Reshoring | semiconductors |  | Embeddings |
-| Reshoring | strategic autonomy | open strategic autonomy, economic security | Seed |
-| Reshoring | strategic sourcing |  | Embeddings |
-| Reshoring | supplier base |  | Embeddings |
-| Reshoring | supply chain diversification | diversify supply chains, diversified supply chain | Seed |
-| Reshoring | supply chain resilience | resilient supply chains, supply-chain resilience | Seed |
-| Reshoring | supply chain security | secure supply chains | Seed |
-| Defense | aeronautical |  | N-grams |
-| Defense | aeronautics sector |  | N-grams |
-| Defense | aerospace |  | N-grams |
-| Defense | air base |  | N-grams |
-| Defense | ammunition production | munitions production, munitions | Seed |
-| Defense | armament | armaments | Seed |
-| Defense | armed forces |  | N-grams |
-| Defense | armed forces commissariat |  | N-grams |
-| Defense | armed forces logistics |  | Embeddings |
-| Defense | armed forces materiel |  | Embeddings |
-| Defense | armies |  | N-grams |
-| Defense | armored |  | N-grams |
-| Defense | army |  | N-grams |
-| Defense | army commissariat |  | N-grams |
-| Defense | army commissariat service |  | N-grams |
-| Defense | army materiel |  | N-grams |
-| Defense | artillery |  | Embeddings |
-| Defense | civil defence and resilience |  | Embeddings |
-| Defense | combat vehicles |  | N-grams |
-| Defense | defence industrial base | defense industrial base, defence industry, defense industry | Seed |
-| Defense | defence procurement | defense procurement, military procurement | Seed |
-| Defense | defence supply chain | defense supply chain, defence supply chains | Seed |
-| Defense | defend our country |  | N-grams |
-| Defense | defense | defence | Seed |
-| Defense | defense agency |  | Embeddings |
-| Defense | defense and security company |  | Embeddings |
-| Defense | defense and security solutions |  | Embeddings |
-| Defense | defense authorities |  | N-grams |
-| Defense | defense branches |  | Embeddings |
-| Defense | defense capabilities |  | N-grams |
-| Defense | defense facilities |  | Embeddings |
-| Defense | defense forces |  | Embeddings |
-| Defense | defense logistics |  | Embeddings |
-| Defense | defense materiel |  | N-grams |
-| Defense | defense policy |  | Embeddings |
-| Defense | defense research |  | Embeddings |
-| Defense | defense research institute |  | Embeddings |
-| Defense | defense secrecy |  | N-grams |
-| Defense | defense sector |  | N-grams |
-| Defense | defense systems |  | N-grams |
-| Defense | deployed for war |  | N-grams |
-| Defense | explosives |  | Embeddings |
-| Defense | firearms |  | Embeddings |
-| Defense | forces commissariat service |  | N-grams |
-| Defense | forces in mainland |  | N-grams |
-| Defense | fortifications |  | Embeddings |
-| Defense | french navy |  | N-grams |
-| Defense | military capability |  | N-grams |
-| Defense | military equipment | defence equipment, defense equipment | Seed |
-| Defense | military helicopters |  | N-grams |
-| Defense | military infrastructure |  | N-grams |
-| Defense | military operations |  | N-grams |
-| Defense | military personnel |  | N-grams |
-| Defense | military unit |  | Embeddings |
-| Defense | military vehicles |  | N-grams |
-| Defense | missile |  | Embeddings |
-| Defense | national navy |  | N-grams |
-| Defense | nato |  | N-grams |
-| Defense | naval |  | N-grams |
-| Defense | naval base |  | N-grams |
-| Defense | overseas and abroad |  | N-grams |
-| Defense | submarines |  | N-grams |
-| Defense | total defense authority |  | N-grams |
-| Defense | total military duty |  | N-grams |
-| Defense | warfare |  | Embeddings |
-| Defense | weapon |  | Embeddings |
-| Defense | weapon systems |  | N-grams |
-| Defense | weapons |  | N-grams |
-| Critical materials | batteries |  | N-grams |
-| Critical materials | battery materials | battery raw materials | Seed |
-| Critical materials | battery recycling | recycling of batteries | Literature review |
-| Critical materials | battery storage |  | Embeddings |
-| Critical materials | critical metals | strategic metals | Seed |
-| Critical materials | critical raw materials | critical minerals, CRMA, Critical Raw Materials Act | Seed |
-| Critical materials | lithium |  | Seed |
-| Critical materials | mining and mineral |  | Embeddings |
-| Critical materials | precious metals |  | Embeddings |
-| Critical materials | rare earths | rare earth elements, rare earth metals | Seed |
-| Critical materials | raw materials security | security of raw materials, raw material supply | Seed |
-| Critical materials | strategic raw materials | strategic materials | Seed |
-| Critical materials | strategic resource |  | Embeddings |
-| Energy security | carbon capture | CCS, CCUS, carbon capture and storage, bio-CCS | Literature review |
-| Energy security | critical infrastructure protection |  | Seed |
-| Energy security | electrolyser | electrolyzer, electrolysis | Literature review |
-| Energy security | energy security | energy independence, energy sovereignty | Seed |
-| Energy security | energy storage | grid-scale storage, battery energy storage, BESS | Literature review |
-| Energy security | gas supply diversification | diversification of gas supply, LNG supply | Seed |
-| Energy security | grid resilience | resilient energy system | Seed |
-| Energy security | hybrit | hybrit project, hydrogen breakthrough ironmaking technology | Named projects |
-| Energy security | hydrogen | green hydrogen, hydrogen production, hydrogen storage | Literature review |
-| Energy security | nuclear |  | N-grams |
-| Energy security | nuclear power |  | N-grams |
-| Energy security | nuclear power plant |  | N-grams |
-| Energy security | security of supply | supply security, secure energy supply | Seed |
-| Energy security | solar power | solar energy, solar cells, solar panels, solar module, photovoltaic, solar park | Literature review |
-| Energy security | stegra | h2 green steel, h2gs | Named projects |
-| Energy security | wind power | wind turbine, wind farm, offshore wind, onshore wind, wind energy | Literature review |
-| Trade compliance | air freight |  | N-grams |
-| Trade compliance | anti-dumping | anti dumping, trade defence instruments | Seed |
-| Trade compliance | CBAM | carbon border adjustment mechanism, carbon border adjustment | Seed |
-| Trade compliance | creating shipping documents |  | N-grams |
-| Trade compliance | customs administration |  | Embeddings |
-| Trade compliance | customs agency |  | N-grams |
-| Trade compliance | customs board |  | Embeddings |
-| Trade compliance | customs clearance |  | N-grams |
-| Trade compliance | customs compliance | customs regulations, customs legislation | Seed |
-| Trade compliance | customs crime |  | Embeddings |
-| Trade compliance | customs declarations |  | N-grams |
-| Trade compliance | customs documentation |  | Embeddings |
-| Trade compliance | customs documents |  | N-grams |
-| Trade compliance | customs handling |  | N-grams |
-| Trade compliance | customs management |  | N-grams |
-| Trade compliance | customs office |  | Embeddings |
-| Trade compliance | customs procedures |  | Embeddings |
-| Trade compliance | customs processing |  | N-grams |
-| Trade compliance | customs service |  | Embeddings |
-| Trade compliance | deforestation regulation | EUDR | Seed |
-| Trade compliance | dual-use goods | dual use items, dual-use items, dual use goods | Seed |
-| Trade compliance | ESG sourcing | responsible sourcing, sustainable sourcing, ethical sourcing | Seed |
-| Trade compliance | export controls | export control, export licensing | Seed |
-| Trade compliance | export documentation |  | Embeddings |
-| Trade compliance | exports |  | Embeddings |
-| Trade compliance | global value chains |  | Seed |
-| Trade compliance | incoterms |  | N-grams |
-| Trade compliance | proliferation |  | N-grams |
-| Trade compliance | rules of origin | preferential origin, origin rules | Seed |
-| Trade compliance | sanctions compliance | economic sanctions, EU sanctions | Seed |
-| Trade compliance | supply chain due diligence | CSDDD, corporate sustainability due diligence | Seed |
-| Trade compliance | swedish customs administration |  | N-grams |
-| Trade compliance | telemigration |  | Seed |
-| Trade compliance | trade compliance | global trade compliance, international trade compliance | Seed |
-| Trade compliance | transport logistics |  | N-grams |
-| Trade compliance | wholesale and foreign |  | N-grams |
-| Diversification | ai gigafactory | AI gigafactories, AI factory, AI factories | InvestAI seed |
-| Diversification | aleph alpha |  | Provider review |
-| Diversification | alternative to american | alternative to US, alternative to the american | Embeddings (Lesjeudis) |
-| Diversification | bleu | (capitalised and only near a cloud-related word) | Provider review |
-| Diversification | challenges of sovereignty |  | Embeddings (Lesjeudis) |
-| Diversification | cloud de confiance |  | Provider review |
-| Diversification | cloud temple |  | Provider review |
-| Diversification | data sovereignty | sovereignty of data, data residency | Lightcast review |
-| Diversification | delos cloud |  | Provider review |
-| Diversification | digital sovereignty | sovereign digital, digital autonomy | InvestAI seed |
-| Diversification | eucs | European Cybersecurity Certification Scheme for Cloud Services, EU cloud certification scheme | Provider review |
-| Diversification | european cloud | european cloud provider, EU cloud | Embeddings (Lesjeudis) |
-| Diversification | eurostack |  | Provider review |
-| Diversification | free trade agreement | free trade agreements | Seed |
-| Diversification | gaia-x | gaia x | Provider review |
-| Diversification | guarantee the sovereignty |  | Embeddings (Lesjeudis) |
-| Diversification | market diversification | export market diversification, diversification of export markets | Seed |
-| Diversification | national sovereignty |  | Embeddings (Lesjeudis) |
-| Diversification | numspot |  | Provider review |
-| Diversification | outscale |  | Provider review |
-| Diversification | ovhcloud |  | Provider review |
-| Diversification | s3ns |  | Provider review |
-| Diversification | scaleway |  | Provider review |
-| Diversification | secnumcloud | secnum cloud, secnumcloud 3.2 | Provider review |
-| Diversification | secure sovereign cloud security |  | Embeddings (Lesjeudis) |
-| Diversification | sovereign ai | sovereign artificial intelligence | InvestAI seed |
-| Diversification | sovereign and sustainable |  | Embeddings (Lesjeudis) |
-| Diversification | sovereign capabilities |  | Embeddings (Lesjeudis) |
-| Diversification | sovereign capacities |  | Embeddings (Lesjeudis) |
-| Diversification | sovereign cloud | sovereign cloud provider, EU sovereign cloud | InvestAI seed |
-| Diversification | sovereign solutions |  | Embeddings (Lesjeudis) |
-| Diversification | stackit |  | Provider review |
-| Diversification | trade diversification | diversification of trade | Seed |
+| Term | Spelling variants | Channel | Source |
+|:-----------------|:--------------------------|:-----------|:-----------|
+| aeronautical |  | Defense | N-grams |
+| aeronautics sector |  | Defense | N-grams |
+| aerospace |  | Defense | N-grams |
+| ai gigafactory | AI gigafactories, AI factory, AI factories | Diversification | InvestAI seed |
+| air base |  | Defense | N-grams |
+| air freight |  | Trade compliance | N-grams |
+| aleph alpha |  | Diversification | Sovereignty employer |
+| alternative to american | alternative to US, alternative to the american | Diversification | Embeddings (Lesjeudis) |
+| ammunition production | munitions production, munitions | Defense | Seed |
+| anti-dumping | anti dumping, trade defence instruments | Trade compliance | Seed |
+| armament | armaments | Defense | Seed |
+| armed forces |  | Defense | N-grams |
+| armed forces commissariat |  | Defense | N-grams |
+| armed forces logistics |  | Defense | Embeddings |
+| armed forces materiel |  | Defense | Embeddings |
+| armies |  | Defense | N-grams |
+| armored |  | Defense | N-grams |
+| army |  | Defense | N-grams |
+| army commissariat |  | Defense | N-grams |
+| army commissariat service |  | Defense | N-grams |
+| army materiel |  | Defense | N-grams |
+| artillery |  | Defense | Embeddings |
+| batteries |  | Critical materials | N-grams |
+| battery manufacturing | battery production, battery cell production, gigafactory, battery factory, cell manufacturing | Reshoring | Literature review |
+| battery materials | battery raw materials | Critical materials | Seed |
+| battery recycling | recycling of batteries | Critical materials | Literature review |
+| battery storage |  | Critical materials | Embeddings |
+| bleu | (capitalised and only near a cloud-related word) | Diversification | Sovereignty employer |
+| carbon capture | CCS, CCUS, carbon capture and storage, bio-CCS | Energy security | Literature review |
+| CBAM | carbon border adjustment mechanism, carbon border adjustment | Trade compliance | Seed |
+| challenges of sovereignty |  | Diversification | Embeddings (Lesjeudis) |
+| China plus one | China+1, China +1, China plus 1 | Reshoring | Seed |
+| civil defence and resilience |  | Defense | Embeddings |
+| cloud de confiance |  | Diversification | Sovereignty employer |
+| cloud temple |  | Diversification | Sovereignty employer |
+| combat vehicles |  | Defense | N-grams |
+| creating shipping documents |  | Trade compliance | N-grams |
+| critical infrastructure protection |  | Energy security | Seed |
+| critical metals | strategic metals | Critical materials | Seed |
+| critical raw materials | critical minerals, CRMA, Critical Raw Materials Act | Critical materials | Seed |
+| customs administration |  | Trade compliance | Embeddings |
+| customs agency |  | Trade compliance | N-grams |
+| customs board |  | Trade compliance | Embeddings |
+| customs clearance |  | Trade compliance | N-grams |
+| customs compliance | customs regulations, customs legislation | Trade compliance | Seed |
+| customs crime |  | Trade compliance | Embeddings |
+| customs declarations |  | Trade compliance | N-grams |
+| customs documentation |  | Trade compliance | Embeddings |
+| customs documents |  | Trade compliance | N-grams |
+| customs handling |  | Trade compliance | N-grams |
+| customs management |  | Trade compliance | N-grams |
+| customs office |  | Trade compliance | Embeddings |
+| customs procedures |  | Trade compliance | Embeddings |
+| customs processing |  | Trade compliance | N-grams |
+| customs service |  | Trade compliance | Embeddings |
+| data sovereignty | sovereignty of data, data residency | Diversification | Lightcast review |
+| de-risking | derisking, de-risk | Reshoring | Seed |
+| defence industrial base | defense industrial base, defence industry, defense industry | Defense | Seed |
+| defence procurement | defense procurement, military procurement | Defense | Seed |
+| defence supply chain | defense supply chain, defence supply chains | Defense | Seed |
+| defend our country |  | Defense | N-grams |
+| defense | defence | Defense | Seed |
+| defense agency |  | Defense | Embeddings |
+| defense and security company |  | Defense | Embeddings |
+| defense and security solutions |  | Defense | Embeddings |
+| defense authorities |  | Defense | N-grams |
+| defense branches |  | Defense | Embeddings |
+| defense capabilities |  | Defense | N-grams |
+| defense facilities |  | Defense | Embeddings |
+| defense forces |  | Defense | Embeddings |
+| defense logistics |  | Defense | Embeddings |
+| defense materiel |  | Defense | N-grams |
+| defense policy |  | Defense | Embeddings |
+| defense research |  | Defense | Embeddings |
+| defense research institute |  | Defense | Embeddings |
+| defense secrecy |  | Defense | N-grams |
+| defense sector |  | Defense | N-grams |
+| defense systems |  | Defense | N-grams |
+| deforestation regulation | EUDR | Trade compliance | Seed |
+| deglobalization |  | Reshoring | Seed |
+| delos cloud |  | Diversification | Sovereignty employer |
+| deployed for war |  | Defense | N-grams |
+| digital sovereignty | sovereign digital, digital autonomy | Diversification | InvestAI seed |
+| dual sourcing | dual-sourcing, multi-sourcing | Reshoring | Seed |
+| dual-use goods | dual use items, dual-use items, dual use goods | Trade compliance | Seed |
+| electrolyser | electrolyzer, electrolysis | Energy security | Literature review |
+| energy security | energy independence, energy sovereignty | Energy security | Seed |
+| energy storage | grid-scale storage, battery energy storage, BESS | Energy security | Literature review |
+| ESG sourcing | responsible sourcing, sustainable sourcing, ethical sourcing | Trade compliance | Seed |
+| eucs | European Cybersecurity Certification Scheme for Cloud Services, EU cloud certification scheme | Diversification | Sovereignty employer |
+| european cloud | european cloud provider, EU cloud | Diversification | Embeddings (Lesjeudis) |
+| eurostack |  | Diversification | Sovereignty employer |
+| explosives |  | Defense | Embeddings |
+| export controls | export control, export licensing | Trade compliance | Seed |
+| export documentation |  | Trade compliance | Embeddings |
+| exports |  | Trade compliance | Embeddings |
+| firearms |  | Defense | Embeddings |
+| forces commissariat service |  | Defense | N-grams |
+| forces in mainland |  | Defense | N-grams |
+| fortifications |  | Defense | Embeddings |
+| free trade agreement | free trade agreements | Diversification | Seed |
+| french navy |  | Defense | N-grams |
+| friend-shoring | friendshoring, ally-shoring | Reshoring | Seed |
+| gaia-x | gaia x | Diversification | Sovereignty employer |
+| gas supply diversification | diversification of gas supply, LNG supply | Energy security | Seed |
+| global value chains |  | Trade compliance | Seed |
+| grid resilience | resilient energy system | Energy security | Seed |
+| guarantee the sovereignty |  | Diversification | Embeddings (Lesjeudis) |
+| hybrit | hybrit project, hydrogen breakthrough ironmaking technology | Energy security | EU sovereignty projects |
+| hydrogen | green hydrogen, hydrogen production, hydrogen storage | Energy security | Literature review |
+| incoterms |  | Trade compliance | N-grams |
+| iris² | iris2, iris squared | Reshoring | EU sovereignty projects |
+| lithium |  | Critical materials | Seed |
+| made in Europe | buy European, European preference | Reshoring | Seed |
+| market diversification | export market diversification, diversification of export markets | Diversification | Seed |
+| military capability |  | Defense | N-grams |
+| military equipment | defence equipment, defense equipment | Defense | Seed |
+| military helicopters |  | Defense | N-grams |
+| military infrastructure |  | Defense | N-grams |
+| military operations |  | Defense | N-grams |
+| military personnel |  | Defense | N-grams |
+| military unit |  | Defense | Embeddings |
+| military vehicles |  | Defense | N-grams |
+| mining and mineral |  | Critical materials | Embeddings |
+| missile |  | Defense | Embeddings |
+| national navy |  | Defense | N-grams |
+| national sovereignty |  | Diversification | Embeddings (Lesjeudis) |
+| nato |  | Defense | N-grams |
+| naval |  | Defense | N-grams |
+| naval base |  | Defense | N-grams |
+| nearshoring | near-shoring, near shoring | Reshoring | Seed |
+| northvolt | northvolt ett, northvolt labs, northvolt ab, northvolt revolt | Reshoring | EU sovereignty projects |
+| nuclear |  | Energy security | N-grams |
+| nuclear power |  | Energy security | N-grams |
+| nuclear power plant |  | Energy security | N-grams |
+| numspot |  | Diversification | Sovereignty employer |
+| onshoring | on-shoring | Reshoring | Seed |
+| outscale |  | Diversification | Sovereignty employer |
+| overseas and abroad |  | Defense | N-grams |
+| ovhcloud |  | Diversification | Sovereignty employer |
+| precious metals |  | Critical materials | Embeddings |
+| produced in sweden |  | Reshoring | Embeddings |
+| proliferation |  | Trade compliance | N-grams |
+| rare earths | rare earth elements, rare earth metals | Critical materials | Seed |
+| raw materials security | security of raw materials, raw material supply | Critical materials | Seed |
+| reliable supplier |  | Reshoring | Embeddings |
+| reshoring | re-shoring | Reshoring | Seed |
+| rules of origin | preferential origin, origin rules | Trade compliance | Seed |
+| s3ns |  | Diversification | Sovereignty employer |
+| sanctions compliance | economic sanctions, EU sanctions | Trade compliance | Seed |
+| scaleway |  | Diversification | Sovereignty employer |
+| secnumcloud | secnum cloud, secnumcloud 3.2 | Diversification | Sovereignty employer |
+| secure sovereign cloud security |  | Diversification | Embeddings (Lesjeudis) |
+| security of supply | supply security, secure energy supply | Energy security | Seed |
+| semiconductor sovereignty | chip sovereignty, technological sovereignty | Reshoring | Seed |
+| semiconductors |  | Reshoring | Embeddings |
+| solar power | solar energy, solar cells, solar panels, solar module, photovoltaic, solar park | Energy security | Literature review |
+| sovereign ai | sovereign artificial intelligence | Diversification | InvestAI seed |
+| sovereign and sustainable |  | Diversification | Embeddings (Lesjeudis) |
+| sovereign capabilities |  | Diversification | Embeddings (Lesjeudis) |
+| sovereign capacities |  | Diversification | Embeddings (Lesjeudis) |
+| sovereign cloud | sovereign cloud provider, EU sovereign cloud | Diversification | InvestAI seed |
+| sovereign solutions |  | Diversification | Embeddings (Lesjeudis) |
+| stackit |  | Diversification | Sovereignty employer |
+| stegra | h2 green steel, h2gs | Energy security | EU sovereignty projects |
+| strategic autonomy | open strategic autonomy, economic security | Reshoring | Seed |
+| strategic raw materials | strategic materials | Critical materials | Seed |
+| strategic resource |  | Critical materials | Embeddings |
+| strategic sourcing |  | Reshoring | Embeddings |
+| submarines |  | Defense | N-grams |
+| supplier base |  | Reshoring | Embeddings |
+| supply chain diversification | diversify supply chains, diversified supply chain | Reshoring | Seed |
+| supply chain due diligence | CSDDD, corporate sustainability due diligence | Trade compliance | Seed |
+| supply chain resilience | resilient supply chains, supply-chain resilience | Reshoring | Seed |
+| supply chain security | secure supply chains | Reshoring | Seed |
+| swedish customs administration |  | Trade compliance | N-grams |
+| telemigration |  | Trade compliance | Seed |
+| total defense authority |  | Defense | N-grams |
+| total military duty |  | Defense | N-grams |
+| trade compliance | global trade compliance, international trade compliance | Trade compliance | Seed |
+| trade diversification | diversification of trade | Diversification | Seed |
+| transport logistics |  | Trade compliance | N-grams |
+| warfare |  | Defense | Embeddings |
+| weapon |  | Defense | Embeddings |
+| weapon systems |  | Defense | N-grams |
+| weapons |  | Defense | N-grams |
+| wholesale and foreign |  | Trade compliance | N-grams |
+| wind power | wind turbine, wind farm, offshore wind, onshore wind, wind energy | Energy security | Literature review |
+
 
 : The terms of the deglobalization lexicon (188 terms), by channel. {#tbl-full-lexicon}
 

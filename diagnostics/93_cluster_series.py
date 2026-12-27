@@ -40,6 +40,14 @@ NUTS-2 region; unplaced postings (vague, outside, unmatched) are left out and th
 HHI = (HHI - 1/R) / (1 - 1/R), R = regions of the country (SE 8, FR 22, DE 38 in the NUTS 2021 files). Compare clusters within a
 board, not across boards. The number of placed postings is shown next to each HHI; no reliability cut-off is applied.
 
+Tagged share inside each cluster over time (--tag-trend; a separate mode that writes only its own files and then stops)
+    share = weighted tagged postings of the cluster / all weighted postings of the cluster, per period. The denominator is the
+    cluster, not the board. Slope = weighted slope of that share on time over the ISO weeks in which the cluster has postings, in
+    points per year; p (one-sided, rise) shuffles whole weeks; q = Benjamini-Hochberg over the clusters tested. No event and no
+    minimum number of postings. Any intensity and medium or high are both given, whatever --min-intensity says. Each rise is
+    repeated without the most repeated ad among the tagged postings and, with --tag-employer REGEX, without that employer.
+    Output: docs/tagtrend_<tag>.md, data/cluster/tagtrend_<tag>.csv, data/cluster/tagtrend_series_<tag>.csv
+
 Run (project root, venv active), jobbland example:
     python -m diagnostics.93_cluster_series --board jobbland --country SE --input A --event AccelerateEU=2026-04-22 --corpus data/raw/corpus_jobbland.se_2024-01_2024-12.jsonl data/raw/corpus_jobbland.se_2025-01_2025-12.jsonl data/raw/corpus_jobbland.se_2026-01_2026-08.jsonl data/raw/corpus_jobbland.se_2026-09_2026-09.jsonl --tags data/tagged/tags_v12_jobbland.final.post.jsonl
 """
@@ -110,6 +118,141 @@ def q95(a, axis=0):
     return np.quantile(a, [0.025, 0.975], axis=axis)
 
 
+def rise(wk, w, y, rng, n_perm):
+    """Weighted slope of the tagged share on time (points per year) and the one-sided p of a rise, shuffling whole weeks."""
+    t, ix = np.unique(wk, return_inverse=True)
+    if len(t) < 3 or y.sum() == 0:
+        return float("nan"), float("nan")
+    n = np.bincount(ix, weights=w)
+    e = np.bincount(ix, weights=w * y) - n * (w * y).sum() / w.sum()    # tagged weight above the cluster's overall share
+    x = (t - t.mean()) / 365.25
+
+    def slope(X):
+        c = X - (X @ n)[:, None] / n.sum()
+        return (c @ e) / (c ** 2 @ n)
+    obs = slope(x[None, :])[0]
+    sh = slope(rng.permuted(np.tile(x, (n_perm, 1)), axis=1))
+    return 100 * obs, (1 + (sh >= obs - 1e-12).sum()) / (n_perm + 1)
+
+
+def bh(p):
+    """Benjamini-Hochberg values; missing p stay missing."""
+    p = np.asarray(p, float)
+    q = np.full(len(p), np.nan)
+    ok = np.where(~np.isnan(p))[0]
+    if len(ok):
+        o = ok[np.argsort(p[ok])]
+        v = p[o] * len(o) / np.arange(1, len(o) + 1)
+        q[o] = np.minimum(np.minimum.accumulate(v[::-1])[::-1], 1)
+    return q
+
+
+def tag_trend(a, rows, ids, cl, w, ttl, dup, unl):
+    """Tagged share inside each cluster over time (see the module text)."""
+    rng = np.random.default_rng(a.seed)
+    tagged = {}
+    for p in a.tags:
+        for l in open(p, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                if r.get("ok") and r.get("channel") in CH:
+                    tagged[str(r["posting_id"])] = (r["channel"], r.get("intensity") or "low")
+    if unl > 0.01 * len(ids):
+        print(f"WARNING: {unl:,} of {len(ids):,} postings have no cluster label. The labels file may belong to another run.")
+    wk = np.array([(lambda d: d.toordinal() - d.weekday())(date.fromisoformat(r["day"])) for r in rows])
+    per = np.array([quarter(r["day"]) for r in rows])
+    ps = sorted(set(per))
+    desc = [r["item"].get("description") or "" for r in rows]
+    ad = np.array([re.sub(r"\W+", " ", d[:80].lower()).strip() or f"__none_{j}" for j, d in enumerate(desc)])
+    emp = np.array([bool(a.tag_employer and re.search(a.tag_employer, d[:1500], re.I)) for d in desc])
+    ys = {"any": np.array([i in tagged for i in ids], float),
+          "medium": np.array([i in tagged and tagged[i][1] in ("medium", "high") for i in ids], float)}
+    y = ys["any"]
+    chan = np.array([tagged[i][0] if i in tagged else "" for i in ids])
+    n = max(1, min(a.growth_window or a.min_history, len(ps) // 2))
+    early, late = np.isin(per, ps[:n]), np.isin(per, ps[-n:])
+    share = lambda m, v: float((w[m] * v[m]).sum() / w[m].sum()) if m.any() else float("nan")
+
+    out, ser = [], {}
+    for c in ["ALL"] + sorted(set(cl.tolist())):
+        m = np.ones(len(rows), bool) if c == "ALL" else cl == c
+        t = m & (y > 0)
+        r = {"cluster": c, "taken": int(m.sum()), "tagged_any": int(t.sum()), "tagged_medium": int(ys["medium"][m].sum()),
+             "top_channel": Counter(chan[t].tolist()).most_common(1)[0][0] if t.any() else "",
+             "taken_early": int((m & early).sum()), "tagged_early": int((t & early).sum()),
+             "taken_late": int((m & late).sum()), "tagged_late": int((t & late).sum())}
+        for k, v in ys.items():
+            r[f"early_{k}"], r[f"late_{k}"] = share(m & early, v), share(m & late, v)
+            r[f"slope_{k}"], r[f"p_{k}"] = rise(wk[m], w[m], v[m], rng, a.tag_perm)
+        for k in ("top_ad", "employer"):
+            r[f"{k}_share_of_tagged"] = r[f"p_without_{k}"] = float("nan")
+        if t.any():
+            g, k = Counter(ad[t].tolist()).most_common(1)[0]
+            r["top_ad_share_of_tagged"] = k / int(t.sum())
+            tests = [("top_ad", ad == g)]
+            if a.tag_employer:
+                r["employer_share_of_tagged"] = float(emp[t].mean())
+                tests.append(("employer", emp))
+            for k, drop in tests:
+                z = m & ~drop
+                if r["slope_any"] > 0 and z.any():
+                    r[f"p_without_{k}"] = rise(wk[z], w[z], y[z], rng, a.tag_perm)[1]
+        r["titles"] = "whole board" if c == "ALL" else " / ".join(x for x, _ in Counter(ttl.get(ids[j]) or rows[j]["item"].get("title") or "" for j in np.where(m)[0]).most_common(3))
+        out.append(r)
+        for q in ps:
+            z = m & (per == q)
+            ser[c, q] = {"cluster": c, "period": q, "taken": int(z.sum()), "tagged_any": int(y[z].sum()), "tagged_medium": int(ys["medium"][z].sum()),
+                         "share_any": share(z, y), "share_medium": share(z, ys["medium"])}
+    real = [r for r in out if r["cluster"] != "ALL" and r["cluster"] >= 0]
+    for k in ys:
+        for r, q in zip(real, bh([r[f"p_{k}"] for r in real])):
+            s = r[f"slope_{k}"]
+            r[f"q_{k}"] = q
+            r[f"status_{k}"] = ("no tagged posting" if r[f"tagged_{k}"] == 0 else "too few weeks" if s != s else "not rising" if s <= 0
+                                else "clear" if q <= 0.10 else "suggestive" if r[f"p_{k}"] < 0.05 else "up")
+    tag = f"{a.board}_{a.input}" + ("" if a.weight_mode == "page" else f"_w{a.weight_mode}") + ("" if a.period == "quarter" else "_month") + ("" if a.d_from == "0000-00-00" and a.d_to == "9999-99-99" else f"_{a.d_from}_{a.d_to}")
+    Path("docs").mkdir(exist_ok=True)
+    Path("data/cluster").mkdir(parents=True, exist_ok=True)
+    for fn, data, keys in ((f"data/cluster/tagtrend_{tag}.csv", out, list(real[0])), (f"data/cluster/tagtrend_series_{tag}.csv", list(ser.values()), list(ser["ALL", ps[0]]))):
+        with open(fn, "w", newline="", encoding="utf-8") as f:
+            wr = csv.DictWriter(f, fieldnames=keys, restval="")
+            wr.writeheader()
+            wr.writerows(data)
+
+    pc = lambda v: "-" if v != v else f"{v:.1%}"
+    pv = lambda v: "-" if v != v else f"{v:.4f}"
+    ns = sum(r["p_any"] == r["p_any"] for r in real)
+    md = [f"# Tagged share inside each cluster over time: {a.board}, input {a.input}", "",
+          f"{len(rows):,} postings after {dup:,} duplicates; {len(real)} clusters; {unl} postings without a label. Early = {ps[0]} to {ps[n - 1]}, late = {ps[-n]} to {ps[-1]}, pooled. No minimum number of postings.", "",
+          "## How many clusters rise", "", "| status | any intensity | medium or high only |", "|---|---|---|"]
+    md += [f"| {s} | {sum(r['status_any'] == s for r in real)} | {sum(r['status_medium'] == s for r in real)} |"
+           for s in ("clear", "suggestive", "up", "not rising", "too few weeks", "no tagged posting")]
+    md += ["", "Clear = q at most 0.10. Suggestive = p below 0.05 but q above 0.10. Up = positive slope, not distinguishable from chance. "
+           f"{ns} clusters are tested, so about {0.05 * ns:.0f} would have p below 0.05 by chance; {sum(r['p_any'] < 0.05 for r in real)} do.", "",
+           "## Whole board and noise, for comparison", "", "| | tagged / taken | early | late | points per year | p |", "|---|---|---|---|---|---|"]
+    md += [f"| {'whole board' if r['cluster'] == 'ALL' else 'noise'} | {r['tagged_any']}/{r['taken']} | {pc(r['early_any'])} | {pc(r['late_any'])} | {r['slope_any']:+.1f} | {pv(r['p_any'])} |"
+           for r in out if r["cluster"] in ("ALL", -1)]
+    up = sorted((r for r in real if r["slope_any"] > 0), key=lambda r: (r["p_any"], -r["tagged_any"]))
+    md += ["", "## Clusters with a rising tagged share (any intensity), smallest p first", "",
+           "| cluster | top titles | tagged / taken | top channel | early | late | points per year | p | q | status | medium or high: p, status | without top ad: p (its share of tagged) | without employer: p (its share of tagged) |",
+           "|" + "---|" * 13]
+    md += [f"| {r['cluster']} | {r['titles'].replace('|', '/')[:90]} | {r['tagged_any']}/{r['taken']} | {r['top_channel']} | {pc(r['early_any'])} ({r['tagged_early']}/{r['taken_early']}) | "
+           f"{pc(r['late_any'])} ({r['tagged_late']}/{r['taken_late']}) | {r['slope_any']:+.1f} | {pv(r['p_any'])} | {pv(r['q_any'])} | {r['status_any']} | {pv(r['p_medium'])}, {r['status_medium']} | "
+           f"{pv(r['p_without_top_ad'])} ({pc(r['top_ad_share_of_tagged'])}) | {pv(r['p_without_employer'])} ({pc(r['employer_share_of_tagged'])}) |" for r in up]
+    md += ["", "## Series of the clear and suggestive clusters: tagged / taken (weighted share)", "",
+           "| cluster | " + " | ".join(ps) + " |", "|" + "---|" * (len(ps) + 1)]
+    for c in ["ALL"] + [r["cluster"] for r in up if r["status_any"] in ("clear", "suggestive")]:
+        md.append(f"| {'whole board' if c == 'ALL' else c} | " + " | ".join(f"{ser[c, q]['tagged_any']}/{ser[c, q]['taken']} ({pc(ser[c, q]['share_any'])})" for q in ps) + " |")
+    md += ["", "## Reading notes", "",
+           "- Counts are postings taken and shares are weighted, so a share can differ from the ratio of the counts.",
+           "- A rise here does not say that the cluster gains share of the board; that is the growth section of docs/emergence_*.md.",
+           "- If the tagged share of the whole board rises as much, the rise is not specific to the cluster.",
+           "- A rise that disappears without the top ad or without the employer is a posting wave of one source.",
+           "- A cluster with few tagged postings can only show a very large rise: 'up' or 'not rising' there means not detectable, not absent."]
+    Path(f"docs/tagtrend_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"docs/tagtrend_{tag}.md written: {sum(r['status_any'] == 'clear' for r in real)} clear, {sum(r['status_any'] == 'suggestive' for r in real)} suggestive, of {len(real)} clusters")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--board", required=True)
@@ -149,7 +292,12 @@ def main():
     ap.add_argument("--growth-weight", choices=["quarters", "pooled"], default="quarters",
                     help="growth windows: 'quarters' (default) = the share of each quarter, then the plain average of those shares, so every quarter weighs the same and "
                          "a window of consecutive quarters holds all seasons equally; 'pooled' = all postings of the window together (busy quarters dominate)")
+    ap.add_argument("--tag-trend", action="store_true", help="only follow the tagged share inside each cluster over time, write docs/tagtrend_* and data/cluster/tagtrend_*, and stop; no other file is written")
+    ap.add_argument("--tag-employer", default="", help="--tag-trend: regular expression of an employer (first 1,500 description characters, case ignored); each rise is repeated without its postings")
+    ap.add_argument("--tag-perm", type=int, default=5000, help="--tag-trend: shuffles of the weeks per cluster")
     a = ap.parse_args()
+    if a.tag_trend and not a.tags:
+        ap.error("--tag-trend needs --tags")
     PERIOD[0] = a.period
     if a.threshold is None:
         a.threshold = 100 if a.period == "quarter" else 100 / 3
@@ -218,6 +366,9 @@ def main():
         w = unit_d[dix]
     else:
         unit_d = W_d / n_d
+    if a.tag_trend:
+        tag_trend(a, rows, ids, cl, w, ttl, dup, unl)
+        return
     qs = sorted({quarter(d) for d in days})
     qix_day = np.array([qs.index(quarter(d)) for d in days])
     clusters = sorted(set(cl.tolist()))

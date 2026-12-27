@@ -1,0 +1,24 @@
+﻿ending,titles,beginnings,decision,reason,spellings,example
+mini job / temporary worker,39,5,remove,remove list,mini job / temporary worker,Postman - mini job / temporary worker
+also career changers,26,19,remove,remove list,also career changers | also career changers!,Salesperson part-time - also career changers
+auch quereinsteiger,18,12,remove,remove list,auch Quereinsteiger,Verkäufer Werkzeuge und Eisenwaren - auch Quereinsteiger
+on-call worker / temporary worker,15,2,remove,remove list,on-call worker / temporary worker,Postman - on-call worker / temporary worker
+on-site in essen,11,8,remove,frequent ending,On-site in Essen,AI Prompt Evaluators with Japanese - On-site in Essen
+ce,9,3,keep,too few titles or beginnings,CE,Professional driver / truck driver - CE
+hydraulics,8,2,keep,too few titles or beginnings,hydraulics | Hydraulics,Service technician / system technician / mechanic fluid service - hydraulics
+full time,7,6,keep,too few titles or beginnings,full time | Full time,Branch manager - full time
+vollzeit,7,6,remove,remove list,Vollzeit,Kaufmännischer Mitarbeiter im Kraftstoff- und Energiehandel - Vollzeit
+fur die labormontage,7,2,keep,too few titles or beginnings,für die Labormontage,Elektriker - für die Labormontage
+mattresses & bedding,6,1,keep,too few titles or beginnings,mattresses & bedding,Salesperson / customer advisor - mattresses & bedding
+full or part-time,6,2,keep,too few titles or beginnings,full or part-time,Commercial processing of central shopping - full or part-time
+energy transition,5,2,keep,too few titles or beginnings,Energy Transition,Senior Engineer Process Engineering - Energy Transition
+part-time,5,3,remove,remove list,part-time,Laundry service worker - part-time
+full-time or part-time,5,5,keep,too few titles or beginnings,full-time or part-time,"Technical assistant / laboratory assistant in sensor development - (area of chemistry, physics, pharmacy, biology, microtechnology, mechatronics, electronics) - full-time or part-time"
+hydraulik,5,1,keep,too few titles or beginnings,Hydraulik,Servicemonteur/ Servicetechniker/ Mechaniker Industrieservice - Hydraulik
+"sanitar-, heizungs- & klimatechnik",5,3,keep,too few titles or beginnings,"Sanitär-, Heizungs- und Klimatechnik","Gesellen - Sanitär-, Heizungs- und Klimatechnik"
+permanent,2,2,remove,remove list,permanent,Cook - permanent
+full-time,2,2,remove,remove list,full-time,Commercial management in a family-run bakery - full-time
+hybrid,1,1,remove,remove list,hybrid,Employee sales management - hybrid
+remote,1,1,remove,remove list,remote,Courier - remote
+teilzeit,1,1,remove,remove list,Teilzeit,Finanzbuchhalter - Mitarbeiter Finanzbuchhaltung - Teilzeit - Vollzeit - Köln Weiden 50858
+linux,1,1,keep,keep list,Linux,IT- Systemadministrator - Linux

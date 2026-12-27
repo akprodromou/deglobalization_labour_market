@@ -1,0 +1,177 @@
+﻿ending,titles,beginnings,decision,reason,spellings,example
+cdi,175,149,remove,remove list,CDI | - CDI,Cloud Engineer - SRE Profile - CDI
+defense & security,158,114,remove,remove list,Defense & Security | Defense and Security | Defense & Security Space | Defense & Security Area,Full Stack Developer - Defense & Security
+aeroline,117,71,remove,remove list,Aeroline | Aéroline,Engineer - DevOps - Aeroline
+financial services,115,78,remove,remove list,Financial Services | Financial services | financial services | FINANCIAL SERVICES,C# .NET Developer - Financial Services
+cybersecurity,106,75,keep,keep list,Cybersecurity | cybersecurity,Team Leader - Cybersecurity
+industry,89,70,remove,remove list,Industry | Industry Sector | Industry sector,Application Support Officer - Industry
+services financiers,80,49,remove,remove list,Services Financiers | Services financiers,Business Analyst - Services Financiers
+defense & securite,75,61,remove,remove list,Défense & Sécurité | Espace Défense & Sécurité | BU Défense & Sécurité | Défense et Sécurité,Directeur/trice de Compte - Défense & Sécurité
+java,72,36,keep,keep list,Java | JAVA,Lead developer back-end - Java - Energie & Telecom
+spatial,71,65,remove,remove list,Spatial | SPATIAL | Secteur Spatial | Secteur spatial,Network Administrator - Spatial
+innovation / digital / project / organization,68,56,remove,remove list,Innovation / Digital / Project / Organization,Consultant Manager Consulting & Transformation - Innovation / Digital / Project / Organization
+cybersecurite,61,37,keep,keep list,Cybersécurité,Security Business Partner - Cybersécurité
+transport,55,33,remove,remove list,Transport | Transport Sector | Secteur Transport | secteur transport,Infrastructure and Application Project Manager - Transport Sector
+infrastructure,50,26,keep,keep list,Infrastructure,Incident Manager - Infrastructure
+it (information systems),50,45,remove,remove list,IT (Information Systems) | IT (Information systems),Project manager MOA FLEX pole - IT (Information systems)
+industrie,45,35,remove,remove list,Industrie | Secteur Industrie,Project Manager Officer (PMO) - Industrie
+dsi,41,26,remove,remove list,DSI,Information Systems Operations Engineer - DSI
+public services,38,24,remove,remove list,Public Services | Public services,Consultant - Digital Transformation - Public Services - IDF
+services publics,38,20,remove,remove list,Services Publics,Project Manager - Transformation IT - Services Publics
+senior,34,30,remove,remove list,Senior | Sénior | SENIOR | senior,React Frontend Developer - Senior
+industry & services,33,23,remove,remove list,Industry & Services | Industry and Services | industry and services,Tech Lead - Fullstack Java - Industry and Services
+cdd,31,30,remove,remove list,CDD | - CDD,server(s) - CDD
+energy & telecom,30,22,remove,remove list,Energy & Telecom | Energy and Telecom | Energy & Télécom,Technical Leader - Energy & Telecom
+it,28,17,remove,remove list,IT,Project Manager - IT - Industry and Services
+sap,25,14,keep,keep list,SAP,Functional Consultant - SAP - SAP Business line
+full stack,24,10,keep,keep list,Full Stack | Full stack,Tech Lead - Full Stack - Defense & Security
+idf,22,18,remove,remove list,IDF,Consultant - Digital Transformation - Public Services - IDF
+permanent contract,21,18,remove,remove list,Permanent contract | - Permanent contract | permanent contract,Support Technician - Permanent contract
+aeronautics,21,17,remove,remove list,Aeronautics | aeronautics | Aeronautics Sector,C++ Developer - Aeronautics - Defense & Security
+java & angular,21,13,keep,contains a job word,Java et Angular | Java & Angular | Java and Angular,Tech Lead full stack - Java & Angular - Energie & Telecom
+industrie & services,21,11,remove,remove list,Industrie & Services | Industrie et Services,Data Engineer - Industrie & Services
+innovation / digital / projet / organization,21,18,remove,remove list,Innovation / Digital / Projet / Organisation,Lead Product Designer - Innovation / Digital / Projet / Organisation
+energie & telecom,20,18,remove,remove list,Energie & Telecom | Energie & Télécom | Energie & Télecom | Energie et Télécom,Lead developer back-end - Java - Energie & Telecom
+automotive,20,13,remove,remove list,Automotive | Automotive sector | AUTOMOTIVE | automotive sector,LR - WASHER (SE) FINISHER (SE) - AUTOMOTIVE
+nuclear,20,16,remove,remove list,Nuclear | nuclear,C++ Developer - Nuclear
+business line sap,19,9,keep,keep list,Business Line SAP | Business line SAP,Functional Consultant - SAP - Business Line SAP
+finance,18,13,remove,remove list,Finance | Finance sector | Finance Sector | FINANCE,Data Engineer - Finance
+java fullstack,18,9,keep,contains a job word,Java Fullstack,Developer - Java Fullstack - Industry & Services
+digital transformation,17,10,keep,keep list,Digital Transformation | Digital transformation | DIGITAL TRANSFORMATION | digital transformation,Consultant - Digital Transformation - Public Services - IDF
+defense,17,14,remove,remove list,Defense | Defense sector | Defense Sector | Secteur Défense,Linux System Engineer - Defense Sector
+sbs,17,11,remove,remove list,SBS,CDI - Senior Marketing Analyst - SBS
+software publishing,16,12,remove,remove list,Software publishing,Senior Developer in Business Intelligence - Software publishing
+retail,16,12,remove,remove list,Retail | Retail sector | RETAIL Sector | Secteur RETAIL,SAP Functional Consultant (FI/CO) - Retail sector
+bac+5,16,2,keep,too few titles or beginnings,Bac+5 | BAC+5,AP25 - Bac+5 - DATA SCIENTIST PROFIL USAGE BATTERIE 14 VOLTS
+energie,14,11,remove,remove list,Energie | Secteur Energie,Ingénieur(e) Système - Secteur Energie
+ibm client innovation center,14,12,remove,remove list,IBM Client Innovation Center | IBM Client innovation center,Generative artificial intelligence project - IBM Client Innovation Center
+banking,13,13,remove,remove list,banking sector | Banking sector | Banking | Banking Sector,Storage Expert - banking sector
+customer & value,13,6,remove,remove list,Customer & Value,Consultant - Digital Transformation - Customer & Value
+financial,13,12,remove,remove list,Financial sector | financial sector | Financial Sector,Audit IT Trainees in Information Systems - Financial sector
+industries & services,12,8,remove,remove list,Industries et Services | Industries & Services | Industries and Services,Developer - Fullstack Java - Industries & Services
+devops,12,10,keep,keep list,DevOps | Devops | DEVOPS,Systems Administrator - Devops
+cloud,11,9,keep,keep list,Cloud | CLOUD,Architect - Cloud - Aeroline
+confirmed,11,11,remove,remove list,Confirmed,Oracle DBA Engineer - Confirmed
+angular,11,8,keep,keep list,Angular,Senior Developer - .NET - .NET Core - Angular
+medical,11,6,remove,remove list,Médical | Medical,QT Developer Engineer - Medical
+transformation digitale,11,9,keep,keep list,Transformation Digitale | Transformation digitale,Consultant Junior - Transformation Digitale
+freelance,11,11,remove,remove list,Freelance | freelance,Senior iOS Engineer - Freelance
+it (systemes d'information),11,11,remove,remove list,IT (Systèmes d'information),Concepteur - Développeur - IT (Systèmes d'information)
+nucleaire,11,8,remove,remove list,Nucléaire,Ingénieur d'études neutronique - Nucléaire
+infrastructure & cloud,11,7,keep,keep list,Infrastructure & Cloud,Chef(fe) de Projet Applicatif - Infrastructure & Cloud
+fullstack,10,5,keep,keep list,Fullstack,Developer .NET - Fullstack
+galitt,10,9,remove,remove list,Galitt | GALITT,Scrum Master - GALITT
+fixed-term contract,10,10,remove,remove list,Fixed-term contract | - Fixed-term contract,Assembler / Cabler - Fixed-term contract - Defense & Security
+sophia-antipolis,10,10,remove,frequent ending,Sophia-Antipolis | - Sophia-Antipolis,Experienced DevOps Engineer - Sophia-Antipolis
+remote,10,9,remove,remove list,REMOTE | Remote,Fullstack developer - REMOTE
+verificateur periodique des installations electriques,10,1,keep,too few titles or beginnings,Vérificateur périodique des installations électriques,CFA Socotec - Vérificateur périodique des installations électriques
+aeronautique,10,8,remove,remove list,Aéronautique | secteur aéronautique | Secteur aéronautique,Ingénieur(e) - Systèmes embarqués - Aéronautique
+data analyst,9,8,keep,too few titles or beginnings,Data Analyst | DATA ANALYST,Expert in Marketing and Communication - Data Analyst
+unannounced project,9,6,remove,remove list,Unannounced project | Unannounced Project | - Unannounced project,Programming Architect - Unannounced project
+plm,9,9,keep,keep list,PLM,MBSE Engineer - PLM - Aerospace - IDF
+edition de logiciels,9,7,remove,remove list,Edition de logiciels,Développeur/se JAVA API Rest - Edition de logiciels
+orleans,9,9,remove,remove list,Orléans,Technicien de maintenance en informatique - CDD - Orléans
+assurance,8,7,remove,remove list,Assurance | Secteur assurance,Product Owner/Proxy Product Owner Banque - Assurance
+snowdrop paris,8,6,remove,remove list,Snowdrop Paris,UI Programmer - Snowdrop Paris
+telecom,8,7,keep,keep list,Telecom Sector | Secteur Télécom | Télécom | Telecom sector,Technical and software architect - Telecom sector
+energy & utilities,8,7,remove,remove list,Energy & Utilities,Architecte Solution - Cloud - Energy & Utilities
+python,8,5,keep,keep list,Python,DevOps Database Engineer - Python
+supply chain,8,6,keep,contains a job word,Supply Chain,Data Manager - Supply Chain
+data,8,8,keep,keep list,Data | data,Directeur(trice) de Projet - Data - Services Financiers
+it & telecom,8,1,keep,too few titles or beginnings,IT & Telecom | IT & Télécom,BTOB business manager - IT & Télécom
+energy,7,7,remove,remove list,Energy | Energy sector | Energy Sector,Innovation Consultant Aid and Subsidies - Energy
+consultant ibm france,7,1,keep,too few titles or beginnings,consultant IBM France,Programme associates - consultant IBM France
+space,7,7,remove,remove list,Space | space sector | Space Sector,Ground Segment System Engineer - Space
+sophia antipolis,7,6,keep,too few titles or beginnings,Sophia Antipolis,Java or Cobol Development Engineer - Social Security - Health Social Employment - Sophia Antipolis
+payment,7,5,keep,too few titles or beginnings,Payment,Electronic banking project manager - Payment
+typescript,7,4,keep,contains a job word,Typescript | TypeScript,"Software Engineer, Integrations - TypeScript - Remote UK or France"
+people & change,7,6,keep,too few titles or beginnings,People & Change,Consultant(e) senior formation digitale - People & Change
+brain training game,7,5,keep,too few titles or beginnings,Brain Training Game,Senior Game Designer - Brain Training Game
+automobile,7,5,remove,remove list,Automobile | automobile,Développeur Banc de Test HIL - Automobile
+education / formation / recrutement,7,3,keep,too few titles or beginnings,Education / Formation / Recrutement,Data Engineer - Education / Formation / Recrutement
+software engineer,7,4,keep,too few titles or beginnings,Software Engineer,Airbus UpNext - Software Engineer
+"l'or, tassimo, senseo",7,2,remove,remove list,"L'Or, Tassimo, Senseo | | L'Or, Tassimo, Senseo | L'OR, Tassimo, Senseo","JDE - Promoteur des Ventes GMS - L'Or, Tassimo, Senseo"
+software edition,7,7,remove,remove list,Software Edition,Communication and event in charge and events - Software Edition
+telephony,7,1,keep,too few titles or beginnings,Telephony | telephony,High tech sales advisor - telephony
+c ++ linux,7,1,keep,contains a job word,C ++ Linux | c ++ Linux,Development engineer C - C ++ Linux - Experienced CRSNS29
+experienced crsns29,7,1,keep,too few titles or beginnings,Experienced CRSNS29 | Experienced Crsns29,Development engineer C - C ++ Linux - Experienced CRSNS29
+aerospace,6,5,remove,remove list,Aerospace,MBSE Engineer - PLM - Aerospace - IDF
+tech,6,5,keep,too few titles or beginnings,Tech | Tech Sector,Finance Business Controller - Tech
+full remote,6,5,remove,remove list,Full Remote | Full REMOTE | Full remote,Lead Devops - Client final Leader Business Intelligence - Full REMOTE
+non linear it,6,3,remove,remove list,Non linear IT | Non Linear IT | NON LINEAR IT,Developpeur Web - Non Linear IT
+javascript,6,4,keep,keep list,Javascript | JavaScript,Senior Full Stack Developer - Javascript
+azure,6,3,keep,keep list,Azure | azure,Expert Devops - CICD - Azure
+servicenow,6,3,keep,keep list,ServiceNow,Architecte Solution ESM - ServiceNow
+data factory,6,4,keep,too few titles or beginnings,Data Factory,Ingénieur Big Data confirmé - Data Factory
+fintech,6,3,keep,too few titles or beginnings,Fintech,CTO - Fintech
+paiement & monetique,6,4,keep,too few titles or beginnings,Paiement & Monétique,Ingénieur test automatisation - Paiement & Monétique - Galitt
+independant,6,6,keep,too few titles or beginnings,Indépendant,Psychologue en charge de l'évaluation des Informations Préoccupantes (IP) Agde Béziers - Indépendant
+multiple positions,6,1,remove,remove list,Multiple Positions,Information Systems Engineers - Multiple Positions
+data center,6,5,keep,too few titles or beginnings,Data Center,MEP Technical Project Engineer - Data Center
+project manager,6,4,keep,too few titles or beginnings,Project manager | Project Manager,CDI - Project manager - Cybersecurity resilience
+"gold, tassimo, senseo",6,1,remove,remove list,"Gold, Tassimo, Senseo | GOLD, Tassimo, Senseo","JDE Peet's - GMS sales promoter - Gold, Tassimo, Senseo"
+transformation it,5,2,keep,too few titles or beginnings,Transformation IT,Project Manager - Transformation IT - Services Publics
+grenoble/chambery,5,5,keep,too few titles or beginnings,Grenoble/Chambéry,Cloud Engineer - Grenoble/Chambéry
+sap academy for customer success,5,4,keep,contains a job word,SAP Academy for Customer Success,Sales Account Executive - SAP Academy for Customer Success - France (Hybrid)
+cybersecurity detection,5,2,keep,contains a job word,Cybersecurity detection | Cybersecurity Detection,SOC Analyst - Cybersecurity Detection
+ey fabernovel,5,5,remove,remove list,EY FABERNOVEL,Back Node.js Developer - EY FABERNOVEL
+hr access,5,4,keep,too few titles or beginnings,HR Access,HRIS Project Director - HR Access
+ibm cic,5,5,remove,remove list,IBM CIC,Junior Data Integration Developer - IBM CIC
+qualcomm,5,5,keep,too few titles or beginnings,Qualcomm | - Qualcomm,Software Engineer - Qualcomm
+product owner,5,5,keep,too few titles or beginnings,Product Owner,Business Analyst - Product Owner
+data scientist,5,3,keep,too few titles or beginnings,Data Scientist | Data scientist | DATA SCIENTIST,CDI - Data Scientist
+health,5,4,remove,remove list,Health sector | Health Sector | Health,Data AI Generative - Health Sector
+e-commerce,5,3,keep,too few titles or beginnings,E-commerce,Administrative and Financial Manager - E-commerce
+backend,5,2,keep,keep list,Backend,Senior Software Engineer - Backend
+the crew,5,1,keep,too few titles or beginnings,The Crew,Community Developer - The Crew
+end customer,5,4,keep,too few titles or beginnings,End Customer | End customer | end customer,System and Network Engineer - End Customer
+ecully,5,2,keep,too few titles or beginnings,Ecully,Embedded development engineer - Linux environment - Ecully
+the division resurgence,5,4,keep,too few titles or beginnings,The Division Resurgence,Senior Online Programmer - The Division Resurgence
+artemyn,5,4,keep,too few titles or beginnings,Artemyn,Network Engineer - Artemyn
+linux systems,5,1,keep,contains a job word,Linux Systems | Linux systems,Engineer - Linux Systems - Aeroline
+confirme,5,4,remove,remove list,Confirmé | confirmé,Consultant.e plurimédia digital - Confirmé
+bancaire,5,3,remove,remove list,Secteur Bancaire,Ingénieur système / Messagerie - Secteur Bancaire
+test,5,3,keep,too few titles or beginnings,Test,Business Analyst - Test - Services Publics - Sophia Antipolis
+logement possible,5,4,remove,remove list,logement possible | Logement Possible | Logement possible,Chef de rang Le Saint-Paul R&C 5* - CDD saisonnier Mars à Novembre 2025 - logement possible
+monetique,5,3,keep,too few titles or beginnings,Secteur Monétique,Développeur(se) Fullstack Back-end - Secteur Monétique
+conseil transformation digitale,5,4,keep,too few titles or beginnings,Conseil Transformation Digitale,Manager - Conseil Transformation Digitale - Customer & Value
+ia,5,4,keep,keep list,IA | ia,Infrastructure Consultant - IA
+edition of software,5,5,remove,remove list,Edition of software | Edition of Software,Expert/e DevOps - Edition of software
+insurance,5,5,remove,remove list,insurance | Insurance | insurance sector,Developer node.js - insurance
+marketing & strategy,5,2,keep,too few titles or beginnings,Marketing & Strategy,Senior Data Scientist consultant - Marketing & Strategy
+english,5,4,keep,too few titles or beginnings,English,User support technician - English
+experienced,4,3,remove,remove list,Experienced,Industrial Systems & Networks Administrator - Experienced
+erp,4,4,keep,keep list,ERP | Erp,IT Project Manager - ERP
+banque,4,3,remove,remove list,Banque,Consultant COBOL Senior / Encadrement Technique - Banque
+experimente,4,2,remove,remove list,EXPERIMENTE | Expérimenté,Ingénieur Cloud & Virtualisation - EXPERIMENTE
+airroline,4,4,remove,remove list,airroline,Developer/SE - Java - airroline
+big data,3,2,keep,keep list,Big Data,Developer - Big Data - Spark
+engineering,3,2,keep,keep list,Engineering,Enterprise Architect - Engineering
+aws,3,3,keep,keep list,AWS,Java/Angular Developer - AWS - Énergies
+junior,3,3,remove,remove list,Junior,Software development engineer (C++) - Junior - Railway Simulation
+c++,3,3,keep,keep list,C++,Mise en place d'un outil de simulation - C++ - Défense & Sécurité
+network,3,3,keep,keep list,Network | NETWORK,Pre Sales Technical Consultant - Network
+information system,3,3,remove,remove list,Information System,SAP Supply Chain functional expert - Information System
+c#,3,2,keep,keep list,C#,Quantitative Developer - C#
+ai,3,3,keep,keep list,AI,VP Tech Sales - AI
+cyber,2,2,keep,keep list,Cyber | CYBER,System configuration management manager - Cyber
+cyber security,2,2,keep,keep list,Cyber Security,Cryptography engineer - Cyber Security
+front-end,2,1,keep,keep list,Front-end,Web Developer - Front-end
+linux,2,2,keep,keep list,Linux,Ingénieur réseau informatique et systèmes - Linux
+permanent,2,2,remove,remove list,Permanent,Senior Backend Developer (.NetCore) - Permanent
+aix,2,1,remove,remove list,Aix,Consultant/E Expert/E SAP FI CO - Aix
+frontend,2,2,keep,keep list,Frontend,Software Engineer - Frontend
+back-end,1,1,keep,keep list,Back-End,.NET Developer - Back-End
+part-time,1,1,remove,remove list,part-time,IT/Digital educational manager - part-time
+construction,1,1,keep,keep list,Construction,Technical salesman - Construction
+electronics,1,1,keep,keep list,Electronics,Spontaneous Application - Electronics
+networks,1,1,keep,keep list,Networks,Engineer - Networks - Aeroline
+react,1,1,keep,keep list,React,Développeur Full Stack NodeJS - React - IA generative
+12 months,1,1,remove,remove list,12 months,"Platform engineer: Control engineering/Software engineering, Smart building cybersecurity - Temporary contract - 12 months"
+salesforce,1,1,keep,keep list,Salesforce,[VO2 Canada] - Développeuse.eur - Salesforce
+embedded software,1,1,keep,keep list,Embedded Software,Project Manager - Embedded Software
+php,1,1,keep,keep list,PHP,Engineer Logical - PHP
+software,1,1,keep,keep list,Software,Marketing product manager - Software /Product Manager - Software
+full-time,1,1,remove,remove list,Full-time,Senior Back-End Developer - Full-time
+machine learning,1,1,keep,keep list,Machine Learning,Python Developer - Machine Learning - GreenTech
+devsecops,1,1,keep,keep list,DevSecOps,Application Security Specialist - DevSecOps
