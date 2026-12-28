@@ -217,7 +217,7 @@ To also find phrases that are similar in meaning to a seed term, we used sentenc
 
 Phrases that overlap with a seed term (i.e. contain it, are part of it, or share words with it) were removed, since the aim was to find new terms.
 
-Each candidate phrase $c$ and each seed term $s$, including its spelling variants, is then converted into a vector (an embedding), $\mathbf{e}_c$ and $\mathbf{e}_s$, with the multilingual-e5-base model. This is a family of open-source text embedding models designed for cross-lingual semantic search, information retrieval, and text representation. They are built on the XLM-RoBERTa architecture, while the model sized used has 560M parameters and a 1024-dimensional embedding space.
+Each candidate phrase $c$ and each seed term $s$, including its spelling variants, is then converted into a vector (an embedding), $\mathbf{e}_c$ and $\mathbf{e}_s$, with the multilingual-e5-base model [@wang2024multilingual]. This is a family of open-source text embedding models designed for cross-lingual semantic search, information retrieval, and text representation. They are built on the XLM-RoBERTa architecture, while the model sized used has 560M parameters and a 1024-dimensional embedding space.
 
 For every seed term and variant, the FAISS library retrieves the 30 phrases with the highest cosine similarity which is calculated as:
 
@@ -396,7 +396,7 @@ Based on the available data and the event policy timeline constructed, the two p
 - The EU Critical Raw Materials Act (23 May 2024).
 - AccelerateEU (22 April 2026).
 
-To obtain our estimates, we used all job ads available through the Skillab API before and after each event. However, as discussed earlier, these advertisements do not necessarily represent a random sample of job postings: for example, the new postings on a certain day may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for those days.
+To obtain our estimates, we used all job ads available through the Skillab API before and after each event. However, these advertisements do not necessarily represent a random sample of job postings: for example, the new postings on a certain day may be the result of multiple job ads by particular employers or recruitment agencies, affecting the estimated channel shares for those days.
 
 To provided an estimate of this uncertainty alongside our results, we decided to also use bootstrap resampling, drawing job advertisements separately for each day. This means that, for example, on a day with 100 postings, we randomly draw 100 postings with replacement and re-calculate the shares based on those. In other words, the same advertisement can be selected more than once, while others may not be selected at all. This process is repeated for every day, so that the original number of postings per day is maintained while varying their composition. Each bootstrap iteration therefore produces a slightly different estimate of the weighted share in each channel.
 

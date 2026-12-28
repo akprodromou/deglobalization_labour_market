@@ -50,6 +50,12 @@ Tagged share inside each cluster over time (--tag-trend; a separate mode that wr
 
 Run (project root, venv active), jobbland example:
     python -m diagnostics.93_cluster_series --board jobbland --country SE --input A --event AccelerateEU=2026-04-22 --corpus data/raw/corpus_jobbland.se_2024-01_2024-12.jsonl data/raw/corpus_jobbland.se_2025-01_2025-12.jsonl data/raw/corpus_jobbland.se_2026-01_2026-08.jsonl data/raw/corpus_jobbland.se_2026-09_2026-09.jsonl --tags data/tagged/tags_v12_jobbland.final.post.jsonl
+
+List the ads of some clusters (--list-ads 92 317; also a separate mode)
+    Every ad of the clusters, tagged ones first, with the evidence the tagging gave. Output: docs/ads_<board>_<input>_<clusters>.md and data/cluster/ads_*.csv
+
+New clustering (27 December 2026): --labels and --titles take the new files, --out and --docs send every output to folders of their own. Without --out and
+--docs the files go to data/cluster and docs, as before. 93_run_v3.sh runs the three boards on the clusters of recluster_v3.
 """
 
 import argparse
@@ -157,8 +163,6 @@ def tag_trend(a, rows, ids, cl, w, ttl, dup, unl):
                 r = json.loads(l)
                 if r.get("ok") and r.get("channel") in CH:
                     tagged[str(r["posting_id"])] = (r["channel"], r.get("intensity") or "low")
-    if unl > 0.01 * len(ids):
-        print(f"WARNING: {unl:,} of {len(ids):,} postings have no cluster label. The labels file may belong to another run.")
     wk = np.array([(lambda d: d.toordinal() - d.weekday())(date.fromisoformat(r["day"])) for r in rows])
     per = np.array([quarter(r["day"]) for r in rows])
     ps = sorted(set(per))
@@ -211,9 +215,9 @@ def tag_trend(a, rows, ids, cl, w, ttl, dup, unl):
             r[f"status_{k}"] = ("no tagged posting" if r[f"tagged_{k}"] == 0 else "too few weeks" if s != s else "not rising" if s <= 0
                                 else "clear" if q <= 0.10 else "suggestive" if r[f"p_{k}"] < 0.05 else "up")
     tag = f"{a.board}_{a.input}" + ("" if a.weight_mode == "page" else f"_w{a.weight_mode}") + ("" if a.period == "quarter" else "_month") + ("" if a.d_from == "0000-00-00" and a.d_to == "9999-99-99" else f"_{a.d_from}_{a.d_to}")
-    Path("docs").mkdir(exist_ok=True)
-    Path("data/cluster").mkdir(parents=True, exist_ok=True)
-    for fn, data, keys in ((f"data/cluster/tagtrend_{tag}.csv", out, list(real[0])), (f"data/cluster/tagtrend_series_{tag}.csv", list(ser.values()), list(ser["ALL", ps[0]]))):
+    Path(a.docs).mkdir(parents=True, exist_ok=True)
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    for fn, data, keys in ((f"{a.out}/tagtrend_{tag}.csv", out, list(real[0])), (f"{a.out}/tagtrend_series_{tag}.csv", list(ser.values()), list(ser["ALL", ps[0]]))):
         with open(fn, "w", newline="", encoding="utf-8") as f:
             wr = csv.DictWriter(f, fieldnames=keys, restval="")
             wr.writeheader()
@@ -249,8 +253,44 @@ def tag_trend(a, rows, ids, cl, w, ttl, dup, unl):
            "- If the tagged share of the whole board rises as much, the rise is not specific to the cluster.",
            "- A rise that disappears without the top ad or without the employer is a posting wave of one source.",
            "- A cluster with few tagged postings can only show a very large rise: 'up' or 'not rising' there means not detectable, not absent."]
-    Path(f"docs/tagtrend_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"docs/tagtrend_{tag}.md written: {sum(r['status_any'] == 'clear' for r in real)} clear, {sum(r['status_any'] == 'suggestive' for r in real)} suggestive, of {len(real)} clusters")
+    Path(f"{a.docs}/tagtrend_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"{a.docs}/tagtrend_{tag}.md written: {sum(r['status_any'] == 'clear' for r in real)} clear, {sum(r['status_any'] == 'suggestive' for r in real)} suggestive, of {len(real)} clusters")
+
+
+def list_ads(a, rows, ids, cl, ttl):
+    """Every ad of the clusters in --list-ads, tagged ones first (see the module text)."""
+    tagged = {}
+    for p in a.tags or []:
+        for l in open(p, encoding="utf-8"):
+            if l.strip():
+                r = json.loads(l)
+                if r.get("ok") and r.get("channel") in CH:
+                    tagged[str(r["posting_id"])] = r
+    one = lambda t: re.sub(r"\s+", " ", str(t or "")).strip()
+    Path(a.docs).mkdir(parents=True, exist_ok=True)
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    name = f"ads_{a.board}_{a.input}_" + "_".join(map(str, a.list_ads))
+    md, out = [f"# Job ads per cluster: {a.board}, input {a.input}", "", "Tagged ads first, then by date. Title used = the cleaned and translated title that was clustered."], []
+    for c in a.list_ads:
+        js = sorted(np.where(cl == c)[0], key=lambda j: (ids[j] not in tagged, rows[j]["day"], ids[j]))
+        if not js:
+            print(f"WARNING: cluster {c} has no ads. Check the number and the labels file.")
+        n = sum(ids[j] in tagged for j in js)
+        md += ["", f"## Cluster {c}: {len(js)} ads, {n} tagged", "", "| date | title in the ad | title used | tag | intensity | evidence | id |", "|" + "---|" * 7]
+        for j in js:
+            it, t = rows[j]["item"], tagged.get(ids[j], {})
+            ch, lv = t.get("channel") or "", (t.get("intensity") or "low") if t else ""
+            row = [rows[j]["day"], one(it.get("title")), one(ttl.get(ids[j])), ch, lv, one(t.get("evidence")), ids[j]]
+            md.append("| " + " | ".join(x.replace("|", "/")[:200] for x in row) + " |")
+            out.append({"cluster": c, "date": row[0], "title": row[1], "title_used": row[2], "tag": ch, "intensity": lv, "evidence": row[5],
+                        "terms": "; ".join(t.get("terms") or []), "id": ids[j], "description": one(it.get("description"))[:1500]})
+        print(f"cluster {c}: {len(js)} ads, {n} tagged")
+    Path(f"{a.docs}/{name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    with open(f"{a.out}/{name}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        wr = csv.DictWriter(f, fieldnames=["cluster", "date", "title", "title_used", "tag", "intensity", "evidence", "terms", "id", "description"])
+        wr.writeheader()
+        wr.writerows(out)
+    print(f"written: {a.docs}/{name}.md and {a.out}/{name}.csv")
 
 
 def main():
@@ -259,7 +299,9 @@ def main():
     ap.add_argument("--country", required=True, choices=list(REGIONS))
     ap.add_argument("--input", default="A", help="clustering input of script 92: A, D, Dv2 ...")
     ap.add_argument("--corpus", nargs="+", required=True)
-    ap.add_argument("--labels")
+    ap.add_argument("--labels", help="default data/cluster/labels_<board>_<input>.jsonl")
+    ap.add_argument("--out", default="data/cluster", help="folder for the csv files; use another one for a new clustering, so that earlier results stay as they are")
+    ap.add_argument("--docs", default="docs", help="folder for the reports (emergence_*.md, tagtrend_*.md)")
     ap.add_argument("--tags", nargs="+")
     ap.add_argument("--min-intensity", choices=["low", "medium", "high"], default="low",
                     help="count a posting as flagged only at this intensity or higher (low = every tag, the default; medium = duties in or supporting the sector, company text alone excluded)")
@@ -295,6 +337,7 @@ def main():
     ap.add_argument("--tag-trend", action="store_true", help="only follow the tagged share inside each cluster over time, write docs/tagtrend_* and data/cluster/tagtrend_*, and stop; no other file is written")
     ap.add_argument("--tag-employer", default="", help="--tag-trend: regular expression of an employer (first 1,500 description characters, case ignored); each rise is repeated without its postings")
     ap.add_argument("--tag-perm", type=int, default=5000, help="--tag-trend: shuffles of the weeks per cluster")
+    ap.add_argument("--list-ads", nargs="+", type=int, metavar="CLUSTER", help="only list every ad of these clusters (title, date, tag, evidence, description), write docs/ads_* and data/cluster/ads_*, and stop; no other file is written")
     a = ap.parse_args()
     if a.tag_trend and not a.tags:
         ap.error("--tag-trend needs --tags")
@@ -345,6 +388,8 @@ def main():
 
     ids = [str(r["item"]["id"]) for r in rows]
     unl = sum(i not in lab for i in ids)
+    if unl > 0.01 * len(ids):
+        print(f"WARNING: {unl:,} of {len(ids):,} postings have no cluster label. The labels file may belong to another run.")
     cl = np.array([lab.get(i, -2) for i in ids])
     days = sorted({r["day"] for r in rows})
     di = {d: i for i, d in enumerate(days)}
@@ -366,6 +411,9 @@ def main():
         w = unit_d[dix]
     else:
         unit_d = W_d / n_d
+    if a.list_ads:
+        list_ads(a, rows, ids, cl, ttl)
+        return
     if a.tag_trend:
         tag_trend(a, rows, ids, cl, w, ttl, dup, unl)
         return
@@ -410,17 +458,17 @@ def main():
                            "share": share, "share_lo_A": loA, "share_hi_A": hiA, "share_lo_C": loC, "share_hi_C": hiC,
                            "weighted_sampled": share * pop, "weighted_adjusted": share * pop * adj,
                            "adjusted_lo_C": loC * pop * adj, "adjusted_hi_C": hiC * pop * adj, "full_quarter": int(full)})
-    Path("data/cluster").mkdir(parents=True, exist_ok=True)
-    Path("docs").mkdir(exist_ok=True)
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    Path(a.docs).mkdir(parents=True, exist_ok=True)
     tag = f"{a.board}_{a.input}" + ("" if a.min_intensity == "low" else f"_int{a.min_intensity}") + ("" if a.weight_mode == "page" else f"_w{a.weight_mode}") + ("" if a.period == "quarter" else "_month") + ("" if a.d_from == "0000-00-00" and a.d_to == "9999-99-99" else f"_{a.d_from}_{a.d_to}")
-    with open(f"data/cluster/series_{tag}.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"{a.out}/series_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(series[0].keys()))
         wr.writeheader()
         wr.writerows(series)
 
     # ---- weekly population (coverage regimes)
     wkl = sorted({week(d) for d in days})
-    with open(f"data/cluster/population_{a.board}.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"{a.out}/population_{a.board}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.writer(f)
         wr.writerow(["week", "sampled_days", "taken", "weighted_postings"])
         for u in wkl:
@@ -518,7 +566,7 @@ def main():
                          "taken_base": x["taken"], "share_last": y["share"], "last_lo_C": y["loC"], "last_hi_C": y["hiC"], "taken_last": y["taken"],
                          "growth_rate": rate, "growth_dir": ("up_from_zero" if x["taken"] == 0 else "up") if up else (("down_to_zero" if y["taken"] == 0 else "down") if dn else "")}
         gmeta = {"n": nG, "bq": bq, "lq": lq, "gap": gap, "present": len(present)}
-        with open(f"data/cluster/growth_{tag}.csv", "w", newline="", encoding="utf-8") as f:
+        with open(f"{a.out}/growth_{tag}.csv", "w", newline="", encoding="utf-8") as f:
             wr = csv.DictWriter(f, fieldnames=["cluster"] + list(next(iter(growth.values())).keys()))
             wr.writeheader()
             for c, g in growth.items():
@@ -613,7 +661,7 @@ def main():
             hrows.append({"cluster": name, "quarter": q, "placed_taken": int(npl), "hhi": h,
                           "hhi_norm": (h - 1 / Rn) / (1 - 1 / Rn) if h == h else float("nan"),
                           "unplaced_share": 1 - vec.sum() / wa if wa > 0 else float("nan")})
-    with open(f"data/cluster/hhi_{tag}.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"{a.out}/hhi_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(hrows[0].keys()))
         wr.writeheader()
         wr.writerows(hrows)
@@ -642,7 +690,7 @@ def main():
                      "diff_lo": base.get(c, [None] * 6)[4], "diff_hi": base.get(c, [None] * 6)[5],
                      "top_titles": " | ".join(t for t, _ in tt[k].most_common(3)),
                      **{kk: growth.get(c, {}).get(kk, "") for kk in ("growth_in_scope", "growth_dir", "growth_rate", "share_base", "share_last")}})
-    with open(f"data/cluster/summary_{tag}.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"{a.out}/summary_{tag}.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
         wr.writeheader()
         wr.writerows(summ)
@@ -773,7 +821,7 @@ def main():
         md.insert(2, "**Day-calibrated weights (alternative).** Every posting of a day weighs day total / postings taken, so the day's weight is exactly its total. Lower variance than the design weights, but biased when the drawn page differs from the day. Read this run as the stable alternative to the design weights.\n")
     elif a.weight_mode != "ht":
         md.insert(2, f"**Weights transformed ({a.weight_mode}{'' if a.weight_mode == 'log' else f', cut at percentile {a.cap_pct:g}'}).** Read the shares and their intervals as a sensitivity check of the inverse-probability weights. The transformed weights are rescaled to the same board total as the inverse-probability weights, so counts and the threshold are in comparable units overall; but the per-day totals change, so read counts as approximate and compare shares and verdicts.\n")
-    Path(f"docs/emergence_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    Path(f"{a.docs}/emergence_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md[:40]))
 
 

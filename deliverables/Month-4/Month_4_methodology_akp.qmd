@@ -89,7 +89,7 @@ The data collected in this part of the study covers the periods before (defined 
 | 2026-09 | 0 | 0 | 0 | 0 | 595 | 0 | 0 |
 : Monthly job posting counts across platforms. {#tbl-job-postings}
 
-Our work therefore focuses on three boards, with different periods for each: the data retreived from Jobbland are between 2024-01 and 2026-09 (11 quarters, 2024-Q1 to 2026-Q3) and from Lesjeudis between 2024-08 and 2026-03 (7 quarters, 2024-Q3 to 2026-Q1). In parallel, we also examined Jobs.de despite it having job ads only up to April 2025 and very few days covering 2025-Q2. These periods cover various policy events, the main being AccelerateEU (22 April 2026) on jobbland.se and InvestAI (11 February 2025) on lesjeudis.com. It is important to note that in all cases the postings of the individual boards are examined separately and not as one dataset (i.e. they are not merged).
+Our work therefore focuses on three boards, with different periods for each: the data retreived from Jobbland are between 2024-01 and 2026-09 (11 quarters, 2024-Q1 to 2026-Q3) and from Lesjeudis between 2024-08 and 2026-03 (7 quarters, 2024-Q3 to 2026-Q1). In parallel, we also examined Jobs.de despite it having job ads only up to April 2025 and very few days covering 2025-Q2. These periods cover various policy events, the main being The EU Critical Raw Materials Act (23 May 2024)and AccelerateEU (22 April 2026) on jobbland.se, and InvestAI (11 February 2025) and the AI Act obligations for general-purpose AI models (2 August 2025) on lesjeudis.com. It is important to note that in all cases the postings of the individual boards are examined separately and not as one dataset (i.e. they are not merged).
 
 ## Title embeddings and clustering
 
@@ -97,7 +97,7 @@ The clustering methodology was developed in two stages:
 
 1. We first generated the title embeddings using a pretrained multilingual-e5 model.
 2. We then compared clustering algorithms and input representations, to identify an appropriate approach for grouping job postings.
-2. Based on the results (see below) HDBSCAN was selected. We then conducted a sensitivity analysis to determine the HDBSCAN hyperparameter values that lead to the best clusters, i.e. a clustering configuration that produces coherent and interpretable groups of job postings, while avoiding (a) too narrow definitions and (b) the exclusion of a large proportion of observations.
+3. Based on the results (see below) HDBSCAN was selected. We then conducted a sensitivity analysis to determine the HDBSCAN hyperparameter values that lead to the best clusters, i.e. a clustering configuration that produces coherent and interpretable groups of job postings, while avoiding (a) too narrow definitions and (b) the exclusion of a large proportion of observations.
 
 The detailed description the comparisons between input representations, algorithms and hyperparameters are presented below.
 
@@ -106,7 +106,6 @@ The detailed description the comparisons between input representations, algorith
 The initial title representations were generated using the pretrained multilingual-e5-large model (`intfloat/multilingual-e5-large`). The model produces a 1,024-dimensional vector for each input text; this dimensionality is the model's output size, and it was used in its pretrained form.
 
 The first stage of the process was to clean the job titles using a python script (script 90). This process removed employer names, location information, gender markers (such as `(m/w/d)`) and any job reference codes, as we want the clustering to take place only based on the occupation itself. The resulting cleaned titles (`title_clean`) were stored for each board in `data/tagged/titles_<board>.jsonl`. We removed sector and business-unit names appended to the titles, because they describe the employer's or client's branch of activity and not the occupation. Products and materials that form part of the occupation, as in "semiconductor process engineer", were kept. This is consistent with the example occupations in the project brief, which are defined by function or product and not by sector.
-
 
 Titles that were not in English were then translated into it (script 90b, @sec-title-translation), and each cleaned (and, where needed, translated) title was used as the embedding input (`text_a`) (script 92). In cases where a posting had no title (1,389 postings, all on Jobbland), a title was inferred from the description of the ad, using the Qwen 2.5 7B model (script 99). To check the accuracy of this process, we examined a sample of generated titles against the true titles, and it was found that 88% of them were accurate, which was deemed satisfactory.
 
@@ -129,7 +128,6 @@ To check how the clustering depends on the number of neighbours used by UMAP, we
 | 45 | 327 | 36.0% | 0.303 |
 
 : Clustering of Jobbland (input A) for three values of the UMAP `n_neighbors`. {#tbl-clustering-runs-umap}
-
 
 (b) At a later stage, for visualisation only, a separate two-dimensional UMAP was applied to the original 1,024-dimensional title embeddings (@sec-named-occupations).
 
@@ -525,6 +523,26 @@ To describe each cluster we used we present in @tbl-cluster-examples its size, t
 - Jobbland C288 (318 postings) groups postings whose titles contain advertising phrases ("Join us", "Become part of us", "Become part of Sellify") and not occupation titles. These titles should have been either cleaned or dropped from the analysis.
 - Identical titles are not always placed in the same cluster. For example, on Jobs.de, the title "Postman for parcels and letters" has 174 postings, which are split over two clusters and noise: 87 in cluster 1, 52 in cluster 0 and 35 in noise. Their embeddings are identical, so the 30 nearest neighbours of each posting are other postings with the same title at zero distance. The explanation is that as UMAP uses 30 nearest neighbours (the UMAP setting `n_neighbors`) to build its neighbourhood graph, and a group of 174 identical titles is larger than 30, the choice among which to include is arbitrary, and the way such a group is split can differ from run to run.
 
+::: {.callout-note}
+## How can job postings with identical titles end up in different clusters?
+
+Because identical titles receive identical embeddings, consider an example of 340 postings with the same title, "Nurse". Since the titles are the same, these would have exactly the same vector of 1,024 numbers; as a result, the Euclidean distance between them is zero:
+
+\[
+d(\text{Nurse}_i,\text{Nurse}_j)=0
+\]
+
+As a principle, UMAP links each posting to its 30 nearest neighbours (`n_neighbors = 30`) and constructs a graph in which linked postings remain close together.
+
+Ideally, UMAP would connect all 340 postings to one another. However, comparing every pair of postings between them would be computationally expensive. For this reason, the in the default implementation of UMAP, the search for nearest neighbouuses is approximate: it initially divides the postings into random groups and searches for neighbours within these groups. It then improves the neighbour lists by checking the neighbours of the already chosen neighbours, adding a new one when it is closer than an existing neighbour. 
+
+However, when all candidate neighbours are equally close, as in this case, the search algorithm does not continue exploring the distance between postings in other, random groups. So a posting may find 30 neighbours at zero distance within its own group without establishing connections to other, equally close postings, which were randonly allocated to different groups. In other words, the search may fail to connect all postings with identical titles, resulting in separate, weakly connected or disconnected groups in the neighbour graph. With few or no connections holding them together, UMAP also places these groups apart in its low-dimensional representation (10 dimensions in this case).
+
+In turn, HDBSCAN looks for separate dense areas in the 10-dimensional UMAP representation. If the groups separated by UMAP are sufficiently dense and contain at least 40 postings, HDBSCAN can identify each as a separate cluster, given its `min_cluster_size = 40` setting.
+
+In short, the separation of same-titled postings into different clusters can result from the way the approximate nearest-neighbour search works, rather than from actual differences in their original embeddings.
+:::
+
 With regards to the ESCO skills matched to the job postings we note the following:
 
 - Some ESCO matches are clearly wrong for the occupation, for example ESCO skill "sell bicycles" on 78-100% of the postings of four of the five postman clusters. We examined a sample of six Jobs.de postings that are matched to the skill, and found that a sentence listing "bicycle leasing" among the employer's benefits (and hence not the applicant required skills) assigned the skill to all six. 
@@ -555,43 +573,61 @@ The results show that only 5 postings on Lesjeudis, 3 on Jobs.de and 19 on Jobbl
 
 ## Visualization of occupations and deglobalization
 
-What I'm interested in order of priority is:
-1. First to see where the new (or growing in demand) occupations are positioned in relation to existing ones, in terms of job duties and skills. For example, are Mechatronics engineers in growing demand because deglobalization weaponises technology progress and therefore will studying the asdjacent fields of automation or electric engineering help job seekers? Are the new or growing in demand occupations found in a few, distinct clusters? This is the most important finding: does deglobalization require specialization or does a strategic choice of studies help keep one's options open? In a UMAP or LDA-based 2D projections we would only color new or growing occupation clusters related to deglobalization, not all 350 clusters.
-2. At a second levels come the edges that connect these jobs, which can be used to show the strength of affiliation of the above grouping of jobs.
-3. What distinguishes the groups I believe will come from a more qualitative representation of the above, it could be e.g. list of skills or word-cloud like visuals with what is new in terms of skills.
-4. A heatmap could work in the inverse: for a given skill, to look-up which occupations (or clusters) contain / require it.
+In this section, we will aim to visualize the occupation clusters created in the previous steps, with the following goals:
 
-The aim of the visualization is to show:
+1. We first want to see where the occupation clusters that are more related to deglobalization are positioned in relation to unrelated ones. This will help current professionals, students and job seekers understand whether certain work paths or studies are safer in the sense of allowing them to more easily transition to occupations more in demand, in a deglobalization era.
 
-- Position: what kind of job it is. Multilingual-e5 was trained on large amounts of text to place phrases with similar meaning close together, even when they share no words or are in different languages. So "Software Developer" and "Programmer" should land close to each other. Position comes from all its postings. Each posting already has a point on your Month 4 UMAP, based on its own title. I'd place the cluster's dot at the median of those points, so a few odd titles don't shift it.
+For example, if Mechatronics engineers are found to have a high share of deglobalization-related job postings (indicated by their color in the visual), potentially reflecting growing demand for advanced semiconductor manufacturing, this could indicate that studying adjacent fields such as automation or electrical engineering (indicated by their position in the map) may provide a safer / more strategic career path that allows them to transition into these emerging roles. 
 
-- Colour: how much of its demand is linked to deglobalisation.
+On the other hand, the visualization might show that the new or growing in demand occupations are found in a few, distinct clusters, so the above hypothesis would not stand.
 
-Would "IT Project Manager" and "Java Engineer" sit close together? Not because they work together. The title map only knows how similar the wording and meaning of titles are. "IT Project Manager" would probably sit near "Digital Project Manager", and "Java Engineer" near "Java Developer". They may be loosely near each other because both are IT.
+2. At a second level, we could use the width of the edges that connect these job clusters to quantify the strength of connection between them.<----HOW IS THIS WIDTH SET IN THE CLUSTERING?----->
 
-If deglobalisation affects both, they would share a dark colour but could be far apart. So the two things read separately:
+3. At a third level, we could also provide a more qualitative representation of the above, in terms of skills: which of these deglobalization related or unrelated occupations share the same skills? This could be shown using a heatmap: for a given skill, one can look-up which occupations (or clusters) contain / require it.
 
+### Creating the visualization vectors
 
+To visualise occupation titles on a map, the process we follow is:
 
-@fig-umap-named shows the postings that match a named occupation on a two-dimensional UMAP of the title embeddings of each board (see also @sec-umap-transformations). As has already been noted, this map is a different, indicative projection of the original embeddings for visualization purposes, and therefore the distance between two clusters on the map is not evidence of how close they are in the ten-dimensional space the were actually clustered. The map was produced with script 112, separately for each board, as follows:
+1. We will first convert each job posting title to a 1,024-dimensional, L2-normalised embedding, using Multilingual-e5 large [@wang2024multilingual]. This is a family of text-embedding models that was trained on large amounts of text to turn text into dense vectors. The latter are placed close together when they have similar meaning, even when they share no words or are in different languages. So, for example, "Software Developer" and "Programmer" would be turned into vectors whose representations would be close to each other. 
 
-1. The input is the 1,024-dimensional, L2-normalised embedding of each posting's title (input A, `multilingual-e5-large`).
-2. A separate UMAP reduces these embeddings to two dimensions, using cosine distance, `n_neighbors = 30`, `min_dist = 0.1`. It does not start from the ten-dimensional UMAP used for the clustering, which has `min_dist = 0`. All postings of the board are used to calculate the map.
-3. Each point is one posting, not a cluster. The axes have no unit or meaning of their own.
+2. We then apply UMAP to reduce these embeddings to two dimensions, using cosine distance, `n_neighbors = 30`, `min_dist = 0.1`, so that they can be plotted on a 2D map. 
 
-As has already been noted, this map is an indicative projection for visualisation purposes only. The distance between two groups of points is therefore not evidence of how close they are in the ten-dimensional space in which they were actually clustered.
+As we are working with clusters of job postings, their position (i.e. the dot on the map) is determined by the median of the job postings that they contain. This is chose instead of the average, to reduce the effect that outliers can have on the representation. 
+
+As has already been noted, this map is an indicative projection for visualisation purposes only. The distance between two groups of points is therefore not evidence of how close they are in the ten-dimensional space in which they were actually clustered. The axes have no unit or meaning of their own.
+
+### Results
+
+deliverables/Month-4/figures/occupation_clusters_jobbland.png
+deliverables/Month-4/figures/occupation_clusters_jobsde.png
+deliverables/Month-4/figures/occupation_clusters_lesjeudis.png
+
+### Visualization of the brief's indicative job titles
+
+In this section, we also visualised known emerging-occupation labels in a separate 2D UMAP of job postings rather than clusters (script 112), as these were also provided in the thesis brief: 
+
+- Trade compliance officer
+- supply chain resilience analyst
+- Semiconductor process engineer
+- Battery cell technician
+- Critical materials specialist
+- Export control specialist
+- Reshoring program manager
+
+@fig-umap-named shows the postings that matched a named occupation on a two-dimensional UMAP of the title embeddings of each board:
 
 ::: {#fig-umap-named layout-ncol=1}
-![Lesjeudis](../docs/fig/umap_lesjeudis.png){#fig-umap-lesjeudis}
+![Lesjeudis](../../docs/fig/umap_lesjeudis.png){#fig-umap-lesjeudis}
 
-![Jobs.de](../docs/fig/umap_jobsde.png){#fig-umap-jobsde}
+![Jobs.de](../../docs/fig/umap_jobsde.png){#fig-umap-jobsde}
 
-![Jobbland](../docs/fig/umap_jobbland_inf.png){#fig-umap-jobbland}
+![Jobbland](../../docs/fig/umap_jobbland_inf.png){#fig-umap-jobbland}
 
-Two-dimensional UMAP of the title embeddings (input A). Postings whose cleaned title matches a named occupation are marked in black.
+Two-dimensional UMAP of the title embeddings. Postings whose cleaned title matches a named occupation are marked in black.
 :::
 
-The grey points in the figure are a random sample of the board's postings. The postings whose title matches the pattern of one of the seven occupations that were listed indicatively in the brief are also displayed. We conclude that none of the seven occupations appears as a distinct cluster in these three boards and periods. 
+The grey points in the figure are a random sample of the board's postings. We conclude that none of the seven occupations appears in distinct cluster of postings in these three boards and periods. 
 
 ### Clusters linked to the deglobalisation channels {#sec-flagged-clusters}
 
@@ -631,12 +667,16 @@ The respective table for the LesJeudis board is presented in @sec-lesjeudis-clus
 
 ## Time series and Occupation Emergence Rate {#sec-oer}
 
-In this section, for each cluster found on each board, we will build a quarterly posting-volume time series, with the aim of indentifying whether any new occupations appear ("emerging occupations" hereinafter) and whether those are related to deglobalization. The policy events and respective periods to be examined have already been defined for each board (@sec-data-used), and are the following:
+In this section, for each cluster found on each board, we will build a time series of quarterly number of postings, with the aim of indentifying whether any new occupations appear ("emerging occupations" hereinafter) and whether those are related to deglobalization. The policy events and respective periods to be examined have already been defined for each board (@sec-data-used), and are the following:
 
-* InvestAI (11 February 2025) on lesjeudis.com
-* AccelerateEU (22 April 2026) on jobbland.se 
+- The EU Critical Raw Materials Act (23 May 2024) on jobbland.se
+- InvestAI (11 February 2025) on lesjeudis.com
+- AI Act obligations for general-purpose AI models (2 August 2025) on lesjeudis.com
+- AccelerateEU (22 April 2026) on jobbland.se
 
 ### Data selection
+
+#### Weighted share definition {#sec-weighted-share-definition}
 
 The process we follow is that for each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. Each taken posting therefore stands for $W_d / n_d$ postings of its day, and the weights of a day add up to the day total. For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. These are the same weights that were used in Month 3. We decided to use weights, because, since some days have more postings and others have less, the samples taken would otherwise not reflect to the difference in total population on each day. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
 
@@ -656,7 +696,7 @@ where:
 
 In other words, the estimated share of an occupation cluster is calculated by dividing the sum of the estimated ("weighted") number of postings assigned to that cluster by the total number of postings recorded across all sampled days in that period.
 
-#### Job postings independence in the Skillab API
+#### Job postings independence in the Skillab API {#sec-posting-independence}
 
 However, our sampling approach only holds if the job postings provided on each day in the API have been drawn randomly; if that weren't the case, and e.g. the API had on a day drawn postings only from 2 employers, any weighted share of that draw would not represent the population and couldn't therefore be used to reliably identify how the share of specific postings fluctuate over time. 
 
@@ -674,9 +714,11 @@ A posting is considered as tagged (and assigned the value 1) when it has been as
 
 The detailed calculations presented in @sec-appendix-ci suggest that job postings in the API may not be fully independent observations. Therefore, we use the week-level bootstrap instead: by resampling entire weeks, we account for variation between weeks and preserve potential clustering of job postings within the same week (e.g. postings from the same employer), rather than treating every posting as an independent observation.
 
-### Occupation Emergence Rate
+### Occupation Emergence Rate - Definition
 
-We define an occupation cluster counts as emerging when its share of the quarter's weighted postings crosses the emergence threshold of 0.10% for the first time. Shares are computed with design weights, as already discussed: we draw one random page of 100 postings per calendar day, so each posting of a day weighs the inverse of its chance of being on that page, and the share is the weighted postings of the cluster divided by the day totals of the quarter.
+For the needs of this project, we define an occupation cluster as emerging when its share of the quarter's weighted postings crosses the threshold of 0.10% for the first time. 
+
+Shares are computed with design weights, as already discussed: we draw one random page of 100 postings per calendar day, so each posting of a day weighs the inverse of its chance of being on that page, and the share is the weighted postings of the cluster divided by the day totals of the quarter.
 
 The threshold is a share of postings, not a minimum count, because the number of job ads changes over time. For example, on Jobbland there are 16,278 weighted postings in 2024-Q3, 145,266 in 2024-Q4 (i.e. nine times as many), 7,493 in 2025-Q3 and 166,360 in 2026-Q1. On the contrary, a line of 100 weighted postings would have been reached by 276 of the 344 Jobbland clusters in 2024-Q4 but by 9 in 2024-Q3, only because the board is larger.
 
@@ -684,6 +726,27 @@ To classify a cluster as crossing the threshold for the first time, we apply the
 
 - The first four usable quarters of each board are defined as the baseline. Four quarters are the shortest window covering every season once, reducing the risk that a cluster's rise above the threshold is a result of seasonal variation in job postings (e.g. summer jobs). Clusters already at or above the 0.10% threshold during this period are treated as present from the start, and crossings within the baseline are not counted.
 - A cluster is classified as newly crossing the threshold only if at least four usable quarters precede the crossing and the cluster was below the threshold in every earlier quarter. A cluster that falls below the threshold and then rises again above it is not classified as new.
+
+### Occupation Emergence Rate - Alternative definition
+
+This Occupation Emergence Rate which we just described will be used however as a first indicative indicator in our analysis, and not as an absolute criterion. The reason is that it isn't derived by any such definition in the literature, nor the 0.10% share is based on statistical tests on the data.
+
+For this reason, as a further step, we will examine the emergence or growth of occupation clusters on the basis of an inital absence in the baseline period (the first four quarters) or the small presence, respectively. They will then be considered as present if their weighted share of tagged postings exhibits a statistically significant increase by the end of the observation period (the last four quarters). Both types of increase will be assessed using a one-sided permutation test. The resulting classification is summarised in Table @tbl-emerging-growing.
+
+| Classification | Postings in baseline period (first four quarters) | Statistically significant increase in weighted share by last four quarters |
+|:---|:---:|:---:|
+| Emerging | None | Yes |
+| Growing | Some | Yes |
+| No detectable change | Any | No |
+
+: Classification of occupation clusters according to their baseline presence and subsequent change in the weighted share of tagged postings. {#tbl-emerging-growing}
+
+- An occupation cluster is classified as emerging if no postings belonging to that cluster are observed in the baseline period, but its weighted share of tagged postings is significantly higher in the last four quarters. 
+- A cluster is classified as growing if it is already represented in the baseline period and exhibits a statistically significant increase in its weighted share of tagged postings by the last four quarters. 
+
+Clusters for which no statistically significant increase is detected are classified as exhibiting no detectable change.
+
+#### Inital assessment using the main, 0.10% threshold definition
 
 The Occupation Emergence Rate (OER) of a quarter is then defined as the number of clusters in it that cross the threshold for the first time (@tbl-oer, @fig-oer). 
 
@@ -706,6 +769,52 @@ The Occupation Emergence Rate (OER) of a quarter is then defined as the number o
 : Clusters crossing the share line of 0.10% of the quarter for the first time, per board and quarter. {#tbl-oer}
 
 The chart shows that on the Jobbland board, 34 clusters cross the line for the first time, 15 of them in 2025-Q1 and 1 to 7 in each later quarter. On Lesjeudis, no cluster was found to cross the threshold line in the quarters following the basline period (i.e. 2025-Q3, 2025-Q4 and 2026-Q1). Jobs.de can't be used for the analysis, as its usable quarters are only 3 and don't form a baseline (@tbl-oer-zero). The job ads in Jobs.de end in April 2025 and 2025-Q2 has too few sampled days. This means that there are only three quarters left for analysis (2024-Q3 to 2025-Q1), which are fewer than the four needed for the baseline, so no crossing on Jobs.de can be defined as new.
+
+### Statistical significance of the findings
+
+However, from a statistical perspective, we need to establish whether the increases (or instances of crossing the threshold) in the tagged share of occupation clusters observed in @tbl-oer are statistically significant. Similarly, when an occupation cluster has no tagged postings in the baseline period, does this reflect a genuine absence or could it simply be due to chance? In other words, can we conclude that the observed increases in tagged shares represent genuine temporal changes rather than random variation?
+
+To address these questions, we use a one-sided permutation test to assess whether the observed increases could plausibly have arisen by chance, with the null hypothesis and alternative hypotheses defined as:
+
+$$
+\begin{aligned}
+H_0 &: \text{No systematic increase in the tagged share over time}, \\
+H_1 &: \text{A systematic increase in the tagged share over time}.
+\end{aligned}
+$$
+
+The one-sided test will determine how frequently a trend at least as large as the observed one would arise under the null hypothesis.
+
+For each occupation cluster on Jobbland, we test whether its tagged share rises over time (script 93):
+
+\(a) Using the weighted share definition (@sec-weighted-share-definition), we measure the trend over time for each occupation cluster as the slope of a weighted linear regression of its weekly tagged share, (s_k), on time:
+
+$$
+\hat\beta = \frac{\sum_k U_k \,(x_k - \bar x)(s_k - \hat p)}{\sum_k U_k \,(x_k - \bar x)^2}
+$$
+
+where:
+
+- $\hat\beta$ is the average change in the tagged share per year for an occupation cluster. 
+- $x_k$ is the time of week $k$, measured as the number of days from a fixed starting date (here 01 January 2024) to the Monday of that week, divided by 365.25 to express it in years. For example, the $x_k$ for 01 July 2024 is 180/365.25 = 0.5.
+- $\bar x = \sum_k U_k x_k / \sum_k U_k$ is the average date of the cluster's postings over the whole study period, in which each week counts in proportion to its weighted number of postings $U_k$
+- $\hat p = \sum_k U_k s_k / \sum_k U_k$ is the cluster's overall tagged share
+
+A positive $\hat\beta$ means that the tagged share rises over time; its value is the average change in the share per year (e.g. $\hat\beta = 0.04$ is a rise of 4 percentage points per year).
+
+The reason for choosing the week as the unit of time is that, as explained in @sec-posting-independence and confirmed by the calculations in @sec-appendix-ci job ads from the same week can be related, for example when an employer posts a batch of ads over several days in a certain week. If we were shuffling days would break up that batch and treat it as several independent pieces of evidence, so the resulting p-value (which shows how unlikely is to note a recorded event if the null hypothesis stands, i.e. there is no systematic increase in the tagged share over time) could be artificially small.
+
+\(b) We then randomly shuffle the dates of the weeks $B = 5{,}000$ times and recalculate the slope $\hat\beta^{*(b)}$ each time. We shuffle whole weeks rather than days, to remove any bias from . The one-sided p-value is:
+
+$$
+p = \frac{1 + \#\{\, b : \hat\beta^{*(b)} \ge \hat\beta \,\}}{B + 1}
+$$
+
+The p-value therefore indicates how often an increase at least as large as the observed one would occur if the timing of the weeks were random. A low p-value suggests stronger evidence that the observed increase is not simply due to random variation. We use 0.05 as the conventional significance threshold.
+
+Of the 206 clusters tested, seven have p-values below 0.05, compared with approximately 10 that would be expected by chance alone ($206 \times 0.05 = 10.3$).
+
+### Results
 
 Below we provide a qualitative review of every cluster exceeding the threshold with a coding scheme which marks the clusters as: 
 
@@ -766,7 +875,7 @@ sys.path.append("deliverables")
 from oer_figure import make_oer_figure
 import matplotlib.pyplot as plt
 
-make_oer_figure("jobbland", docs="../docs")
+make_oer_figure("jobbland", docs="../../docs/cluster_v3")
 plt.show()
 ```
 
@@ -778,8 +887,13 @@ plt.show()
 #| tbl-cap: "Clusters crossing for the first time the 0.10% threshold of the quarter's weighted postings for Lesjeudis and Jobs.de."
 
 from oer_figure import make_oer_table
-print(make_oer_table(("lesjeudis", "jobsde"), docs="../docs"))
+print(make_oer_table(("lesjeudis", "jobsde"), docs="../../docs/cluster_v3"))
 ```
+
+### Time series visualization
+
+
+<---Here I want to add a figure (small line plot is it called?, deliverables/Month-4/figures/jobbland_selected_clusters_over_time.png) like the one you created for the 28 clusters I was interested in, but let's do it for clusters that have some meaning --->
 
 ### Review of the crossing clusters
 ### Regional concentration of the crossing clusters {#sec-regional}
@@ -859,6 +973,10 @@ The HHI describes only the job postings that were assigned a location. Postings 
 : Regional concentration of the 34 Jobbland clusters that cross the emergent occupation cluster share of 0.10\% placed postings, weighted share of the cluster's postings that could not be placed in a NUTS-2 region, and normalised HHI over the eight Swedish NUTS-2 regions. {#tbl-crossings-hhi}
 
 The results show that most clusters are spread over several regions. The exception is cluster 129 (HHI 1.00), which is the hospital cluster of one employer, so all its placed postings refer to one region. Eight other clusters are above 0.15: the data-centre technicians (125, 0.33), a shop-assistant cluster (124, 0.28), the Svea Solar installation electricians (299, 0.22), the Lernia cluster (116, 0.20), painters (70, 0.17) and physiotherapists and occupational therapists (176, 0.16). However, these clusters have a median of 36 postings (10 to 93), and between 4% and 55% of a cluster's weighted postings could not be placed (median 20%). We therefore treat the HHI as indicative only, rather than revealing a pattern of individual clusters.
+
+#### Further assessment using a statistically significant increase
+
+
 
 ## Appendix A: Laplacian Score of the ESCO skills on jobbland {#sec-appendix-ls}
 
@@ -1036,7 +1154,7 @@ We then compare the resulting interval widths of confidence intervals (Interval 
 - Lesjeudis board: In all seven quarters, the week CI is 2.2 to 2.8 times wider than the CI at posting level. The posting-level interval is therefore far too narrow, and we use the week-block one.
 - Jobs.de board: The two intervals are similar (ratio 0.7 to 1.2), but we should also note that the tagged share is very small, 0.7 to 1.4% of postings.
 
-Based on the above, job postings in the API appear to be less independently drawn than the sampling with bootstrap at job posting level assumes. Since we want to avoid artificially narrow confidence intervals that would make our results appear more certain than they really are, we will use the week-level bootstrap instead. By resampling entire weeks, we account for variation between weeks and keep the potential grouping of job postings within the same week (e.g. from the same employer), rather than treating every posting as an independent observation.
+Based on the above, job postings in the API appear to be less independently drawn than the sampling with bootstrap at daily job posting level would assume. Since we want to avoid artificially narrow confidence intervals that would make our results appear more certain than they really are, we will use the week-level bootstrap instead. By resampling entire weeks, we account for variation between weeks and keep the potential grouping of job postings within the same week (e.g. from the same employer), rather than treating every posting as an independent observation.
 
 ## Appendix E: LesJeudis clusters and their share of postings flagged to the deglobalization channels {#sec-lesjeudis-clusters}
 

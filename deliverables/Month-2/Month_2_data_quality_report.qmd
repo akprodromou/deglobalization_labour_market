@@ -535,10 +535,12 @@ The specific events are the findings are presented in @tbl-events below:
 
 : Candidate events and the suitability of the retrieved data. {#tbl-events}
 
-Based on the results, we decided to focus on two events for the analysis: 
+Based on the results, we decided to focus on the following four events for the analysis: 
 
 - The EU Critical Raw Materials Act (23 May 2024) 
-- AccelerateEU (22 April 2026). 
+- InvestAI (11 February 2025)
+- AI Act obligations for general-purpose AI models (2 August 2025)
+- AccelerateEU (22 April 2026)
 
 We will also keep the EU steel import regulation (which applies from 1 July 2026) is kept as a second option to examine further on, given that it has data only in the `jobbland.se` board.
 
