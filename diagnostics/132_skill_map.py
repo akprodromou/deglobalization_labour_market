@@ -5,8 +5,11 @@ One dot = one cluster of script 92. Clusters whose postings ask for similar skil
 the weighted share of the cluster's postings that carry a Month 3 tag. Nothing is marked as rising, growing or new.
 The existing UMAP (script 112) places single postings by job title only, so it cannot show closeness in skills.
 
---board picks the files and the clustering used in the Month 4 report (see BOARDS), so no other option is needed:
-    jobbland = input inf_A (344 clusters), lesjeudis = input A (182), jobsde = input A up to 2025-03-31 (82).
+--board picks the files (see BOARDS), --clustering the clusters:
+    v3 (default) = the reclustering on the corrected titles, folder data/recluster_v3: lesjeudis 184 clusters, jobbland 391, jobsde 97.
+    month4       = the clustering of the Month 4 report: lesjeudis 182 (input A), jobbland 344 (input inf_A), jobsde 82 (input A).
+Cluster numbers of the two have nothing to do with each other. Output of v3 carries _v3 in its name, so Month 4 files stay as they are.
+On jobsde postings after 2025-03-31 are left out in both, as in the report.
 
 How a cluster gets its position
     1. ESCO skills of every posting (script 69b, full text, similarity 0.60). Title embeddings are not used.
@@ -24,6 +27,17 @@ How a cluster gets its colour
     Weighted tagged postings / all weighted postings of the cluster, with the design weights of script 93 (whole period, any
     intensity; --min-intensity medium drops the low tags). A cluster with 1 to 4 tagged postings is drawn as an open
     ring, because its share rests on very little; a cluster without any is grey.
+
+Test on the full skill profiles (not on the picture)
+    Group = clusters with a tagged share above the board's and at least 5 tagged postings; stricter cut-offs of 2 and 3 times the
+    board's share are shown next to it. Two questions, both on the cosine similarity of the profiles of step 3:
+    Grouping: is the mean similarity between the clusters of the group higher than in random sets of as many clusters?
+    Openness: of the 10 closest clusters of each cluster in the group, how many are outside the group, against random sets?
+    Random sets hold as many clusters of each size quarter as the group does, because small clusters have noisier profiles. p is
+    one-sided: the share of random sets at least as similar (grouping) or with as few neighbours outside (openness).
+    Limit: tags and skills are read from the same text, so one employer's standard paragraphs can give its postings both the
+    same tag and the same skills. The test is therefore repeated with profiles built from the untagged postings only (clusters
+    with 20 or more of them). That removes the tagged texts themselves, not every effect of an employer.
 
 How to read it
     Only closeness means something: the axes, the empty space and the orientation do not. The map loses information, so the
@@ -78,6 +92,8 @@ BOARDS = {
         "tags": ["tags_v12_jobs.de_2024-08_2025-04.r71.post.jsonl"],
         "titles": "titles_jobsde.jsonl"},
 }
+V3 = "data/recluster_v3/"                                              # all files of a board from this one folder: the same names exist in older runs
+V3_CLUSTERS = {"lesjeudis": 184, "jobbland": 391, "jobsde": 97}
 # Files that may hold ESCO skill labels: (path, uri column, label column). All that exist are read.
 LABEL_FILES = [("lexicon/skills.csv", "conceptUri", "preferredLabel"), ("data/esco_dataset/skills_en.csv", "conceptUri", "preferredLabel"),
                ("data/esco_dataset/occupationSkillRelations_en.csv", "skillUri", "skillLabel"), ("data/raw/occupationSkillRelations_en.csv", "skillUri", "skillLabel")]
@@ -87,10 +103,11 @@ NOT_DUTIES = {"support employability of people with disabilities", "develop pens
 LANGUAGE = re.compile(r"\b(swedish|english|french|german|danish|norwegian|finnish|dutch|spanish|italian|portuguese|polish|arabic|russian|chinese|foreign languages?)\b", re.I)
 
 MIN_POSTINGS, MIN_IN_CLUSTER, FEW_TAGGED, NEIGHBOURS = 5, 3, 5, 10
-STEPS = [0.05, 0.15, 0.40]                                            # same colour steps on every board
-BLUES = ["#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
-STEP_NAMES = ["under 5%", "5-15%", "15-40%", "40% or more"]
-GREY, INK, INK2 = "#d4d4d4", "#191919", "#666666"
+CUTS, DRAWS, MIN_UNTAGGED = [1, 2, 3], 5000, 20                       # test: multiples of the board's share, random sets
+STEPS = [0.05, 0.10, 0.20, 0.40]                                      # same colour steps on every board
+COLORS = ["#fde725", "#5ec962", "#21918c", "#3b528b", "#440154"]      # inverse Viridis: yellow = low, purple = high
+STEP_NAMES = ["under 5%", "5-10%", "10-20%", "20-40%", "40% or more"]
+GREY, EDGE, INK, INK2 = "#d4d4d4", "#7a7a7a", "#191919", "#666666"
 
 
 def jsonl(path):
@@ -98,6 +115,26 @@ def jsonl(path):
         for line in f:
             if line.strip():
                 yield json.loads(line)
+
+
+def preset(board, clustering):
+    """BOARDS entry plus the files of the chosen clustering, the cluster count they must have, and the ending of the output names."""
+    b = dict(BOARDS[board])
+    if clustering == "v3":
+        b.update(input="A", clusters=V3_CLUSTERS[board], source="reclustering v3", end="_v3", labels_p=f"{V3}labels_{board}_A.jsonl",
+                 titles_p=f"{V3}titles_{board}_v2_en.jsonl", coords_p=f"{V3}umap2d_{board}.npy", name_out=board)
+    else:
+        name = b["titles"][len("titles_"):-len(".jsonl")]
+        b.update(source="Month 4 report", end="", labels_p=f"{CLUSTER}labels_{board}_{b['input']}.jsonl", titles_p=TAGGED + b["titles"],
+                 coords_p=f"{CLUSTER}umap2d_{name}.npy", name_out=name)
+    return b
+
+
+def check_counts(b, lab, n_rows):
+    n = len(set(lab.values()) - {-1})
+    if n == b["clusters"] and n_rows == b["postings"]:
+        return []
+    return [f"WARNING: {n} clusters and {n_rows:,} postings, but the {b['source']} has {b['clusters']} and {b['postings']:,}. Check the input files."]
 
 
 def need(paths):
@@ -176,6 +213,26 @@ def nearest(D, k):
     return np.argsort(D, axis=1, kind="stable")[:, :k]
 
 
+def grouping_test(S, group, size, rng):
+    """Mean similarity inside the group and share of its nearest neighbours outside it, against random sets of the same size mix."""
+    n, g = len(S), int(group.sum())
+    if g < 3 or n - g < 3:
+        return None
+    k = min(NEIGHBOURS, n - 1)
+    A = np.zeros((n, n))
+    np.put_along_axis(A, nearest(1 - S, k), 1, axis=1)
+    quarter = np.searchsorted(np.quantile(size, [0.25, 0.5, 0.75]), size, side="left")
+    pools = [(np.where(quarter == q)[0], int((group & (quarter == q)).sum())) for q in range(4)]
+
+    def stats(ix):
+        sub = np.ix_(ix, ix)
+        return (S[sub].sum() - np.trace(S[sub])) / (g * (g - 1)), 1 - A[sub].sum() / (g * k)
+    sim, out = stats(np.where(group)[0])
+    sims, outs = np.array([stats(np.concatenate([rng.choice(p, m, replace=False) for p, m in pools])) for _ in range(DRAWS)]).T
+    return {"n": n, "g": g, "sim": sim, "sim_random": sims.mean(), "p_sim": (1 + (sims >= sim - 1e-12).sum()) / (DRAWS + 1),
+            "out": out, "out_random": outs.mean(), "p_out": (1 + (outs <= out + 1e-12).sum()) / (DRAWS + 1)}
+
+
 def step(v):
     return int(np.searchsorted(STEPS, v, side="right"))
 
@@ -191,13 +248,14 @@ def draw_png(path, recs, title, sub, n_labels):
     from matplotlib.lines import Line2D
     fig, ax = plt.subplots(figsize=(11, 8.6))
     for r in sorted(recs, key=lambda r: (r["tagged"] > 0, r["share"])):
-        c = BLUES[step(r["share"])]
+        c = COLORS[step(r["share"])]
         if r["tagged"] == 0:
             ax.scatter(r["x"], r["y"], s=42, color=GREY, linewidths=0, zorder=1)
         elif r["tagged"] < FEW_TAGGED:
-            ax.scatter(r["x"], r["y"], s=42, facecolor="white", edgecolor=c, linewidths=1.6, zorder=2)
+            ax.scatter(r["x"], r["y"], s=60, color=EDGE, linewidths=0, zorder=2)
+            ax.scatter(r["x"], r["y"], s=40, facecolor="white", edgecolor=c, linewidths=2, zorder=2)
         else:
-            ax.scatter(r["x"], r["y"], s=85, color=c, edgecolor="white", linewidths=1, zorder=3)
+            ax.scatter(r["x"], r["y"], s=85, color=c, edgecolor=EDGE, linewidths=0.6, zorder=3)
     ax.set_xticks([])
     ax.set_yticks([])
     for s in ax.spines.values():
@@ -240,9 +298,9 @@ def draw_png(path, recs, title, sub, n_labels):
                 break
         skipped += not done
     dot = lambda **k: Line2D([], [], ls="", marker="o", **k)
-    h = [dot(color=c, ms=9, label=n) for c, n in zip(BLUES, STEP_NAMES)]
-    h += [dot(mfc="white", mec=BLUES[2], mew=1.6, ms=7, label=f"ring: only 1-{FEW_TAGGED - 1} tagged postings"), dot(color=GREY, ms=7, label="no tagged posting")]
-    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.02, 0.015), ncol=7, frameon=False, fontsize=9, labelcolor=INK2, handletextpad=0.2, columnspacing=1.4,
+    h = [dot(mfc=c, mec=EDGE, mew=0.6, ms=9, label=n) for c, n in zip(COLORS, STEP_NAMES)]
+    h += [dot(mfc="white", mec=COLORS[2], mew=1.6, ms=7, label=f"ring: only 1-{FEW_TAGGED - 1} tagged postings"), dot(color=GREY, ms=7, label="no tagged posting")]
+    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.02, 0.015), ncol=8, frameon=False, fontsize=9, labelcolor=INK2, handletextpad=0.2, columnspacing=1.4,
                title="Share of the cluster's postings that are tagged", title_fontsize=9, alignment="left")
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=200, facecolor="white")
@@ -257,13 +315,13 @@ def draw_html(path, recs, title, sub):
     py = H - m - (Y - Y.min()) / max(np.ptp(Y), 1e-9) * (H - 2 * m)
     out = []
     for i in sorted(range(len(recs)), key=lambda i: (recs[i]["tagged"] > 0, recs[i]["share"])):
-        r, c = recs[i], BLUES[step(recs[i]["share"])]
-        style = f'r="5" fill="{GREY}"' if r["tagged"] == 0 else f'r="5" fill="#fff" stroke="{c}" stroke-width="2"' if r["tagged"] < FEW_TAGGED else f'r="7.5" fill="{c}" stroke="#fff"'
+        r, c = recs[i], COLORS[step(recs[i]["share"])]
+        style = f'r="5" fill="{GREY}"' if r["tagged"] == 0 else f'r="5" fill="#fff" stroke="{c}" stroke-width="3"' if r["tagged"] < FEW_TAGGED else f'r="7.5" fill="{c}" stroke="{EDGE}" stroke-width="0.7"'
         tip = "\n".join([f"Cluster {r['cluster']}: {r['title']}", f"Tagged: {r['share']:.1%} ({r['tagged']} of {r['taken']} postings)" + (f", mostly {r['top_channel']}" if r["tagged"] else ""),
                          f"Titles: {r['titles']}", f"Skills: {r['top_skills']}", f"Closest in skills: {r['closest']}"])
         out.append(f'<circle cx="{px[i]:.1f}" cy="{py[i]:.1f}" {style} data-t="{html.escape(tip, quote=True)}"/>')
-    key = "".join(f'<span><i style="background:{c}"></i>{n}</span>' for c, n in zip(BLUES, STEP_NAMES))
-    key += f'<span><i style="background:#fff;box-shadow:inset 0 0 0 2px {BLUES[2]}"></i>ring: only 1-{FEW_TAGGED - 1} tagged postings</span><span><i style="background:{GREY}"></i>no tagged posting</span>'
+    key = "".join(f'<span><i style="background:{c}"></i>{n}</span>' for c, n in zip(COLORS, STEP_NAMES))
+    key += f'<span><i style="background:#fff;box-shadow:inset 0 0 0 2px {COLORS[2]}"></i>ring: only 1-{FEW_TAGGED - 1} tagged postings</span><span><i style="background:{GREY}"></i>no tagged posting</span>'
     Path(path).write_text(f"""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{html.escape(title)}</title>
 <style>body{{font:14px system-ui,sans-serif;color:{INK};background:#fff;margin:24px;max-width:1150px}}h1{{font-size:20px;margin:0 0 4px}}p,.key{{color:{INK2};margin:0 0 10px}}
 .key span{{margin-right:16px;white-space:nowrap}}.key i{{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}}
@@ -274,9 +332,23 @@ svg{{width:100%;height:auto}}circle:hover{{stroke:{INK};stroke-width:2}}#tip{{po
 t.style.left=Math.max(4,Math.min(e.clientX+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(4,Math.min(e.clientY+14,innerHeight-t.offsetHeight-8))+'px'}};c.onmouseleave=()=>t.style.display='none'}})</script></html>""", encoding="utf-8")
 
 
+def test_report(tests, board_share, k):
+    md = ["## Do the tagged clusters form a group of their own? (full skill profiles)", "",
+          f"Group = clusters whose tagged share is above the cut-off, with at least {FEW_TAGGED} tagged postings. The first row is the main test; the others show whether it depends on the cut-off or on the tagged texts.", "",
+          f"| profiles from | tagged share above | clusters in group / all | mean similarity in group | in random sets | p | {k} closest clusters outside the group | in random sets | p |", "|" + "---|" * 9]
+    for src, c, t in tests:
+        md.append(f"| {src} | {c * board_share:.1%} ({'board average' if c == 1 else f'{c} x average'}) | " + ("fewer than 3 clusters in or outside the group: not tested" + " |" * 7 if t is None else
+                  f"{t['g']}/{t['n']} | {t['sim']:.3f} | {t['sim_random']:.3f} | {t['p_sim']:.4f} | {t['out']:.0%} | {t['out_random']:.0%} | {t['p_out']:.4f} |"))
+    return md + ["", f"- **Grouping:** similarity above the random sets with a small p means that the tagged clusters ask for more similar skills than clusters taken at random. p comes from {DRAWS:,} random sets with the same mix of cluster sizes; the smallest possible value is {1 / (DRAWS + 1):.4f}.",
+                 "- **Openness:** the share outside the group is the overlap with other occupations. Close to the random sets = the tagged clusters are mixed among the others. Far below = they form a group of their own; the clusters outside that are still among the closest show where it overlaps with other occupations.",
+                 "- **Limit:** tags and skills come from the same text, so one employer's standard paragraphs can create both. If the grouping disappears with the untagged postings only, it may come from the tagged texts and not from the occupations. These rows have fewer postings per cluster, so somewhat lower similarities are expected.",
+                 "- Similar skills do not show that people move between the occupations or get hired.", ""]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--board", required=True, choices=list(BOARDS))
+    ap.add_argument("--clustering", choices=["v3", "month4"], default="v3")
     ap.add_argument("--method", choices=["umap", "tsne"], default="umap")
     ap.add_argument("--min-intensity", choices=["low", "medium", "high"], default="low", help="count a posting as tagged only at this intensity or higher")
     ap.add_argument("--drop", nargs="*", default=[], metavar="LABEL", help="further ESCO skill labels to leave out, in quotes")
@@ -284,9 +356,9 @@ def main():
     ap.add_argument("--seed", type=int, default=1, help="another seed gives another layout; what is close in one and not in the other is not a finding")
     ap.add_argument("--skills", help="output of script 69b, if it has another name")
     a = ap.parse_args()
-    b = BOARDS[a.board]
+    b = preset(a.board, a.clustering)
     corpus, tags = [RAW + p for p in b["corpus"]], [TAGGED + p for p in b["tags"]]
-    labels_p, titles_p = f"{CLUSTER}labels_{a.board}_{b['input']}.jsonl", TAGGED + b["titles"]
+    labels_p, titles_p = b["labels_p"], b["titles_p"]
     need(corpus + tags + [labels_p, titles_p])
     skills_p = skills_file(a.board, a.skills)
 
@@ -305,9 +377,7 @@ def main():
     y = np.array([i in chan for i in ids])
     ttl = {str(r["id"]): r.get("title_clean") or r.get("title") or "" for r in jsonl(titles_p)}
     clusters = sorted(c for c in set(cl.tolist()) if c >= 0)
-    notes = []
-    if len(clusters) != b["clusters"] or len(rows) != b["postings"]:
-        notes.append(f"WARNING: {len(clusters)} clusters and {len(rows):,} postings, but the Month 4 report has {b['clusters']} and {b['postings']:,}. Check the input files.")
+    notes = check_counts(b, lab, len(rows))
     if (cl == -2).any():
         notes.append(f"WARNING: {(cl == -2).sum():,} postings have no cluster label.")
 
@@ -354,6 +424,21 @@ def main():
     near, near2 = nearest(D, k_n), nearest(np.linalg.norm(xy[:, None] - xy[None], axis=2), k_n)
     kept_nb = float(np.mean([len(set(p) & set(q)) / k_n for p, q in zip(near, near2)]))
 
+    # ---- test on the full profiles
+    size = np.array([len(members[k]) for k in ok])
+    n_tag = np.array([y[members[k]].sum() for k in ok])
+    share = np.array([(w[members[k]] * y[members[k]]).sum() / w[members[k]].sum() for k in ok])
+    board_share = float((w * y).sum() / w.sum())
+    rng = np.random.default_rng(a.seed)
+    groups = [(c, (share > c * board_share) & (n_tag >= FEW_TAGGED)) for c in CUTS]
+    rest = [m[~y[m]] for m in (members[k] for k in ok)]
+    U2 = profiles(rest, kept, base, len(items))[2]
+    use = np.array([len(m) >= MIN_UNTAGGED for m in rest]) & U2.any(axis=1)
+    S2 = np.clip(U2[use] @ U2[use].T, 0, 1)
+    tests = [("all postings", c, grouping_test(S, g, size, rng)) for c, g in groups]
+    tests += [("untagged postings only", c, grouping_test(S2, g[use], np.array([len(m) for m in rest])[use], rng)) for c, g in groups]
+    in_group = groups[0][1]
+
     # ---- one record per cluster
     titles = {}
     for k, c in enumerate(clusters):
@@ -365,14 +450,13 @@ def main():
         m, c = members[k], clusters[k]
         top = [s for s in np.argsort(-X[k], kind="stable")[:8] if X[k, s] > 0]
         recs.append({"cluster": c, "title": titles[c][0], "titles": " / ".join(titles[c]), "taken": len(m), "tagged": int(y[m].sum()),
-                     "share": float((w[m] * y[m]).sum() / w[m].sum()), "top_channel": Counter(chan[ids[j]] for j in m if y[j]).most_common(1)[0][0] if y[m].any() else "",
+                     "share": float(share[n]), "in_test_group": int(in_group[n]), "neighbours_outside_group": int((~in_group[near[n]]).sum()), "top_channel": Counter(chan[ids[j]] for j in m if y[j]).most_common(1)[0][0] if y[m].any() else "",
                      "x": float(xy[n, 0]), "y": float(xy[n, 1]),
                      "top_skills": "; ".join(f"{label(items[s])} ({P[k, s]:.0%})" for s in top),
                      "closest": "; ".join(f"{clusters[ok[q]]} {short(titles[clusters[ok[q]]][0], 40)} ({S[n, q]:.2f})" for q in near[n][:5])})
 
     # ---- output
-    tag = f"{a.board}_{b['input']}" + ("" if a.min_intensity == "low" else f"_int{a.min_intensity}") + ("" if a.method == "umap" else "_tsne") + ("" if a.seed == 1 else f"_seed{a.seed}")
-    board_share = float((w * y).sum() / w.sum())
+    tag = f"{a.board}_{b['input']}{b['end']}" + ("" if a.min_intensity == "low" else f"_int{a.min_intensity}") + ("" if a.method == "umap" else "_tsne") + ("" if a.seed == 1 else f"_seed{a.seed}")
     what = "" if a.min_intensity == "low" else f" ({a.min_intensity} intensity or higher)"
     title = f"{b['name']}: occupation clusters placed by similarity of skills"
     sub = f"{len(recs)} clusters, coloured by share of tagged postings{what}. Whole board: {board_share:.1%}. Close = similar skills; the axes have no meaning."
@@ -390,7 +474,7 @@ def main():
     pct = lambda s: f"{label(s)} ({df[s] / len(ids):.1%})"
     lst = lambda z: "; ".join(pct(s) for s in sorted(z, key=lambda s: -df[s])) or "none"
     few = sum(0 < r["tagged"] < FEW_TAGGED for r in recs)
-    md = [f"# Skill map: {b['name']}, input {b['input']}", "", *[x + "\n" for x in notes],
+    md = [f"# Skill map: {b['name']}, input {b['input']}, clusters of the {b['source']}", "", *[x + "\n" for x in notes],
           f"{len(rows):,} postings, {len(clusters)} clusters ({(cl == -1).mean():.1%} of the postings are noise and left out). Skills: {skills_p}. Layout: {a.method}, seed {a.seed}.", "",
           f"- Tagged share of the whole board{what}: {board_share:.1%}",
           f"- Clusters with {FEW_TAGGED} or more tagged postings: {sum(r['tagged'] >= FEW_TAGGED for r in recs)}; with 1 to {FEW_TAGGED - 1}: {few}; with none: {sum(r['tagged'] == 0 for r in recs)}",
@@ -398,14 +482,19 @@ def main():
           f"- Skills used: {len(items)} of {len(df)}. Left out: {len(df) - len(usual)} in fewer than {MIN_POSTINGS} postings, {len(named)} by name", "",
           f"**Language skills and named false matches left out (share of all postings):** {lst(named)}", "",
           f"**Most frequent skills still used.** If one of them is not a duty or a skill, rerun with --drop and its label: {lst(sorted(items, key=lambda s: -df[s])[:30])}", "",
+          *test_report(tests, board_share, k_n),
           f"## Clusters with the highest tagged share ({FEW_TAGGED} or more tagged postings)", "",
-          "| cluster | top titles | tagged / taken | tagged share | top channel | most distinctive skills | closest clusters in skills (cosine) |", "|" + "---|" * 7]
+          f"| cluster | top titles | tagged / taken | tagged share | top channel | most distinctive skills | closest clusters in skills (cosine) | of its {k_n} closest, outside the test group |", "|" + "---|" * 8]
     cell = lambda t: t.replace("|", "/")
-    md += [f"| {r['cluster']} | {cell(r['titles'])[:90]} | {r['tagged']}/{r['taken']} | {r['share']:.1%} | {r['top_channel']} | {cell('; '.join(r['top_skills'].split('; ')[:5]))} | {cell(r['closest'])} |"
+    md += [f"| {r['cluster']} | {cell(r['titles'])[:90]} | {r['tagged']}/{r['taken']} | {r['share']:.1%} | {r['top_channel']} | {cell('; '.join(r['top_skills'].split('; ')[:5]))} | {cell(r['closest'])} | {r['neighbours_outside_group']} |"
            for r in sorted(recs, key=lambda r: -r["share"]) if r["tagged"] >= FEW_TAGGED][:30]
     Path(report).write_text("\n".join(md) + "\n", encoding="utf-8")
     for x in notes:
         print(x)
+    t = tests[0][2]
+    if t:
+        print(f"Test, {t['g']} clusters above the board's tagged share: similarity {t['sim']:.3f} against {t['sim_random']:.3f} in random sets (p {t['p_sim']:.4f}); "
+              f"{t['out']:.0%} of their closest clusters are outside the group, against {t['out_random']:.0%} (p {t['p_out']:.4f})")
     print(f"{len(recs)} clusters mapped, {len(items)} skills used, neighbours kept {kept_nb:.0%}\n" + "\n".join(f"  {p}" for p in (png, page, report, table)))
 
 

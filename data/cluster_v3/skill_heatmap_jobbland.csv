@@ -1,0 +1,961 @@
+﻿cluster,name,postings,tagged_postings,tagged_share,growing,skill,uri,use,postings_with_skill,share,share_board
+317,Systems engineers,101,45,0.5068,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,19,0.1881,0.07456
+317,Systems engineers,101,45,0.5068,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,14,0.1386,0.03797
+317,Systems engineers,101,45,0.5068,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,8,0.0792,0.09387
+317,Systems engineers,101,45,0.5068,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,22,0.2178,0.02431
+317,Systems engineers,101,45,0.5068,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,14,0.1386,0.02422
+317,Systems engineers,101,45,0.5068,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,11,0.1089,0.04407
+317,Systems engineers,101,45,0.5068,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,11,0.1089,0.01512
+317,Systems engineers,101,45,0.5068,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,11,0.1089,0.02309
+317,Systems engineers,101,45,0.5068,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,3,0.0297,0.07978
+317,Systems engineers,101,45,0.5068,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,2,0.0198,0.03065
+317,Systems engineers,101,45,0.5068,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,14,0.1386,0.01003
+317,Systems engineers,101,45,0.5068,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.0396,0.04337
+317,Systems engineers,101,45,0.5068,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,11,0.1089,0.05997
+317,Systems engineers,101,45,0.5068,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,12,0.1188,0.02033
+317,Systems engineers,101,45,0.5068,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,1,0.0099,0.01599
+317,Systems engineers,101,45,0.5068,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,3,0.0297,0.04096
+317,Systems engineers,101,45,0.5068,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,3,0.0297,0.03973
+317,Systems engineers,101,45,0.5068,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,8,0.0792,0.02103
+317,Systems engineers,101,45,0.5068,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+317,Systems engineers,101,45,0.5068,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,0,0.0,0.02229
+317,Systems engineers,101,45,0.5068,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,11,0.1089,0.00638
+317,Systems engineers,101,45,0.5068,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,2,0.0198,0.00782
+317,Systems engineers,101,45,0.5068,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,1,0.0099,0.01193
+317,Systems engineers,101,45,0.5068,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,1,0.0099,0.00795
+317,Systems engineers,101,45,0.5068,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,15,0.1485,0.00836
+317,Systems engineers,101,45,0.5068,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,7,0.0693,0.00528
+317,Systems engineers,101,45,0.5068,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+317,Systems engineers,101,45,0.5068,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,2,0.0198,0.01032
+317,Systems engineers,101,45,0.5068,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,0,0.0,0.01017
+317,Systems engineers,101,45,0.5068,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,1,0.0099,0.00341
+317,Systems engineers,101,45,0.5068,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,14,0.1386,0.00576
+317,Systems engineers,101,45,0.5068,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+317,Systems engineers,101,45,0.5068,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+317,Systems engineers,101,45,0.5068,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0297,0.01062
+317,Systems engineers,101,45,0.5068,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,2,0.0198,0.02409
+317,Systems engineers,101,45,0.5068,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,2,0.0198,0.02276
+317,Systems engineers,101,45,0.5068,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,8,0.0792,0.01325
+317,Systems engineers,101,45,0.5068,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,4,0.0396,0.01388
+317,Systems engineers,101,45,0.5068,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,4,0.0396,0.01158
+317,Systems engineers,101,45,0.5068,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,9,0.0891,0.00467
+317,Systems engineers,101,45,0.5068,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,0,0.0,0.00704
+317,Systems engineers,101,45,0.5068,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,8,0.0792,0.00489
+317,Systems engineers,101,45,0.5068,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,9,0.0891,0.00552
+317,Systems engineers,101,45,0.5068,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,2,0.0198,0.00232
+317,Systems engineers,101,45,0.5068,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,1,0.0099,0.00723
+317,Systems engineers,101,45,0.5068,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,3,0.0297,0.00337
+317,Systems engineers,101,45,0.5068,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+317,Systems engineers,101,45,0.5068,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,14,0.1386,0.00354
+317,Systems engineers,101,45,0.5068,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+317,Systems engineers,101,45,0.5068,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.0099,0.00208
+317,Systems engineers,101,45,0.5068,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,1,0.0099,0.00228
+317,Systems engineers,101,45,0.5068,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,11,0.1089,0.00315
+317,Systems engineers,101,45,0.5068,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,1,0.0099,0.00258
+317,Systems engineers,101,45,0.5068,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+317,Systems engineers,101,45,0.5068,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+317,Systems engineers,101,45,0.5068,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,1,0.0099,0.00148
+317,Systems engineers,101,45,0.5068,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+317,Systems engineers,101,45,0.5068,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+317,Systems engineers,101,45,0.5068,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,3,0.0297,0.00487
+317,Systems engineers,101,45,0.5068,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+317,Systems engineers,101,45,0.5068,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+317,Systems engineers,101,45,0.5068,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+317,Systems engineers,101,45,0.5068,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+317,Systems engineers,101,45,0.5068,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,13,0.1287,0.15458
+316,Electronics engineers,64,27,0.3361,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,4,0.0625,0.07456
+316,Electronics engineers,64,27,0.3361,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,5,0.0781,0.03797
+316,Electronics engineers,64,27,0.3361,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,2,0.0312,0.09387
+316,Electronics engineers,64,27,0.3361,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,11,0.1719,0.02431
+316,Electronics engineers,64,27,0.3361,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,7,0.1094,0.02422
+316,Electronics engineers,64,27,0.3361,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,9,0.1406,0.04407
+316,Electronics engineers,64,27,0.3361,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,9,0.1406,0.01512
+316,Electronics engineers,64,27,0.3361,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,4,0.0625,0.02309
+316,Electronics engineers,64,27,0.3361,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,2,0.0312,0.07978
+316,Electronics engineers,64,27,0.3361,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,6,0.0938,0.03065
+316,Electronics engineers,64,27,0.3361,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,7,0.1094,0.01003
+316,Electronics engineers,64,27,0.3361,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.0625,0.04337
+316,Electronics engineers,64,27,0.3361,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,4,0.0625,0.05997
+316,Electronics engineers,64,27,0.3361,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,1,0.0156,0.02033
+316,Electronics engineers,64,27,0.3361,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,0,0.0,0.01599
+316,Electronics engineers,64,27,0.3361,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,0,0.0,0.04096
+316,Electronics engineers,64,27,0.3361,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,0,0.0,0.03973
+316,Electronics engineers,64,27,0.3361,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,1,0.0156,0.02103
+316,Electronics engineers,64,27,0.3361,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,1,0.0156,0.00654
+316,Electronics engineers,64,27,0.3361,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,0,0.0,0.02229
+316,Electronics engineers,64,27,0.3361,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,3,0.0469,0.00638
+316,Electronics engineers,64,27,0.3361,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+316,Electronics engineers,64,27,0.3361,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,1,0.0156,0.01193
+316,Electronics engineers,64,27,0.3361,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,5,0.0781,0.00795
+316,Electronics engineers,64,27,0.3361,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,4,0.0625,0.00836
+316,Electronics engineers,64,27,0.3361,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,0,0.0,0.00528
+316,Electronics engineers,64,27,0.3361,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+316,Electronics engineers,64,27,0.3361,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,2,0.0312,0.01032
+316,Electronics engineers,64,27,0.3361,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,6,0.0938,0.01017
+316,Electronics engineers,64,27,0.3361,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+316,Electronics engineers,64,27,0.3361,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,8,0.125,0.00576
+316,Electronics engineers,64,27,0.3361,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+316,Electronics engineers,64,27,0.3361,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+316,Electronics engineers,64,27,0.3361,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,1,0.0156,0.01062
+316,Electronics engineers,64,27,0.3361,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,0,0.0,0.02409
+316,Electronics engineers,64,27,0.3361,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,0,0.0,0.02276
+316,Electronics engineers,64,27,0.3361,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,3,0.0469,0.01325
+316,Electronics engineers,64,27,0.3361,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,0,0.0,0.01388
+316,Electronics engineers,64,27,0.3361,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,1,0.0156,0.01158
+316,Electronics engineers,64,27,0.3361,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,1,0.0156,0.00467
+316,Electronics engineers,64,27,0.3361,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,2,0.0312,0.00704
+316,Electronics engineers,64,27,0.3361,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,3,0.0469,0.00489
+316,Electronics engineers,64,27,0.3361,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,13,0.2031,0.00552
+316,Electronics engineers,64,27,0.3361,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+316,Electronics engineers,64,27,0.3361,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+316,Electronics engineers,64,27,0.3361,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,10,0.1562,0.00337
+316,Electronics engineers,64,27,0.3361,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+316,Electronics engineers,64,27,0.3361,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,2,0.0312,0.00354
+316,Electronics engineers,64,27,0.3361,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+316,Electronics engineers,64,27,0.3361,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,7,0.1094,0.00208
+316,Electronics engineers,64,27,0.3361,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+316,Electronics engineers,64,27,0.3361,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,1,0.0156,0.00315
+316,Electronics engineers,64,27,0.3361,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+316,Electronics engineers,64,27,0.3361,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+316,Electronics engineers,64,27,0.3361,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+316,Electronics engineers,64,27,0.3361,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+316,Electronics engineers,64,27,0.3361,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+316,Electronics engineers,64,27,0.3361,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+316,Electronics engineers,64,27,0.3361,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+316,Electronics engineers,64,27,0.3361,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+316,Electronics engineers,64,27,0.3361,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+316,Electronics engineers,64,27,0.3361,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+316,Electronics engineers,64,27,0.3361,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+316,Electronics engineers,64,27,0.3361,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,8,0.125,0.15458
+287,"Security, safety and network engineers",82,18,0.2976,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,15,0.1829,0.07456
+287,"Security, safety and network engineers",82,18,0.2976,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,3,0.0366,0.03797
+287,"Security, safety and network engineers",82,18,0.2976,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,5,0.061,0.09387
+287,"Security, safety and network engineers",82,18,0.2976,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,20,0.2439,0.02431
+287,"Security, safety and network engineers",82,18,0.2976,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,5,0.061,0.02422
+287,"Security, safety and network engineers",82,18,0.2976,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,3,0.0366,0.04407
+287,"Security, safety and network engineers",82,18,0.2976,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,10,0.122,0.01512
+287,"Security, safety and network engineers",82,18,0.2976,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,5,0.061,0.02309
+287,"Security, safety and network engineers",82,18,0.2976,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,4,0.0488,0.07978
+287,"Security, safety and network engineers",82,18,0.2976,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,6,0.0732,0.03065
+287,"Security, safety and network engineers",82,18,0.2976,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,10,0.122,0.01003
+287,"Security, safety and network engineers",82,18,0.2976,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,16,0.1951,0.04337
+287,"Security, safety and network engineers",82,18,0.2976,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,5,0.061,0.05997
+287,"Security, safety and network engineers",82,18,0.2976,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,3,0.0366,0.02033
+287,"Security, safety and network engineers",82,18,0.2976,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,2,0.0244,0.01599
+287,"Security, safety and network engineers",82,18,0.2976,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,0,0.0,0.04096
+287,"Security, safety and network engineers",82,18,0.2976,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,3,0.0366,0.03973
+287,"Security, safety and network engineers",82,18,0.2976,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,1,0.0122,0.02103
+287,"Security, safety and network engineers",82,18,0.2976,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+287,"Security, safety and network engineers",82,18,0.2976,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,1,0.0122,0.02229
+287,"Security, safety and network engineers",82,18,0.2976,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,32,0.3902,0.00638
+287,"Security, safety and network engineers",82,18,0.2976,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,3,0.0366,0.00782
+287,"Security, safety and network engineers",82,18,0.2976,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,0,0.0,0.01193
+287,"Security, safety and network engineers",82,18,0.2976,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,0,0.0,0.00795
+287,"Security, safety and network engineers",82,18,0.2976,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,5,0.061,0.00836
+287,"Security, safety and network engineers",82,18,0.2976,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,1,0.0122,0.00528
+287,"Security, safety and network engineers",82,18,0.2976,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+287,"Security, safety and network engineers",82,18,0.2976,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,0,0.0,0.01032
+287,"Security, safety and network engineers",82,18,0.2976,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,5,0.061,0.01017
+287,"Security, safety and network engineers",82,18,0.2976,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,4,0.0488,0.00341
+287,"Security, safety and network engineers",82,18,0.2976,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,7,0.0854,0.00576
+287,"Security, safety and network engineers",82,18,0.2976,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+287,"Security, safety and network engineers",82,18,0.2976,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+287,"Security, safety and network engineers",82,18,0.2976,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,6,0.0732,0.01062
+287,"Security, safety and network engineers",82,18,0.2976,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,1,0.0122,0.02409
+287,"Security, safety and network engineers",82,18,0.2976,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.0122,0.02276
+287,"Security, safety and network engineers",82,18,0.2976,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,8,0.0976,0.01325
+287,"Security, safety and network engineers",82,18,0.2976,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,0,0.0,0.01388
+287,"Security, safety and network engineers",82,18,0.2976,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,2,0.0244,0.01158
+287,"Security, safety and network engineers",82,18,0.2976,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,5,0.061,0.00467
+287,"Security, safety and network engineers",82,18,0.2976,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,1,0.0122,0.00704
+287,"Security, safety and network engineers",82,18,0.2976,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,2,0.0244,0.00489
+287,"Security, safety and network engineers",82,18,0.2976,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0244,0.00552
+287,"Security, safety and network engineers",82,18,0.2976,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+287,"Security, safety and network engineers",82,18,0.2976,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+287,"Security, safety and network engineers",82,18,0.2976,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+287,"Security, safety and network engineers",82,18,0.2976,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,1,0.0122,0.01058
+287,"Security, safety and network engineers",82,18,0.2976,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,4,0.0488,0.00354
+287,"Security, safety and network engineers",82,18,0.2976,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+287,"Security, safety and network engineers",82,18,0.2976,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,2,0.0244,0.00208
+287,"Security, safety and network engineers",82,18,0.2976,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,19,0.2317,0.00228
+287,"Security, safety and network engineers",82,18,0.2976,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,2,0.0244,0.00315
+287,"Security, safety and network engineers",82,18,0.2976,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,2,0.0244,0.00258
+287,"Security, safety and network engineers",82,18,0.2976,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+287,"Security, safety and network engineers",82,18,0.2976,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+287,"Security, safety and network engineers",82,18,0.2976,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+287,"Security, safety and network engineers",82,18,0.2976,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+287,"Security, safety and network engineers",82,18,0.2976,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+287,"Security, safety and network engineers",82,18,0.2976,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+287,"Security, safety and network engineers",82,18,0.2976,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+287,"Security, safety and network engineers",82,18,0.2976,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+287,"Security, safety and network engineers",82,18,0.2976,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+287,"Security, safety and network engineers",82,18,0.2976,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,2,0.0244,0.00067
+287,"Security, safety and network engineers",82,18,0.2976,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,7,0.0854,0.15458
+255,Quality engineers,62,14,0.2821,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,7,0.1129,0.07456
+255,Quality engineers,62,14,0.2821,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,7,0.1129,0.03797
+255,Quality engineers,62,14,0.2821,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,2,0.0323,0.09387
+255,Quality engineers,62,14,0.2821,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,4,0.0645,0.02431
+255,Quality engineers,62,14,0.2821,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,2,0.0323,0.02422
+255,Quality engineers,62,14,0.2821,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,2,0.0323,0.04407
+255,Quality engineers,62,14,0.2821,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,3,0.0484,0.01512
+255,Quality engineers,62,14,0.2821,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,4,0.0645,0.02309
+255,Quality engineers,62,14,0.2821,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,2,0.0323,0.07978
+255,Quality engineers,62,14,0.2821,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,1,0.0161,0.03065
+255,Quality engineers,62,14,0.2821,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,1,0.0161,0.01003
+255,Quality engineers,62,14,0.2821,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.0645,0.04337
+255,Quality engineers,62,14,0.2821,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,4,0.0645,0.05997
+255,Quality engineers,62,14,0.2821,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,1,0.0161,0.02033
+255,Quality engineers,62,14,0.2821,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,9,0.1452,0.01599
+255,Quality engineers,62,14,0.2821,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,5,0.0806,0.04096
+255,Quality engineers,62,14,0.2821,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,4,0.0645,0.03973
+255,Quality engineers,62,14,0.2821,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,4,0.0645,0.02103
+255,Quality engineers,62,14,0.2821,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+255,Quality engineers,62,14,0.2821,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,1,0.0161,0.02229
+255,Quality engineers,62,14,0.2821,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,3,0.0484,0.00638
+255,Quality engineers,62,14,0.2821,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+255,Quality engineers,62,14,0.2821,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,18,0.2903,0.01193
+255,Quality engineers,62,14,0.2821,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,6,0.0968,0.00795
+255,Quality engineers,62,14,0.2821,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,0,0.0,0.00836
+255,Quality engineers,62,14,0.2821,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,2,0.0323,0.00528
+255,Quality engineers,62,14,0.2821,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,17,0.2742,0.00441
+255,Quality engineers,62,14,0.2821,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,4,0.0645,0.01032
+255,Quality engineers,62,14,0.2821,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,2,0.0323,0.01017
+255,Quality engineers,62,14,0.2821,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,15,0.2419,0.00341
+255,Quality engineers,62,14,0.2821,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,2,0.0323,0.00576
+255,Quality engineers,62,14,0.2821,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,12,0.1935,0.00263
+255,Quality engineers,62,14,0.2821,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+255,Quality engineers,62,14,0.2821,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,1,0.0161,0.01062
+255,Quality engineers,62,14,0.2821,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,1,0.0161,0.02409
+255,Quality engineers,62,14,0.2821,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.0161,0.02276
+255,Quality engineers,62,14,0.2821,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,1,0.0161,0.01325
+255,Quality engineers,62,14,0.2821,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,2,0.0323,0.01388
+255,Quality engineers,62,14,0.2821,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,0,0.0,0.01158
+255,Quality engineers,62,14,0.2821,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,3,0.0484,0.00467
+255,Quality engineers,62,14,0.2821,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,6,0.0968,0.00704
+255,Quality engineers,62,14,0.2821,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,2,0.0323,0.00489
+255,Quality engineers,62,14,0.2821,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+255,Quality engineers,62,14,0.2821,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+255,Quality engineers,62,14,0.2821,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+255,Quality engineers,62,14,0.2821,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+255,Quality engineers,62,14,0.2821,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+255,Quality engineers,62,14,0.2821,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+255,Quality engineers,62,14,0.2821,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+255,Quality engineers,62,14,0.2821,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,2,0.0323,0.00208
+255,Quality engineers,62,14,0.2821,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+255,Quality engineers,62,14,0.2821,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+255,Quality engineers,62,14,0.2821,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,1,0.0161,0.00258
+255,Quality engineers,62,14,0.2821,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+255,Quality engineers,62,14,0.2821,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,2,0.0323,0.00128
+255,Quality engineers,62,14,0.2821,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,3,0.0484,0.00148
+255,Quality engineers,62,14,0.2821,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+255,Quality engineers,62,14,0.2821,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,5,0.0806,0.0012
+255,Quality engineers,62,14,0.2821,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+255,Quality engineers,62,14,0.2821,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,8,0.129,0.00169
+255,Quality engineers,62,14,0.2821,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+255,Quality engineers,62,14,0.2821,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+255,Quality engineers,62,14,0.2821,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+255,Quality engineers,62,14,0.2821,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,9,0.1452,0.15458
+338,Process engineers,57,17,0.2795,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,10,0.1754,0.07456
+338,Process engineers,57,17,0.2795,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,2,0.0351,0.03797
+338,Process engineers,57,17,0.2795,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,5,0.0877,0.09387
+338,Process engineers,57,17,0.2795,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,3,0.0526,0.02431
+338,Process engineers,57,17,0.2795,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,1,0.0175,0.02422
+338,Process engineers,57,17,0.2795,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,2,0.0351,0.04407
+338,Process engineers,57,17,0.2795,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,0,0.0,0.01512
+338,Process engineers,57,17,0.2795,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,6,0.1053,0.02309
+338,Process engineers,57,17,0.2795,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,5,0.0877,0.07978
+338,Process engineers,57,17,0.2795,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,1,0.0175,0.03065
+338,Process engineers,57,17,0.2795,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,3,0.0526,0.01003
+338,Process engineers,57,17,0.2795,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,1,0.0175,0.04337
+338,Process engineers,57,17,0.2795,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,6,0.1053,0.05997
+338,Process engineers,57,17,0.2795,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,4,0.0702,0.02033
+338,Process engineers,57,17,0.2795,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,8,0.1404,0.01599
+338,Process engineers,57,17,0.2795,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,1,0.0175,0.04096
+338,Process engineers,57,17,0.2795,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,5,0.0877,0.03973
+338,Process engineers,57,17,0.2795,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,2,0.0351,0.02103
+338,Process engineers,57,17,0.2795,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,3,0.0526,0.00654
+338,Process engineers,57,17,0.2795,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,2,0.0351,0.02229
+338,Process engineers,57,17,0.2795,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,1,0.0175,0.00638
+338,Process engineers,57,17,0.2795,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,1,0.0175,0.00782
+338,Process engineers,57,17,0.2795,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,5,0.0877,0.01193
+338,Process engineers,57,17,0.2795,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,12,0.2105,0.00795
+338,Process engineers,57,17,0.2795,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,0,0.0,0.00836
+338,Process engineers,57,17,0.2795,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,6,0.1053,0.00528
+338,Process engineers,57,17,0.2795,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,2,0.0351,0.00441
+338,Process engineers,57,17,0.2795,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,0,0.0,0.01032
+338,Process engineers,57,17,0.2795,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,0,0.0,0.01017
+338,Process engineers,57,17,0.2795,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,5,0.0877,0.00341
+338,Process engineers,57,17,0.2795,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,1,0.0175,0.00576
+338,Process engineers,57,17,0.2795,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,3,0.0526,0.00263
+338,Process engineers,57,17,0.2795,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+338,Process engineers,57,17,0.2795,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+338,Process engineers,57,17,0.2795,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,0,0.0,0.02409
+338,Process engineers,57,17,0.2795,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.0175,0.02276
+338,Process engineers,57,17,0.2795,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,1,0.0175,0.01325
+338,Process engineers,57,17,0.2795,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,2,0.0351,0.01388
+338,Process engineers,57,17,0.2795,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,3,0.0526,0.01158
+338,Process engineers,57,17,0.2795,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,2,0.0351,0.00467
+338,Process engineers,57,17,0.2795,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,0,0.0,0.00704
+338,Process engineers,57,17,0.2795,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,0,0.0,0.00489
+338,Process engineers,57,17,0.2795,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+338,Process engineers,57,17,0.2795,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+338,Process engineers,57,17,0.2795,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,1,0.0175,0.00723
+338,Process engineers,57,17,0.2795,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,1,0.0175,0.00337
+338,Process engineers,57,17,0.2795,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+338,Process engineers,57,17,0.2795,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+338,Process engineers,57,17,0.2795,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+338,Process engineers,57,17,0.2795,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,3,0.0526,0.00208
+338,Process engineers,57,17,0.2795,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+338,Process engineers,57,17,0.2795,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+338,Process engineers,57,17,0.2795,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+338,Process engineers,57,17,0.2795,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,1,0.0175,0.00159
+338,Process engineers,57,17,0.2795,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,10,0.1754,0.00128
+338,Process engineers,57,17,0.2795,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,11,0.193,0.00148
+338,Process engineers,57,17,0.2795,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,2,0.0351,0.00183
+338,Process engineers,57,17,0.2795,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+338,Process engineers,57,17,0.2795,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,6,0.1053,0.00487
+338,Process engineers,57,17,0.2795,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+338,Process engineers,57,17,0.2795,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+338,Process engineers,57,17,0.2795,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,6,0.1053,0.00141
+338,Process engineers,57,17,0.2795,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,6,0.1053,0.00067
+338,Process engineers,57,17,0.2795,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,12,0.2105,0.15458
+145,Senior project managers,153,14,0.2593,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,11,0.0719,0.07456
+145,Senior project managers,153,14,0.2593,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,66,0.4314,0.03797
+145,Senior project managers,153,14,0.2593,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,10,0.0654,0.09387
+145,Senior project managers,153,14,0.2593,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,12,0.0784,0.02431
+145,Senior project managers,153,14,0.2593,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,8,0.0523,0.02422
+145,Senior project managers,153,14,0.2593,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,10,0.0654,0.04407
+145,Senior project managers,153,14,0.2593,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,3,0.0196,0.01512
+145,Senior project managers,153,14,0.2593,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,14,0.0915,0.02309
+145,Senior project managers,153,14,0.2593,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,10,0.0654,0.07978
+145,Senior project managers,153,14,0.2593,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,9,0.0588,0.03065
+145,Senior project managers,153,14,0.2593,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,2,0.0131,0.01003
+145,Senior project managers,153,14,0.2593,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,13,0.085,0.04337
+145,Senior project managers,153,14,0.2593,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,18,0.1176,0.05997
+145,Senior project managers,153,14,0.2593,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,2,0.0131,0.02033
+145,Senior project managers,153,14,0.2593,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,9,0.0588,0.01599
+145,Senior project managers,153,14,0.2593,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,8,0.0523,0.04096
+145,Senior project managers,153,14,0.2593,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,5,0.0327,0.03973
+145,Senior project managers,153,14,0.2593,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,21,0.1373,0.02103
+145,Senior project managers,153,14,0.2593,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,1,0.0065,0.00654
+145,Senior project managers,153,14,0.2593,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,9,0.0588,0.02229
+145,Senior project managers,153,14,0.2593,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,1,0.0065,0.00638
+145,Senior project managers,153,14,0.2593,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,19,0.1242,0.00782
+145,Senior project managers,153,14,0.2593,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,3,0.0196,0.01193
+145,Senior project managers,153,14,0.2593,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,1,0.0065,0.00795
+145,Senior project managers,153,14,0.2593,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,4,0.0261,0.00836
+145,Senior project managers,153,14,0.2593,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,1,0.0065,0.00528
+145,Senior project managers,153,14,0.2593,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,3,0.0196,0.00441
+145,Senior project managers,153,14,0.2593,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,4,0.0261,0.01032
+145,Senior project managers,153,14,0.2593,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,1,0.0065,0.01017
+145,Senior project managers,153,14,0.2593,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+145,Senior project managers,153,14,0.2593,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,1,0.0065,0.00576
+145,Senior project managers,153,14,0.2593,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,1,0.0065,0.00263
+145,Senior project managers,153,14,0.2593,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+145,Senior project managers,153,14,0.2593,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0196,0.01062
+145,Senior project managers,153,14,0.2593,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,9,0.0588,0.02409
+145,Senior project managers,153,14,0.2593,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,9,0.0588,0.02276
+145,Senior project managers,153,14,0.2593,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,2,0.0131,0.01325
+145,Senior project managers,153,14,0.2593,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,24,0.1569,0.01388
+145,Senior project managers,153,14,0.2593,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,17,0.1111,0.01158
+145,Senior project managers,153,14,0.2593,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,1,0.0065,0.00467
+145,Senior project managers,153,14,0.2593,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,0,0.0,0.00704
+145,Senior project managers,153,14,0.2593,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,3,0.0196,0.00489
+145,Senior project managers,153,14,0.2593,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0131,0.00552
+145,Senior project managers,153,14,0.2593,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+145,Senior project managers,153,14,0.2593,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,1,0.0065,0.00723
+145,Senior project managers,153,14,0.2593,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+145,Senior project managers,153,14,0.2593,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,1,0.0065,0.01058
+145,Senior project managers,153,14,0.2593,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,1,0.0065,0.00354
+145,Senior project managers,153,14,0.2593,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+145,Senior project managers,153,14,0.2593,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.0065,0.00208
+145,Senior project managers,153,14,0.2593,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+145,Senior project managers,153,14,0.2593,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,3,0.0196,0.00315
+145,Senior project managers,153,14,0.2593,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+145,Senior project managers,153,14,0.2593,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+145,Senior project managers,153,14,0.2593,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,1,0.0065,0.00128
+145,Senior project managers,153,14,0.2593,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+145,Senior project managers,153,14,0.2593,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+145,Senior project managers,153,14,0.2593,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+145,Senior project managers,153,14,0.2593,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,1,0.0065,0.00487
+145,Senior project managers,153,14,0.2593,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+145,Senior project managers,153,14,0.2593,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+145,Senior project managers,153,14,0.2593,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+145,Senior project managers,153,14,0.2593,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+145,Senior project managers,153,14,0.2593,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,10,0.0654,0.15458
+35,Technical project managers,71,21,0.2508,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,18,0.2535,0.07456
+35,Technical project managers,71,21,0.2508,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,25,0.3521,0.03797
+35,Technical project managers,71,21,0.2508,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,13,0.1831,0.09387
+35,Technical project managers,71,21,0.2508,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,9,0.1268,0.02431
+35,Technical project managers,71,21,0.2508,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,10,0.1408,0.02422
+35,Technical project managers,71,21,0.2508,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,3,0.0423,0.04407
+35,Technical project managers,71,21,0.2508,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,15,0.2113,0.01512
+35,Technical project managers,71,21,0.2508,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,17,0.2394,0.02309
+35,Technical project managers,71,21,0.2508,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,2,0.0282,0.07978
+35,Technical project managers,71,21,0.2508,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,1,0.0141,0.03065
+35,Technical project managers,71,21,0.2508,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,6,0.0845,0.01003
+35,Technical project managers,71,21,0.2508,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.0563,0.04337
+35,Technical project managers,71,21,0.2508,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,7,0.0986,0.05997
+35,Technical project managers,71,21,0.2508,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,6,0.0845,0.02033
+35,Technical project managers,71,21,0.2508,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,0,0.0,0.01599
+35,Technical project managers,71,21,0.2508,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,6,0.0845,0.04096
+35,Technical project managers,71,21,0.2508,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,9,0.1268,0.03973
+35,Technical project managers,71,21,0.2508,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,12,0.169,0.02103
+35,Technical project managers,71,21,0.2508,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,1,0.0141,0.00654
+35,Technical project managers,71,21,0.2508,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,1,0.0141,0.02229
+35,Technical project managers,71,21,0.2508,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,0,0.0,0.00638
+35,Technical project managers,71,21,0.2508,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,17,0.2394,0.00782
+35,Technical project managers,71,21,0.2508,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,2,0.0282,0.01193
+35,Technical project managers,71,21,0.2508,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,10,0.1408,0.00795
+35,Technical project managers,71,21,0.2508,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,9,0.1268,0.00836
+35,Technical project managers,71,21,0.2508,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,7,0.0986,0.00528
+35,Technical project managers,71,21,0.2508,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+35,Technical project managers,71,21,0.2508,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,8,0.1127,0.01032
+35,Technical project managers,71,21,0.2508,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,0,0.0,0.01017
+35,Technical project managers,71,21,0.2508,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+35,Technical project managers,71,21,0.2508,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,2,0.0282,0.00576
+35,Technical project managers,71,21,0.2508,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+35,Technical project managers,71,21,0.2508,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+35,Technical project managers,71,21,0.2508,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,2,0.0282,0.01062
+35,Technical project managers,71,21,0.2508,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,5,0.0704,0.02409
+35,Technical project managers,71,21,0.2508,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.0141,0.02276
+35,Technical project managers,71,21,0.2508,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.01325
+35,Technical project managers,71,21,0.2508,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,5,0.0704,0.01388
+35,Technical project managers,71,21,0.2508,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,5,0.0704,0.01158
+35,Technical project managers,71,21,0.2508,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,1,0.0141,0.00467
+35,Technical project managers,71,21,0.2508,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,7,0.0986,0.00704
+35,Technical project managers,71,21,0.2508,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,9,0.1268,0.00489
+35,Technical project managers,71,21,0.2508,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,3,0.0423,0.00552
+35,Technical project managers,71,21,0.2508,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+35,Technical project managers,71,21,0.2508,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,1,0.0141,0.00723
+35,Technical project managers,71,21,0.2508,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+35,Technical project managers,71,21,0.2508,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,2,0.0282,0.01058
+35,Technical project managers,71,21,0.2508,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,1,0.0141,0.00354
+35,Technical project managers,71,21,0.2508,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+35,Technical project managers,71,21,0.2508,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,2,0.0282,0.00208
+35,Technical project managers,71,21,0.2508,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+35,Technical project managers,71,21,0.2508,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+35,Technical project managers,71,21,0.2508,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+35,Technical project managers,71,21,0.2508,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+35,Technical project managers,71,21,0.2508,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+35,Technical project managers,71,21,0.2508,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+35,Technical project managers,71,21,0.2508,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+35,Technical project managers,71,21,0.2508,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+35,Technical project managers,71,21,0.2508,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+35,Technical project managers,71,21,0.2508,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,1,0.0141,0.00169
+35,Technical project managers,71,21,0.2508,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+35,Technical project managers,71,21,0.2508,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,1,0.0141,0.00141
+35,Technical project managers,71,21,0.2508,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+35,Technical project managers,71,21,0.2508,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,10,0.1408,0.15458
+336,Development and calculation engineers,75,17,0.2432,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,16,0.2133,0.07456
+336,Development and calculation engineers,75,17,0.2432,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,9,0.12,0.03797
+336,Development and calculation engineers,75,17,0.2432,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,6,0.08,0.09387
+336,Development and calculation engineers,75,17,0.2432,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,3,0.04,0.02431
+336,Development and calculation engineers,75,17,0.2432,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,10,0.1333,0.02422
+336,Development and calculation engineers,75,17,0.2432,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,6,0.08,0.04407
+336,Development and calculation engineers,75,17,0.2432,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,1,0.0133,0.01512
+336,Development and calculation engineers,75,17,0.2432,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,3,0.04,0.02309
+336,Development and calculation engineers,75,17,0.2432,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,4,0.0533,0.07978
+336,Development and calculation engineers,75,17,0.2432,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,10,0.1333,0.03065
+336,Development and calculation engineers,75,17,0.2432,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,4,0.0533,0.01003
+336,Development and calculation engineers,75,17,0.2432,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,3,0.04,0.04337
+336,Development and calculation engineers,75,17,0.2432,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,2,0.0267,0.05997
+336,Development and calculation engineers,75,17,0.2432,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,1,0.0133,0.02033
+336,Development and calculation engineers,75,17,0.2432,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,2,0.0267,0.01599
+336,Development and calculation engineers,75,17,0.2432,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,2,0.0267,0.04096
+336,Development and calculation engineers,75,17,0.2432,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,2,0.0267,0.03973
+336,Development and calculation engineers,75,17,0.2432,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,2,0.0267,0.02103
+336,Development and calculation engineers,75,17,0.2432,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,2,0.0267,0.00654
+336,Development and calculation engineers,75,17,0.2432,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,3,0.04,0.02229
+336,Development and calculation engineers,75,17,0.2432,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,1,0.0133,0.00638
+336,Development and calculation engineers,75,17,0.2432,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,1,0.0133,0.00782
+336,Development and calculation engineers,75,17,0.2432,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,3,0.04,0.01193
+336,Development and calculation engineers,75,17,0.2432,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,2,0.0267,0.00795
+336,Development and calculation engineers,75,17,0.2432,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,1,0.0133,0.00836
+336,Development and calculation engineers,75,17,0.2432,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,2,0.0267,0.00528
+336,Development and calculation engineers,75,17,0.2432,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+336,Development and calculation engineers,75,17,0.2432,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,0,0.0,0.01032
+336,Development and calculation engineers,75,17,0.2432,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,5,0.0667,0.01017
+336,Development and calculation engineers,75,17,0.2432,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+336,Development and calculation engineers,75,17,0.2432,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,1,0.0133,0.00576
+336,Development and calculation engineers,75,17,0.2432,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+336,Development and calculation engineers,75,17,0.2432,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+336,Development and calculation engineers,75,17,0.2432,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+336,Development and calculation engineers,75,17,0.2432,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,2,0.0267,0.02409
+336,Development and calculation engineers,75,17,0.2432,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,0,0.0,0.02276
+336,Development and calculation engineers,75,17,0.2432,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,2,0.0267,0.01325
+336,Development and calculation engineers,75,17,0.2432,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,3,0.04,0.01388
+336,Development and calculation engineers,75,17,0.2432,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,4,0.0533,0.01158
+336,Development and calculation engineers,75,17,0.2432,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,2,0.0267,0.00467
+336,Development and calculation engineers,75,17,0.2432,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,2,0.0267,0.00704
+336,Development and calculation engineers,75,17,0.2432,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,0,0.0,0.00489
+336,Development and calculation engineers,75,17,0.2432,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+336,Development and calculation engineers,75,17,0.2432,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+336,Development and calculation engineers,75,17,0.2432,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+336,Development and calculation engineers,75,17,0.2432,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,4,0.0533,0.00337
+336,Development and calculation engineers,75,17,0.2432,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+336,Development and calculation engineers,75,17,0.2432,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+336,Development and calculation engineers,75,17,0.2432,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+336,Development and calculation engineers,75,17,0.2432,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.0133,0.00208
+336,Development and calculation engineers,75,17,0.2432,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+336,Development and calculation engineers,75,17,0.2432,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,2,0.0267,0.00315
+336,Development and calculation engineers,75,17,0.2432,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+336,Development and calculation engineers,75,17,0.2432,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,17,0.2267,0.00159
+336,Development and calculation engineers,75,17,0.2432,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+336,Development and calculation engineers,75,17,0.2432,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,1,0.0133,0.00148
+336,Development and calculation engineers,75,17,0.2432,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,9,0.12,0.00183
+336,Development and calculation engineers,75,17,0.2432,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+336,Development and calculation engineers,75,17,0.2432,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+336,Development and calculation engineers,75,17,0.2432,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+336,Development and calculation engineers,75,17,0.2432,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+336,Development and calculation engineers,75,17,0.2432,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+336,Development and calculation engineers,75,17,0.2432,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+336,Development and calculation engineers,75,17,0.2432,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,17,0.2267,0.15458
+378,DevOps engineers,112,11,0.2373,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,10,0.0893,0.07456
+378,DevOps engineers,112,11,0.2373,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,5,0.0446,0.03797
+378,DevOps engineers,112,11,0.2373,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,5,0.0446,0.09387
+378,DevOps engineers,112,11,0.2373,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,10,0.0893,0.02431
+378,DevOps engineers,112,11,0.2373,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,3,0.0268,0.02422
+378,DevOps engineers,112,11,0.2373,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,13,0.1161,0.04407
+378,DevOps engineers,112,11,0.2373,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,7,0.0625,0.01512
+378,DevOps engineers,112,11,0.2373,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,0,0.0,0.02309
+378,DevOps engineers,112,11,0.2373,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,6,0.0536,0.07978
+378,DevOps engineers,112,11,0.2373,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,12,0.1071,0.03065
+378,DevOps engineers,112,11,0.2373,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,2,0.0179,0.01003
+378,DevOps engineers,112,11,0.2373,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,28,0.25,0.04337
+378,DevOps engineers,112,11,0.2373,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,5,0.0446,0.05997
+378,DevOps engineers,112,11,0.2373,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,29,0.2589,0.02033
+378,DevOps engineers,112,11,0.2373,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,8,0.0714,0.01599
+378,DevOps engineers,112,11,0.2373,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,0,0.0,0.04096
+378,DevOps engineers,112,11,0.2373,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,1,0.0089,0.03973
+378,DevOps engineers,112,11,0.2373,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,3,0.0268,0.02103
+378,DevOps engineers,112,11,0.2373,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+378,DevOps engineers,112,11,0.2373,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,0,0.0,0.02229
+378,DevOps engineers,112,11,0.2373,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,2,0.0179,0.00638
+378,DevOps engineers,112,11,0.2373,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+378,DevOps engineers,112,11,0.2373,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,1,0.0089,0.01193
+378,DevOps engineers,112,11,0.2373,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,0,0.0,0.00795
+378,DevOps engineers,112,11,0.2373,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,1,0.0089,0.00836
+378,DevOps engineers,112,11,0.2373,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,0,0.0,0.00528
+378,DevOps engineers,112,11,0.2373,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,1,0.0089,0.00441
+378,DevOps engineers,112,11,0.2373,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,4,0.0357,0.01032
+378,DevOps engineers,112,11,0.2373,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,2,0.0179,0.01017
+378,DevOps engineers,112,11,0.2373,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,4,0.0357,0.00341
+378,DevOps engineers,112,11,0.2373,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+378,DevOps engineers,112,11,0.2373,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+378,DevOps engineers,112,11,0.2373,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+378,DevOps engineers,112,11,0.2373,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,82,0.7321,0.01062
+378,DevOps engineers,112,11,0.2373,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,3,0.0268,0.02409
+378,DevOps engineers,112,11,0.2373,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,0,0.0,0.02276
+378,DevOps engineers,112,11,0.2373,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,27,0.2411,0.01325
+378,DevOps engineers,112,11,0.2373,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,0,0.0,0.01388
+378,DevOps engineers,112,11,0.2373,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,3,0.0268,0.01158
+378,DevOps engineers,112,11,0.2373,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,1,0.0089,0.00467
+378,DevOps engineers,112,11,0.2373,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,2,0.0179,0.00704
+378,DevOps engineers,112,11,0.2373,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,0,0.0,0.00489
+378,DevOps engineers,112,11,0.2373,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,3,0.0268,0.00552
+378,DevOps engineers,112,11,0.2373,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,30,0.2679,0.00232
+378,DevOps engineers,112,11,0.2373,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+378,DevOps engineers,112,11,0.2373,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,1,0.0089,0.00337
+378,DevOps engineers,112,11,0.2373,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+378,DevOps engineers,112,11,0.2373,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,2,0.0179,0.00354
+378,DevOps engineers,112,11,0.2373,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,23,0.2054,0.00293
+378,DevOps engineers,112,11,0.2373,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.0089,0.00208
+378,DevOps engineers,112,11,0.2373,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,2,0.0179,0.00228
+378,DevOps engineers,112,11,0.2373,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,1,0.0089,0.00315
+378,DevOps engineers,112,11,0.2373,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,17,0.1518,0.00258
+378,DevOps engineers,112,11,0.2373,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+378,DevOps engineers,112,11,0.2373,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+378,DevOps engineers,112,11,0.2373,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+378,DevOps engineers,112,11,0.2373,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+378,DevOps engineers,112,11,0.2373,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+378,DevOps engineers,112,11,0.2373,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,2,0.0179,0.00487
+378,DevOps engineers,112,11,0.2373,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+378,DevOps engineers,112,11,0.2373,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+378,DevOps engineers,112,11,0.2373,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+378,DevOps engineers,112,11,0.2373,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+378,DevOps engineers,112,11,0.2373,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,11,0.0982,0.15458
+334,Mechanical designers,88,16,0.233,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,15,0.1705,0.07456
+334,Mechanical designers,88,16,0.233,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,9,0.1023,0.03797
+334,Mechanical designers,88,16,0.233,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,8,0.0909,0.09387
+334,Mechanical designers,88,16,0.233,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,9,0.1023,0.02431
+334,Mechanical designers,88,16,0.233,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,30,0.3409,0.02422
+334,Mechanical designers,88,16,0.233,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,17,0.1932,0.04407
+334,Mechanical designers,88,16,0.233,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,14,0.1591,0.01512
+334,Mechanical designers,88,16,0.233,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,11,0.125,0.02309
+334,Mechanical designers,88,16,0.233,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,8,0.0909,0.07978
+334,Mechanical designers,88,16,0.233,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,11,0.125,0.03065
+334,Mechanical designers,88,16,0.233,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,4,0.0455,0.01003
+334,Mechanical designers,88,16,0.233,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.0455,0.04337
+334,Mechanical designers,88,16,0.233,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,5,0.0568,0.05997
+334,Mechanical designers,88,16,0.233,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,9,0.1023,0.02033
+334,Mechanical designers,88,16,0.233,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,0,0.0,0.01599
+334,Mechanical designers,88,16,0.233,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,1,0.0114,0.04096
+334,Mechanical designers,88,16,0.233,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,4,0.0455,0.03973
+334,Mechanical designers,88,16,0.233,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,0,0.0,0.02103
+334,Mechanical designers,88,16,0.233,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,27,0.3068,0.00654
+334,Mechanical designers,88,16,0.233,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,0,0.0,0.02229
+334,Mechanical designers,88,16,0.233,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,0,0.0,0.00638
+334,Mechanical designers,88,16,0.233,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+334,Mechanical designers,88,16,0.233,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,1,0.0114,0.01193
+334,Mechanical designers,88,16,0.233,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,6,0.0682,0.00795
+334,Mechanical designers,88,16,0.233,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,1,0.0114,0.00836
+334,Mechanical designers,88,16,0.233,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,10,0.1136,0.00528
+334,Mechanical designers,88,16,0.233,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+334,Mechanical designers,88,16,0.233,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,11,0.125,0.01032
+334,Mechanical designers,88,16,0.233,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,9,0.1023,0.01017
+334,Mechanical designers,88,16,0.233,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+334,Mechanical designers,88,16,0.233,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+334,Mechanical designers,88,16,0.233,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+334,Mechanical designers,88,16,0.233,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+334,Mechanical designers,88,16,0.233,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+334,Mechanical designers,88,16,0.233,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,0,0.0,0.02409
+334,Mechanical designers,88,16,0.233,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.0114,0.02276
+334,Mechanical designers,88,16,0.233,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.01325
+334,Mechanical designers,88,16,0.233,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,0,0.0,0.01388
+334,Mechanical designers,88,16,0.233,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,1,0.0114,0.01158
+334,Mechanical designers,88,16,0.233,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,7,0.0795,0.00467
+334,Mechanical designers,88,16,0.233,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,0,0.0,0.00704
+334,Mechanical designers,88,16,0.233,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,1,0.0114,0.00489
+334,Mechanical designers,88,16,0.233,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+334,Mechanical designers,88,16,0.233,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+334,Mechanical designers,88,16,0.233,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+334,Mechanical designers,88,16,0.233,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,4,0.0455,0.00337
+334,Mechanical designers,88,16,0.233,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+334,Mechanical designers,88,16,0.233,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+334,Mechanical designers,88,16,0.233,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+334,Mechanical designers,88,16,0.233,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,0,0.0,0.00208
+334,Mechanical designers,88,16,0.233,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+334,Mechanical designers,88,16,0.233,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+334,Mechanical designers,88,16,0.233,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+334,Mechanical designers,88,16,0.233,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,1,0.0114,0.00159
+334,Mechanical designers,88,16,0.233,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+334,Mechanical designers,88,16,0.233,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+334,Mechanical designers,88,16,0.233,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,3,0.0341,0.00183
+334,Mechanical designers,88,16,0.233,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+334,Mechanical designers,88,16,0.233,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,1,0.0114,0.00487
+334,Mechanical designers,88,16,0.233,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+334,Mechanical designers,88,16,0.233,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+334,Mechanical designers,88,16,0.233,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+334,Mechanical designers,88,16,0.233,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+334,Mechanical designers,88,16,0.233,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,15,0.1705,0.15458
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,5,0.0602,0.07456
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,4,0.0482,0.03797
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,9,0.1084,0.09387
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,8,0.0964,0.02431
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,24,0.2892,0.02422
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,10,0.1205,0.04407
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,9,0.1084,0.01512
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,7,0.0843,0.02309
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,3,0.0361,0.07978
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,6,0.0723,0.03065
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,9,0.1084,0.01003
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,3,0.0361,0.04337
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,1,0.012,0.05997
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,6,0.0723,0.02033
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,1,0.012,0.01599
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,0,0.0,0.04096
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,6,0.0723,0.03973
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,3,0.0361,0.02103
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,27,0.3253,0.00654
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,2,0.0241,0.02229
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,3,0.0361,0.00638
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,4,0.0482,0.01193
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,5,0.0602,0.00795
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,8,0.0964,0.00836
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,8,0.0964,0.00528
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,3,0.0361,0.01032
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,9,0.1084,0.01017
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,2,0.0241,0.00576
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,0,0.0,0.02409
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,1,0.012,0.02276
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.01325
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,0,0.0,0.01388
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,0,0.0,0.01158
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,16,0.1928,0.00467
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,0,0.0,0.00704
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,2,0.0241,0.00489
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,3,0.0361,0.00552
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,0,0.0,0.00723
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,5,0.0602,0.00337
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.012,0.00208
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,1,0.012,0.00128
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,0,0.0,0.00704
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+308,Mechanical and mechatronics engineers,83,25,0.2252,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,15,0.1807,0.15458
+253,Quality managers,57,10,0.2223,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,9,0.1579,0.07456
+253,Quality managers,57,10,0.2223,0,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,4,0.0702,0.03797
+253,Quality managers,57,10,0.2223,0,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,6,0.1053,0.09387
+253,Quality managers,57,10,0.2223,0,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,6,0.1053,0.02431
+253,Quality managers,57,10,0.2223,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,3,0.0526,0.02422
+253,Quality managers,57,10,0.2223,0,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,5,0.0877,0.04407
+253,Quality managers,57,10,0.2223,0,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,1,0.0175,0.01512
+253,Quality managers,57,10,0.2223,0,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,9,0.1579,0.02309
+253,Quality managers,57,10,0.2223,0,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,7,0.1228,0.07978
+253,Quality managers,57,10,0.2223,0,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,6,0.1053,0.03065
+253,Quality managers,57,10,0.2223,0,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,4,0.0702,0.01003
+253,Quality managers,57,10,0.2223,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,0,0.0,0.04337
+253,Quality managers,57,10,0.2223,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,1,0.0175,0.05997
+253,Quality managers,57,10,0.2223,0,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,1,0.0175,0.02033
+253,Quality managers,57,10,0.2223,0,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,12,0.2105,0.01599
+253,Quality managers,57,10,0.2223,0,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,4,0.0702,0.04096
+253,Quality managers,57,10,0.2223,0,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,3,0.0526,0.03973
+253,Quality managers,57,10,0.2223,0,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,4,0.0702,0.02103
+253,Quality managers,57,10,0.2223,0,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+253,Quality managers,57,10,0.2223,0,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,3,0.0526,0.02229
+253,Quality managers,57,10,0.2223,0,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,0,0.0,0.00638
+253,Quality managers,57,10,0.2223,0,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,3,0.0526,0.00782
+253,Quality managers,57,10,0.2223,0,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,9,0.1579,0.01193
+253,Quality managers,57,10,0.2223,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,3,0.0526,0.00795
+253,Quality managers,57,10,0.2223,0,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,0,0.0,0.00836
+253,Quality managers,57,10,0.2223,0,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,1,0.0175,0.00528
+253,Quality managers,57,10,0.2223,0,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,13,0.2281,0.00441
+253,Quality managers,57,10,0.2223,0,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,2,0.0351,0.01032
+253,Quality managers,57,10,0.2223,0,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,0,0.0,0.01017
+253,Quality managers,57,10,0.2223,0,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,10,0.1754,0.00341
+253,Quality managers,57,10,0.2223,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+253,Quality managers,57,10,0.2223,0,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,12,0.2105,0.00263
+253,Quality managers,57,10,0.2223,0,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,0,0.0,0.00335
+253,Quality managers,57,10,0.2223,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,1,0.0175,0.01062
+253,Quality managers,57,10,0.2223,0,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,2,0.0351,0.02409
+253,Quality managers,57,10,0.2223,0,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,4,0.0702,0.02276
+253,Quality managers,57,10,0.2223,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.01325
+253,Quality managers,57,10,0.2223,0,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,2,0.0351,0.01388
+253,Quality managers,57,10,0.2223,0,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,1,0.0175,0.01158
+253,Quality managers,57,10,0.2223,0,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,0,0.0,0.00467
+253,Quality managers,57,10,0.2223,0,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,12,0.2105,0.00704
+253,Quality managers,57,10,0.2223,0,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,4,0.0702,0.00489
+253,Quality managers,57,10,0.2223,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+253,Quality managers,57,10,0.2223,0,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+253,Quality managers,57,10,0.2223,0,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,2,0.0351,0.00723
+253,Quality managers,57,10,0.2223,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+253,Quality managers,57,10,0.2223,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,0,0.0,0.01058
+253,Quality managers,57,10,0.2223,0,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+253,Quality managers,57,10,0.2223,0,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+253,Quality managers,57,10,0.2223,0,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,0,0.0,0.00208
+253,Quality managers,57,10,0.2223,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+253,Quality managers,57,10,0.2223,0,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+253,Quality managers,57,10,0.2223,0,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+253,Quality managers,57,10,0.2223,0,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+253,Quality managers,57,10,0.2223,0,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,3,0.0526,0.00128
+253,Quality managers,57,10,0.2223,0,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+253,Quality managers,57,10,0.2223,0,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+253,Quality managers,57,10,0.2223,0,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,8,0.1404,0.0012
+253,Quality managers,57,10,0.2223,0,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,1,0.0175,0.00487
+253,Quality managers,57,10,0.2223,0,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,5,0.0877,0.00169
+253,Quality managers,57,10,0.2223,0,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,2,0.0351,0.00704
+253,Quality managers,57,10,0.2223,0,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,1,0.0175,0.00141
+253,Quality managers,57,10,0.2223,0,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+253,Quality managers,57,10,0.2223,0,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,14,0.2456,0.15458
+272,Section managers,50,8,0.1792,1,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,1,0.02,0.07456
+272,Section managers,50,8,0.1792,1,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,3,0.06,0.03797
+272,Section managers,50,8,0.1792,1,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,11,0.22,0.09387
+272,Section managers,50,8,0.1792,1,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,3,0.06,0.02431
+272,Section managers,50,8,0.1792,1,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,1,0.02,0.02422
+272,Section managers,50,8,0.1792,1,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,5,0.1,0.04407
+272,Section managers,50,8,0.1792,1,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,0,0.0,0.01512
+272,Section managers,50,8,0.1792,1,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,1,0.02,0.02309
+272,Section managers,50,8,0.1792,1,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,14,0.28,0.07978
+272,Section managers,50,8,0.1792,1,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,4,0.08,0.03065
+272,Section managers,50,8,0.1792,1,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,0,0.0,0.01003
+272,Section managers,50,8,0.1792,1,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,6,0.12,0.04337
+272,Section managers,50,8,0.1792,1,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,4,0.08,0.05997
+272,Section managers,50,8,0.1792,1,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,0,0.0,0.02033
+272,Section managers,50,8,0.1792,1,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,0,0.0,0.01599
+272,Section managers,50,8,0.1792,1,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,2,0.04,0.04096
+272,Section managers,50,8,0.1792,1,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,4,0.08,0.03973
+272,Section managers,50,8,0.1792,1,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,1,0.02,0.02103
+272,Section managers,50,8,0.1792,1,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+272,Section managers,50,8,0.1792,1,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,9,0.18,0.02229
+272,Section managers,50,8,0.1792,1,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,0,0.0,0.00638
+272,Section managers,50,8,0.1792,1,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,0,0.0,0.00782
+272,Section managers,50,8,0.1792,1,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,0,0.0,0.01193
+272,Section managers,50,8,0.1792,1,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,1,0.02,0.00795
+272,Section managers,50,8,0.1792,1,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,0,0.0,0.00836
+272,Section managers,50,8,0.1792,1,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,1,0.02,0.00528
+272,Section managers,50,8,0.1792,1,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+272,Section managers,50,8,0.1792,1,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,1,0.02,0.01032
+272,Section managers,50,8,0.1792,1,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,1,0.02,0.01017
+272,Section managers,50,8,0.1792,1,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+272,Section managers,50,8,0.1792,1,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+272,Section managers,50,8,0.1792,1,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+272,Section managers,50,8,0.1792,1,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,5,0.1,0.00335
+272,Section managers,50,8,0.1792,1,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+272,Section managers,50,8,0.1792,1,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,11,0.22,0.02409
+272,Section managers,50,8,0.1792,1,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,3,0.06,0.02276
+272,Section managers,50,8,0.1792,1,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,1,0.02,0.01325
+272,Section managers,50,8,0.1792,1,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,2,0.04,0.01388
+272,Section managers,50,8,0.1792,1,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,0,0.0,0.01158
+272,Section managers,50,8,0.1792,1,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,0,0.0,0.00467
+272,Section managers,50,8,0.1792,1,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,3,0.06,0.00704
+272,Section managers,50,8,0.1792,1,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,0,0.0,0.00489
+272,Section managers,50,8,0.1792,1,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+272,Section managers,50,8,0.1792,1,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+272,Section managers,50,8,0.1792,1,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,2,0.04,0.00723
+272,Section managers,50,8,0.1792,1,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+272,Section managers,50,8,0.1792,1,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,1,0.02,0.01058
+272,Section managers,50,8,0.1792,1,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+272,Section managers,50,8,0.1792,1,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+272,Section managers,50,8,0.1792,1,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,0,0.0,0.00208
+272,Section managers,50,8,0.1792,1,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+272,Section managers,50,8,0.1792,1,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,1,0.02,0.00315
+272,Section managers,50,8,0.1792,1,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+272,Section managers,50,8,0.1792,1,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+272,Section managers,50,8,0.1792,1,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+272,Section managers,50,8,0.1792,1,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+272,Section managers,50,8,0.1792,1,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+272,Section managers,50,8,0.1792,1,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+272,Section managers,50,8,0.1792,1,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+272,Section managers,50,8,0.1792,1,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+272,Section managers,50,8,0.1792,1,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,5,0.1,0.00704
+272,Section managers,50,8,0.1792,1,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+272,Section managers,50,8,0.1792,1,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+272,Section managers,50,8,0.1792,1,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,20,0.4,0.15458
+333,"Mixed titles, partly project managers",273,27,0.1208,1,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,14,0.0513,0.07456
+333,"Mixed titles, partly project managers",273,27,0.1208,1,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,41,0.1502,0.03797
+333,"Mixed titles, partly project managers",273,27,0.1208,1,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,51,0.1868,0.09387
+333,"Mixed titles, partly project managers",273,27,0.1208,1,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,22,0.0806,0.02431
+333,"Mixed titles, partly project managers",273,27,0.1208,1,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,4,0.0147,0.02422
+333,"Mixed titles, partly project managers",273,27,0.1208,1,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,17,0.0623,0.04407
+333,"Mixed titles, partly project managers",273,27,0.1208,1,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,2,0.0073,0.01512
+333,"Mixed titles, partly project managers",273,27,0.1208,1,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,16,0.0586,0.02309
+333,"Mixed titles, partly project managers",273,27,0.1208,1,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,46,0.1685,0.07978
+333,"Mixed titles, partly project managers",273,27,0.1208,1,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,13,0.0476,0.03065
+333,"Mixed titles, partly project managers",273,27,0.1208,1,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,0,0.0,0.01003
+333,"Mixed titles, partly project managers",273,27,0.1208,1,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,20,0.0733,0.04337
+333,"Mixed titles, partly project managers",273,27,0.1208,1,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,27,0.0989,0.05997
+333,"Mixed titles, partly project managers",273,27,0.1208,1,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,6,0.022,0.02033
+333,"Mixed titles, partly project managers",273,27,0.1208,1,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,5,0.0183,0.01599
+333,"Mixed titles, partly project managers",273,27,0.1208,1,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,31,0.1136,0.04096
+333,"Mixed titles, partly project managers",273,27,0.1208,1,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,31,0.1136,0.03973
+333,"Mixed titles, partly project managers",273,27,0.1208,1,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,15,0.0549,0.02103
+333,"Mixed titles, partly project managers",273,27,0.1208,1,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+333,"Mixed titles, partly project managers",273,27,0.1208,1,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,15,0.0549,0.02229
+333,"Mixed titles, partly project managers",273,27,0.1208,1,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,3,0.011,0.00638
+333,"Mixed titles, partly project managers",273,27,0.1208,1,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,9,0.033,0.00782
+333,"Mixed titles, partly project managers",273,27,0.1208,1,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,5,0.0183,0.01193
+333,"Mixed titles, partly project managers",273,27,0.1208,1,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,1,0.0037,0.00795
+333,"Mixed titles, partly project managers",273,27,0.1208,1,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,3,0.011,0.00836
+333,"Mixed titles, partly project managers",273,27,0.1208,1,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,2,0.0073,0.00528
+333,"Mixed titles, partly project managers",273,27,0.1208,1,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,9,0.033,0.00441
+333,"Mixed titles, partly project managers",273,27,0.1208,1,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,3,0.011,0.01032
+333,"Mixed titles, partly project managers",273,27,0.1208,1,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,3,0.011,0.01017
+333,"Mixed titles, partly project managers",273,27,0.1208,1,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,2,0.0073,0.00341
+333,"Mixed titles, partly project managers",273,27,0.1208,1,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+333,"Mixed titles, partly project managers",273,27,0.1208,1,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,1,0.0037,0.00263
+333,"Mixed titles, partly project managers",273,27,0.1208,1,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,3,0.011,0.00335
+333,"Mixed titles, partly project managers",273,27,0.1208,1,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,2,0.0073,0.01062
+333,"Mixed titles, partly project managers",273,27,0.1208,1,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,26,0.0952,0.02409
+333,"Mixed titles, partly project managers",273,27,0.1208,1,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,21,0.0769,0.02276
+333,"Mixed titles, partly project managers",273,27,0.1208,1,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,4,0.0147,0.01325
+333,"Mixed titles, partly project managers",273,27,0.1208,1,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,10,0.0366,0.01388
+333,"Mixed titles, partly project managers",273,27,0.1208,1,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,7,0.0256,0.01158
+333,"Mixed titles, partly project managers",273,27,0.1208,1,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,0,0.0,0.00467
+333,"Mixed titles, partly project managers",273,27,0.1208,1,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,2,0.0073,0.00704
+333,"Mixed titles, partly project managers",273,27,0.1208,1,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,3,0.011,0.00489
+333,"Mixed titles, partly project managers",273,27,0.1208,1,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+333,"Mixed titles, partly project managers",273,27,0.1208,1,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+333,"Mixed titles, partly project managers",273,27,0.1208,1,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,8,0.0293,0.00723
+333,"Mixed titles, partly project managers",273,27,0.1208,1,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+333,"Mixed titles, partly project managers",273,27,0.1208,1,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,7,0.0256,0.01058
+333,"Mixed titles, partly project managers",273,27,0.1208,1,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,1,0.0037,0.00354
+333,"Mixed titles, partly project managers",273,27,0.1208,1,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+333,"Mixed titles, partly project managers",273,27,0.1208,1,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,0,0.0,0.00208
+333,"Mixed titles, partly project managers",273,27,0.1208,1,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+333,"Mixed titles, partly project managers",273,27,0.1208,1,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+333,"Mixed titles, partly project managers",273,27,0.1208,1,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+333,"Mixed titles, partly project managers",273,27,0.1208,1,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,1,0.0037,0.00159
+333,"Mixed titles, partly project managers",273,27,0.1208,1,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+333,"Mixed titles, partly project managers",273,27,0.1208,1,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,1,0.0037,0.00148
+333,"Mixed titles, partly project managers",273,27,0.1208,1,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,1,0.0037,0.00183
+333,"Mixed titles, partly project managers",273,27,0.1208,1,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,0,0.0,0.0012
+333,"Mixed titles, partly project managers",273,27,0.1208,1,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,1,0.0037,0.00487
+333,"Mixed titles, partly project managers",273,27,0.1208,1,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+333,"Mixed titles, partly project managers",273,27,0.1208,1,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,1,0.0037,0.00704
+333,"Mixed titles, partly project managers",273,27,0.1208,1,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+333,"Mixed titles, partly project managers",273,27,0.1208,1,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+333,"Mixed titles, partly project managers",273,27,0.1208,1,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,62,0.2271,0.15458
+322,Heads of unit,126,11,0.1049,1,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,2,0.0159,0.07456
+322,Heads of unit,126,11,0.1049,1,perform project management,http://data.europa.eu/esco/skill/cd5efa8c-e44d-4cbc-91c6-796018dbed68,yes,6,0.0476,0.03797
+322,Heads of unit,126,11,0.1049,1,assume responsibility,http://data.europa.eu/esco/skill/199f7919-5114-41b6-b6a5-41e0e4896ec1,yes,22,0.1746,0.09387
+322,Heads of unit,126,11,0.1049,1,interact with users to gather requirements,http://data.europa.eu/esco/skill/a8797f21-1af0-4c5e-98ca-bf1442929363,yes,3,0.0238,0.02431
+322,Heads of unit,126,11,0.1049,1,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,yes,4,0.0317,0.02422
+322,Heads of unit,126,11,0.1049,1,innovation processes,http://data.europa.eu/esco/skill/2fb8480e-de3c-462b-b169-e8bbb344da68,yes,8,0.0635,0.04407
+322,Heads of unit,126,11,0.1049,1,solve technical problems,http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a,yes,0,0.0,0.01512
+322,Heads of unit,126,11,0.1049,1,hardware components suppliers,http://data.europa.eu/esco/skill/ed1fbdc3-1071-423c-9bb4-e3288ca6d1fe,yes,0,0.0,0.02309
+322,Heads of unit,126,11,0.1049,1,meet commitments,http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91,yes,46,0.3651,0.07978
+322,Heads of unit,126,11,0.1049,1,consult with business clients,http://data.europa.eu/esco/skill/9531fe02-1e1f-4a36-95f7-a76a77cd4b8d,yes,3,0.0238,0.03065
+322,Heads of unit,126,11,0.1049,1,consumer electronics,http://data.europa.eu/esco/skill/6c153605-d62c-4970-81a9-49646ab32032,yes,0,0.0,0.01003
+322,Heads of unit,126,11,0.1049,1,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,11,0.0873,0.04337
+322,Heads of unit,126,11,0.1049,1,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,8,0.0635,0.05997
+322,Heads of unit,126,11,0.1049,1,automation technology,http://data.europa.eu/esco/skill/f4a6e9f7-5cff-46c0-894c-59c20bb78694,yes,0,0.0,0.02033
+322,Heads of unit,126,11,0.1049,1,continuous improvement philosophies,http://data.europa.eu/esco/skill/0550431f-9c8b-4204-9c45-59bc5feacf06,yes,3,0.0238,0.01599
+322,Heads of unit,126,11,0.1049,1,follow up orders for customers,http://data.europa.eu/esco/skill/2aed5d29-15c3-44ba-bb5c-80750a815b3c,yes,25,0.1984,0.04096
+322,Heads of unit,126,11,0.1049,1,urban sustainability,http://data.europa.eu/esco/skill/538f8bc6-a5bf-422b-8112-5ad3fe9de9a0,yes,7,0.0556,0.03973
+322,Heads of unit,126,11,0.1049,1,communicate with stakeholders,http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284,yes,3,0.0238,0.02103
+322,Heads of unit,126,11,0.1049,1,CAD software,http://data.europa.eu/esco/skill/a2b5dcf3-5b6a-453d-876c-cff540c0faf1,yes,0,0.0,0.00654
+322,Heads of unit,126,11,0.1049,1,develop business case,http://data.europa.eu/esco/skill/a4bbd0d9-a6be-4472-b05d-291e60cf6b4b,yes,16,0.127,0.02229
+322,Heads of unit,126,11,0.1049,1,safety engineering,http://data.europa.eu/esco/skill/47d491a9-f7c0-4b13-a10f-983d3aa0113e,yes,2,0.0159,0.00638
+322,Heads of unit,126,11,0.1049,1,internal risk management policy,http://data.europa.eu/esco/skill/0daaf096-1639-461c-bf1a-bbeea77e6b67,yes,2,0.0159,0.00782
+322,Heads of unit,126,11,0.1049,1,quality standards,http://data.europa.eu/esco/skill/8d4271ca-c9fd-40b3-875f-15f78332a49e,yes,4,0.0317,0.01193
+322,Heads of unit,126,11,0.1049,1,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,yes,0,0.0,0.00795
+322,Heads of unit,126,11,0.1049,1,authoring software,http://data.europa.eu/esco/skill/d4789070-2ff7-4bbb-94ca-8bb1739826a9,yes,0,0.0,0.00836
+322,Heads of unit,126,11,0.1049,1,mechanical engineering,http://data.europa.eu/esco/skill/9c071f1d-eac3-449d-b004-c14775b5a3b9,yes,0,0.0,0.00528
+322,Heads of unit,126,11,0.1049,1,perform quality audits,http://data.europa.eu/esco/skill/d83cba15-8511-4d07-b89a-9fde0d1d8241,yes,0,0.0,0.00441
+322,Heads of unit,126,11,0.1049,1,creatively use digital technologies,http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9,yes,0,0.0,0.01032
+322,Heads of unit,126,11,0.1049,1,draw design sketches,http://data.europa.eu/esco/skill/fc4fcb4b-993f-4f2c-b158-c2171ec18ed8,yes,0,0.0,0.01017
+322,Heads of unit,126,11,0.1049,1,root cause analysis,http://data.europa.eu/esco/skill/55514865-3066-4abd-86a9-dbe45a440882,yes,0,0.0,0.00341
+322,Heads of unit,126,11,0.1049,1,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.00576
+322,Heads of unit,126,11,0.1049,1,support implementation of quality management systems,http://data.europa.eu/esco/skill/ccbd0898-e225-4abc-8992-57a23b0e2eec,yes,0,0.0,0.00263
+322,Heads of unit,126,11,0.1049,1,collaborate in company's daily operations,http://data.europa.eu/esco/skill/ce4cbc3a-bde0-43b4-9526-e643c4fe5b04,yes,14,0.1111,0.00335
+322,Heads of unit,126,11,0.1049,1,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.01062
+322,Heads of unit,126,11,0.1049,1,build trust,http://data.europa.eu/esco/skill/eade4171-3d57-4fb2-9518-44d5a1da4ff5,yes,12,0.0952,0.02409
+322,Heads of unit,126,11,0.1049,1,make decisions,http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47,yes,18,0.1429,0.02276
+322,Heads of unit,126,11,0.1049,1,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.01325
+322,Heads of unit,126,11,0.1049,1,manage relationships with stakeholders,http://data.europa.eu/esco/skill/1af2db15-2af9-44dd-9639-bf1fc69d4c34,yes,2,0.0159,0.01388
+322,Heads of unit,126,11,0.1049,1,carry out project activities,http://data.europa.eu/esco/skill/1fcce318-3212-487a-ac07-4941bc85060d,yes,2,0.0159,0.01158
+322,Heads of unit,126,11,0.1049,1,mechatronics,http://data.europa.eu/esco/skill/d88cb3f1-8e02-4618-bf32-4b0488066934,yes,0,0.0,0.00467
+322,Heads of unit,126,11,0.1049,1,quality assurance procedures,http://data.europa.eu/esco/skill/1177c6f5-09c5-4c35-873c-afd22d170ad3,yes,1,0.0079,0.00704
+322,Heads of unit,126,11,0.1049,1,software components suppliers,http://data.europa.eu/esco/skill/e6b8f934-7f35-4dc6-9a64-f6c43acdc00b,yes,0,0.0,0.00489
+322,Heads of unit,126,11,0.1049,1,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.00552
+322,Heads of unit,126,11,0.1049,1,Ansible,http://data.europa.eu/esco/skill/6f8a40d6-f9ce-43ec-a72f-d4213a53f3ed,yes,0,0.0,0.00232
+322,Heads of unit,126,11,0.1049,1,coordinate operational activities,http://data.europa.eu/esco/skill/afdb41dd-5dd5-4fbb-bf9e-e041422698b4,yes,13,0.1032,0.00723
+322,Heads of unit,126,11,0.1049,1,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,0,0.0,0.00337
+322,Heads of unit,126,11,0.1049,1,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,yes,14,0.1111,0.01058
+322,Heads of unit,126,11,0.1049,1,system design,http://data.europa.eu/esco/skill/fae27053-8924-4bfd-b565-c9fe502044c9,yes,0,0.0,0.00354
+322,Heads of unit,126,11,0.1049,1,Jenkins (tools for software configuration management),http://data.europa.eu/esco/skill/f47a1998-0beb-43be-9f46-380aa4d183da,yes,0,0.0,0.00293
+322,Heads of unit,126,11,0.1049,1,interpret electronic design specifications,http://data.europa.eu/esco/skill/e76dd90d-91c4-49c0-bfd0-dfa2c4c90c81,yes,1,0.0079,0.00208
+322,Heads of unit,126,11,0.1049,1,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00228
+322,Heads of unit,126,11,0.1049,1,MATLAB,http://data.europa.eu/esco/skill/c3a03c5a-c260-4c26-9b9a-873abb396f4d,yes,0,0.0,0.00315
+322,Heads of unit,126,11,0.1049,1,solution deployment,http://data.europa.eu/esco/skill/1d86f05e-e9cc-40ce-99d8-2b21cc71b16b,yes,0,0.0,0.00258
+322,Heads of unit,126,11,0.1049,1,carry out calculations,http://data.europa.eu/esco/skill/19ba11f3-9c99-41fd-a7c9-f77e6a026186,yes,0,0.0,0.00159
+322,Heads of unit,126,11,0.1049,1,design process,http://data.europa.eu/esco/skill/2c28fc20-8a60-4311-8899-5ef8729c05b3,yes,0,0.0,0.00128
+322,Heads of unit,126,11,0.1049,1,develop chemical products,http://data.europa.eu/esco/skill/4309a39d-af97-4e56-8d0e-5351b7b8dd01,yes,0,0.0,0.00148
+322,Heads of unit,126,11,0.1049,1,execute analytical mathematical calculations,http://data.europa.eu/esco/skill/31c69100-b612-4a61-8db5-fd314318854c,yes,0,0.0,0.00183
+322,Heads of unit,126,11,0.1049,1,manage quality,http://data.europa.eu/esco/skill/35ebe444-9ece-4fbc-a55d-e99ea37267ae,yes,2,0.0159,0.0012
+322,Heads of unit,126,11,0.1049,1,packaging functions,http://data.europa.eu/esco/skill/8c3ac8d1-5349-45bb-9006-e073ee3b5d16,yes,0,0.0,0.00487
+322,Heads of unit,126,11,0.1049,1,quality assurance methodologies,http://data.europa.eu/esco/skill/c7cc6dc5-d56b-4323-8e5c-47c4022f615f,yes,0,0.0,0.00169
+322,Heads of unit,126,11,0.1049,1,patient safety theories,http://data.europa.eu/esco/skill/79fc83a3-9c76-4e21-b766-2e9c0f8d31eb,yes,3,0.0238,0.00704
+322,Heads of unit,126,11,0.1049,1,analyse production processes for improvement,http://data.europa.eu/esco/skill/f1b5800e-b763-4740-9586-3fef30568e81,yes,0,0.0,0.00141
+322,Heads of unit,126,11,0.1049,1,monitor processing conditions,http://data.europa.eu/esco/skill/7a9c3fa5-a9bb-46a0-8b5b-4d87427c8b76,yes,0,0.0,0.00067
+322,Heads of unit,126,11,0.1049,1,recruit personnel,http://data.europa.eu/esco/skill/65715f7a-c791-416b-b88a-2933a1c81647,no,50,0.3968,0.15458

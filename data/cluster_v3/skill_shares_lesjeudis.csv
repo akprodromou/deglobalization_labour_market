@@ -1,0 +1,193 @@
+﻿cluster,name,postings,tagged_share,skill,short,postings_with_skill,share,share_extracted,share_named
+6,IVVQ engineers,99,0.9376,naval architecture,Naval architecture,2,0.0202,0.0202,0.0202
+158,Radar and radio system engineers,48,0.8615,naval architecture,Naval architecture,1,0.0208,0.0208,0.0208
+151,Naval and mechanical design engineers,68,0.6856,naval architecture,Naval architecture,8,0.1176,0.1324,0.1176
+152,Engineering managers,97,0.6269,naval architecture,Naval architecture,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,naval architecture,Naval architecture,1,0.0132,0.0132,0.0132
+100,Test engineers,51,0.61,naval architecture,Naval architecture,0,0.0,0.0,0.0
+137,Embedded software engineers,209,0.6065,naval architecture,Naval architecture,0,0.0,0.0,0.0
+99,Validation engineers,103,0.6002,naval architecture,Naval architecture,0,0.0,0.0,0.0
+145,Software project managers,52,0.5968,naval architecture,Naval architecture,1,0.0192,0.0192,0.0192
+161,Electronics hardware engineers,69,0.5801,naval architecture,Naval architecture,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,naval architecture,Naval architecture,0,0.0,0.0,0.0
+135,PLM specialists,65,0.5003,naval architecture,Naval architecture,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,3D modelling,3D modelling,0,0.0,0.0,0.0
+158,Radar and radio system engineers,48,0.8615,3D modelling,3D modelling,0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,3D modelling,3D modelling,15,0.2206,0.2206,0.2206
+152,Engineering managers,97,0.6269,3D modelling,3D modelling,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,3D modelling,3D modelling,0,0.0,0.0,0.0
+100,Test engineers,51,0.61,3D modelling,3D modelling,0,0.0,0.0,0.0
+137,Embedded software engineers,209,0.6065,3D modelling,3D modelling,0,0.0,0.0,0.0
+99,Validation engineers,103,0.6002,3D modelling,3D modelling,0,0.0,0.0,0.0
+145,Software project managers,52,0.5968,3D modelling,3D modelling,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,3D modelling,3D modelling,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,3D modelling,3D modelling,0,0.0,0.0,0.0
+135,PLM specialists,65,0.5003,3D modelling,3D modelling,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,product life-cycle,Product life cycle (PLM),0,0.0,0.0101,0.0101
+158,Radar and radio system engineers,48,0.8615,product life-cycle,Product life cycle (PLM),0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,product life-cycle,Product life cycle (PLM),1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,product life-cycle,Product life cycle (PLM),0,0.0,0.0,0.0
+162,System engineers,76,0.6158,product life-cycle,Product life cycle (PLM),0,0.0,0.0132,0.0132
+100,Test engineers,51,0.61,product life-cycle,Product life cycle (PLM),0,0.0,0.0,0.0
+137,Embedded software engineers,209,0.6065,product life-cycle,Product life cycle (PLM),0,0.0,0.0048,0.0048
+99,Validation engineers,103,0.6002,product life-cycle,Product life cycle (PLM),1,0.0097,0.0291,0.0291
+145,Software project managers,52,0.5968,product life-cycle,Product life cycle (PLM),0,0.0,0.0577,0.0577
+161,Electronics hardware engineers,69,0.5801,product life-cycle,Product life cycle (PLM),0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,product life-cycle,Product life cycle (PLM),2,0.0171,0.0171,0.0171
+135,PLM specialists,65,0.5003,product life-cycle,Product life cycle (PLM),16,0.2462,0.2923,0.2923
+6,IVVQ engineers,99,0.9376,computer simulation,Simulation,2,0.0202,0.0606,0.0606
+158,Radar and radio system engineers,48,0.8615,computer simulation,Simulation,1,0.0208,0.0208,0.0208
+151,Naval and mechanical design engineers,68,0.6856,computer simulation,Simulation,2,0.0294,0.0294,0.0294
+152,Engineering managers,97,0.6269,computer simulation,Simulation,1,0.0103,0.0206,0.0206
+162,System engineers,76,0.6158,computer simulation,Simulation,10,0.1316,0.1711,0.1711
+100,Test engineers,51,0.61,computer simulation,Simulation,0,0.0,0.0196,0.0196
+137,Embedded software engineers,209,0.6065,computer simulation,Simulation,10,0.0478,0.1005,0.1005
+99,Validation engineers,103,0.6002,computer simulation,Simulation,7,0.068,0.1359,0.1359
+145,Software project managers,52,0.5968,computer simulation,Simulation,0,0.0,0.1538,0.1538
+161,Electronics hardware engineers,69,0.5801,computer simulation,Simulation,9,0.1304,0.1304,0.1304
+143,Cybersecurity engineers,117,0.5699,computer simulation,Simulation,3,0.0256,0.0427,0.0427
+135,PLM specialists,65,0.5003,computer simulation,Simulation,0,0.0,0.0615,0.0615
+6,IVVQ engineers,99,0.9376,hardware architectures,Hardware architecture,15,0.1515,0.1515,0.1515
+158,Radar and radio system engineers,48,0.8615,hardware architectures,Hardware architecture,2,0.0417,0.1667,0.0417
+151,Naval and mechanical design engineers,68,0.6856,hardware architectures,Hardware architecture,2,0.0294,0.0441,0.0294
+152,Engineering managers,97,0.6269,hardware architectures,Hardware architecture,10,0.1031,0.1031,0.1031
+162,System engineers,76,0.6158,hardware architectures,Hardware architecture,8,0.1053,0.1053,0.1053
+100,Test engineers,51,0.61,hardware architectures,Hardware architecture,4,0.0784,0.0784,0.0784
+137,Embedded software engineers,209,0.6065,hardware architectures,Hardware architecture,23,0.11,0.11,0.11
+99,Validation engineers,103,0.6002,hardware architectures,Hardware architecture,2,0.0194,0.0194,0.0194
+145,Software project managers,52,0.5968,hardware architectures,Hardware architecture,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,hardware architectures,Hardware architecture,15,0.2174,0.2319,0.2174
+143,Cybersecurity engineers,117,0.5699,hardware architectures,Hardware architecture,3,0.0256,0.0342,0.0256
+135,PLM specialists,65,0.5003,hardware architectures,Hardware architecture,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,radars,Radar,16,0.1616,0.1616,0.1616
+158,Radar and radio system engineers,48,0.8615,radars,Radar,9,0.1875,0.1875,0.1875
+151,Naval and mechanical design engineers,68,0.6856,radars,Radar,0,0.0,0.0,0.0
+152,Engineering managers,97,0.6269,radars,Radar,6,0.0619,0.0722,0.0722
+162,System engineers,76,0.6158,radars,Radar,2,0.0263,0.0263,0.0263
+100,Test engineers,51,0.61,radars,Radar,1,0.0196,0.0196,0.0196
+137,Embedded software engineers,209,0.6065,radars,Radar,0,0.0,0.0,0.0
+99,Validation engineers,103,0.6002,radars,Radar,1,0.0097,0.0194,0.0194
+145,Software project managers,52,0.5968,radars,Radar,2,0.0385,0.0577,0.0577
+161,Electronics hardware engineers,69,0.5801,radars,Radar,0,0.0,0.0145,0.0145
+143,Cybersecurity engineers,117,0.5699,radars,Radar,1,0.0085,0.0085,0.0085
+135,PLM specialists,65,0.5003,radars,Radar,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,real-time computing,Real-time computing,0,0.0,0.0101,0.0
+158,Radar and radio system engineers,48,0.8615,real-time computing,Real-time computing,0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,real-time computing,Real-time computing,1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,real-time computing,Real-time computing,1,0.0103,0.0103,0.0103
+162,System engineers,76,0.6158,real-time computing,Real-time computing,0,0.0,0.0263,0.0132
+100,Test engineers,51,0.61,real-time computing,Real-time computing,1,0.0196,0.0196,0.0196
+137,Embedded software engineers,209,0.6065,real-time computing,Real-time computing,15,0.0718,0.1388,0.1244
+99,Validation engineers,103,0.6002,real-time computing,Real-time computing,0,0.0,0.0097,0.0097
+145,Software project managers,52,0.5968,real-time computing,Real-time computing,6,0.1154,0.1154,0.1154
+161,Electronics hardware engineers,69,0.5801,real-time computing,Real-time computing,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,real-time computing,Real-time computing,1,0.0085,0.0085,0.0085
+135,PLM specialists,65,0.5003,real-time computing,Real-time computing,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,embedded systems,Embedded systems,11,0.1111,0.1212,0.1212
+158,Radar and radio system engineers,48,0.8615,embedded systems,Embedded systems,2,0.0417,0.2083,0.2083
+151,Naval and mechanical design engineers,68,0.6856,embedded systems,Embedded systems,0,0.0,0.0,0.0
+152,Engineering managers,97,0.6269,embedded systems,Embedded systems,2,0.0206,0.0206,0.0206
+162,System engineers,76,0.6158,embedded systems,Embedded systems,4,0.0526,0.0789,0.0789
+100,Test engineers,51,0.61,embedded systems,Embedded systems,1,0.0196,0.0392,0.0392
+137,Embedded software engineers,209,0.6065,embedded systems,Embedded systems,71,0.3397,0.3541,0.3493
+99,Validation engineers,103,0.6002,embedded systems,Embedded systems,5,0.0485,0.1068,0.1068
+145,Software project managers,52,0.5968,embedded systems,Embedded systems,6,0.1154,0.1538,0.1538
+161,Electronics hardware engineers,69,0.5801,embedded systems,Embedded systems,10,0.1449,0.1449,0.1449
+143,Cybersecurity engineers,117,0.5699,embedded systems,Embedded systems,2,0.0171,0.0171,0.0171
+135,PLM specialists,65,0.5003,embedded systems,Embedded systems,0,0.0,0.0615,0.0615
+6,IVVQ engineers,99,0.9376,C++,C++,3,0.0303,0.0303,0.0303
+158,Radar and radio system engineers,48,0.8615,C++,C++,5,0.1042,0.1042,0.1042
+151,Naval and mechanical design engineers,68,0.6856,C++,C++,1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,C++,C++,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,C++,C++,1,0.0132,0.0263,0.0263
+100,Test engineers,51,0.61,C++,C++,7,0.1373,0.1373,0.1373
+137,Embedded software engineers,209,0.6065,C++,C++,21,0.1005,0.1053,0.1053
+99,Validation engineers,103,0.6002,C++,C++,11,0.1068,0.1068,0.1068
+145,Software project managers,52,0.5968,C++,C++,3,0.0577,0.0577,0.0577
+161,Electronics hardware engineers,69,0.5801,C++,C++,5,0.0725,0.0725,0.0725
+143,Cybersecurity engineers,117,0.5699,C++,C++,5,0.0427,0.0427,0.0427
+135,PLM specialists,65,0.5003,C++,C++,3,0.0462,0.0462,0.0462
+6,IVVQ engineers,99,0.9376,Python (computer programming),Python,6,0.0606,0.0606,0.0606
+158,Radar and radio system engineers,48,0.8615,Python (computer programming),Python,7,0.1458,0.1458,0.1458
+151,Naval and mechanical design engineers,68,0.6856,Python (computer programming),Python,1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,Python (computer programming),Python,5,0.0515,0.0515,0.0515
+162,System engineers,76,0.6158,Python (computer programming),Python,6,0.0789,0.0921,0.0921
+100,Test engineers,51,0.61,Python (computer programming),Python,10,0.1961,0.1961,0.1961
+137,Embedded software engineers,209,0.6065,Python (computer programming),Python,19,0.0909,0.0957,0.0957
+99,Validation engineers,103,0.6002,Python (computer programming),Python,10,0.0971,0.0971,0.0971
+145,Software project managers,52,0.5968,Python (computer programming),Python,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,Python (computer programming),Python,3,0.0435,0.0435,0.0435
+143,Cybersecurity engineers,117,0.5699,Python (computer programming),Python,14,0.1197,0.1197,0.1197
+135,PLM specialists,65,0.5003,Python (computer programming),Python,3,0.0462,0.0462,0.0462
+6,IVVQ engineers,99,0.9376,analyse software specifications,Software specifications,1,0.0101,0.0101,0.0101
+158,Radar and radio system engineers,48,0.8615,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+152,Engineering managers,97,0.6269,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,analyse software specifications,Software specifications,4,0.0526,0.0526,0.0526
+100,Test engineers,51,0.61,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+137,Embedded software engineers,209,0.6065,analyse software specifications,Software specifications,22,0.1053,0.1053,0.1053
+99,Validation engineers,103,0.6002,analyse software specifications,Software specifications,4,0.0388,0.0388,0.0388
+145,Software project managers,52,0.5968,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,analyse software specifications,Software specifications,2,0.029,0.029,0.029
+143,Cybersecurity engineers,117,0.5699,analyse software specifications,Software specifications,0,0.0,0.0,0.0
+135,PLM specialists,65,0.5003,analyse software specifications,Software specifications,2,0.0308,0.0308,0.0308
+6,IVVQ engineers,99,0.9376,plan software testing,Software testing,12,0.1212,0.1212,0.1212
+158,Radar and radio system engineers,48,0.8615,plan software testing,Software testing,1,0.0208,0.0208,0.0208
+151,Naval and mechanical design engineers,68,0.6856,plan software testing,Software testing,1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,plan software testing,Software testing,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,plan software testing,Software testing,2,0.0263,0.0263,0.0263
+100,Test engineers,51,0.61,plan software testing,Software testing,3,0.0588,0.0588,0.0588
+137,Embedded software engineers,209,0.6065,plan software testing,Software testing,9,0.0431,0.0431,0.0431
+99,Validation engineers,103,0.6002,plan software testing,Software testing,20,0.1942,0.1942,0.1942
+145,Software project managers,52,0.5968,plan software testing,Software testing,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,plan software testing,Software testing,5,0.0725,0.0725,0.0725
+143,Cybersecurity engineers,117,0.5699,plan software testing,Software testing,3,0.0256,0.0256,0.0256
+135,PLM specialists,65,0.5003,plan software testing,Software testing,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,tools for ICT test automation,Test automation,6,0.0606,0.0808,0.0606
+158,Radar and radio system engineers,48,0.8615,tools for ICT test automation,Test automation,2,0.0417,0.0417,0.0417
+151,Naval and mechanical design engineers,68,0.6856,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+152,Engineering managers,97,0.6269,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+100,Test engineers,51,0.61,tools for ICT test automation,Test automation,9,0.1765,0.1765,0.1765
+137,Embedded software engineers,209,0.6065,tools for ICT test automation,Test automation,4,0.0191,0.0239,0.0191
+99,Validation engineers,103,0.6002,tools for ICT test automation,Test automation,14,0.1359,0.1456,0.1359
+145,Software project managers,52,0.5968,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+135,PLM specialists,65,0.5003,tools for ICT test automation,Test automation,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,cyber security,Cybersecurity,6,0.0606,0.7879,0.7879
+158,Radar and radio system engineers,48,0.8615,cyber security,Cybersecurity,3,0.0625,0.7917,0.7917
+151,Naval and mechanical design engineers,68,0.6856,cyber security,Cybersecurity,1,0.0147,0.2353,0.2353
+152,Engineering managers,97,0.6269,cyber security,Cybersecurity,6,0.0619,0.5464,0.5464
+162,System engineers,76,0.6158,cyber security,Cybersecurity,5,0.0658,0.4737,0.4737
+100,Test engineers,51,0.61,cyber security,Cybersecurity,2,0.0392,0.3137,0.3137
+137,Embedded software engineers,209,0.6065,cyber security,Cybersecurity,21,0.1005,0.3158,0.3158
+99,Validation engineers,103,0.6002,cyber security,Cybersecurity,11,0.1068,0.4757,0.4757
+145,Software project managers,52,0.5968,cyber security,Cybersecurity,8,0.1538,0.3654,0.3654
+161,Electronics hardware engineers,69,0.5801,cyber security,Cybersecurity,1,0.0145,0.2899,0.2899
+143,Cybersecurity engineers,117,0.5699,cyber security,Cybersecurity,51,0.4359,0.4444,0.4444
+135,PLM specialists,65,0.5003,cyber security,Cybersecurity,0,0.0,0.0615,0.0615
+6,IVVQ engineers,99,0.9376,security engineering,Security engineering,0,0.0,0.0,0.0
+158,Radar and radio system engineers,48,0.8615,security engineering,Security engineering,0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,security engineering,Security engineering,1,0.0147,0.0147,0.0147
+152,Engineering managers,97,0.6269,security engineering,Security engineering,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,security engineering,Security engineering,0,0.0,0.0,0.0
+100,Test engineers,51,0.61,security engineering,Security engineering,0,0.0,0.0,0.0
+137,Embedded software engineers,209,0.6065,security engineering,Security engineering,1,0.0048,0.0048,0.0048
+99,Validation engineers,103,0.6002,security engineering,Security engineering,3,0.0291,0.0291,0.0291
+145,Software project managers,52,0.5968,security engineering,Security engineering,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,security engineering,Security engineering,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,security engineering,Security engineering,24,0.2051,0.2051,0.2051
+135,PLM specialists,65,0.5003,security engineering,Security engineering,0,0.0,0.0,0.0
+6,IVVQ engineers,99,0.9376,define firewall rules,Firewalls,2,0.0202,0.0202,0.0202
+158,Radar and radio system engineers,48,0.8615,define firewall rules,Firewalls,0,0.0,0.0,0.0
+151,Naval and mechanical design engineers,68,0.6856,define firewall rules,Firewalls,0,0.0,0.0,0.0
+152,Engineering managers,97,0.6269,define firewall rules,Firewalls,0,0.0,0.0,0.0
+162,System engineers,76,0.6158,define firewall rules,Firewalls,2,0.0263,0.0263,0.0263
+100,Test engineers,51,0.61,define firewall rules,Firewalls,1,0.0196,0.0196,0.0196
+137,Embedded software engineers,209,0.6065,define firewall rules,Firewalls,0,0.0,0.0,0.0
+99,Validation engineers,103,0.6002,define firewall rules,Firewalls,1,0.0097,0.0097,0.0097
+145,Software project managers,52,0.5968,define firewall rules,Firewalls,0,0.0,0.0,0.0
+161,Electronics hardware engineers,69,0.5801,define firewall rules,Firewalls,0,0.0,0.0,0.0
+143,Cybersecurity engineers,117,0.5699,define firewall rules,Firewalls,16,0.1368,0.1368,0.1368
+135,PLM specialists,65,0.5003,define firewall rules,Firewalls,0,0.0,0.0,0.0

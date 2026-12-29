@@ -1,0 +1,241 @@
+﻿cluster,name,postings,tagged_share,skill,short,postings_with_skill,share,share_extracted,share_named
+317,Systems engineers,101,0.5068,perform quality audits,Quality audits,0,0.0,0.0,0.0
+316,Electronics engineers,64,0.3361,perform quality audits,Quality audits,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,perform quality audits,Quality audits,0,0.0,0.0,0.0
+255,Quality engineers,62,0.2821,perform quality audits,Quality audits,13,0.2097,0.2742,0.2097
+338,Process engineers,57,0.2795,perform quality audits,Quality audits,1,0.0175,0.0351,0.0175
+145,Senior project managers,153,0.2593,perform quality audits,Quality audits,0,0.0,0.0196,0.0
+35,Technical project managers,71,0.2508,perform quality audits,Quality audits,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,perform quality audits,Quality audits,0,0.0,0.0089,0.0
+334,Mechanical designers,88,0.233,perform quality audits,Quality audits,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,perform quality audits,Quality audits,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,perform quality audits,Quality audits,11,0.193,0.2281,0.193
+335,Electrical and electronics designers,268,0.1997,perform quality audits,Quality audits,0,0.0,0.0075,0.0
+317,Systems engineers,101,0.5068,root cause analysis,Root cause analysis,1,0.0099,0.0099,0.0099
+316,Electronics engineers,64,0.3361,root cause analysis,Root cause analysis,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,root cause analysis,Root cause analysis,4,0.0488,0.0488,0.0488
+255,Quality engineers,62,0.2821,root cause analysis,Root cause analysis,15,0.2419,0.2419,0.2419
+338,Process engineers,57,0.2795,root cause analysis,Root cause analysis,5,0.0877,0.0877,0.0877
+145,Senior project managers,153,0.2593,root cause analysis,Root cause analysis,0,0.0,0.0,0.0
+35,Technical project managers,71,0.2508,root cause analysis,Root cause analysis,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,root cause analysis,Root cause analysis,4,0.0357,0.0357,0.0357
+334,Mechanical designers,88,0.233,root cause analysis,Root cause analysis,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,root cause analysis,Root cause analysis,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,root cause analysis,Root cause analysis,9,0.1579,0.1754,0.1579
+335,Electrical and electronics designers,268,0.1997,root cause analysis,Root cause analysis,3,0.0112,0.0112,0.0112
+317,Systems engineers,101,0.5068,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+316,Electronics engineers,64,0.3361,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+255,Quality engineers,62,0.2821,support implementation of quality management systems,Quality management systems,11,0.1774,0.1935,0.1774
+338,Process engineers,57,0.2795,support implementation of quality management systems,Quality management systems,3,0.0526,0.0526,0.0526
+145,Senior project managers,153,0.2593,support implementation of quality management systems,Quality management systems,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+334,Mechanical designers,88,0.233,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,support implementation of quality management systems,Quality management systems,12,0.2105,0.2105,0.2105
+335,Electrical and electronics designers,268,0.1997,support implementation of quality management systems,Quality management systems,0,0.0,0.0,0.0
+317,Systems engineers,101,0.5068,CAD software,CAD,0,0.0,0.0,0.0
+316,Electronics engineers,64,0.3361,CAD software,CAD,1,0.0156,0.0156,0.0156
+287,"Security, safety and network engineers",82,0.2976,CAD software,CAD,0,0.0,0.0,0.0
+255,Quality engineers,62,0.2821,CAD software,CAD,0,0.0,0.0,0.0
+338,Process engineers,57,0.2795,CAD software,CAD,3,0.0526,0.0526,0.0526
+145,Senior project managers,153,0.2593,CAD software,CAD,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,CAD software,CAD,1,0.0141,0.0141,0.0141
+378,DevOps engineers,112,0.2373,CAD software,CAD,0,0.0,0.0,0.0
+334,Mechanical designers,88,0.233,CAD software,CAD,27,0.3068,0.3068,0.3068
+308,Mechanical and mechatronics engineers,83,0.2252,CAD software,CAD,27,0.3253,0.3253,0.3253
+253,Quality managers,57,0.2223,CAD software,CAD,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,CAD software,CAD,35,0.1306,0.1306,0.1306
+317,Systems engineers,101,0.5068,electrical engineering,Electrical engineering,11,0.1089,0.1089,0.1089
+316,Electronics engineers,64,0.3361,electrical engineering,Electrical engineering,2,0.0312,0.0312,0.0312
+287,"Security, safety and network engineers",82,0.2976,electrical engineering,Electrical engineering,6,0.0732,0.0732,0.0732
+255,Quality engineers,62,0.2821,electrical engineering,Electrical engineering,1,0.0161,0.0161,0.0161
+338,Process engineers,57,0.2795,electrical engineering,Electrical engineering,0,0.0,0.0,0.0
+145,Senior project managers,153,0.2593,electrical engineering,Electrical engineering,6,0.0392,0.0392,0.0392
+35,Technical project managers,71,0.2508,electrical engineering,Electrical engineering,6,0.0845,0.0845,0.0845
+378,DevOps engineers,112,0.2373,electrical engineering,Electrical engineering,1,0.0089,0.0179,0.0179
+334,Mechanical designers,88,0.233,electrical engineering,Electrical engineering,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,electrical engineering,Electrical engineering,4,0.0482,0.0482,0.0482
+253,Quality managers,57,0.2223,electrical engineering,Electrical engineering,3,0.0526,0.0526,0.0526
+335,Electrical and electronics designers,268,0.1997,electrical engineering,Electrical engineering,29,0.1082,0.1082,0.1082
+317,Systems engineers,101,0.5068,mechanical engineering,Mechanical engineering,6,0.0594,0.0693,0.0693
+316,Electronics engineers,64,0.3361,mechanical engineering,Mechanical engineering,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,mechanical engineering,Mechanical engineering,1,0.0122,0.0122,0.0122
+255,Quality engineers,62,0.2821,mechanical engineering,Mechanical engineering,2,0.0323,0.0323,0.0323
+338,Process engineers,57,0.2795,mechanical engineering,Mechanical engineering,6,0.1053,0.1053,0.1053
+145,Senior project managers,153,0.2593,mechanical engineering,Mechanical engineering,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,mechanical engineering,Mechanical engineering,7,0.0986,0.0986,0.0986
+378,DevOps engineers,112,0.2373,mechanical engineering,Mechanical engineering,0,0.0,0.0,0.0
+334,Mechanical designers,88,0.233,mechanical engineering,Mechanical engineering,10,0.1136,0.1136,0.1136
+308,Mechanical and mechatronics engineers,83,0.2252,mechanical engineering,Mechanical engineering,8,0.0964,0.0964,0.0964
+253,Quality managers,57,0.2223,mechanical engineering,Mechanical engineering,1,0.0175,0.0175,0.0175
+335,Electrical and electronics designers,268,0.1997,mechanical engineering,Mechanical engineering,6,0.0224,0.0224,0.0224
+317,Systems engineers,101,0.5068,mechatronics,Mechatronics,9,0.0891,0.0891,0.0891
+316,Electronics engineers,64,0.3361,mechatronics,Mechatronics,1,0.0156,0.0156,0.0156
+287,"Security, safety and network engineers",82,0.2976,mechatronics,Mechatronics,5,0.061,0.061,0.061
+255,Quality engineers,62,0.2821,mechatronics,Mechatronics,3,0.0484,0.0484,0.0484
+338,Process engineers,57,0.2795,mechatronics,Mechatronics,2,0.0351,0.0351,0.0351
+145,Senior project managers,153,0.2593,mechatronics,Mechatronics,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,mechatronics,Mechatronics,1,0.0141,0.0141,0.0141
+378,DevOps engineers,112,0.2373,mechatronics,Mechatronics,1,0.0089,0.0089,0.0089
+334,Mechanical designers,88,0.233,mechatronics,Mechatronics,7,0.0795,0.0795,0.0795
+308,Mechanical and mechatronics engineers,83,0.2252,mechatronics,Mechatronics,16,0.1928,0.1928,0.1928
+253,Quality managers,57,0.2223,mechatronics,Mechatronics,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,mechatronics,Mechatronics,11,0.041,0.041,0.041
+317,Systems engineers,101,0.5068,perform project management,Project management,14,0.1386,0.1386,0.1386
+316,Electronics engineers,64,0.3361,perform project management,Project management,4,0.0625,0.0781,0.0781
+287,"Security, safety and network engineers",82,0.2976,perform project management,Project management,3,0.0366,0.0366,0.0366
+255,Quality engineers,62,0.2821,perform project management,Project management,6,0.0968,0.1129,0.1129
+338,Process engineers,57,0.2795,perform project management,Project management,2,0.0351,0.0351,0.0351
+145,Senior project managers,153,0.2593,perform project management,Project management,64,0.4183,0.4314,0.4314
+35,Technical project managers,71,0.2508,perform project management,Project management,25,0.3521,0.3521,0.3521
+378,DevOps engineers,112,0.2373,perform project management,Project management,1,0.0089,0.0446,0.0446
+334,Mechanical designers,88,0.233,perform project management,Project management,9,0.1023,0.1023,0.1023
+308,Mechanical and mechatronics engineers,83,0.2252,perform project management,Project management,3,0.0361,0.0482,0.0482
+253,Quality managers,57,0.2223,perform project management,Project management,4,0.0702,0.0702,0.0702
+335,Electrical and electronics designers,268,0.1997,perform project management,Project management,26,0.097,0.153,0.1493
+317,Systems engineers,101,0.5068,internal risk management policy,Risk management,2,0.0198,0.0198,0.0198
+316,Electronics engineers,64,0.3361,internal risk management policy,Risk management,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,internal risk management policy,Risk management,3,0.0366,0.0366,0.0366
+255,Quality engineers,62,0.2821,internal risk management policy,Risk management,0,0.0,0.0,0.0
+338,Process engineers,57,0.2795,internal risk management policy,Risk management,1,0.0175,0.0175,0.0175
+145,Senior project managers,153,0.2593,internal risk management policy,Risk management,19,0.1242,0.1242,0.1242
+35,Technical project managers,71,0.2508,internal risk management policy,Risk management,17,0.2394,0.2394,0.2394
+378,DevOps engineers,112,0.2373,internal risk management policy,Risk management,0,0.0,0.0,0.0
+334,Mechanical designers,88,0.233,internal risk management policy,Risk management,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,internal risk management policy,Risk management,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,internal risk management policy,Risk management,3,0.0526,0.0526,0.0526
+335,Electrical and electronics designers,268,0.1997,internal risk management policy,Risk management,0,0.0,0.0,0.0
+317,Systems engineers,101,0.5068,interact with users to gather requirements,Gathering requirements,22,0.2178,0.2178,0.2178
+316,Electronics engineers,64,0.3361,interact with users to gather requirements,Gathering requirements,11,0.1719,0.1719,0.1719
+287,"Security, safety and network engineers",82,0.2976,interact with users to gather requirements,Gathering requirements,20,0.2439,0.2439,0.2439
+255,Quality engineers,62,0.2821,interact with users to gather requirements,Gathering requirements,4,0.0645,0.0645,0.0645
+338,Process engineers,57,0.2795,interact with users to gather requirements,Gathering requirements,3,0.0526,0.0526,0.0526
+145,Senior project managers,153,0.2593,interact with users to gather requirements,Gathering requirements,12,0.0784,0.0784,0.0784
+35,Technical project managers,71,0.2508,interact with users to gather requirements,Gathering requirements,9,0.1268,0.1268,0.1268
+378,DevOps engineers,112,0.2373,interact with users to gather requirements,Gathering requirements,9,0.0804,0.0893,0.0893
+334,Mechanical designers,88,0.233,interact with users to gather requirements,Gathering requirements,9,0.1023,0.1023,0.1023
+308,Mechanical and mechatronics engineers,83,0.2252,interact with users to gather requirements,Gathering requirements,8,0.0964,0.0964,0.0964
+253,Quality managers,57,0.2223,interact with users to gather requirements,Gathering requirements,6,0.1053,0.1053,0.1053
+335,Electrical and electronics designers,268,0.1997,interact with users to gather requirements,Gathering requirements,19,0.0709,0.0746,0.0746
+317,Systems engineers,101,0.5068,MATLAB,MATLAB,11,0.1089,0.1089,0.1089
+316,Electronics engineers,64,0.3361,MATLAB,MATLAB,1,0.0156,0.0156,0.0156
+287,"Security, safety and network engineers",82,0.2976,MATLAB,MATLAB,2,0.0244,0.0244,0.0244
+255,Quality engineers,62,0.2821,MATLAB,MATLAB,0,0.0,0.0,0.0
+338,Process engineers,57,0.2795,MATLAB,MATLAB,0,0.0,0.0,0.0
+145,Senior project managers,153,0.2593,MATLAB,MATLAB,0,0.0,0.0196,0.0
+35,Technical project managers,71,0.2508,MATLAB,MATLAB,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,MATLAB,MATLAB,1,0.0089,0.0089,0.0089
+334,Mechanical designers,88,0.233,MATLAB,MATLAB,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,MATLAB,MATLAB,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,MATLAB,MATLAB,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,MATLAB,MATLAB,9,0.0336,0.0336,0.0336
+317,Systems engineers,101,0.5068,consumer electronics,Electronics,14,0.1386,0.1386,0.1386
+316,Electronics engineers,64,0.3361,consumer electronics,Electronics,7,0.1094,0.1094,0.1094
+287,"Security, safety and network engineers",82,0.2976,consumer electronics,Electronics,6,0.0732,0.122,0.122
+255,Quality engineers,62,0.2821,consumer electronics,Electronics,0,0.0,0.0161,0.0161
+338,Process engineers,57,0.2795,consumer electronics,Electronics,2,0.0351,0.0526,0.0526
+145,Senior project managers,153,0.2593,consumer electronics,Electronics,1,0.0065,0.0131,0.0131
+35,Technical project managers,71,0.2508,consumer electronics,Electronics,6,0.0845,0.0845,0.0845
+378,DevOps engineers,112,0.2373,consumer electronics,Electronics,1,0.0089,0.0179,0.0179
+334,Mechanical designers,88,0.233,consumer electronics,Electronics,3,0.0341,0.0455,0.0455
+308,Mechanical and mechatronics engineers,83,0.2252,consumer electronics,Electronics,8,0.0964,0.1084,0.1084
+253,Quality managers,57,0.2223,consumer electronics,Electronics,3,0.0526,0.0702,0.0702
+335,Electrical and electronics designers,268,0.1997,consumer electronics,Electronics,13,0.0485,0.0597,0.0597
+317,Systems engineers,101,0.5068,embedded systems,Embedded systems,8,0.0792,0.0891,0.0891
+316,Electronics engineers,64,0.3361,embedded systems,Embedded systems,13,0.2031,0.2031,0.2031
+287,"Security, safety and network engineers",82,0.2976,embedded systems,Embedded systems,2,0.0244,0.0244,0.0244
+255,Quality engineers,62,0.2821,embedded systems,Embedded systems,0,0.0,0.0,0.0
+338,Process engineers,57,0.2795,embedded systems,Embedded systems,0,0.0,0.0,0.0
+145,Senior project managers,153,0.2593,embedded systems,Embedded systems,2,0.0131,0.0131,0.0131
+35,Technical project managers,71,0.2508,embedded systems,Embedded systems,3,0.0423,0.0423,0.0423
+378,DevOps engineers,112,0.2373,embedded systems,Embedded systems,2,0.0179,0.0268,0.0268
+334,Mechanical designers,88,0.233,embedded systems,Embedded systems,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,embedded systems,Embedded systems,3,0.0361,0.0361,0.0361
+253,Quality managers,57,0.2223,embedded systems,Embedded systems,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,embedded systems,Embedded systems,6,0.0224,0.0224,0.0224
+317,Systems engineers,101,0.5068,hardware architectures,Hardware architecture,14,0.1386,0.1386,0.1386
+316,Electronics engineers,64,0.3361,hardware architectures,Hardware architecture,8,0.125,0.125,0.125
+287,"Security, safety and network engineers",82,0.2976,hardware architectures,Hardware architecture,7,0.0854,0.0854,0.0854
+255,Quality engineers,62,0.2821,hardware architectures,Hardware architecture,2,0.0323,0.0323,0.0323
+338,Process engineers,57,0.2795,hardware architectures,Hardware architecture,1,0.0175,0.0175,0.0175
+145,Senior project managers,153,0.2593,hardware architectures,Hardware architecture,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,hardware architectures,Hardware architecture,2,0.0282,0.0282,0.0282
+378,DevOps engineers,112,0.2373,hardware architectures,Hardware architecture,0,0.0,0.0,0.0
+334,Mechanical designers,88,0.233,hardware architectures,Hardware architecture,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,hardware architectures,Hardware architecture,2,0.0241,0.0241,0.0241
+253,Quality managers,57,0.2223,hardware architectures,Hardware architecture,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,hardware architectures,Hardware architecture,5,0.0187,0.0187,0.0187
+317,Systems engineers,101,0.5068,safety engineering,Safety engineering,11,0.1089,0.1089,0.1089
+316,Electronics engineers,64,0.3361,safety engineering,Safety engineering,3,0.0469,0.0469,0.0469
+287,"Security, safety and network engineers",82,0.2976,safety engineering,Safety engineering,32,0.3902,0.3902,0.3902
+255,Quality engineers,62,0.2821,safety engineering,Safety engineering,3,0.0484,0.0484,0.0484
+338,Process engineers,57,0.2795,safety engineering,Safety engineering,1,0.0175,0.0175,0.0175
+145,Senior project managers,153,0.2593,safety engineering,Safety engineering,1,0.0065,0.0065,0.0065
+35,Technical project managers,71,0.2508,safety engineering,Safety engineering,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,safety engineering,Safety engineering,2,0.0179,0.0179,0.0179
+334,Mechanical designers,88,0.233,safety engineering,Safety engineering,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,safety engineering,Safety engineering,1,0.012,0.0361,0.012
+253,Quality managers,57,0.2223,safety engineering,Safety engineering,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,safety engineering,Safety engineering,6,0.0224,0.0224,0.0224
+317,Systems engineers,101,0.5068,security engineering,Security engineering,1,0.0099,0.0099,0.0099
+316,Electronics engineers,64,0.3361,security engineering,Security engineering,0,0.0,0.0,0.0
+287,"Security, safety and network engineers",82,0.2976,security engineering,Security engineering,19,0.2317,0.2317,0.2317
+255,Quality engineers,62,0.2821,security engineering,Security engineering,0,0.0,0.0,0.0
+338,Process engineers,57,0.2795,security engineering,Security engineering,0,0.0,0.0,0.0
+145,Senior project managers,153,0.2593,security engineering,Security engineering,0,0.0,0.0,0.0
+35,Technical project managers,71,0.2508,security engineering,Security engineering,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,security engineering,Security engineering,2,0.0179,0.0179,0.0179
+334,Mechanical designers,88,0.233,security engineering,Security engineering,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,security engineering,Security engineering,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,security engineering,Security engineering,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,security engineering,Security engineering,1,0.0037,0.0037,0.0037
+317,Systems engineers,101,0.5068,Python (computer programming),Python,8,0.0792,0.0792,0.0792
+316,Electronics engineers,64,0.3361,Python (computer programming),Python,2,0.0312,0.0469,0.0469
+287,"Security, safety and network engineers",82,0.2976,Python (computer programming),Python,8,0.0976,0.0976,0.0976
+255,Quality engineers,62,0.2821,Python (computer programming),Python,0,0.0,0.0161,0.0161
+338,Process engineers,57,0.2795,Python (computer programming),Python,1,0.0175,0.0175,0.0175
+145,Senior project managers,153,0.2593,Python (computer programming),Python,2,0.0131,0.0131,0.0131
+35,Technical project managers,71,0.2508,Python (computer programming),Python,0,0.0,0.0,0.0
+378,DevOps engineers,112,0.2373,Python (computer programming),Python,27,0.2411,0.2411,0.2411
+334,Mechanical designers,88,0.233,Python (computer programming),Python,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,Python (computer programming),Python,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,Python (computer programming),Python,0,0.0,0.0,0.0
+335,Electrical and electronics designers,268,0.1997,Python (computer programming),Python,1,0.0037,0.0037,0.0037
+317,Systems engineers,101,0.5068,automation technology,Automation,12,0.1188,0.1188,0.1188
+316,Electronics engineers,64,0.3361,automation technology,Automation,1,0.0156,0.0156,0.0156
+287,"Security, safety and network engineers",82,0.2976,automation technology,Automation,3,0.0366,0.0366,0.0366
+255,Quality engineers,62,0.2821,automation technology,Automation,1,0.0161,0.0161,0.0161
+338,Process engineers,57,0.2795,automation technology,Automation,4,0.0702,0.0702,0.0702
+145,Senior project managers,153,0.2593,automation technology,Automation,2,0.0131,0.0131,0.0131
+35,Technical project managers,71,0.2508,automation technology,Automation,6,0.0845,0.0845,0.0845
+378,DevOps engineers,112,0.2373,automation technology,Automation,29,0.2589,0.2589,0.2589
+334,Mechanical designers,88,0.233,automation technology,Automation,9,0.1023,0.1023,0.1023
+308,Mechanical and mechatronics engineers,83,0.2252,automation technology,Automation,6,0.0723,0.0723,0.0723
+253,Quality managers,57,0.2223,automation technology,Automation,1,0.0175,0.0175,0.0175
+335,Electrical and electronics designers,268,0.1997,automation technology,Automation,40,0.1493,0.1493,0.1493
+317,Systems engineers,101,0.5068,provide user documentation,Technical documentation,15,0.1485,0.1485,0.1485
+316,Electronics engineers,64,0.3361,provide user documentation,Technical documentation,8,0.125,0.1406,0.125
+287,"Security, safety and network engineers",82,0.2976,provide user documentation,Technical documentation,8,0.0976,0.0976,0.0976
+255,Quality engineers,62,0.2821,provide user documentation,Technical documentation,6,0.0968,0.0968,0.0968
+338,Process engineers,57,0.2795,provide user documentation,Technical documentation,8,0.1404,0.1404,0.1404
+145,Senior project managers,153,0.2593,provide user documentation,Technical documentation,7,0.0458,0.0458,0.0458
+35,Technical project managers,71,0.2508,provide user documentation,Technical documentation,4,0.0563,0.0563,0.0563
+378,DevOps engineers,112,0.2373,provide user documentation,Technical documentation,3,0.0268,0.0268,0.0268
+334,Mechanical designers,88,0.233,provide user documentation,Technical documentation,4,0.0455,0.0568,0.0455
+308,Mechanical and mechatronics engineers,83,0.2252,provide user documentation,Technical documentation,6,0.0723,0.0723,0.0723
+253,Quality managers,57,0.2223,provide user documentation,Technical documentation,5,0.0877,0.0877,0.0877
+335,Electrical and electronics designers,268,0.1997,provide user documentation,Technical documentation,29,0.1082,0.1306,0.1082
+317,Systems engineers,101,0.5068,DevOps,DevOps,3,0.0297,0.0297,0.0297
+316,Electronics engineers,64,0.3361,DevOps,DevOps,0,0.0,0.0156,0.0156
+287,"Security, safety and network engineers",82,0.2976,DevOps,DevOps,6,0.0732,0.0732,0.0732
+255,Quality engineers,62,0.2821,DevOps,DevOps,0,0.0,0.0161,0.0161
+338,Process engineers,57,0.2795,DevOps,DevOps,0,0.0,0.0,0.0
+145,Senior project managers,153,0.2593,DevOps,DevOps,3,0.0196,0.0196,0.0196
+35,Technical project managers,71,0.2508,DevOps,DevOps,2,0.0282,0.0282,0.0282
+378,DevOps engineers,112,0.2373,DevOps,DevOps,82,0.7321,0.7321,0.7321
+334,Mechanical designers,88,0.233,DevOps,DevOps,0,0.0,0.0,0.0
+308,Mechanical and mechatronics engineers,83,0.2252,DevOps,DevOps,0,0.0,0.0,0.0
+253,Quality managers,57,0.2223,DevOps,DevOps,1,0.0175,0.0175,0.0175
+335,Electrical and electronics designers,268,0.1997,DevOps,DevOps,0,0.0,0.0,0.0

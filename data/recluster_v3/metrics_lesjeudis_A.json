@@ -1,0 +1,23 @@
+{
+ "input": "A",
+ "n": 22468,
+ "clusters": 184,
+ "noise_share": 0.2419440982730995,
+ "relative_validity": 0.2640711665498676,
+ "min_cluster_size": 40,
+ "stability": [
+  {
+   "clusters": 180,
+   "ari_on_shared": 0.9210075858151746,
+   "shared_share": 0.7124799715150436
+  },
+  {
+   "clusters": 182,
+   "ari_on_shared": 0.8923034178513555,
+   "shared_share": 0.7050471782090084
+  }
+ ],
+ "kmeans_ami_on_non_noise": 0.9544789654761212,
+ "kmeans_ari_on_non_noise": 0.8577524913532402,
+ "board": "lesjeudis"
+}

@@ -1,0 +1,573 @@
+﻿cluster,name,postings,tagged_postings,tagged_share,growing,skill,uri,use,postings_with_skill,share,share_board
+6,IVVQ engineers,99,90,0.9376,1,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,68,0.6869,0.04642
+6,IVVQ engineers,99,90,0.9376,1,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,12,0.1212,0.02337
+6,IVVQ engineers,99,90,0.9376,1,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,18,0.1818,0.02884
+6,IVVQ engineers,99,90,0.9376,1,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,15,0.1515,0.02568
+6,IVVQ engineers,99,90,0.9376,1,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,6,0.0606,0.02234
+6,IVVQ engineers,99,90,0.9376,1,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,6,0.0606,0.07362
+6,IVVQ engineers,99,90,0.9376,1,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,6,0.0606,0.08559
+6,IVVQ engineers,99,90,0.9376,1,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,3,0.0303,0.02234
+6,IVVQ engineers,99,90,0.9376,1,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,2,0.0202,0.05012
+6,IVVQ engineers,99,90,0.9376,1,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,5,0.0505,0.06155
+6,IVVQ engineers,99,90,0.9376,1,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,12,0.1212,0.01932
+6,IVVQ engineers,99,90,0.9376,1,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,8,0.0808,0.03819
+6,IVVQ engineers,99,90,0.9376,1,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,8,0.0808,0.01322
+6,IVVQ engineers,99,90,0.9376,1,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,4,0.0404,0.02065
+6,IVVQ engineers,99,90,0.9376,1,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,4,0.0404,0.03027
+6,IVVQ engineers,99,90,0.9376,1,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,5,0.0505,0.09133
+6,IVVQ engineers,99,90,0.9376,1,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,1,0.0101,0.00507
+6,IVVQ engineers,99,90,0.9376,1,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,2,0.0202,0.00886
+6,IVVQ engineers,99,90,0.9376,1,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+6,IVVQ engineers,99,90,0.9376,1,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,1,0.0101,0.01469
+6,IVVQ engineers,99,90,0.9376,1,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,2,0.0202,0.01429
+6,IVVQ engineers,99,90,0.9376,1,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+6,IVVQ engineers,99,90,0.9376,1,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+6,IVVQ engineers,99,90,0.9376,1,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,2,0.0202,0.00098
+6,IVVQ engineers,99,90,0.9376,1,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,78,0.7879,0.11968
+6,IVVQ engineers,99,90,0.9376,1,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,70,0.7071,0.07584
+6,IVVQ engineers,99,90,0.9376,1,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,69,0.697,0.05844
+6,IVVQ engineers,99,90,0.9376,1,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,22,0.2222,0.01776
+6,IVVQ engineers,99,90,0.9376,1,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,29,0.2929,0.0162
+6,IVVQ engineers,99,90,0.9376,1,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,16,0.1616,0.00899
+6,IVVQ engineers,99,90,0.9376,1,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0101,0.00579
+6,IVVQ engineers,99,90,0.9376,1,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,1,0.0101,0.00641
+6,IVVQ engineers,99,90,0.9376,1,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,1,0.0101,0.00766
+6,IVVQ engineers,99,90,0.9376,1,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+6,IVVQ engineers,99,90,0.9376,1,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+6,IVVQ engineers,99,90,0.9376,1,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+6,IVVQ engineers,99,90,0.9376,1,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+6,IVVQ engineers,99,90,0.9376,1,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+6,IVVQ engineers,99,90,0.9376,1,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+6,IVVQ engineers,99,90,0.9376,1,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,69,0.697,0.05047
+6,IVVQ engineers,99,90,0.9376,1,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,38,0.3838,0.03565
+6,IVVQ engineers,99,90,0.9376,1,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,38,0.3838,0.0296
+6,IVVQ engineers,99,90,0.9376,1,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,2,0.0202,0.12062
+6,IVVQ engineers,99,90,0.9376,1,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+158,Radar and radio system engineers,48,39,0.8615,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,25,0.5208,0.04642
+158,Radar and radio system engineers,48,39,0.8615,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,10,0.2083,0.02337
+158,Radar and radio system engineers,48,39,0.8615,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,16,0.3333,0.02884
+158,Radar and radio system engineers,48,39,0.8615,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,8,0.1667,0.02568
+158,Radar and radio system engineers,48,39,0.8615,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,1,0.0208,0.02234
+158,Radar and radio system engineers,48,39,0.8615,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,7,0.1458,0.07362
+158,Radar and radio system engineers,48,39,0.8615,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,7,0.1458,0.08559
+158,Radar and radio system engineers,48,39,0.8615,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,5,0.1042,0.02234
+158,Radar and radio system engineers,48,39,0.8615,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,3,0.0625,0.05012
+158,Radar and radio system engineers,48,39,0.8615,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,0,0.0,0.06155
+158,Radar and radio system engineers,48,39,0.8615,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,1,0.0208,0.01932
+158,Radar and radio system engineers,48,39,0.8615,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,0,0.0,0.03819
+158,Radar and radio system engineers,48,39,0.8615,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,2,0.0417,0.01322
+158,Radar and radio system engineers,48,39,0.8615,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,1,0.0208,0.02065
+158,Radar and radio system engineers,48,39,0.8615,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,4,0.0833,0.03027
+158,Radar and radio system engineers,48,39,0.8615,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.09133
+158,Radar and radio system engineers,48,39,0.8615,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+158,Radar and radio system engineers,48,39,0.8615,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+158,Radar and radio system engineers,48,39,0.8615,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+158,Radar and radio system engineers,48,39,0.8615,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,0,0.0,0.01469
+158,Radar and radio system engineers,48,39,0.8615,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+158,Radar and radio system engineers,48,39,0.8615,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,1,0.0208,0.01291
+158,Radar and radio system engineers,48,39,0.8615,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,1,0.0208,0.01429
+158,Radar and radio system engineers,48,39,0.8615,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,1,0.0208,0.00098
+158,Radar and radio system engineers,48,39,0.8615,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,38,0.7917,0.11968
+158,Radar and radio system engineers,48,39,0.8615,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,25,0.5208,0.07584
+158,Radar and radio system engineers,48,39,0.8615,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,25,0.5208,0.05844
+158,Radar and radio system engineers,48,39,0.8615,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,13,0.2708,0.01776
+158,Radar and radio system engineers,48,39,0.8615,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,7,0.1458,0.0162
+158,Radar and radio system engineers,48,39,0.8615,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,15,0.3125,0.00899
+158,Radar and radio system engineers,48,39,0.8615,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,0,0.0,0.00579
+158,Radar and radio system engineers,48,39,0.8615,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,1,0.0208,0.00641
+158,Radar and radio system engineers,48,39,0.8615,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,0,0.0,0.00766
+158,Radar and radio system engineers,48,39,0.8615,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+158,Radar and radio system engineers,48,39,0.8615,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+158,Radar and radio system engineers,48,39,0.8615,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+158,Radar and radio system engineers,48,39,0.8615,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+158,Radar and radio system engineers,48,39,0.8615,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+158,Radar and radio system engineers,48,39,0.8615,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+158,Radar and radio system engineers,48,39,0.8615,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,25,0.5208,0.05047
+158,Radar and radio system engineers,48,39,0.8615,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,10,0.2083,0.03565
+158,Radar and radio system engineers,48,39,0.8615,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,16,0.3333,0.0296
+158,Radar and radio system engineers,48,39,0.8615,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,5,0.1042,0.12062
+158,Radar and radio system engineers,48,39,0.8615,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+151,Naval and mechanical design engineers,68,43,0.6856,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,14,0.2059,0.04642
+151,Naval and mechanical design engineers,68,43,0.6856,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,0,0.0,0.02337
+151,Naval and mechanical design engineers,68,43,0.6856,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,5,0.0735,0.02884
+151,Naval and mechanical design engineers,68,43,0.6856,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,3,0.0441,0.02568
+151,Naval and mechanical design engineers,68,43,0.6856,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,2,0.0294,0.02234
+151,Naval and mechanical design engineers,68,43,0.6856,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,1,0.0147,0.07362
+151,Naval and mechanical design engineers,68,43,0.6856,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,3,0.0441,0.08559
+151,Naval and mechanical design engineers,68,43,0.6856,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,1,0.0147,0.02234
+151,Naval and mechanical design engineers,68,43,0.6856,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,3,0.0441,0.05012
+151,Naval and mechanical design engineers,68,43,0.6856,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,0,0.0,0.06155
+151,Naval and mechanical design engineers,68,43,0.6856,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,1,0.0147,0.01932
+151,Naval and mechanical design engineers,68,43,0.6856,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,8,0.1176,0.03819
+151,Naval and mechanical design engineers,68,43,0.6856,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+151,Naval and mechanical design engineers,68,43,0.6856,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,1,0.0147,0.02065
+151,Naval and mechanical design engineers,68,43,0.6856,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,2,0.0294,0.03027
+151,Naval and mechanical design engineers,68,43,0.6856,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.09133
+151,Naval and mechanical design engineers,68,43,0.6856,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+151,Naval and mechanical design engineers,68,43,0.6856,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,19,0.2794,0.00886
+151,Naval and mechanical design engineers,68,43,0.6856,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,1,0.0147,0.00984
+151,Naval and mechanical design engineers,68,43,0.6856,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,6,0.0882,0.01469
+151,Naval and mechanical design engineers,68,43,0.6856,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+151,Naval and mechanical design engineers,68,43,0.6856,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+151,Naval and mechanical design engineers,68,43,0.6856,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+151,Naval and mechanical design engineers,68,43,0.6856,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,9,0.1324,0.00098
+151,Naval and mechanical design engineers,68,43,0.6856,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,16,0.2353,0.11968
+151,Naval and mechanical design engineers,68,43,0.6856,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,20,0.2941,0.07584
+151,Naval and mechanical design engineers,68,43,0.6856,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,16,0.2353,0.05844
+151,Naval and mechanical design engineers,68,43,0.6856,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,4,0.0588,0.01776
+151,Naval and mechanical design engineers,68,43,0.6856,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,2,0.0294,0.0162
+151,Naval and mechanical design engineers,68,43,0.6856,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,2,0.0294,0.00899
+151,Naval and mechanical design engineers,68,43,0.6856,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0147,0.00579
+151,Naval and mechanical design engineers,68,43,0.6856,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,0,0.0,0.00641
+151,Naval and mechanical design engineers,68,43,0.6856,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,1,0.0147,0.00766
+151,Naval and mechanical design engineers,68,43,0.6856,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,4,0.0588,0.00298
+151,Naval and mechanical design engineers,68,43,0.6856,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,12,0.1765,0.00748
+151,Naval and mechanical design engineers,68,43,0.6856,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+151,Naval and mechanical design engineers,68,43,0.6856,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,16,0.2353,0.00276
+151,Naval and mechanical design engineers,68,43,0.6856,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,15,0.2206,0.00187
+151,Naval and mechanical design engineers,68,43,0.6856,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+151,Naval and mechanical design engineers,68,43,0.6856,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,16,0.2353,0.05047
+151,Naval and mechanical design engineers,68,43,0.6856,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,9,0.1324,0.03565
+151,Naval and mechanical design engineers,68,43,0.6856,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,9,0.1324,0.0296
+151,Naval and mechanical design engineers,68,43,0.6856,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,0,0.0,0.12062
+151,Naval and mechanical design engineers,68,43,0.6856,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,17,0.25,0.0061
+152,Engineering managers,97,61,0.6269,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,46,0.4742,0.04642
+152,Engineering managers,97,61,0.6269,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0206,0.02337
+152,Engineering managers,97,61,0.6269,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,17,0.1753,0.02884
+152,Engineering managers,97,61,0.6269,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,10,0.1031,0.02568
+152,Engineering managers,97,61,0.6269,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,2,0.0206,0.02234
+152,Engineering managers,97,61,0.6269,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,5,0.0515,0.07362
+152,Engineering managers,97,61,0.6269,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,8,0.0825,0.08559
+152,Engineering managers,97,61,0.6269,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,0,0.0,0.02234
+152,Engineering managers,97,61,0.6269,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,5,0.0515,0.05012
+152,Engineering managers,97,61,0.6269,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,4,0.0412,0.06155
+152,Engineering managers,97,61,0.6269,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,0,0.0,0.01932
+152,Engineering managers,97,61,0.6269,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,8,0.0825,0.03819
+152,Engineering managers,97,61,0.6269,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+152,Engineering managers,97,61,0.6269,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,6,0.0619,0.02065
+152,Engineering managers,97,61,0.6269,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,1,0.0103,0.03027
+152,Engineering managers,97,61,0.6269,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0309,0.09133
+152,Engineering managers,97,61,0.6269,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+152,Engineering managers,97,61,0.6269,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,6,0.0619,0.00886
+152,Engineering managers,97,61,0.6269,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+152,Engineering managers,97,61,0.6269,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,2,0.0206,0.01469
+152,Engineering managers,97,61,0.6269,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+152,Engineering managers,97,61,0.6269,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+152,Engineering managers,97,61,0.6269,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+152,Engineering managers,97,61,0.6269,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+152,Engineering managers,97,61,0.6269,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,53,0.5464,0.11968
+152,Engineering managers,97,61,0.6269,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,54,0.5567,0.07584
+152,Engineering managers,97,61,0.6269,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,49,0.5052,0.05844
+152,Engineering managers,97,61,0.6269,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,16,0.1649,0.01776
+152,Engineering managers,97,61,0.6269,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,19,0.1959,0.0162
+152,Engineering managers,97,61,0.6269,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,7,0.0722,0.00899
+152,Engineering managers,97,61,0.6269,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0103,0.00579
+152,Engineering managers,97,61,0.6269,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,6,0.0619,0.00641
+152,Engineering managers,97,61,0.6269,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,0,0.0,0.00766
+152,Engineering managers,97,61,0.6269,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,1,0.0103,0.00298
+152,Engineering managers,97,61,0.6269,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,5,0.0515,0.00748
+152,Engineering managers,97,61,0.6269,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,2,0.0206,0.00948
+152,Engineering managers,97,61,0.6269,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+152,Engineering managers,97,61,0.6269,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+152,Engineering managers,97,61,0.6269,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+152,Engineering managers,97,61,0.6269,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,49,0.5052,0.05047
+152,Engineering managers,97,61,0.6269,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,30,0.3093,0.03565
+152,Engineering managers,97,61,0.6269,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,22,0.2268,0.0296
+152,Engineering managers,97,61,0.6269,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,4,0.0412,0.12062
+152,Engineering managers,97,61,0.6269,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+162,System engineers,76,49,0.6158,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,25,0.3289,0.04642
+162,System engineers,76,49,0.6158,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,6,0.0789,0.02337
+162,System engineers,76,49,0.6158,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,8,0.1053,0.02884
+162,System engineers,76,49,0.6158,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,8,0.1053,0.02568
+162,System engineers,76,49,0.6158,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,13,0.1711,0.02234
+162,System engineers,76,49,0.6158,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,7,0.0921,0.07362
+162,System engineers,76,49,0.6158,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,8,0.1053,0.08559
+162,System engineers,76,49,0.6158,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,2,0.0263,0.02234
+162,System engineers,76,49,0.6158,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,4,0.0526,0.05012
+162,System engineers,76,49,0.6158,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,3,0.0395,0.06155
+162,System engineers,76,49,0.6158,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,2,0.0263,0.01932
+162,System engineers,76,49,0.6158,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,0,0.0,0.03819
+162,System engineers,76,49,0.6158,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+162,System engineers,76,49,0.6158,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,3,0.0395,0.02065
+162,System engineers,76,49,0.6158,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,1,0.0132,0.03027
+162,System engineers,76,49,0.6158,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0395,0.09133
+162,System engineers,76,49,0.6158,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,4,0.0526,0.00507
+162,System engineers,76,49,0.6158,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,2,0.0263,0.00886
+162,System engineers,76,49,0.6158,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+162,System engineers,76,49,0.6158,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,0,0.0,0.01469
+162,System engineers,76,49,0.6158,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,2,0.0263,0.01429
+162,System engineers,76,49,0.6158,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,2,0.0263,0.01291
+162,System engineers,76,49,0.6158,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,3,0.0395,0.01429
+162,System engineers,76,49,0.6158,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,1,0.0132,0.00098
+162,System engineers,76,49,0.6158,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,36,0.4737,0.11968
+162,System engineers,76,49,0.6158,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,31,0.4079,0.07584
+162,System engineers,76,49,0.6158,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,26,0.3421,0.05844
+162,System engineers,76,49,0.6158,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,4,0.0526,0.01776
+162,System engineers,76,49,0.6158,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,11,0.1447,0.0162
+162,System engineers,76,49,0.6158,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,6,0.0789,0.00899
+162,System engineers,76,49,0.6158,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,2,0.0263,0.00579
+162,System engineers,76,49,0.6158,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,2,0.0263,0.00641
+162,System engineers,76,49,0.6158,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,1,0.0132,0.00766
+162,System engineers,76,49,0.6158,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,1,0.0132,0.00298
+162,System engineers,76,49,0.6158,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+162,System engineers,76,49,0.6158,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,1,0.0132,0.00948
+162,System engineers,76,49,0.6158,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,2,0.0263,0.00276
+162,System engineers,76,49,0.6158,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+162,System engineers,76,49,0.6158,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,1,0.0132,0.00205
+162,System engineers,76,49,0.6158,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,26,0.3421,0.05047
+162,System engineers,76,49,0.6158,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,21,0.2763,0.03565
+162,System engineers,76,49,0.6158,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,10,0.1316,0.0296
+162,System engineers,76,49,0.6158,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,5,0.0658,0.12062
+162,System engineers,76,49,0.6158,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+100,Test engineers,51,26,0.61,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,7,0.1373,0.04642
+100,Test engineers,51,26,0.61,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0392,0.02337
+100,Test engineers,51,26,0.61,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,3,0.0588,0.02884
+100,Test engineers,51,26,0.61,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,4,0.0784,0.02568
+100,Test engineers,51,26,0.61,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,1,0.0196,0.02234
+100,Test engineers,51,26,0.61,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,10,0.1961,0.07362
+100,Test engineers,51,26,0.61,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,3,0.0588,0.08559
+100,Test engineers,51,26,0.61,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,7,0.1373,0.02234
+100,Test engineers,51,26,0.61,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,3,0.0588,0.05012
+100,Test engineers,51,26,0.61,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,3,0.0588,0.06155
+100,Test engineers,51,26,0.61,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,3,0.0588,0.01932
+100,Test engineers,51,26,0.61,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,2,0.0392,0.03819
+100,Test engineers,51,26,0.61,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,9,0.1765,0.01322
+100,Test engineers,51,26,0.61,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,1,0.0196,0.02065
+100,Test engineers,51,26,0.61,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,2,0.0392,0.03027
+100,Test engineers,51,26,0.61,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.09133
+100,Test engineers,51,26,0.61,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+100,Test engineers,51,26,0.61,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,1,0.0196,0.00886
+100,Test engineers,51,26,0.61,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+100,Test engineers,51,26,0.61,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,0,0.0,0.01469
+100,Test engineers,51,26,0.61,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,1,0.0196,0.01429
+100,Test engineers,51,26,0.61,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+100,Test engineers,51,26,0.61,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+100,Test engineers,51,26,0.61,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+100,Test engineers,51,26,0.61,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,16,0.3137,0.11968
+100,Test engineers,51,26,0.61,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,13,0.2549,0.07584
+100,Test engineers,51,26,0.61,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,12,0.2353,0.05844
+100,Test engineers,51,26,0.61,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,2,0.0392,0.01776
+100,Test engineers,51,26,0.61,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,1,0.0196,0.0162
+100,Test engineers,51,26,0.61,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,0,0.0,0.00899
+100,Test engineers,51,26,0.61,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0196,0.00579
+100,Test engineers,51,26,0.61,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,0,0.0,0.00641
+100,Test engineers,51,26,0.61,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,0,0.0,0.00766
+100,Test engineers,51,26,0.61,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+100,Test engineers,51,26,0.61,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+100,Test engineers,51,26,0.61,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+100,Test engineers,51,26,0.61,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+100,Test engineers,51,26,0.61,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+100,Test engineers,51,26,0.61,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+100,Test engineers,51,26,0.61,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,12,0.2353,0.05047
+100,Test engineers,51,26,0.61,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,5,0.098,0.03565
+100,Test engineers,51,26,0.61,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,9,0.1765,0.0296
+100,Test engineers,51,26,0.61,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,4,0.0784,0.12062
+100,Test engineers,51,26,0.61,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+137,Embedded software engineers,209,120,0.6065,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,24,0.1148,0.04642
+137,Embedded software engineers,209,120,0.6065,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,74,0.3541,0.02337
+137,Embedded software engineers,209,120,0.6065,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,14,0.067,0.02884
+137,Embedded software engineers,209,120,0.6065,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,23,0.11,0.02568
+137,Embedded software engineers,209,120,0.6065,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,21,0.1005,0.02234
+137,Embedded software engineers,209,120,0.6065,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,20,0.0957,0.07362
+137,Embedded software engineers,209,120,0.6065,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,16,0.0766,0.08559
+137,Embedded software engineers,209,120,0.6065,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,22,0.1053,0.02234
+137,Embedded software engineers,209,120,0.6065,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,8,0.0383,0.05012
+137,Embedded software engineers,209,120,0.6065,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,2,0.0096,0.06155
+137,Embedded software engineers,209,120,0.6065,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,9,0.0431,0.01932
+137,Embedded software engineers,209,120,0.6065,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,5,0.0239,0.03819
+137,Embedded software engineers,209,120,0.6065,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,5,0.0239,0.01322
+137,Embedded software engineers,209,120,0.6065,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,10,0.0478,0.02065
+137,Embedded software engineers,209,120,0.6065,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,5,0.0239,0.03027
+137,Embedded software engineers,209,120,0.6065,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0144,0.09133
+137,Embedded software engineers,209,120,0.6065,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,22,0.1053,0.00507
+137,Embedded software engineers,209,120,0.6065,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,1,0.0048,0.00886
+137,Embedded software engineers,209,120,0.6065,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,1,0.0048,0.00984
+137,Embedded software engineers,209,120,0.6065,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,2,0.0096,0.01469
+137,Embedded software engineers,209,120,0.6065,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+137,Embedded software engineers,209,120,0.6065,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,1,0.0048,0.01291
+137,Embedded software engineers,209,120,0.6065,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+137,Embedded software engineers,209,120,0.6065,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+137,Embedded software engineers,209,120,0.6065,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,66,0.3158,0.11968
+137,Embedded software engineers,209,120,0.6065,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,35,0.1675,0.07584
+137,Embedded software engineers,209,120,0.6065,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,29,0.1388,0.05844
+137,Embedded software engineers,209,120,0.6065,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,8,0.0383,0.01776
+137,Embedded software engineers,209,120,0.6065,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,10,0.0478,0.0162
+137,Embedded software engineers,209,120,0.6065,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,2,0.0096,0.00899
+137,Embedded software engineers,209,120,0.6065,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,29,0.1388,0.00579
+137,Embedded software engineers,209,120,0.6065,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,5,0.0239,0.00641
+137,Embedded software engineers,209,120,0.6065,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,1,0.0048,0.00766
+137,Embedded software engineers,209,120,0.6065,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+137,Embedded software engineers,209,120,0.6065,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+137,Embedded software engineers,209,120,0.6065,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+137,Embedded software engineers,209,120,0.6065,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+137,Embedded software engineers,209,120,0.6065,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+137,Embedded software engineers,209,120,0.6065,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,1,0.0048,0.00205
+137,Embedded software engineers,209,120,0.6065,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,26,0.1244,0.05047
+137,Embedded software engineers,209,120,0.6065,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,26,0.1244,0.03565
+137,Embedded software engineers,209,120,0.6065,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,18,0.0861,0.0296
+137,Embedded software engineers,209,120,0.6065,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,18,0.0861,0.12062
+137,Embedded software engineers,209,120,0.6065,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,2,0.0096,0.0061
+99,Validation engineers,103,58,0.6002,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,33,0.3204,0.04642
+99,Validation engineers,103,58,0.6002,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,11,0.1068,0.02337
+99,Validation engineers,103,58,0.6002,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,4,0.0388,0.02884
+99,Validation engineers,103,58,0.6002,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,2,0.0194,0.02568
+99,Validation engineers,103,58,0.6002,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,14,0.1359,0.02234
+99,Validation engineers,103,58,0.6002,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,10,0.0971,0.07362
+99,Validation engineers,103,58,0.6002,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,6,0.0583,0.08559
+99,Validation engineers,103,58,0.6002,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,11,0.1068,0.02234
+99,Validation engineers,103,58,0.6002,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,3,0.0291,0.05012
+99,Validation engineers,103,58,0.6002,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,5,0.0485,0.06155
+99,Validation engineers,103,58,0.6002,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,20,0.1942,0.01932
+99,Validation engineers,103,58,0.6002,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,6,0.0583,0.03819
+99,Validation engineers,103,58,0.6002,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,15,0.1456,0.01322
+99,Validation engineers,103,58,0.6002,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,5,0.0485,0.02065
+99,Validation engineers,103,58,0.6002,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,2,0.0194,0.03027
+99,Validation engineers,103,58,0.6002,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,2,0.0194,0.09133
+99,Validation engineers,103,58,0.6002,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,4,0.0388,0.00507
+99,Validation engineers,103,58,0.6002,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,1,0.0097,0.00886
+99,Validation engineers,103,58,0.6002,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,3,0.0291,0.00984
+99,Validation engineers,103,58,0.6002,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,3,0.0291,0.01469
+99,Validation engineers,103,58,0.6002,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,1,0.0097,0.01429
+99,Validation engineers,103,58,0.6002,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+99,Validation engineers,103,58,0.6002,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,1,0.0097,0.01429
+99,Validation engineers,103,58,0.6002,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+99,Validation engineers,103,58,0.6002,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,49,0.4757,0.11968
+99,Validation engineers,103,58,0.6002,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,41,0.3981,0.07584
+99,Validation engineers,103,58,0.6002,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,34,0.3301,0.05844
+99,Validation engineers,103,58,0.6002,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,11,0.1068,0.01776
+99,Validation engineers,103,58,0.6002,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,9,0.0874,0.0162
+99,Validation engineers,103,58,0.6002,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,4,0.0388,0.00899
+99,Validation engineers,103,58,0.6002,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0097,0.00579
+99,Validation engineers,103,58,0.6002,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,4,0.0388,0.00641
+99,Validation engineers,103,58,0.6002,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,3,0.0291,0.00766
+99,Validation engineers,103,58,0.6002,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+99,Validation engineers,103,58,0.6002,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+99,Validation engineers,103,58,0.6002,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+99,Validation engineers,103,58,0.6002,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+99,Validation engineers,103,58,0.6002,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+99,Validation engineers,103,58,0.6002,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+99,Validation engineers,103,58,0.6002,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,34,0.3301,0.05047
+99,Validation engineers,103,58,0.6002,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,19,0.1845,0.03565
+99,Validation engineers,103,58,0.6002,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,21,0.2039,0.0296
+99,Validation engineers,103,58,0.6002,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,5,0.0485,0.12062
+99,Validation engineers,103,58,0.6002,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+145,Software project managers,52,30,0.5968,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,7,0.1346,0.04642
+145,Software project managers,52,30,0.5968,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,8,0.1538,0.02337
+145,Software project managers,52,30,0.5968,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,5,0.0962,0.02884
+145,Software project managers,52,30,0.5968,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.02568
+145,Software project managers,52,30,0.5968,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,8,0.1538,0.02234
+145,Software project managers,52,30,0.5968,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,0,0.0,0.07362
+145,Software project managers,52,30,0.5968,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,2,0.0385,0.08559
+145,Software project managers,52,30,0.5968,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,3,0.0577,0.02234
+145,Software project managers,52,30,0.5968,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,7,0.1346,0.05012
+145,Software project managers,52,30,0.5968,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,1,0.0192,0.06155
+145,Software project managers,52,30,0.5968,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,0,0.0,0.01932
+145,Software project managers,52,30,0.5968,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,9,0.1731,0.03819
+145,Software project managers,52,30,0.5968,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+145,Software project managers,52,30,0.5968,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,2,0.0385,0.02065
+145,Software project managers,52,30,0.5968,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,0,0.0,0.03027
+145,Software project managers,52,30,0.5968,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,2,0.0385,0.09133
+145,Software project managers,52,30,0.5968,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+145,Software project managers,52,30,0.5968,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+145,Software project managers,52,30,0.5968,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+145,Software project managers,52,30,0.5968,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,8,0.1538,0.01469
+145,Software project managers,52,30,0.5968,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+145,Software project managers,52,30,0.5968,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,3,0.0577,0.01291
+145,Software project managers,52,30,0.5968,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+145,Software project managers,52,30,0.5968,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,1,0.0192,0.00098
+145,Software project managers,52,30,0.5968,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,19,0.3654,0.11968
+145,Software project managers,52,30,0.5968,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,6,0.1154,0.07584
+145,Software project managers,52,30,0.5968,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,6,0.1154,0.05844
+145,Software project managers,52,30,0.5968,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,3,0.0577,0.01776
+145,Software project managers,52,30,0.5968,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,3,0.0577,0.0162
+145,Software project managers,52,30,0.5968,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,3,0.0577,0.00899
+145,Software project managers,52,30,0.5968,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,6,0.1154,0.00579
+145,Software project managers,52,30,0.5968,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,1,0.0192,0.00641
+145,Software project managers,52,30,0.5968,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,3,0.0577,0.00766
+145,Software project managers,52,30,0.5968,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+145,Software project managers,52,30,0.5968,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,0,0.0,0.00748
+145,Software project managers,52,30,0.5968,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+145,Software project managers,52,30,0.5968,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,1,0.0192,0.00276
+145,Software project managers,52,30,0.5968,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+145,Software project managers,52,30,0.5968,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+145,Software project managers,52,30,0.5968,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,6,0.1154,0.05047
+145,Software project managers,52,30,0.5968,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,4,0.0769,0.03565
+145,Software project managers,52,30,0.5968,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,4,0.0769,0.0296
+145,Software project managers,52,30,0.5968,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,1,0.0192,0.12062
+145,Software project managers,52,30,0.5968,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+161,Electronics hardware engineers,69,38,0.5801,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,17,0.2464,0.04642
+161,Electronics hardware engineers,69,38,0.5801,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,10,0.1449,0.02337
+161,Electronics hardware engineers,69,38,0.5801,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,8,0.1159,0.02884
+161,Electronics hardware engineers,69,38,0.5801,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,16,0.2319,0.02568
+161,Electronics hardware engineers,69,38,0.5801,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,9,0.1304,0.02234
+161,Electronics hardware engineers,69,38,0.5801,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,3,0.0435,0.07362
+161,Electronics hardware engineers,69,38,0.5801,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,4,0.058,0.08559
+161,Electronics hardware engineers,69,38,0.5801,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,5,0.0725,0.02234
+161,Electronics hardware engineers,69,38,0.5801,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,3,0.0435,0.05012
+161,Electronics hardware engineers,69,38,0.5801,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,1,0.0145,0.06155
+161,Electronics hardware engineers,69,38,0.5801,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,5,0.0725,0.01932
+161,Electronics hardware engineers,69,38,0.5801,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,3,0.0435,0.03819
+161,Electronics hardware engineers,69,38,0.5801,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+161,Electronics hardware engineers,69,38,0.5801,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,0,0.0,0.02065
+161,Electronics hardware engineers,69,38,0.5801,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,1,0.0145,0.03027
+161,Electronics hardware engineers,69,38,0.5801,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.09133
+161,Electronics hardware engineers,69,38,0.5801,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,2,0.029,0.00507
+161,Electronics hardware engineers,69,38,0.5801,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+161,Electronics hardware engineers,69,38,0.5801,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+161,Electronics hardware engineers,69,38,0.5801,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,2,0.029,0.01469
+161,Electronics hardware engineers,69,38,0.5801,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+161,Electronics hardware engineers,69,38,0.5801,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+161,Electronics hardware engineers,69,38,0.5801,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+161,Electronics hardware engineers,69,38,0.5801,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+161,Electronics hardware engineers,69,38,0.5801,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,20,0.2899,0.11968
+161,Electronics hardware engineers,69,38,0.5801,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,22,0.3188,0.07584
+161,Electronics hardware engineers,69,38,0.5801,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,20,0.2899,0.05844
+161,Electronics hardware engineers,69,38,0.5801,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,7,0.1014,0.01776
+161,Electronics hardware engineers,69,38,0.5801,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,2,0.029,0.0162
+161,Electronics hardware engineers,69,38,0.5801,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,4,0.058,0.00899
+161,Electronics hardware engineers,69,38,0.5801,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,0,0.0,0.00579
+161,Electronics hardware engineers,69,38,0.5801,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,0,0.0,0.00641
+161,Electronics hardware engineers,69,38,0.5801,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,0,0.0,0.00766
+161,Electronics hardware engineers,69,38,0.5801,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,4,0.058,0.00298
+161,Electronics hardware engineers,69,38,0.5801,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,1,0.0145,0.00748
+161,Electronics hardware engineers,69,38,0.5801,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,1,0.0145,0.00948
+161,Electronics hardware engineers,69,38,0.5801,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+161,Electronics hardware engineers,69,38,0.5801,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+161,Electronics hardware engineers,69,38,0.5801,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+161,Electronics hardware engineers,69,38,0.5801,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,20,0.2899,0.05047
+161,Electronics hardware engineers,69,38,0.5801,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,10,0.1449,0.03565
+161,Electronics hardware engineers,69,38,0.5801,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,12,0.1739,0.0296
+161,Electronics hardware engineers,69,38,0.5801,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,1,0.0145,0.12062
+161,Electronics hardware engineers,69,38,0.5801,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+143,Cybersecurity engineers,117,50,0.5699,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,14,0.1197,0.04642
+143,Cybersecurity engineers,117,50,0.5699,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0171,0.02337
+143,Cybersecurity engineers,117,50,0.5699,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,6,0.0513,0.02884
+143,Cybersecurity engineers,117,50,0.5699,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,4,0.0342,0.02568
+143,Cybersecurity engineers,117,50,0.5699,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,5,0.0427,0.02234
+143,Cybersecurity engineers,117,50,0.5699,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,14,0.1197,0.07362
+143,Cybersecurity engineers,117,50,0.5699,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,18,0.1538,0.08559
+143,Cybersecurity engineers,117,50,0.5699,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,5,0.0427,0.02234
+143,Cybersecurity engineers,117,50,0.5699,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,5,0.0427,0.05012
+143,Cybersecurity engineers,117,50,0.5699,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,6,0.0513,0.06155
+143,Cybersecurity engineers,117,50,0.5699,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,3,0.0256,0.01932
+143,Cybersecurity engineers,117,50,0.5699,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,3,0.0256,0.03819
+143,Cybersecurity engineers,117,50,0.5699,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+143,Cybersecurity engineers,117,50,0.5699,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,3,0.0256,0.02065
+143,Cybersecurity engineers,117,50,0.5699,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,2,0.0171,0.03027
+143,Cybersecurity engineers,117,50,0.5699,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,3,0.0256,0.09133
+143,Cybersecurity engineers,117,50,0.5699,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,0,0.0,0.00507
+143,Cybersecurity engineers,117,50,0.5699,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+143,Cybersecurity engineers,117,50,0.5699,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,24,0.2051,0.00984
+143,Cybersecurity engineers,117,50,0.5699,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,0,0.0,0.01469
+143,Cybersecurity engineers,117,50,0.5699,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,16,0.1368,0.01429
+143,Cybersecurity engineers,117,50,0.5699,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,18,0.1538,0.01291
+143,Cybersecurity engineers,117,50,0.5699,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,14,0.1197,0.01429
+143,Cybersecurity engineers,117,50,0.5699,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+143,Cybersecurity engineers,117,50,0.5699,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,52,0.4444,0.11968
+143,Cybersecurity engineers,117,50,0.5699,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,17,0.1453,0.07584
+143,Cybersecurity engineers,117,50,0.5699,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,16,0.1368,0.05844
+143,Cybersecurity engineers,117,50,0.5699,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,6,0.0513,0.01776
+143,Cybersecurity engineers,117,50,0.5699,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,9,0.0769,0.0162
+143,Cybersecurity engineers,117,50,0.5699,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,2,0.0171,0.00899
+143,Cybersecurity engineers,117,50,0.5699,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0085,0.00579
+143,Cybersecurity engineers,117,50,0.5699,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,14,0.1197,0.00641
+143,Cybersecurity engineers,117,50,0.5699,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,2,0.0171,0.00766
+143,Cybersecurity engineers,117,50,0.5699,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+143,Cybersecurity engineers,117,50,0.5699,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,1,0.0085,0.00748
+143,Cybersecurity engineers,117,50,0.5699,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+143,Cybersecurity engineers,117,50,0.5699,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+143,Cybersecurity engineers,117,50,0.5699,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+143,Cybersecurity engineers,117,50,0.5699,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,0,0.0,0.00205
+143,Cybersecurity engineers,117,50,0.5699,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,15,0.1282,0.05047
+143,Cybersecurity engineers,117,50,0.5699,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,9,0.0769,0.03565
+143,Cybersecurity engineers,117,50,0.5699,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,8,0.0684,0.0296
+143,Cybersecurity engineers,117,50,0.5699,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,9,0.0769,0.12062
+143,Cybersecurity engineers,117,50,0.5699,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+135,PLM specialists,65,32,0.5003,0,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,0,0.0,0.04642
+135,PLM specialists,65,32,0.5003,0,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,4,0.0615,0.02337
+135,PLM specialists,65,32,0.5003,0,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,9,0.1385,0.02884
+135,PLM specialists,65,32,0.5003,0,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,0,0.0,0.02568
+135,PLM specialists,65,32,0.5003,0,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,4,0.0615,0.02234
+135,PLM specialists,65,32,0.5003,0,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,3,0.0462,0.07362
+135,PLM specialists,65,32,0.5003,0,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,2,0.0308,0.08559
+135,PLM specialists,65,32,0.5003,0,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,3,0.0462,0.02234
+135,PLM specialists,65,32,0.5003,0,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,5,0.0769,0.05012
+135,PLM specialists,65,32,0.5003,0,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,18,0.2769,0.06155
+135,PLM specialists,65,32,0.5003,0,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,0,0.0,0.01932
+135,PLM specialists,65,32,0.5003,0,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,1,0.0154,0.03819
+135,PLM specialists,65,32,0.5003,0,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+135,PLM specialists,65,32,0.5003,0,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,17,0.2615,0.02065
+135,PLM specialists,65,32,0.5003,0,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,19,0.2923,0.03027
+135,PLM specialists,65,32,0.5003,0,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,0,0.0,0.09133
+135,PLM specialists,65,32,0.5003,0,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,2,0.0308,0.00507
+135,PLM specialists,65,32,0.5003,0,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+135,PLM specialists,65,32,0.5003,0,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,0,0.0,0.00984
+135,PLM specialists,65,32,0.5003,0,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,1,0.0154,0.01469
+135,PLM specialists,65,32,0.5003,0,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,0,0.0,0.01429
+135,PLM specialists,65,32,0.5003,0,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,0,0.0,0.01291
+135,PLM specialists,65,32,0.5003,0,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,0,0.0,0.01429
+135,PLM specialists,65,32,0.5003,0,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+135,PLM specialists,65,32,0.5003,0,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,4,0.0615,0.11968
+135,PLM specialists,65,32,0.5003,0,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,10,0.1538,0.07584
+135,PLM specialists,65,32,0.5003,0,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,0,0.0,0.05844
+135,PLM specialists,65,32,0.5003,0,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,0,0.0,0.01776
+135,PLM specialists,65,32,0.5003,0,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,0,0.0,0.0162
+135,PLM specialists,65,32,0.5003,0,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,0,0.0,0.00899
+135,PLM specialists,65,32,0.5003,0,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,0,0.0,0.00579
+135,PLM specialists,65,32,0.5003,0,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,0,0.0,0.00641
+135,PLM specialists,65,32,0.5003,0,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,19,0.2923,0.00766
+135,PLM specialists,65,32,0.5003,0,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,17,0.2615,0.00298
+135,PLM specialists,65,32,0.5003,0,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,2,0.0308,0.00748
+135,PLM specialists,65,32,0.5003,0,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,17,0.2615,0.00948
+135,PLM specialists,65,32,0.5003,0,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+135,PLM specialists,65,32,0.5003,0,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+135,PLM specialists,65,32,0.5003,0,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,8,0.1231,0.00205
+135,PLM specialists,65,32,0.5003,0,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,0,0.0,0.05047
+135,PLM specialists,65,32,0.5003,0,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,1,0.0154,0.03565
+135,PLM specialists,65,32,0.5003,0,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,0,0.0,0.0296
+135,PLM specialists,65,32,0.5003,0,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,17,0.2615,0.12062
+135,PLM specialists,65,32,0.5003,0,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,0,0.0,0.0061
+157,"IT experts, mixed",211,22,0.1382,1,defense system,http://data.europa.eu/esco/skill/c69fe106-693e-4633-8c80-9734e52700b1,yes,5,0.0237,0.04642
+157,"IT experts, mixed",211,22,0.1382,1,embedded systems,http://data.europa.eu/esco/skill/2180bd8c-86de-4889-8165-adac902eee9d,yes,2,0.0095,0.02337
+157,"IT experts, mixed",211,22,0.1382,1,laboratory equipment,http://data.europa.eu/esco/skill/35f1dcdc-577f-46c6-96d9-6c7a64501de9,yes,8,0.0379,0.02884
+157,"IT experts, mixed",211,22,0.1382,1,hardware architectures,http://data.europa.eu/esco/skill/e043aeeb-78f5-4049-afbf-12bba52225bc,yes,12,0.0569,0.02568
+157,"IT experts, mixed",211,22,0.1382,1,computer simulation,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,yes,4,0.019,0.02234
+157,"IT experts, mixed",211,22,0.1382,1,Python (computer programming),http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,yes,23,0.109,0.07362
+157,"IT experts, mixed",211,22,0.1382,1,coordinate security,http://data.europa.eu/esco/skill/f9738fc9-4d67-43e8-bfda-954123e34d42,yes,24,0.1137,0.08559
+157,"IT experts, mixed",211,22,0.1382,1,C++,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,yes,4,0.019,0.02234
+157,"IT experts, mixed",211,22,0.1382,1,provide user documentation,http://data.europa.eu/esco/skill/385479b7-5da5-4367-9763-0d15b41bb65b,yes,25,0.1185,0.05012
+157,"IT experts, mixed",211,22,0.1382,1,communicate with customers,http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127,yes,22,0.1043,0.06155
+157,"IT experts, mixed",211,22,0.1382,1,plan software testing,http://data.europa.eu/esco/skill/5d74614d-32c8-4ca4-9818-6980e52424b1,yes,4,0.019,0.01932
+157,"IT experts, mixed",211,22,0.1382,1,meet deadlines,http://data.europa.eu/esco/skill/91abe492-18be-4cce-93c7-0dca07072363,yes,2,0.0095,0.03819
+157,"IT experts, mixed",211,22,0.1382,1,tools for ICT test automation,http://data.europa.eu/esco/skill/7557f0f4-b8bc-4ac0-b91e-222ab1ba744f,yes,0,0.0,0.01322
+157,"IT experts, mixed",211,22,0.1382,1,promote health and safety,http://data.europa.eu/esco/skill/93a68dcb-3dc6-4dbe-b196-f6d212228a50,yes,3,0.0142,0.02065
+157,"IT experts, mixed",211,22,0.1382,1,show initiative,http://data.europa.eu/esco/skill/001115fb-569f-4ee6-8381-c6807ef2527f,yes,10,0.0474,0.03027
+157,"IT experts, mixed",211,22,0.1382,1,DevOps,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,yes,26,0.1232,0.09133
+157,"IT experts, mixed",211,22,0.1382,1,analyse software specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,yes,1,0.0047,0.00507
+157,"IT experts, mixed",211,22,0.1382,1,stimulate creativity in the team,http://data.europa.eu/esco/skill/ccdf3597-5c80-410f-896d-e1bdfa223de9,yes,0,0.0,0.00886
+157,"IT experts, mixed",211,22,0.1382,1,security engineering,http://data.europa.eu/esco/skill/6f1edc19-191f-4ba5-a048-ee69aff05bab,yes,1,0.0047,0.00984
+157,"IT experts, mixed",211,22,0.1382,1,project management,http://data.europa.eu/esco/skill/7111b95d-0ce3-441a-9d92-4c75d05c4388,yes,2,0.0095,0.01469
+157,"IT experts, mixed",211,22,0.1382,1,define firewall rules,http://data.europa.eu/esco/skill/054f26ab-cfdc-4077-883c-1c4c9e9b310a,yes,4,0.019,0.01429
+157,"IT experts, mixed",211,22,0.1382,1,set up cybersecurity training programmes,http://data.europa.eu/esco/skill/54d774a3-de3b-4425-b0d7-c03bc99a0937,yes,1,0.0047,0.01291
+157,"IT experts, mixed",211,22,0.1382,1,handle cybersecurity incidents,http://data.europa.eu/esco/skill/8181aa4c-42bc-4036-a3d2-5cb6bbb34239,yes,4,0.019,0.01429
+157,"IT experts, mixed",211,22,0.1382,1,naval architecture,http://data.europa.eu/esco/skill/b34be26f-fea9-4e58-90d1-3f8d2176a803,yes,0,0.0,0.00098
+157,"IT experts, mixed",211,22,0.1382,1,cyber security,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,check,25,0.1185,0.11968
+157,"IT experts, mixed",211,22,0.1382,1,develop new products,http://data.europa.eu/esco/skill/63f224ea-d889-42ea-b3ef-730ef78c7176,check,15,0.0711,0.07584
+157,"IT experts, mixed",211,22,0.1382,1,cloud technologies,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,check,11,0.0521,0.05844
+157,"IT experts, mixed",211,22,0.1382,1,manage digital identity,http://data.europa.eu/esco/skill/bc0b0b5d-f6be-405a-b224-b6902a4dbe97,check,3,0.0142,0.01776
+157,"IT experts, mixed",211,22,0.1382,1,analyse potential threats against national security,http://data.europa.eu/esco/skill/f69d330a-c343-433f-9532-fed6b8654b0e,check,0,0.0,0.0162
+157,"IT experts, mixed",211,22,0.1382,1,air traffic control operations,http://data.europa.eu/esco/skill/b387bca8-0f61-4548-b41c-2fe6887d1534,check,1,0.0047,0.00899
+157,"IT experts, mixed",211,22,0.1382,1,real-time computing,http://data.europa.eu/esco/skill/bf6c5ed4-84af-440f-abcc-7fa5ba19c738,check,1,0.0047,0.00579
+157,"IT experts, mixed",211,22,0.1382,1,cyber attack counter-measures,http://data.europa.eu/esco/skill/5898d99a-62a4-4e10-a2e3-0d815ce44248,check,1,0.0047,0.00641
+157,"IT experts, mixed",211,22,0.1382,1,product life-cycle,http://data.europa.eu/esco/skill/21e0cad8-4eef-42be-b18b-0f8e37f0dbd0,check,0,0.0,0.00766
+157,"IT experts, mixed",211,22,0.1382,1,industrial design,http://data.europa.eu/esco/skill/efacdaad-ab73-4056-bee3-4eb34b458bf6,check,0,0.0,0.00298
+157,"IT experts, mixed",211,22,0.1382,1,business ICT systems,http://data.europa.eu/esco/skill/ccdbd9bb-4faf-403c-a968-e8bf487f8a53,check,1,0.0047,0.00748
+157,"IT experts, mixed",211,22,0.1382,1,production processes,http://data.europa.eu/esco/skill/12c7b323-d870-4f5b-9d7d-d9f525206d77,check,0,0.0,0.00948
+157,"IT experts, mixed",211,22,0.1382,1,sports competition information,http://data.europa.eu/esco/skill/7f6f3d05-7b6f-4622-9082-6c355edfcb7e,check,0,0.0,0.00276
+157,"IT experts, mixed",211,22,0.1382,1,3D modelling,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,check,0,0.0,0.00187
+157,"IT experts, mixed",211,22,0.1382,1,human factors regarding safety,http://data.europa.eu/esco/skill/02137a68-6860-45e8-8e4d-38db467bb8b6,check,4,0.019,0.00205
+157,"IT experts, mixed",211,22,0.1382,1,quantum mechanics,http://data.europa.eu/esco/skill/d460032f-f49e-4b70-90c2-ba563aee14be,no,8,0.0379,0.05047
+157,"IT experts, mixed",211,22,0.1382,1,aerodynamics,http://data.europa.eu/esco/skill/80466be3-825a-456a-94ec-9c83c0007f0c,no,8,0.0379,0.03565
+157,"IT experts, mixed",211,22,0.1382,1,aerospace engineering,http://data.europa.eu/esco/skill/5dd96c59-5955-474b-8cf5-e986a5b50f1a,no,5,0.0237,0.0296
+157,"IT experts, mixed",211,22,0.1382,1,support employability of people with disabilities,http://data.europa.eu/esco/skill/f3c5fae0-c0e3-4410-bc09-62bd82d4cecc,no,29,0.1374,0.12062
+157,"IT experts, mixed",211,22,0.1382,1,operations management,http://data.europa.eu/esco/skill/2d140a3a-45a6-4248-80dd-b3760ebc9cc6,no,1,0.0047,0.0061

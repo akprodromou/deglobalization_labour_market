@@ -1,0 +1,23 @@
+{
+ "input": "A",
+ "n": 12243,
+ "clusters": 97,
+ "noise_share": 0.2411173731928449,
+ "relative_validity": 0.28696358913204295,
+ "min_cluster_size": 40,
+ "stability": [
+  {
+   "clusters": 96,
+   "ari_on_shared": 0.9232030491909524,
+   "shared_share": 0.6897002368700482
+  },
+  {
+   "clusters": 90,
+   "ari_on_shared": 0.9054992619946554,
+   "shared_share": 0.697459772931471
+  }
+ ],
+ "kmeans_ami_on_non_noise": 0.9398238409537396,
+ "kmeans_ari_on_non_noise": 0.7572302302117693,
+ "board": "jobsde"
+}
