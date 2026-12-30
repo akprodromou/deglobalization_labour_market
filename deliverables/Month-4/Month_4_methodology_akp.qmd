@@ -193,6 +193,16 @@ For this purpose, we use the similarity between job titles as an indication of h
 
 To evaluate whether a skill tends to occur in similar job postings, we use the Laplacian Score [@NIPS2005_b5b03f06]. This is an unsupervised feature-selection method that evaluates whether neighbouring samples tend to have similar values for each feature. In our case, the samples are job postings, and each skill is a binary feature, taking the value 1 for postings tagged with that skill and 0 otherwise. We chose the method because we have no labels on the job postings - so an unsupervised method is needed - and because it measures directly, for each skill, whether the postings tagged with it are neighbours in the title embedding space.
 
+::: {.callout-note appearance="simple"}
+
+## Tagged postings
+
+A posting is considered as tagged (and assigned the value 1) when it has been assigned to one of the six deglobalisation channels, as were defined earlier in the project: reshoring, defense, critical materials, energy security, trade compliance and diversification. The process of tagging was carried out in Month 3 of the project (script 58). Every other posting is assigned 0. 
+
+"Share of tagged postings" is the weighted share of postings with value 1.
+
+:::
+
 The skills and terms that correspond to each posting were identified before the clustering, separately for each board. ESCO skills were extracted using an extractor [@kavargyris2025] that splits the full text (title and description) into short fragments and compares each fragment with the ESCO skill descriptions (script 69b); a skill is assigned to the posting when the similarity reaches 0.6.
 
 The Lightcast terms were assigned through a process of exact phrase matching of the terms selected from the Lightcast list on the same text (script 91) using regular expressions: the text was lower-cased, hyphens and slashes were read as spaces (`re.sub(r"[-‐-―/]", " ", s)`), and an optional plural ending (-s or -es) was allowed. Each term was matched independently, so e.g. a text in a posting that reads "supply chain management" will match both the "supply chain" and "supply chain management" skill. 
@@ -600,6 +610,34 @@ On Jobs.de (@fig-clusters-jobsde), 68 of the 97 clusters have no tagged posting.
 
 Overall, on Lesjeudis and Jobbland the occupations more related to deglobalisation are mostly found in one area of the map, among other engineering and technical occupations. This agrees with the idea that adjacent technical fields may offer an easier transition to them. However, the maps show only how similar the job titles are in wording and meaning. They do not show whether the occupations also share skills, which we examine in the next section @sec-skill-heatmap.
 
+#### Visualization of the brief's indicative job titles
+
+In this section, we also visualised known emerging-occupation labels in a separate 2D UMAP of job postings rather than clusters (script 112), as these were also provided in the thesis brief (see also @sec-named-occupations): 
+
+- Trade compliance officer
+- supply chain resilience analyst
+- Semiconductor process engineer
+- Battery cell technician
+- Critical materials specialist
+- Export control specialist
+- Reshoring program manager
+
+@fig-umap-named shows the postings that matched a named occupation on a two-dimensional UMAP of the title embeddings of each board:
+
+::: {#fig-umap-named layout-ncol=1}
+![Jobbland](figures/umap_jobbland_v3.png){#fig-umap-jobbland}
+
+![Lesjeudis](figures/umap_lesjeudis_v3.png){#fig-umap-lesjeudis}
+
+![Jobs.de](figures/umap_jobsde_v3.png){#fig-umap-jobsde}
+
+Two-dimensional UMAP of the title embeddings. Coloured dots are postings whose title contains the terms of known emerging occupations, with one colour per occupation; n is the number of matching postings. Dots of postings with similar titles can overlap.
+:::
+
+In the maps, we see that the known emerging occupations are spread out, rather than clustered. The reason is that the postings we found on the boards contain the term in the legend, but in variations; for example, on Lesjeudis, the four titles with "export control" are "Export control manager", "Export Control Officer", "PMO Import-Export Control" and "Software Engineer - Regulatory and Export Control Specialist". Since the position of a dot depends on the whole title of a job posting, ads of the same emerging occupations - and colour - can be far apart.
+
+Overall, the results show that none of the seven occupations appears in a distinct cluster of postings in these three boards and periods.
+
 #### Skills shared by the clusters linked to deglobalisation {#sec-skill-heatmap}
 
 To better understand which skills are shared between occupations in demand in the context of deglobalization the heatmaps in @fig-skills-lesjeudis and @fig-skills-jobbland show the skills of the 12 clusters with the highest share of deglobalization-related ("tagged") postings on each of the two boards. The skills were chosen in three steps:
@@ -642,37 +680,13 @@ Other skills are typical of one or two occupations, such as naval architecture a
 
 It should be noted that our skills extraction process has limitations and an empty cell doesn't necessarily mean that the skill is not needed, but it simply might have been missed by the extractor. Finally, the figures show the skills of occupations with a high share of tagged job postings; they do not show that deglobalisation raised the demand for these skills.
 
-#### Visualization of the brief's indicative job titles
-
-In this section, we also visualised known emerging-occupation labels in a separate 2D UMAP of job postings rather than clusters (script 112), as these were also provided in the thesis brief (see also @sec-named-occupations): 
-
-- Trade compliance officer
-- supply chain resilience analyst
-- Semiconductor process engineer
-- Battery cell technician
-- Critical materials specialist
-- Export control specialist
-- Reshoring program manager
-
-@fig-umap-named shows the postings that matched a named occupation on a two-dimensional UMAP of the title embeddings of each board:
-
-::: {#fig-umap-named layout-ncol=1}
-![Jobbland](figures/umap_jobbland_v3.png){#fig-umap-jobbland}
-
-![Lesjeudis](figures/umap_lesjeudis_v3.png){#fig-umap-lesjeudis}
-
-![Jobs.de](figures/umap_jobsde_v3.png){#fig-umap-jobsde}
-
-Two-dimensional UMAP of the title embeddings. Postings whose cleaned title matches a known emerging-occupation are shown as coloured dots, one colour per occupation; n is the number of matching postings. Dots of postings with similar titles can overlap.
-:::
-
-The grey points in the figure are a random board's postings. We conclude that none of the seven occupations appears in a distinct cluster of postings in these three boards and periods.
-
 ### Clusters linked to the deglobalisation channels {#sec-flagged-clusters}
 
-To evaluate the nature of the occupation clusters with regards to the deglobalization channels established, we use the tagging of Month 3 (script 58), which assigns a posting to one of the six deglobalisation channels. For every cluster, we use script 93 to get the weighted share of its postings that are tagged to a channel, and list the clusters whose share is above the share of tagged postings of the whole board (4.0% on Jobbland). On Jobbland 116 of the 391 clusters are above it, and the 25 with the largest share are shown below. It should be noted that the share is the tagger's label for the postings of the cluster; it does not mean that the occupation itself is tied to deglobalisation.
+We will now examine in detail the occupation clusters that were found to be more related to the deglobalization channels, for the Jobbland board; the respective table for the LesJeudis board is presented in @sec-lesjeudis-clusters. 
 
-| Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Titles |
+The 25 clusters with the largest share are shown below:.
+
+| Cluster | Postings | Tagged postings | Tagged share (weighted) | Dominant channel | Titles |
 |---:|---:|---:|---:|:---|:---|
 | 317 | 101 | 45 | 51% | defense 92% | System Engineer |
 | 389 | 46 | 7 | 35% | defense 100% | Senior Cyber Security Consultant GRC |
@@ -700,13 +714,16 @@ To evaluate the nature of the occupation clusters with regards to the deglobaliz
 | 99 | 146 | 24 | 16% | defense 53% | Automation engineer |
 | 339 | 143 | 21 | 16% | energy security 67% | Electrical Engineer |
 
-The results show that defence is the leading channel for 19 of the 25 clusters, often accounting for a very high share or all of the tagged postings, particularly in engineering, IT, production and technical management occupations. Energy security leads in the other six, which involve process and electrical engineering, HVDC (high-voltage direct current) projects, technicians, and project management. Some shares rest on very few postings: for example, only 2 of the 78 postings of cluster 284 (technicians) are tagged, but they were published on days with a high weight.
-
-The respective table for the LesJeudis board is presented in @sec-lesjeudis-clusters.
+The results show that, for Jobbland, defence is the main channel for 19 of the 25 clusters, often accounting for a very high share or all of the tagged postings, particularly in engineering, IT, production and technical management occupations. Energy security is dominant in the other six, which involve process and electrical engineering, HVDC (high-voltage direct current) projects, technicians, and project management. 
 
 ## Analysis over time {#sec-oer}
 
-The previous section described the clusters without looking at time. In this section, for each cluster found on each board, we build a time series of its quarterly share of postings, with the aim of identifying which occupations grow, whether any new occupations appear ("emerging occupations" hereinafter) and whether those are related to deglobalization. We first identify the clusters that grow (@sec-growing-share), then examine whether any of them appeared from zero (@sec-emerging), and finally focus on the growing clusters that have postings tagged to deglobalisation (@sec-growing-tagged). The policy events and respective periods to be examined have already been defined for each board (@sec-data-used), and are the following:
+The previous section described the clusters without examining them over time. In this section, for each cluster found on each board, we will build a time series of its quarterly share of postings, with the aim of identifying:
+
+(a) which occupations grow (@sec-growing-share) and whether they are related to deglobalisation (@sec-growing-tagged)
+(b) whether any new occupations appear ("emerging occupations" hereinafter) (@sec-emerging)
+
+The period examined revolves around the policy events that have already been defined for each board (@sec-data-used), and are the following:
 
 - The EU Critical Raw Materials Act (23 May 2024) on jobbland.se
 - InvestAI (11 February 2025) on lesjeudis.com
@@ -717,7 +734,9 @@ The previous section described the clusters without looking at time. In this sec
 
 #### Weighted share definition {#sec-weighted-share-definition}
 
-The process we follow is that for each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. Each taken posting therefore stands for $W_d / n_d$ postings of its day, and the weights of a day add up to the day total. For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. These are the same weights that were used in Month 3. We decided to use weights, because, since some days have more postings and others have less, the samples taken would otherwise not reflect to the difference in total population on each day. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
+The process we follow is that of weighted samples. For each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. Each taken posting therefore stands for $W_d / n_d$ postings of its day, and the weights of a day add up to the day total. 
+
+For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. These are the same weights that were used in Month 3. We decided to use weights, because, since some days have more postings and others have less, the samples taken would otherwise not reflect to the difference in total population on each day. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
 
 The "weighted" share of tagged postings in the quarter is then defined as:
 
@@ -741,21 +760,11 @@ However, our sampling approach only holds if the job postings provided on each d
 
 To establish whether this is true, we applied a check on the samples drawn and the share of those tagged (script 94), that aims to establish whether the 100 postings that we draw from one day (script 52) are independent observations. The rationale is that a page may have several postings from one employer (e.g. if postings of one employer are ingested together in the Skillab tracker), which would mean that the bootstrap selection doesn't represent 100 independent pieces of information. 
 
-::: {.callout-note appearance="simple"}
-
-## Tagged postings
-
-A posting is considered as tagged (and assigned the value 1) when it has been assigned to one of the six deglobalisation channels, as were defined earlier in the project: reshoring, defense, critical materials, energy security, trade compliance and diversification. The process of tagging was carried out in Month 3 of the project (script 58). Every other posting is assigned 0. 
-
-"Share of tagged postings" is the weighted share of postings with value 1.
-
-:::
-
 The detailed calculations presented in @sec-appendix-ci suggest that job postings in the API may not be fully independent observations. Therefore, we use the week-level bootstrap instead: by resampling entire weeks, we account for variation between weeks and preserve potential clustering of job postings within the same week (e.g. postings from the same employer), rather than treating every posting as an independent observation.
 
 ### Definitions of growing and emerging clusters {#sec-steps}
 
-To examine how the clusters develop, we compare the first four quarters of a board with the last four. On Jobbland these are 2024-Q1 to 2024-Q4 and 2025-Q4 to 2026-Q3, so each period holds every season once. For every cluster we calculate its share of the weighted postings of each quarter (@sec-weighted-share-definition) and take the average of the four quarters, so that every quarter counts the same. We use two definitions, the second of which is narrower than the first (@tbl-steps):
+To examine how the clusters develop, we compare the first four quarters of a board with the last four. On Jobbland these are 2024-Q1 to 2024-Q4 and 2025-Q4 to 2026-Q3, so each season is contained in both period, to account for the seasonality of job postings (e.g. summer jobs). For every cluster we calculate its share of the weighted postings of each quarter (@sec-weighted-share-definition) and take the average of the four quarters, so that every quarter counts the same. We use two definitions, the second of which is narrower than the first (@tbl-steps):
 
 | Classification | Condition |
 |:---|:---|
@@ -785,7 +794,21 @@ H_1 &: \text{The share of the cluster differs between the two periods}.
 \end{aligned}
 $$
 
-In the example, the cluster rises from 0.10% to 0.28% of the sampled postings, with a two-sided p-value of 0.00003. The test is exact, so it can also be used for clusters with few or no postings in one of the periods.
+Let $a$ and $b$ be the postings of the cluster in the first and the last four quarters, $n_1$ and $n_2$ the total sampled postings of the board in each period, $K = a + b$ and $N = n_1 + n_2$. If $H_0$ is true and the shares are the same, the number of the cluster's postings that fall in the first period, $X$, follows the hypergeometric distribution:
+
+$$
+P(X = x) = \frac{\binom{n_1}{x}\binom{n_2}{K - x}}{\binom{N}{K}}
+$$ {#eq-fisher-prob}
+
+The two-sided p-value is the sum of the probabilities of all possible values of $X$ that are at most as probable as the observed value $a$:
+
+$$
+p = \sum_{x:\, P(X = x) \le P(X = a)} P(X = x)
+$$ {#eq-fisher-p}
+
+In the example, \(a = 16\), \(b = 75\), \(n_1 = 16{,}659\), \(n_2 = 26{,}875\), \(K = 91\) and \(N = 43{,}534\). Under the null hypothesis, the expected number of cluster postings in the first period is \(K n_1/N = 34.82\), or approximately 35. This is because, if the cluster's share remained unchanged, its postings would be distributed between the two periods in proportion to the total number of sampled postings in each. Instead, only 16 postings are observed in the first period and the cluster's share therefore rises from 0.10% to 0.28% of sampled postings. Applying @eq-fisher-p to the example results a two-sided p-value of 0.00003, which is substantially smaller than the conventional significance threshold of 0.05.
+
+<--WHY?---->
 
 As we test all the clusters of a board (391 on Jobbland), some would have a low p-value by chance. We therefore correct the p-values with the Benjamini-Hochberg procedure [@benjamini1995controlling] at a false discovery rate of 10%, as we also do in @sec-tagged-trend. A cluster is classified as growing when the difference is significant after the correction and its share is higher in the last period, and as declining when its share is lower.
 

@@ -1,9 +1,7 @@
 """
 Month 4 figure: a two-dimensional UMAP map of one board's title embeddings (input A), with the seven named occupations marked and, optionally,
 the selected flagged clusters coloured. The map is for validation and illustration only (the clusters themselves come from the 10-dimensional
-UMAP of script 92). A posting is marked as a named occupation when the regex of script 92 matches its cleaned title (never forced).
-Every marked posting is labelled with its cleaned title; the colours are those of the legend. Dots that cover each other share one label, which
-lists all their titles; "(2x)" = two postings with the same title. The report lists every marked posting with its label number, cluster and coordinates.
+UMAP of script 92). A posting is marked as a named occupation when the regex of script 92 matches its cleaned title (never forced). The legend says what the title contains (LEGEND), because a match is not always the occupation itself.
 
 The final clustering (default, --clustering v3) is drawn from saved coordinates, so UMAP is not run and no GPU is needed.
 Reads:  titles_<board>_v2_en.jsonl, labels_<board>_A.jsonl and umap2d_<board>.npy, all three from data/cluster_v3 (or data/recluster_v3)
@@ -46,6 +44,16 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
+
+LEGEND = {   # legend text for each named occupation of script 92: the term its regex looks for in the title
+    "trade compliance officer": "Trade compliance in job title",
+    "export control specialist": "Export control in job title",
+    "supply chain resilience analyst": "Supply chain resilience in job title",
+    "semiconductor process engineer": "Semiconductor engineer/process in job title",
+    "battery cell technician": "Battery cell/technician in job title",   # not every title with "battery": sellers of solar cells and batteries do not match
+    "critical materials specialist": "Critical materials in job title",
+    "reshoring program manager": "Reshoring in job title",
+}
 
 CLUSTER_NAMES = {   # names for the figure, written by hand from the most frequent titles of each cluster of reclustering v3: cluster: (postings, name)
     "lesjeudis": {
@@ -171,7 +179,7 @@ def main():
     if len(bg) > a.max_bg:
         bg = rng.choice(bg, a.max_bg, replace=False)
 
-    fig, ax = plt.subplots(figsize=(7, 5.4), dpi=150)            # wide enough for the titles of the marked postings
+    fig, ax = plt.subplots(figsize=(4, 3), dpi=150)
 
     # Background: all postings
     ax.scatter(
@@ -208,10 +216,8 @@ def main():
         "|---|---|---|---|"
     ]
 
-    marked = []                                                                     # (row of the posting, occupation, colour), for the labels
     for j, (k, m) in enumerate(named.items()):
         n = int(m.sum())
-        marked += [(int(i), k, named_colors[j % len(named_colors)]) for i in np.where(m)[0]]
 
         if n:
             ax.scatter(
@@ -222,8 +228,7 @@ def main():
                 edgecolors="white",
                 linewidths=0.5,
                 alpha=0.95,
-                zorder=5,
-                label=f"{k} (n={n})",
+                label=f"{LEGEND.get(k, k)} (n={n})",
             )
 
             cs = allc[m]
@@ -239,6 +244,9 @@ def main():
             md.append(f"| {k} | {n} | {noise} | {big} |")
         else:
             md.append(f"| {k} | 0 | | |")
+
+    md += ["", "## Titles of the marked postings", "", "| named occupation | cleaned title | cluster |", "|---|---|---|"]
+    md += [f"| {k} | {texts[i].replace('|', '/')} | {allc[i] if allc[i] >= 0 else 'noise'} |" for k, m in named.items() for i in np.where(m)[0]]
 
     # Axis labels and title
     ax.set_xlabel("UMAP 1", fontsize=FONT_BASE * 0.8, labelpad=6)
@@ -260,30 +268,17 @@ def main():
     # Grid
     ax.grid(alpha=0.4, linestyle=":")
 
-    # Legend, below the map so that it covers neither postings nor titles
-    handles, _ = ax.get_legend_handles_labels()
-    fig.tight_layout(rect=(0, 0.02 + 0.025 * -(-len(handles) // 3), 1, 1))
-    fig.legend(
-        handles=handles,
+    # Legend
+    ax.legend(
         fontsize=FONT_BASE * 0.65,
         markerscale=1.0,
-        loc="lower center",
-        ncol=min(3, len(handles)),
+        loc="best",
         frameon=False,
         handletextpad=0.3,
-        labelspacing=0.3,
-        columnspacing=1.5
+        labelspacing=0.3
     )
 
-    # Titles of the marked postings
-    groups, missing = label_postings(ax, fig, xy, bg, marked, texts)
-    md += ["", "## Every marked posting", "", "Postings with the same label number share one label on the map, because their dots cover each other.", "",
-           "| label | named occupation | cleaned title | cluster | UMAP 1 | UMAP 2 |", "|---|---|---|---|---|---|"]
-    for g, members in enumerate(groups, 1):
-        for i, k, _ in members:
-            md.append(f"| {g} | {k} | {texts[i].replace('|', '/')} | {allc[i] if allc[i] >= 0 else 'noise'} | {xy[i, 0]:.2f} | {xy[i, 1]:.2f} |")
-    if missing:
-        md += ["", f"WARNING: no room on the map for label {', '.join(map(str, missing))}."]
+    fig.tight_layout()
 
     Path("docs/fig").mkdir(parents=True, exist_ok=True)
 
@@ -295,114 +290,6 @@ def main():
     Path(f"docs/umap_named_{out_name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
     print(f"docs/fig/umap_{out_name}.png written")
-
-
-def label_postings(ax, fig, xy, bg, marked, texts, size=7.0, wrap=38):
-    """Writes the title of every marked posting next to its dot, joined by a line. Dots that cover each other share one label with one title per line and
-    a small dot in the colour of the occupation. A label covers no marked dot and no other label, and is moved away from the grey postings if there is
-    room. Returns the groups of postings and the numbers of the labels without room."""
-    from matplotlib.offsetbox import AnnotationBbox, DrawingArea, HPacker, TextArea, VPacker
-    from matplotlib.patches import Circle
-    if not marked:
-        return [], []
-    fig.canvas.draw()
-    rend, u, frame = fig.canvas.get_renderer(), fig.dpi / 72, ax.get_window_extent()
-    P = ax.transData.transform(xy[[i for i, _, _ in marked]])
-    grey = ax.transData.transform(xy[bg])
-
-    # ---- groups: dots whose centres are closer than one dot width (single linkage)
-    group = list(range(len(P)))
-    for i in range(len(P)):
-        for j in range(i):
-            if np.linalg.norm(P[i] - P[j]) < 5.5 * u:
-                old, new = group[i], group[j]
-                group = [new if g == old else g for g in group]
-    ids = [[i for i in range(len(P)) if group[i] == g] for g in dict.fromkeys(group)]
-    ids.sort(key=lambda m: tuple(P[m].mean(axis=0)))
-
-    # ---- one box per group, with equal titles counted once
-    boxes = []
-    for m in ids:
-        count, first = Counter(), {}
-        for i in m:
-            row, k, colour = marked[i]
-            key = (k, " ".join(texts[row].split()).lower())
-            count[key] += 1
-            first.setdefault(key, (" ".join(texts[row].split()), colour))
-        lines = []
-        for key, (t, colour) in first.items():
-            t = textwrap.fill(t + (f" ({count[key]}x)" if count[key] > 1 else ""), wrap)
-            mark = DrawingArea(5, 5, 0, 0)
-            mark.add_artist(Circle((2.5, 2.3), 2.1, fc=colour, ec="none"))
-            lines.append(HPacker(children=[mark, TextArea(t, textprops=dict(size=size, linespacing=1.05))], align="baseline" if "\n" not in t else "top", pad=0, sep=2.5))
-        boxes.append(VPacker(children=lines, align="left", pad=0, sep=2))
-
-    # ---- possible places of every box, best first: near the dot, over few grey postings
-    pad, options = 2.5 * u, []
-    for m, box in zip(ids, boxes):
-        start = P[m].mean(axis=0)
-        trial = AnnotationBbox(box, start, xycoords="figure pixels", frameon=False, pad=0)
-        ax.add_artist(trial)
-        e = trial.get_window_extent(rend)
-        trial.remove()
-        W, H = e.width + 2 * pad, e.height + 2 * pad
-        rest = np.delete(P, m, axis=0)
-        found = []
-        for d in (7, 12, 18, 26, 36, 48, 62, 78, 96, 116, 138, 162, 190, 220):
-            for angle in np.arange(0, 2 * np.pi, np.pi / 16):
-                c, s = np.cos(angle), np.sin(angle)
-                end = start + d * u * np.array([c, s])                              # the line ends here, at the side or the corner of the box
-                x0 = end[0] - (0 if c > 0.25 else W if c < -0.25 else W / 2)
-                y0 = end[1] - (0 if s > 0.25 else H if s < -0.25 else H / 2)
-                b = (x0, y0, x0 + W, y0 + H)
-                if b[0] < frame.x0 + 2 * u or b[2] > frame.x1 + 6 * u or b[1] < frame.y0 + 2 * u or b[3] > frame.y1:
-                    continue
-                within = lambda p, g: (p[:, 0] > b[0] - g) & (p[:, 0] < b[2] + g) & (p[:, 1] > b[1] - g) & (p[:, 1] < b[3] + g)
-                if within(P, 3.5 * u).any():
-                    continue
-                line = np.linspace(start, end, 40)
-                if len(rest) and np.linalg.norm(line[:, None] - rest[None], axis=2).min() < min(3.5 * u, 0.6 * np.linalg.norm(rest - start, axis=1).min()):
-                    continue
-                found.append((d + 250 * within(grey, 0).mean(), b, line))
-        options.append(sorted(found, key=lambda o: o[0]))
-
-    def clash(p, q):
-        (_, b1, l1), (_, b2, l2) = p, q
-        g = 3 * u
-        if b1[0] - g < b2[2] and b2[0] - g < b1[2] and b1[1] - g < b2[3] and b2[1] - g < b1[3]:
-            return True
-        on = lambda b, l: ((l[:, 0] > b[0] - u) & (l[:, 0] < b[2] + u) & (l[:, 1] > b[1] - u) & (l[:, 1] < b[3] + u)).any()
-        side = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-        return on(b1, l2) or on(b2, l1) or (side(l1[0], l1[-1], l2[0]) * side(l1[0], l1[-1], l2[-1]) < 0 and side(l2[0], l2[-1], l1[0]) * side(l2[0], l2[-1], l1[-1]) < 0)
-
-    # ---- the order of placing matters, so several are tried: most labels placed, then the best places
-    rng, best, known = np.random.default_rng(1), None, {}
-    for k in range(200):
-        placed = {}
-        for i in (range(len(ids)) if k == 0 else rng.permutation(len(ids)).tolist()):
-            for n in range(len(options[i])):
-                for j, q in placed.items():
-                    key = (i, n, j, q) if i < j else (j, q, i, n)
-                    if key not in known:
-                        known[key] = clash(options[i][n], options[j][q])
-                    if known[key]:
-                        break
-                else:
-                    placed[i] = n
-                    break
-        score = (len(ids) - len(placed), sum(options[i][n][0] for i, n in placed.items()))
-        if best is None or score < best[0]:
-            best = (score, placed)
-
-    back, limits = ax.transData.inverted().transform, (ax.get_xlim(), ax.get_ylim())
-    for i, n in best[1].items():
-        _, b, line = options[i][n]
-        ax.plot(*back(line[[0, -1]]).T, color="#555555", lw=0.6, zorder=4)
-        ax.add_artist(AnnotationBbox(boxes[i], back((b[0] + pad, b[1] + pad)), box_alignment=(0, 0), pad=2.5 / size, fontsize=size, zorder=6, annotation_clip=False,
-                                     bboxprops=dict(boxstyle="square", fc="white", ec="#bbbbbb", lw=0.4, alpha=0.92)))
-    ax.set_xlim(limits[0])
-    ax.set_ylim(limits[1])
-    return [[marked[i] for i in m] for m in ids], [i + 1 for i in range(len(ids)) if i not in best[1]]
 
 
 FINAL_CLUSTERS = {"lesjeudis": 184, "jobsde": 97, "jobbland": 391}
