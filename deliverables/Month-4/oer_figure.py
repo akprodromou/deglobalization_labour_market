@@ -5,10 +5,15 @@ Bars = clusters newly crossing the share line (0.10% of the quarter) in that qua
 Use in Quarto:  from oer_figure import make_oer_figure ; fig = make_oer_figure("lesjeudis")
 """
 import re
+import sys
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 
-TAGS = {"lesjeudis": "lesjeudis_A_wht", "jobbland": "jobbland_A_wht", "jobsde": "jobsde_A_wht_0000-00-00_2025-03-31"}
+sys.path += [str(p) for d in Path(__file__).resolve().parents[:4] for p in (d, d / "deliverables")]     # finds deliverables/chart_style.py
+from chart_style import NOTE, WIDTH, style
+
+TAGS = {"lesjeudis": "lesjeudis_A_wht", "jobbland": "jobbland_inf_A_wht", "jobsde": "jobsde_A_wht_0000-00-00_2025-03-31"}
 NAMES = {"lesjeudis": "Lesjeudis", "jobbland": "Jobbland", "jobsde": "Jobs.de"}
 
 
@@ -29,25 +34,26 @@ def make_oer_figure(board, tag=None, docs=None, min_history=4):
     rows, short = _read(f"{docs}/emergence_{tag or TAGS[board]}.md")
     q = [r[0] for r in rows]
     v = [r[1] for r in rows]
-    fig, ax = plt.subplots(figsize=(7, 3.2))
-    ax.bar(range(len(q)), v, 0.6, color="#40798C")
-    nb = len(q) if short else min(min_history, len(q))
-    ax.axvspan(-0.5, nb - 0.5, color="#767676", alpha=0.35, linewidth=0)
-    top = max(v + [1])
-    ax.set_ylim(0, top * 1.25 + 0.5)
-    ax.text((nb - 1) / 2, ax.get_ylim()[1] * 0.92,
-            "fewer than four usable quarters:\nno crossing can be called new" if short else "baseline:\ncrossings not counted",
-            ha="center", va="top", fontsize=8)
-    for i, x in enumerate(v):
-        if i >= nb and x:
-            ax.text(i, x + top * 0.02, str(x), ha="center", fontsize=8)
-    ax.set_xticks(range(len(q)))
-    ax.set_xticklabels(q, rotation=0, fontsize=7)
-    ax.grid(False)
-    ax.set_axisbelow(False)
-    ax.set_ylabel("clusters newly crossing")
-    ax.set_title(f"{NAMES.get(board, board)}: clusters crossing 0.10% per quarter for the first time", fontsize=10)
-    fig.tight_layout()
+    with style():
+        fig, ax = plt.subplots(figsize=(WIDTH, 3.2))
+        ax.bar(range(len(q)), v, 0.6, color="#40798C")
+        nb = len(q) if short else min(min_history, len(q))
+        ax.axvspan(-0.5, nb - 0.5, color="#767676", alpha=0.35, linewidth=0)
+        top = max(v + [1])
+        ax.set_ylim(0, top * 1.25 + 0.5)
+        ax.text((nb - 1) / 2, ax.get_ylim()[1] * 0.92,
+                "fewer than four usable quarters:\nno crossing can be called new" if short else "baseline:\ncrossings not counted",
+                ha="center", va="top", fontsize=NOTE)
+        for i, x in enumerate(v):
+            if i >= nb and x:
+                ax.text(i, x + top * 0.02, str(x), ha="center", fontsize=NOTE)
+        ax.set_xticks(range(len(q)))
+        ax.set_xticklabels(q)
+        ax.set_axisbelow(False)
+        ax.set_ylabel("clusters newly crossing")
+        ax.set_title(f"{NAMES.get(board, board)}: clusters crossing 0.10% per quarter for the first time")
+        fig.tight_layout()
+        fig.canvas.draw()
     return fig
 
 

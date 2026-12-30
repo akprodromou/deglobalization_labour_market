@@ -14,12 +14,15 @@ To list the growing clusters with their p-values and save the figures as images 
     python deliverables/Month-4/scripts/growing_clusters.py          writes figures/<board>_growing_tagged_clusters.png
 """
 import csv
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 from scipy.stats import fisher_exact
+
+sys.path += [str(p) for d in Path(__file__).resolve().parents[:4] for p in (d, d / "deliverables")]     # finds deliverables/chart_style.py
+from chart_style import AXIS, DPI, GREY, INK, NOTE, TICK, WIDTH, style
 
 HERE = Path(__file__).resolve().parent                              # deliverables/Month-4/scripts
 DATA = HERE.parents[2] / "data" / "cluster_v3"                      # found from this file, whatever the working directory
@@ -39,7 +42,7 @@ NAMES = {   # panel names, written by hand from the titles: cluster: (postings, 
         159: (56, "Data scientists, ML"), 168: (75, "Functional consultants"), 171: (61, "Transformation mgrs"),
         174: (335, "SAP consultants"), 180: (97, "Digital consultants"), 181: (378, "IT, data consultants"), 183: (171, "Digital marketing")}}
 FDR, COLS = 0.10, 4                                                 # false discovery rate; panels per row
-BLUE, INK, GREY, MUTED = "#257de0", "#191919", "#666666", "#9a9a9a"
+BLUE, MUTED = "#257de0", "#9a9a9a"
 
 
 def _rows(path):
@@ -96,12 +99,9 @@ def make_growing_figure(board="jobbland", src=None):
         for r in csv.DictReader(f):
             series[int(r["cluster"])][r["quarter"]] = 100 * float(r["share"])
 
-    installed = {f.name for f in font_manager.fontManager.ttflist}
-    font = next((f for f in ("Inter", "Helvetica Neue", "Arial") if f in installed), "DejaVu Sans")
-    style = {"font.family": font, "font.size": 7, "text.color": INK, "axes.edgecolor": "#cfcfcf", "axes.grid": False, "xtick.color": GREY, "ytick.color": GREY}
     n_rows = -(-len(show) // COLS)
-    with plt.rc_context(style):                                     # the other figures of the report keep their own style
-        fig, axes = plt.subplots(n_rows, COLS, figsize=(7, 1.62 * n_rows), squeeze=False, facecolor="white")
+    with style():                                                   # the other figures of the report keep their own style
+        fig, axes = plt.subplots(n_rows, COLS, figsize=(WIDTH, 1.72 * n_rows), squeeze=False)
         for ax in axes.flat[len(show):]:
             ax.set_visible(False)
         for i, (ax, c) in enumerate(zip(axes.flat, show)):
@@ -114,19 +114,16 @@ def make_growing_figure(board="jobbland", src=None):
             size, name = NAMES[board].get(c, (None, ""))
             if size != int(summary[c]["taken"]):
                 name = summary[c]["top_titles"].split(" | ")[0][:24]
-            ax.set_title(f"{name} ({c})", fontsize=7, loc="left", pad=11)
+            ax.set_title(f"{name} ({c})", fontsize=NOTE, pad=13)
             ax.text(0, 1.035, f"{summary[c]['flagged_taken']} of {summary[c]['taken']} tagged ({float(summary[c]['flagged_share']):.1%})",
-                    transform=ax.transAxes, fontsize=6.2, color=GREY, va="bottom")
+                    transform=ax.transAxes, fontsize=TICK, color=GREY, va="bottom")
             ax.set_ylim(0, 1.08 * max(y))
             ax.set_xlim(-0.3, len(q) - 0.7)
             ticks = [j for j, k in enumerate(q) if k.endswith("Q1")]
-            ax.set_xticks(ticks, [f"Q1 {q[j][:4]}" for j in ticks], fontsize=5.8)
+            ax.set_xticks(ticks, [f"Q1 {q[j][:4]}" for j in ticks])
             ax.yaxis.set_major_locator(plt.MaxNLocator(3))
-            ax.tick_params(length=2, labelsize=5.8)
-            if i % COLS == 0:
-                ax.set_ylabel("% of postings", fontsize=6, color=GREY)
-            for side in ("top", "right"):
-                ax.spines[side].set_visible(False)
+            ax.tick_params(length=2)
+        fig.supylabel("% of postings", fontsize=AXIS, color=GREY)
         fig.tight_layout(h_pad=1.2, w_pad=0.6)
         fig.canvas.draw()                                           # ticks are made here, while the style still applies
     return fig
@@ -144,5 +141,5 @@ if __name__ == "__main__":
                   f"{table[k]['flagged_taken']} of {table[k]['taken']} tagged ({float(table[k]['flagged_share']):.1%}); {table[k]['top_titles'][:60]}"
                   + ("  <- emerging" if k in emerging else ""))
         out = HERE.parent / "figures" / f"{name}_growing_tagged_clusters.png"
-        make_growing_figure(name).savefig(out, dpi=200)
+        make_growing_figure(name).savefig(out, dpi=DPI)
         print("Wrote", out)

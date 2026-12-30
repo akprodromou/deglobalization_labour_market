@@ -37,12 +37,16 @@ import argparse
 import csv
 import importlib.util
 import json
+import sys
 import textwrap
 from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+sys.path += [str(p) for d in Path(__file__).resolve().parents[:4] for p in (d, d / "deliverables")]     # finds deliverables/chart_style.py
+from chart_style import DPI, NOTE, TICK, WIDTH, style
 
 
 LEGEND = {   # legend text for each named occupation of script 92: the term its regex looks for in the title
@@ -147,31 +151,7 @@ def main():
     texts = [(r.get("title_clean") or "") if a.clustering == "v3" else cp.text_a(r) for r in recs]
     named = {k: np.array([bool(rx.search(t)) for t in texts]) for k, rx in cp.NAMED_RX.items()}
 
-    FONT_BASE = 9
-
-    plt.rcParams["axes.grid"] = True
-    plt.rcParams["grid.color"] = "#dddddd"
-    plt.rcParams["font.family"] = "sans-serif"
-    plt.rcParams["font.sans-serif"] = [
-        "Source Sans Pro",
-        "Source Sans 3",
-        "Segoe UI",
-        "Roboto",
-        "Helvetica Neue",
-        "Arial",
-        "DejaVu Sans",
-    ]
-    plt.rcParams["font.weight"] = "normal"
-    plt.rcParams["axes.titleweight"] = "normal"
-    plt.rcParams["text.color"] = "#373a3c"
-    plt.rcParams["axes.labelcolor"] = "#373a3c"
-    plt.rcParams["xtick.color"] = "#373a3c"
-    plt.rcParams["ytick.color"] = "#373a3c"
-
     palette = ["#40798C", "#a170a9", "#798c40", "#70A9A1", "#a98570"]
-
-    plt.rcParams["axes.spines.right"] = False
-    plt.rcParams["axes.spines.top"] = False
 
     rng = np.random.default_rng(a.seed)
     bg = np.arange(len(xy))
@@ -179,12 +159,12 @@ def main():
     if len(bg) > a.max_bg:
         bg = rng.choice(bg, a.max_bg, replace=False)
 
-    fig, ax = plt.subplots(figsize=(4, 3), dpi=150)
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.6))
 
     # Background: all postings
     ax.scatter(
         xy[bg, 0], xy[bg, 1],
-        s=2,
+        s=3,
         c="#cccccc",
         alpha=0.5,
         linewidths=0,
@@ -198,7 +178,7 @@ def main():
         if m.any():
             ax.scatter(
                 xy[m, 0], xy[m, 1],
-                s=9,
+                s=18,
                 c=palette[i % len(palette)],
                 alpha=0.85,
                 linewidths=0,
@@ -222,7 +202,7 @@ def main():
         if n:
             ax.scatter(
                 xy[m, 0], xy[m, 1],
-                s=30,
+                s=48,
                 marker="o",
                 c=named_colors[j % len(named_colors)],
                 edgecolors="white",
@@ -249,31 +229,15 @@ def main():
     md += [f"| {k} | {texts[i].replace('|', '/')} | {allc[i] if allc[i] >= 0 else 'noise'} |" for k, m in named.items() for i in np.where(m)[0]]
 
     # Axis labels and title
-    ax.set_xlabel("UMAP 1", fontsize=FONT_BASE * 0.8, labelpad=6)
-    ax.set_ylabel("UMAP 2", fontsize=FONT_BASE * 0.8, labelpad=6)
+    ax.set_xlabel("UMAP 1")
+    ax.set_ylabel("UMAP 2")
 
-    ax.set_title(
-        f"Two-dimensional UMAP of the title embeddings (input A, {a.board})",
-        fontsize=FONT_BASE * 0.9,
-        fontweight="normal",
-        pad=10
-    )
-
-    # Tick labels
-    ax.tick_params(
-        axis="both",
-        labelsize=FONT_BASE * 0.8
-    )
-
-    # Grid
-    ax.grid(alpha=0.4, linestyle=":")
+    ax.set_title(f"Two-dimensional UMAP of the title embeddings (input A, {a.board})")
 
     # Legend
     ax.legend(
-        fontsize=FONT_BASE * 0.65,
-        markerscale=1.0,
+        markerscale=0.8,
         loc="best",
-        frameon=False,
         handletextpad=0.3,
         labelspacing=0.3
     )
@@ -284,8 +248,7 @@ def main():
 
     fig.savefig(
         f"docs/fig/umap_{out_name}.png",
-        dpi=300,
-        bbox_inches="tight"
+        dpi=DPI
     )
     Path(f"docs/umap_named_{out_name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
@@ -407,8 +370,8 @@ def tagged_map(a):
     bg = np.arange(len(xy))
     if len(bg) > a.max_bg:
         bg = np.random.default_rng(a.seed).choice(bg, a.max_bg, replace=False)      # the same sample as in the figure of the named occupations
-    named, skipped = draw_tagged(png, m, xy, bg, out, a.label_top, board_share, f"{b['name']}: clusters on the title map, coloured by tagged share",
-                                 f"Two-dimensional UMAP of the title embeddings (input A). One dot = one cluster ({len(out)}). Whole board: {board_share:.1%} tagged.")
+    named, skipped = draw_tagged(png, m, xy, bg, out, a.label_top, board_share, f"Occupation clusters, coloured by share of tagged job ads, {b['name']} board",
+                                 f"Two-dimensional UMAP of the title embeddings. Each dot represents one cluster ({len(out)} total).\nBoard average tagged ads: {board_share:.1%}.")
     if skipped:
         notes.append(f"NOTE: {skipped} of the {named + skipped} clusters to be named had no room on the figure; they are in the table.")
     out.sort(key=lambda r: -r["share"])
@@ -441,12 +404,12 @@ def place_names(ax, fig, u, starts, texts, dots, tagged_dots, ink, tries=1000):
     inside = lambda b, p, pad=0.0: (p[..., 0] > b[0] - pad) & (p[..., 0] < b[2] + pad) & (p[..., 1] > b[1] - pad) & (p[..., 1] < b[3] + pad)
     options = []
     for start, text in zip(starts, texts):
-        t = ax.text(0, 0, text, fontsize=8, linespacing=1.05)
+        t = ax.text(0, 0, text, fontsize=TICK, linespacing=1.05)
         e = t.get_window_extent(rend)
         t.remove()
         apart = lambda z: z[np.linalg.norm(z - start, axis=1) > 1e-6]
         others, named, found = apart(tagged_dots), apart(np.array(starts)), []
-        for d in (9, 16, 24, 34, 46, 60, 76, 94, 114, 136, 160, 190, 225):
+        for d in (7, 9, 12, 16, 24, 34, 46, 60, 76, 94, 114, 136, 160, 190, 225):
             for angle in np.arange(0, 2 * np.pi, np.pi / 24):
                 end = start + d * u * np.array([np.cos(angle), np.sin(angle)])
                 ha = "center" if abs(np.cos(angle)) < 0.25 else "left" if np.cos(angle) > 0 else "right"
@@ -455,17 +418,17 @@ def place_names(ax, fig, u, starts, texts, dots, tagged_dots, ink, tries=1000):
                 y = end[1] - {"bottom": 0, "center": 0.5, "top": 1}[va] * e.height
                 box = (x, y, x + e.width, y + e.height)
                 line = np.linspace(start, end, 40)
-                if (box[0] < frame.x0 + 2 * u or box[2] > frame.x1 - 2 * u or box[1] < frame.y0 + 2 * u or box[3] > frame.y1 - 2 * u or inside(box, dots, 5.5 * u).any()):
+                if (box[0] < frame.x0 + 2 * u or box[2] > frame.x1 - 2 * u or box[1] < frame.y0 + 2 * u or box[3] > frame.y1 - 2 * u or inside(box, dots, 4.2 * u).any()):
                     continue
-                if d > 9 and len(named) and np.linalg.norm(line[:, None] - named[None], axis=2).min() < 6 * u:
+                if d > 7 and len(named) and np.linalg.norm(line[:, None] - named[None], axis=2).min() < 4.5 * u:
                     continue
-                over = int((np.linalg.norm(line[:, None] - others[None], axis=2).min(axis=0) < 5 * u).sum()) if d > 9 and len(others) else 0
-                found.append((d + 60 * over, box, line if d > 9 else line[:1], end, ha, va))
+                over = int((np.linalg.norm(line[:, None] - others[None], axis=2).min(axis=0) < 3.8 * u).sum()) if d > 7 and len(others) else 0
+                found.append((d + 60 * over, box, line if d > 7 else line[:1], end, ha, va))
         options.append(sorted(found, key=lambda p: p[0]))
 
     def clash(p, q):
         (d1, b1, l1, *_), (d2, b2, l2, *_) = p, q
-        g = 4 * u
+        g = 2.5 * u
         if b1[0] - g < b2[2] and b2[0] - g < b1[2] and b1[1] - g < b2[3] and b2[1] - g < b1[3]:
             return True
         if inside(b1, l2, 2 * u).any() or inside(b2, l1, 2 * u).any():
@@ -493,7 +456,7 @@ def place_names(ax, fig, u, starts, texts, dots, tagged_dots, ink, tries=1000):
     back = ax.transData.inverted().transform
     for i, n in (best[1] if best else {}).items():
         d, _, line, end, ha, va = options[i][n]
-        ax.text(*back(end), texts[i], ha=ha, va=va, ma={"left": "left", "right": "right", "center": "center"}[ha], fontsize=8, linespacing=1.05, color=ink, zorder=6,
+        ax.text(*back(end), texts[i], ha=ha, va=va, ma={"left": "left", "right": "right", "center": "center"}[ha], fontsize=TICK, linespacing=1.05, color=ink, zorder=6,
                 bbox=dict(boxstyle="square,pad=0.12", facecolor="white", alpha=0.8, linewidth=0))
         if len(line) > 1:
             ax.plot(*back(line[[0, -1]]).T, color="#8a8a8a", lw=0.7, zorder=3.5, scalex=False, scaley=False)
@@ -502,26 +465,23 @@ def place_names(ax, fig, u, starts, texts, dots, tagged_dots, ink, tries=1000):
 
 def draw_tagged(path, m, xy, bg, recs, n_labels, board_share, title, sub):
     from matplotlib.lines import Line2D
-    fig, ax = plt.subplots(figsize=(10, 7.8))
-    fig.subplots_adjust(left=0.06, right=0.98, top=0.90, bottom=0.15)
+    fig, ax = plt.subplots(figsize=(WIDTH, 6.3))
+    fig.subplots_adjust(left=0.095, right=0.985, top=0.885, bottom=0.195)
     ax.scatter(xy[bg, 0], xy[bg, 1], s=2, c="#cccccc", alpha=0.5, linewidths=0, rasterized=True)
     for r in sorted(recs, key=lambda r: (r["tagged"] > 0, r["share"])):
         c = m.COLORS[m.step(r["share"])]
         if r["tagged"] == 0:
-            ax.scatter(r["x"], r["y"], s=26, color="#b0b0b0", edgecolor="white", linewidths=0.6, zorder=2)
+            ax.scatter(r["x"], r["y"], s=14, color="#b0b0b0", edgecolor="white", linewidths=0.6, zorder=2)
         elif r["tagged"] < m.FEW_TAGGED:
-            ax.scatter(r["x"], r["y"], s=52, color=m.EDGE, linewidths=0, zorder=3)
-            ax.scatter(r["x"], r["y"], s=34, facecolor="white", edgecolor=c, linewidths=1.8, zorder=3)
+            ax.scatter(r["x"], r["y"], s=29, color=m.EDGE, linewidths=0, zorder=3)
+            ax.scatter(r["x"], r["y"], s=18, facecolor="white", edgecolor=c, linewidths=1.4, zorder=3)
         else:
-            ax.scatter(r["x"], r["y"], s=75, color=c, edgecolor=m.EDGE, linewidths=0.6, zorder=4)
+            ax.scatter(r["x"], r["y"], s=42, color=c, edgecolor=m.EDGE, linewidths=0.6, zorder=4)
     ax.margins(0.06)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color("#bbbbbb")
-    ax.tick_params(labelsize=8, colors=m.INK2)
-    ax.set_xlabel("UMAP 1", fontsize=8.5, color=m.INK2)
-    ax.set_ylabel("UMAP 2", fontsize=8.5, color=m.INK2)
-    fig.text(0.03, 0.965, title, fontsize=13, color=m.INK, weight="bold", va="center")
-    fig.text(0.03, 0.932, sub, fontsize=9, color=m.INK2, va="center")
+    ax.set_xlabel("UMAP 1")
+    ax.set_ylabel("UMAP 2")
+    ax.set_title(title, pad=36)
+    ax.annotate(sub, (0, 1), xytext=(0, 9), xycoords="axes fraction", textcoords="offset points", fontsize=NOTE, color=m.INK2, va="bottom", linespacing=1.0)
 
     # names: the highest tagged shares, and tagged clusters that stand apart
     fig.canvas.draw()
@@ -535,15 +495,18 @@ def draw_tagged(path, m, xy, bg, recs, n_labels, board_share, title, sub):
     texts = [textwrap.fill(f"{r['cluster']} {r['name'] or r['title']}", 30, max_lines=3, placeholder=" …") for r in chosen]
     named = place_names(ax, fig, u, [at(r) for r in chosen], texts, np.array([at(r) for r in recs]), P, m.INK)
     dot = lambda **k: Line2D([], [], ls="", marker="o", **k)
-    h = [dot(mfc=c, mec=m.EDGE, mew=0.6, ms=8.5, label=n) for c, n in zip(m.COLORS, m.STEP_NAMES)]
-    h += [dot(mfc="white", mec=m.COLORS[2], mew=1.6, ms=6.5, label=f"ring: only 1-{m.FEW_TAGGED - 1} tagged postings"),
-          dot(color="#b0b0b0", ms=6, label="no tagged posting"), dot(color="#cccccc", ms=2.5, label="single postings" + (" (sample)" if len(bg) < len(xy) else ""))]
-    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.02, 0.005), ncol=8, frameon=False, fontsize=8, labelcolor=m.INK2, handletextpad=0.2, columnspacing=1.2,
-               title="Share of the cluster's postings that are tagged", title_fontsize=8.5, alignment="left")
-    fig.savefig(path, dpi=200, facecolor="white")
+    h = [dot(mfc=c, mec=m.EDGE, mew=0.6, ms=6.5, label=n) for c, n in zip(m.COLORS, m.STEP_NAMES)]
+    h += [dot(mfc="white", mec=m.COLORS[2], mew=1.4, ms=5, label=f"ring: only 1-{m.FEW_TAGGED - 1} tagged postings"),
+          dot(color="#b0b0b0", ms=4.5, label="no tagged posting"), dot(color="#cccccc", ms=2.5, label="single postings" + (" (sample)" if len(bg) < len(xy) else ""))]
+    rows = dict(loc="lower left", labelcolor=m.INK2, handletextpad=0.2, columnspacing=1.2, alignment="left")
+    k = len(m.COLORS)                                                                # first row: the colours; second row: the other marks
+    fig.legend(handles=h[:k], bbox_to_anchor=(0.08, 0.03), ncol=k, title="Share of the cluster's postings that are tagged", **rows)
+    fig.legend(handles=h[k:], bbox_to_anchor=(0.08, 0.0), ncol=len(h) - k, **rows)
+    fig.savefig(path, dpi=DPI)
     plt.close(fig)
     return named, len(chosen) - named
 
 
 if __name__ == "__main__":
-    main()
+    with style():                                                   # the look of all charts of the report (deliverables/chart_style.py)
+        main()
