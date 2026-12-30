@@ -534,7 +534,11 @@ We also found that identical titles are not always placed in the same cluster. F
 
 Since the titles are the same, these would have exactly the same vector of 1,024 numbers; as a result, the Euclidean distance between them is zero:
 
-$d(\text{Nurse}_i,\text{Nurse}_j)=0$
+$$
+\begin{aligned}
+d(\text{Nurse}_i,\text{Nurse}_j)=0
+\end{aligned}
+$$
 
 As a principle, UMAP links each posting to its 30 nearest neighbours (`n_neighbors = 30`) and constructs a graph in which linked postings remain close together.
 
@@ -720,7 +724,7 @@ The results show that, for Jobbland, defence is the main channel for 19 of the 2
 
 The previous section described the clusters without examining them over time. In this section, for each cluster found on each board, we will build a time series of its quarterly share of postings, with the aim of identifying:
 
-(a) which occupations grow (@sec-growing-share) and whether they are related to deglobalisation (@sec-growing-tagged)
+(a) which occupations grow (@sec-growing) and whether they are related to deglobalisation (@sec-growing-tagged)
 (b) whether any new occupations appear ("emerging occupations" hereinafter) (@sec-emerging)
 
 The period examined revolves around the policy events that have already been defined for each board (@sec-data-used), and are the following:
@@ -732,11 +736,21 @@ The period examined revolves around the policy events that have already been def
 
 ### Data selection
 
+##### Working with samples rather than the whole population
+
+In this project, we are not analysing all the postings of each board (i.e. the whole population), but a weighted sample of them. The reason is that the boards contain such a large number of postings, that it would be to costly and time-consuming for all of them to be downloaded, translated, tagged with a language model and clustered. For example, on the Jobbland board, the period we examine has about 693,000 job postings in total. 
+
+The solution we followed is to take one random page of at most 100 postings for each day. This resulted to 53,959 examined postings on Jobbland (8% of the total), 22,468 on Lesjeudis (41%) and 11,894 on Jobs.de (35%). The difference we note in the shares of each board is due to the fact that the Jobbland board has on average the most postings per day, so for each day, a sample of 100 is on average 8% of its total postings - whereas this share is much larger in the other, less populated boards.
+
 #### Weighted share definition {#sec-weighted-share-definition}
 
-The process we follow is that of weighted samples. For each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. Each taken posting therefore stands for $W_d / n_d$ postings of its day, and the weights of a day add up to the day total. 
+We see a variation in postings not only per board, but also per day; this means that a page of 100 (i.e. our fixed sample extract) covers a small part of a day with many job ads but all or most of a less populous one. Without adjusting the samples' contribution to the whole, days with few would affect the results more than their share. We therefore assign each posting a weight, equal to the number of postings published that day divided by the number we took.
 
-For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50 and its share for that day is 5%. These are the same weights that were used in Month 3. We decided to use weights, because, since some days have more postings and others have less, the samples taken would otherwise not reflect to the difference in total population on each day. This method is used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
+To achieve this, for each calendar day we record the day's total from the Skillab API, then fetch one random page of maximum 100 postings of that day (script 52). Each posting taken on a given day $d$ in that sample is given the weight $u_d = W_d / n_d$, where $W_d$ is the total number of postings published on that day and $n_d$ the number of postings we took from it. It therefore contributes $u_d$ times to our calculations, rather than once. 
+
+For example, on a day with 1,000 postings of which 100 were taken, each taken posting has a weight (i.e. a contribution) of 10. Assuming that 5 of the 100 samples taken belong to a cluster, the cluster's estimated size that day is 5 postings x 10 (day weight) = 50, while the cluster's share for that day is also estimated at 5%, since that was found in the sample taken. These are the same weights that were used in Month 3. 
+
+Overall, this method is commonly used in survey-sampling, where weighting each unit by the inverse of its inclusion probability is the Horvitz-Thompson estimator [@horvitz1952generalization], and sampling within days is also presented in [@cochran1977sampling].
 
 The "weighted" share of tagged postings in the quarter is then defined as:
 
@@ -756,80 +770,121 @@ In other words, the estimated share of an occupation cluster is calculated by di
 
 #### Job postings independence in the Skillab API {#sec-posting-independence}
 
-However, our sampling approach only holds if the job postings provided on each day in the API have been drawn randomly; if that weren't the case, and e.g. the API had on a day drawn postings only from 2 employers, any weighted share of that draw would not represent the population and couldn't therefore be used to reliably identify how the share of specific postings fluctuate over time. 
+However, our sampling approach is oly valid if the job postings provided on each day in the API have been drawn randomly; if that weren't the case, and e.g. the API had on a day drawn postings only from 2 employers, any weighted share of that draw would not represent the actual population and couldn't therefore be used to reliably identify how the shares of specific postings fluctuate over time. 
 
-To establish whether this is true, we applied a check on the samples drawn and the share of those tagged (script 94), that aims to establish whether the 100 postings that we draw from one day (script 52) are independent observations. The rationale is that a page may have several postings from one employer (e.g. if postings of one employer are ingested together in the Skillab tracker), which would mean that the bootstrap selection doesn't represent 100 independent pieces of information. 
+To establish whether this is true, we applied a check on the samples drawn and the share of those tagged (script 94), which uses bootstrap sampling and confidence intervals, and aims to establish whether the 100 postings that we draw from one day (script 52) are independent observations. The rationale is that a page may have several postings from one employer (e.g. if postings of one employer are ingested together in the Skillab tracker on one day), which would mean that the bootstrap selection doesn't represent 100 independent pieces of information. 
 
-The detailed calculations presented in @sec-appendix-ci suggest that job postings in the API may not be fully independent observations. Therefore, we use the week-level bootstrap instead: by resampling entire weeks, we account for variation between weeks and preserve potential clustering of job postings within the same week (e.g. postings from the same employer), rather than treating every posting as an independent observation.
+The detailed calculations presented in @sec-appendix-ci showed that the confidence intervals were often wider when we resample whole weeks instead of single postings, i.e. there was a larger variation in the results. This suggests that postings in the API published in days close to each other can be related, possibly because they come from the same employer or sector. On the contrary, postings that are published in different weeks are more independent. 
+
+We therefore take bootstrap samples per week rather than day, which keeps all postings of a week together as one group, instead of treating each one as an independent observation.
 
 ### Definitions of growing and emerging clusters {#sec-steps}
 
-To examine how the clusters develop, we compare the first four quarters of a board with the last four. On Jobbland these are 2024-Q1 to 2024-Q4 and 2025-Q4 to 2026-Q3, so each season is contained in both period, to account for the seasonality of job postings (e.g. summer jobs). For every cluster we calculate its share of the weighted postings of each quarter (@sec-weighted-share-definition) and take the average of the four quarters, so that every quarter counts the same. We use two definitions, the second of which is narrower than the first (@tbl-steps):
+To examine how the clusters develop, we compare the first four quarters of a board with the last four. We choose four quarters as these amount to a whole year, so each season is contained in both periods examined, to account for the seasonality of job postings (e.g. summer jobs). For every cluster we calculate its share of the weighted postings of each quarter (@sec-weighted-share-definition) and take the average of the four quarters, so that every quarter counts the same. 
+
+To classify the development of clusters, we use two definitions, the second of which is narrower than the first (@tbl-steps):
 
 | Classification | Condition |
 |:---|:---|
-| Growing | The cluster has a higher share of the sampled postings in the last four quarters than in the first four, and the difference is statistically significant (Fisher's exact test, corrected for the number of clusters) |
+| Growing | The cluster has a higher share of the sampled postings in the last four quarters than in the first four, and the difference is statistically significant |
 | Emerging | The cluster is growing, and the 95% interval of its average share in the first four quarters includes zero |
 
 : Definitions of growing and emerging clusters. {#tbl-steps tbl-colwidths="[20,80]"}
 
-#### Growing clusters: Fisher's exact test
+The process for deciding which definition fits each cluster is described in the flow chart @fig-growth-steps below:
 
-To identify the growing clusters we use Fisher's exact test [@fisher1922interpretation], which examines whether a cluster makes up the same share of the sampled postings in both periods. For each cluster we count its postings and all the other postings of the board in each period. For example, for the heads of unit (cluster 322) on Jobbland the counts are:
+```{mermaid}
+%%| label: fig-growth-steps
+%%| fig-cap: "From the counts of a cluster to its classification."
+%%{init: {'themeVariables': { 'fontSize': '12px' }}}%%
+flowchart TD
+  A["Count a cluster's postings in the<br>first and the last four quarters"] --> C{"Stage 1: Is there a difference between the two?"}
+  C -->|No| D["No"]
+  C -->|Yes| E{"Is the share higher in the<br>last four quarters?"}
+  E -->|No| F["Cluster is Declining"]
+  E -->|Yes| G["Cluster is Growing"]
+  G --> H{"Stage 2: Is the cluster absent<br>in the first four quarters?"}
+  H -->|No| J["Cluster is only Growing"]
+  H -->|Yes| I["Cluster is Emerging"]
+  ```
+
+#### Growing clusters {#sec-growing}
+
+##### Estimating the uncertaintly related to working with samples
+
+As explained earlier, we are working with a sample of job ads of a board, not the whole population (i.e. the whole board). This means that if we had drawn another sample, the share of each cluster would be slightly different, reflecting a different part of the board. Finding that a share is higher between two periods is therefore an estimate and not a fact that comes from observing the entire population. 
+
+When conclusions are drawn from a sample, statistics dictate that we should also examine and provide the uncertainty that comes from these estimates. In our analysis, this uncertainty needs to be determined at the following points in the process:
+
+1. Determining whether there is a real difference in the size (share over the total) of individual clusters between quarters (@sec-shares-uncertainty).
+2. Considering that we are making multiple comparison at the same time, rather than one, so accounting for the randomness in the results that might result from all these calculations (@sec-multiple-clusters-uncertainty).
+
+##### Point 1: Is there a real difference in the shares between quarters, are the results we see random fluctuations? {#sec-shares-uncertainty}
+
+To test whether an observed change in a cluster's share could be due to randomness in the sampled data, we state a null hypothesis ($H_0$) of no change against an alternative hypothesis of change:
+
+$$
+\begin{aligned}
+H_0 &: \text{No difference in the cluster's share between the two periods}, \\
+H_1 &: \text{There is a difference in the cluster's share between the two periods}.
+\end{aligned}
+$$
+
+Under the null hypothesis, postings belonging to the cluster would keep the same proportion relative to the total sample size, in both periods. As, however, we observed a different proportion in the samples we drew, Fisher's exact test [@fisher1922interpretation] calculates how unusual it is.
+
+As an example, we take the occupation cluster "Heads of Unit" (cluster 322) on the Jobbland board:
 
 | | First four quarters | Last four quarters |
 |:---|---:|---:|
 | Postings of cluster 322 | 16 | 75 |
 | All other sampled postings | 16,643 | 26,800 |
 | Total | 16,659 | 26,875 |
+| Share | 0.10% | 0.28% |
 
-: Example of the counts used in Fisher's exact test (cluster 322, Jobbland). {#tbl-fisher-example}
+: Postings of cluster 322 and of the rest of the board in the two periods (Jobbland). {#tbl-fisher-example}
 
-The null and alternative hypotheses are:
-
-$$
-\begin{aligned}
-H_0 &: \text{The cluster has the same share of the postings in both periods}, \\
-H_1 &: \text{The share of the cluster differs between the two periods}.
-\end{aligned}
-$$
-
-Let $a$ and $b$ be the postings of the cluster in the first and the last four quarters, $n_1$ and $n_2$ the total sampled postings of the board in each period, $K = a + b$ and $N = n_1 + n_2$. If $H_0$ is true and the shares are the same, the number of the cluster's postings that fall in the first period, $X$, follows the hypergeometric distribution:
+As @tbl-fisher-example shows, we have a total of $n_1$ + $n_2$ = 16,659 + 26,875 = 43,534 job postings in the two periods. The occupation cluster has a total of $K$ = 16 + 75 = 91 postings in both of them. We observe that their share is not distributed evenly, i.e. 91 * 16,659 / 43,534 = 35 and 91 * 26,875 / 43,534 = 56 respectively, as we would expect under $H_0$. The Fisher's exact test gives us the probability of observing the result we got ($x$ = 16 in the first period instead of 35) under $H_0$:
 
 $$
-P(X = x) = \frac{\binom{n_1}{x}\binom{n_2}{K - x}}{\binom{N}{K}}
+P(x) = \frac{\binom{n_1}{x}\binom{n_2}{K - x}}{\binom{n_1 + n_2}{K}}
 $$ {#eq-fisher-prob}
 
-The two-sided p-value is the sum of the probabilities of all possible values of $X$ that are at most as probable as the observed value $a$:
+We then add up the probabilities of all results that are as unlikely as the observed one or more, i.e., for all $x \le 16$ and $x \ge 55$. This sum is called the p-value, and in this example it is equal to 0.00003.
+
+This is translated as "if the null hypothesis were true, a result at least as unusual as the one observed would occur in approximately 3 out of every 100,000 repetitions of the test". In this statistical analysis, we set the threshold of accepted rare occurences as those that have a probability of at least \(a = 0.05\) of occuring, which we call the statistical significance threshold. Since the observed result is rarer than this, we reject the Null Hypothesis, and accept the alternative one, which is that "there is a difference in the cluster's share between the two periods".
+
+##### Point 2: Estimating the chance results that might come from conducting multiple comparisons at the same time {#sec-multiple-clusters-uncertainty}
+
+Even if the Fisher's exact test we just described finds a sufficiently unusual difference for the samples taken for an individual cluster, we must consider how many such clusters we are examining. The more clusters we test, the greater the chance that some of the data contained in the particular samples will produce unusually low p-values purely by chance.
+
+The theoretical basis for this is that, when conducting the statistical tests using the samples, we set the threshold for statistical significance at 0.05. This means that, if the null hypothesis of no change in a cluster's population share were true, there would still be a 5% probability of obtaining a p-value below this threshold (i.e. obtaining a difference in shares at least as extreme as the observed one, assuming the null hypothesis is true), simply due to random sampling variation. In other words, we accept that our testing procedure is not perfect and that random sampling variation can sometimes make an unchanged population share appear to have changed.
+
+This means that the Fisher exact test results we got when comparing shares of individual clusters might mark an occupation cluster as having different shares between the two periods examined, simply by chance. For example, on Jobbland we examine 391 clusters. Even if none of them had changed in the true population, about 20 could fall below 0.05 by chance (391 × 0.05) because of the composition of the samples we are working with.
+
+To deal with this issue, a common solution in literature is to use the procedure of Benjamini and Hochberg [@benjamini1995controlling]. We first take the clusters that the Fisher's exact test found to have shown a change in shares between the two periods and sort them from the smallest to the largest, in terms of p-value. We then calculate a limit value to each one, which depends on the position it has in this ordered list:
 
 $$
-p = \sum_{x:\, P(X = x) \le P(X = a)} P(X = x)
-$$ {#eq-fisher-p}
+\text{limit} = \frac{\text{position in the list}}{\text{number of clusters}} \times 10\%
+$$ {#eq-bh}
 
-In the example, \(a = 16\), \(b = 75\), \(n_1 = 16{,}659\), \(n_2 = 26{,}875\), \(K = 91\) and \(N = 43{,}534\). Under the null hypothesis, the expected number of cluster postings in the first period is \(K n_1/N = 34.82\), or approximately 35. This is because, if the cluster's share remained unchanged, its postings would be distributed between the two periods in proportion to the total number of sampled postings in each. Instead, only 16 postings are observed in the first period and the cluster's share therefore rises from 0.10% to 0.28% of sampled postings. Applying @eq-fisher-p to the example results a two-sided p-value of 0.00003, which is substantially smaller than the conventional significance threshold of 0.05.
+The 10% ratio we use to calculate the limit above is a choice and it means that, on average, we accept up to about one false finding in every 10 clusters that we report as changed. We could have chosen another rate (e.g. 5%), which would mean that we are willing to accept one false finding evert 20 clusters, which is stricter. However, we consider a more flexible limit, because we consider that, for this experiment, missing one cluster that grows is worse than mistakenly including a few that do not.
 
-<--WHY?---->
+We then find the last cluster in the list whose p-value is less its limit. This cluster and all those before it are considered to have changed, while the ones beyond as not changed. In the example of the Jobbland board, it is the one in position 105:
 
-As we test all the clusters of a board (391 on Jobbland), some would have a low p-value by chance. We therefore correct the p-values with the Benjamini-Hochberg procedure [@benjamini1995controlling] at a false discovery rate of 10%, as we also do in @sec-tagged-trend. A cluster is classified as growing when the difference is significant after the correction and its share is higher in the last period, and as declining when its share is lower.
+| Cluster | Position | p-value | Limit | Changed |
+|:---|---:|---:|---:|:---|
+| Heads of unit (322) | 25 | 0.00003 | 0.0064 | Yes |
+| Coordinators (306) | 101 | 0.0220 | 0.0258 | Yes |
+| Cluster 224 | 105 | 0.0267 | 0.0269 | Yes (last) |
+| Cluster 363 | 106 | 0.0274 | 0.0271 | No |
 
-The test has two limitations:
+: Four of the 391 clusters of Jobbland and their limits. {#tbl-bh-example}
 
-- It uses the number of sampled postings and ignores the weights of @sec-weighted-share-definition. Days with many ads therefore count less than they should, and the result can differ from the weighted shares.
-- It treats the postings as independent of each other. As ads of the same week can be related (@sec-appendix-ci), some of the p-values may be too small.
+##### Results {#sec-growing-results}
 
-#### Emerging clusters
+We finally say that on the Jobbland board, out of these 105 clusters, the 59 with a higher share in the last period are classified as growing, and the 46 with a lower share as not. The former are are presented in @tbl-growing grouped by occupation category:
 
-For the growing clusters we then examine whether they were absent at the start. We use the 95% interval from resampling whole weeks (interval C, see @sec-appendix-ci). When the interval of the first four quarters includes zero, the few postings found in them, if any, could be there by chance, and the cluster is not distinguishable from an absent one. This does not prove that the occupation did not exist, as we only have a sample of the postings of each day.
-
-#### Tagged postings
-
-Both definitions refer to the share of all the postings of a cluster, whether they are tagged or not. We present the tagged share of the growing clusters in @sec-growing-tagged. Whether the tagged share itself rises over time is a different question, which we examine with a permutation test in @sec-tagged-trend.
-
-### Growing clusters {#sec-growing-share}
-
-On Jobbland, 59 of the 391 clusters are classified as growing, and 46 as declining. Two of the growing clusters (6 and 141, summer jobs in shops) have no sampled posting in the first four quarters. @tbl-growing groups the 59 clusters by occupation:
-
-| Category | Growing clusters | Share of the board, first four quarters | Share of the board, last four quarters | Clusters with tagged postings | Tagged share (weighted) |
+| Category | Growing clusters | Average share of the board (first four quarters) | Average share of the board (last four quarters) | Clusters with tagged postings | Tagged share (weighted) |
 |:---|---:|---:|---:|---:|---:|
 | Schools, teaching and childcare (teachers, study counselors, nannies) | 18 | 1.1% | 4.8% | 3 | 0.5% |
 | Health and social care (nurses, psychologists, social secretaries) | 9 | 1.8% | 4.4% | 1 | 0.1% |
@@ -843,30 +898,33 @@ On Jobbland, 59 of the 391 clusters are classified as growing, and 46 as declini
 
 Almost half of the growing clusters (27 of 59) belong to schools, childcare, health and social care, and another 13 are summer or seasonal jobs. The largest increase is that of the social secretaries and social workers (cluster 136), from 0.22% to 1.05% of the board's postings.
 
-The weighted share does not rise in all of them: for two clusters, the summer substitutes (178) and the tire changers (10), the average weighted share is lower in the last four quarters, although their share of the sampled postings is significantly higher. We keep them among the growing clusters, as the classification is based on the test, but we do not consider their growth as confirmed.
+On the other hand, many of the 46 declining clusters are engineering and IT occupations, such as electrical engineers (339), automation engineers (99), software developers (355) and embedded developers (357).
 
-Many of the 46 declining clusters are engineering and IT occupations, such as electrical engineers (339), automation engineers (99), software developers (355) and embedded developers (357). The tagged postings follow the same pattern: 30 of the 46 declining clusters have at least one, against 13 of the 59 growing ones. The occupations that grow on Jobbland are therefore mostly not those that we linked to deglobalisation; the exceptions are presented in @sec-growing-tagged.
+The occupations that grow on Jobbland are therefore mostly not those that we linked to deglobalisation; the exceptions are presented in @sec-growing-tagged.
 
-These results should be read with caution. A share can rise because an occupation is in higher demand, but also because different employers publish on the board. The growth of schools and health care together with the decline of engineering may reflect such a change, for example more ads from municipalities and regions, which we have not examined. In addition, the board was still small in 2024-Q1 (701 sampled postings). Without that quarter, 56 of the 59 clusters would still be classified as growing.
+These results should be read with caution. A share can rise because an occupation is in higher demand, but also because different employers publish on the board. The growth of schools and health care together with the decline of engineering may reflect such a change, for example more ads from municipalities and regions, which we have not examined. In addition, the board was has few postings in 2024-Q1 (701 sampled postings), so it clearly isn't provided in full; if a cluster was included in the samples taken from that period, it presence could appear as significant compared to its presence in the later quarters, which were much more populated (5,400 to 7,900 postings).
 
-On Lesjeudis, 20 of the 184 clusters are growing and 21 are declining. As the board has fewer usable quarters, the comparison is between the first three (2024-Q3 to 2025-Q1) and the last three (2025-Q3 to 2026-Q1), which cover the same three seasons but not a full year. The growing clusters are:
+Regarding the Lesjeudis board, @tbl-growing-lesjeudis presents the respective growing clusters, also grouped by categories:
 
-- Data: data architects (45), two of data scientists (111 and 159)
-- DevOps and cloud engineers (37 and 38)
-- Product owners (11, 35 and 48)
-- Testers and quality assurance engineers (108 and 109)
-- Consultants and transformation managers (168, 171, 174, 180 and 181)
-- Software developers (73 and 91); the weighted share of the C# developers (91) does not rise
-- Integration, verification, validation and qualification (IVVQ) engineers (6)
-- Digital marketing managers (183) and a mixed cluster of IT experts (157)
+| Category | Growing clusters | Average share of the board (first three quarters) | Average share of the board (last three quarters) | Clusters with tagged postings | Tagged share (weighted) |
+|:---|---:|---:|---:|---:|---:|
+| Consultants and transformation managers (SAP, data and digital transformation consultants) | 5 | 3.4% | 5.7% | 5 | 3.6% |
+| DevOps and cloud engineers | 2 | 2.1% | 3.3% | 2 | 10.7% |
+| Product owners | 3 | 0.5% | 1.8% | 3 | 4.4% |
+| Data (data architects, data scientists) | 3 | 0.6% | 1.5% | 3 | 6.0% |
+| Software developers (C#, full-stack) | 2 | 1.5% | 1.4% | 1 | 2.2% |
+| Testers and quality assurance engineers | 2 | 0.4% | 1.1% | 2 | 1.0% |
+| Integration, verification, validation and qualification (IVVQ) engineers | 1 | 0.2% | 0.5% | 1 | 93.8% |
+| Other (digital marketing managers, mixed cluster of IT experts) | 2 | 1.4% | 2.4% | 2 | 9.1% |
+| **All growing clusters** | 20 | 10.2% | 17.6% | 19 | 8.6% |
 
-Jobs.de has only three usable quarters and can't be examined over time.
+: The 20 growing clusters of Lesjeudis by category. The shares of the board are the sums of the average quarterly (weighted) shares of the clusters in each category. The tagged share of the whole board is 13.3%. {#tbl-growing-lesjeudis tbl-colwidths="[36,12,14,14,12,12]"}
 
-### Emerging clusters {#sec-emerging}
+The tagged shares of the growing clusters are higher than on Jobbland (8.6% against 1.8%). This is could be explained by the fact that the Lesjeudis board as a whole has a higher tagged postings ratio (13.3% against 4.0%). What stands out is the IVVQ engineers cluster, where almost all of their postings are tagged (90 of 99, all to defence). Of the other categories, the DevOps and cloud engineers have the highest tagged share (10.7%), with defence as the leading channel. The consultants, who gain the largest share of the board (from 3.4% to 5.7%), are rarely tagged (3.6%). 
 
-Six of the 59 growing clusters of Jobbland meet the definition of emerging, and none on Lesjeudis. Five of the six are summer jobs: summer staff (0), store assistants (6), store employees (141), personal assistants (168) and summer jobs in the public sector (164). The sixth is the fruit and vegetables staff of shops (196). These are known occupations, which form a cluster of their own because of the season or the wording of the ads; personal assistants, for example, are present on the board from the start (cluster 7). Two of the six (6 and 141) have no sampled posting in the first four quarters, which means that they are not in our sample and not that they didn't exist, and the other four have two to four. Only the summer jobs in the public sector (164) have a tagged posting, one of 45. Emergence in the sense of an occupation appearing from zero is therefore not supported by our data. What we do observe is growth in existing occupations, which already had a smaller presence on the boards, and some of them are related to deglobalisation. We focus on these in the next section. This conclusion is limited to clusters of at least 40 postings, so an occupation with fewer ads, such as those given in the brief (@sec-named-occupations), can't be detected in this way.
+On both boards, therefore, it seems that the growth is mostly in occupations that are less related to deglobalisation than the average of their board. It's important to note that what we calculated here refers to growing clusters and not growing shares of deglobalization related postings within clusters; that is examined in @sec-growing-tagged that follows.
 
-### Growing clusters with tagged postings {#sec-growing-tagged}
+##### Growing clusters with tagged postings {#sec-growing-tagged}
 
 Of the growing clusters, 13 of the 59 on Jobbland and 19 of the 20 on Lesjeudis have at least one posting tagged to a deglobalisation channel. @fig-growing-jobbland and @fig-growing-lesjeudis show how their share of the board developed. A few tagged postings are not enough to consider an occupation related to deglobalisation, and several of these clusters have only one or two. We therefore compare the tagged share of each cluster with that of its whole board (4.0% on Jobbland and 13.3% on Lesjeudis) and show the clusters above it in blue.
 
@@ -894,7 +952,6 @@ plt.show()
 make_growing_figure("lesjeudis")
 plt.show()
 ```
-
 Seven growing clusters have a tagged share above that of their board, five on Jobbland and two on Lesjeudis (@tbl-growing-tagged). In all seven the leading channel is defense.
 
 | Board | Cluster | Occupation | Share of the board, first period | Share of the board, last period | Tagged postings | Tagged share (weighted) |
@@ -909,7 +966,9 @@ Seven growing clusters have a tagged share above that of their board, five on Jo
 
 : The growing clusters with a tagged share above that of their board. The shares of the board are average quarterly weighted shares, over four quarters on Jobbland and three on Lesjeudis. {#tbl-growing-tagged tbl-colwidths="[12,9,27,14,14,12,12]"}
 
-The clearest case is that of the integration, verification, validation and qualification (IVVQ) engineers on Lesjeudis (6): 90 of their 99 postings are tagged, all of them to defense, and their share of the board almost doubles. In the other six clusters most of the postings are not tagged. They are general occupations, such as coordinators and heads of unit, some of whose ads are related to deglobalisation.
+As already noted, integration, verification, validation and qualification (IVVQ) engineers stand out on Lesjeudis (cluster 6): 90 of their 99 postings are tagged, all of them to defense, and their share of the board almost doubles. They are the clearest case on either board of an occupation that is both growing and related to deglobalisation, although they remain a small part of the board (0.5%). 
+
+In the other six clusters most of the postings are not tagged. They are general occupations, such as coordinators and heads of unit, some of whose ads are related to deglobalisation.
 
 Three points should be considered when reading these results:
 
@@ -917,59 +976,41 @@ Three points should be considered when reading these results:
 - The tagged ads are few. The tagged shares of the section managers (272) and of the school administrators (285) are based on eight tagged postings each, and that of the latter is only just above the board's share.
 - On Lesjeudis ads of the same week are more strongly related than on Jobbland (@sec-appendix-ci), so the evidence for growth is weaker there. For the IVVQ engineers the 95% intervals of the two periods overlap (0.15% to 0.37% and 0.31% to 0.72%).
 
-### Change of the tagged share over time {#sec-tagged-trend}
+#### Emerging clusters {#sec-emerging}
 
-The previous sections examined the share of all the postings of a cluster. In this section we examine whether the postings of a cluster are increasingly related to deglobalisation, i.e. whether the share of its postings that are tagged rises over time. As many clusters have few tagged postings, we need to establish whether an observed increase represents a genuine change over time rather than random variation.
+To identify emerging clusters, we take the clusters that were classified as growing (@sec-multiple-clusters-uncertainty) and examine whether they were absent in the first period (the first four quarters on Jobbland and the first three on Lesjeudis).
 
-To address this question, we use a one-sided permutation test to assess whether the observed increases could plausibly have arisen by chance, with the null hypothesis and alternative hypotheses defined as:
+Here we do not compare two periods, but calculate a range for the average weighted share of the cluster in the first period, i.e. its 95% confidence interval (CI). To estimate it, we redraw the sampled weeks many times using bootstrap sampling (interval C, @sec-appendix-ci). If the sampling were repeated many times, about 95% of such ranges would be expected to include the true share. The criterion we use is that, if the lower limit of the range is zero, the few postings found in the first period, if any, could be there by chance, and we call the growing cluster emerging.
 
-$$
-\begin{aligned}
-H_0 &: \text{No systematic increase in the tagged share over time}, \\
-H_1 &: \text{A systematic increase in the tagged share over time}.
-\end{aligned}
-$$
+@tbl-emerging shows the six clusters that meet this definition, all on Jobbland. On Lesjeudis there are none, so we show the three growing clusters whose lower limit is closest to zero.
 
-The one-sided test will determine how frequently a trend at least as large as the observed one would arise under the null hypothesis.
+| Board | Cluster | Occupation | Postings, first period | Share, first period | 95% CI, first period | Share, last period | Emerging |
+|:---|---:|:---|---:|---:|:---:|---:|:---:|
+| Jobbland | 0 | Summer staff | 2 | 0.01% | 0.00% to 0.02% | 0.16% | Yes |
+| Jobbland | 6 | Store assistants (summer jobs) | 0 | 0.00% | not available | 0.10% | Yes |
+| Jobbland | 141 | Store employees (summer jobs) | 0 | 0.00% | not available | 0.07% | Yes |
+| Jobbland | 164 | Summer jobs in the public sector | 3 | 0.04% | 0.00% to 0.12% | 0.09% | Yes |
+| Jobbland | 168 | Personal assistants (summer jobs) | 4 | 0.02% | 0.00% to 0.05% | 0.20% | Yes |
+| Jobbland | 196 | Store employees, fruit and vegetables | 4 | 0.01% | 0.00% to 0.03% | 0.07% | Yes |
+| Lesjeudis | 108 | QA automation engineers | 14 | 0.13% | 0.04% to 0.23% | 0.44% | No |
+| Lesjeudis | 171 | Transformation managers | 22 | 0.18% | 0.07% to 0.30% | 0.45% | No |
+| Lesjeudis | 35 | Product owners | 19 | 0.14% | 0.08% to 0.24% | 0.60% | No |
 
-For each occupation cluster on Jobbland, we test whether its tagged share rises over time (script 93):
+: Emerging clusters on Jobbland, and the growing clusters of Lesjeudis with the lowest limit closest to zero. Shares are average quarterly weighted shares of the board. For clusters 6 and 141 no range can be calculated, because they have no sampled posting in the first period. {#tbl-emerging tbl-colwidths="[11,9,25,11,10,15,10,9]"}
 
-\(a) Using the weighted share definition (@sec-weighted-share-definition), we measure the trend over time for each occupation cluster as the slope of a weighted linear regression of its weekly tagged share, (s_k), on time:
+Although six clusters meet the definition, they do not belong to new occupations: five are summer jobs, and the sixth is the fruit and vegetables staff of shops. We therefore find no emerging occupation that is related to deglobalisation. This process has of course the limitation that we only use a sample of the postings of each day, so it does not prove that an occupation did not exist at all in the first period.
 
-$$
-\hat\beta = \frac{\sum_k U_k \,(x_k - \bar x)(s_k - \hat p)}{\sum_k U_k \,(x_k - \bar x)^2}
-$$
+##### Occupation Emergence Rate {#sec-oer-rate}
 
-where:
+Regarding the Occupation Emergence Rate, the previous section concluded that it cannot be calculated, as no cluster meets the criteria established. 
 
-- $\hat\beta$ is the average change in the tagged share per year for an occupation cluster. 
-- $x_k$ is the time of week $k$, measured as the number of days from a fixed starting date (here 01 January 2024) to the Monday of that week, divided by 365.25 to express it in years. For example, the $x_k$ for 01 July 2024 is 180/365.25 = 0.5.
-- $\bar x = \sum_k U_k x_k / \sum_k U_k$ is the average date of the cluster's postings over the whole study period, in which each week counts in proportion to its weighted number of postings $U_k$
-- $\hat p = \sum_k U_k s_k / \sum_k U_k$ is the cluster's overall tagged share
+As part of an alternative definition that might yield results, we could define it as the number of clusters that, in a given quarter, reach 0.10% of the weighted postings for the first time after the first four quarters. 
 
-A positive $\hat\beta$ means that the tagged share rises over time; its value is the average change in the share per year (e.g. $\hat\beta = 0.04$ is a rise of 4 percentage points per year).
-
-The reason for choosing the week as the unit of time is that, as explained in @sec-posting-independence and confirmed by the calculations in @sec-appendix-ci job ads from the same week can be related, for example when an employer posts a batch of ads over several days in a certain week. If we were shuffling days would break up that batch and treat it as several independent pieces of evidence, so the resulting p-value (which shows how unlikely is to note a recorded event if the null hypothesis stands, i.e. there is no systematic increase in the tagged share over time) could be artificially small.
-
-\(b) We then randomly shuffle the dates of the weeks $B = 5{,}000$ times and recalculate the slope $\hat\beta^{*(b)}$ each time. We shuffle whole weeks rather than days, to remove any bias from . The one-sided p-value is:
-
-$$
-p = \frac{1 + \#\{\, b : \hat\beta^{*(b)} \ge \hat\beta \,\}}{B + 1}
-$$
-
-The p-value therefore indicates how often an increase at least as large as the observed one would occur if the timing of the weeks were random. A low p-value suggests stronger evidence that the observed increase is not simply due to random variation. We use 0.05 as the conventional significance threshold.
-
-Of the 206 clusters tested, seven have p-values below 0.05, compared with approximately 10 that would be expected by chance alone ($206 \times 0.05 = 10.3$). As for the growing clusters (@sec-steps), we correct for the number of clusters tested, using the Benjamini-Hochberg procedure at a false discovery rate of 10%. After the correction, no cluster has a statistically significant increase.
-
-The growing clusters of @sec-growing-tagged do not change this result. Of the 13 on Jobbland, the tagged share rises in five and doesn't rise in the other eight. The lowest p-value is that of the coordinators (306), 0.024, which is the only growing cluster among the seven with a p-value below 0.05. It is not significant after the correction, not even when only the 13 clusters are tested (corrected p-value 0.31). The next lowest is that of the heads of unit (322), 0.22. We therefore find no occupation on Jobbland for which we can show that it both grows and becomes more related to deglobalisation. It should be noted that with so few tagged postings per cluster only a very large increase could be detected.
-
-### Occupation Emergence Rate {#sec-oer-rate}
-
-The project brief also asks for an Occupation Emergence Rate. We define it as the number of clusters that, in a given quarter, reach 0.10% of the weighted postings for the first time after the first four quarters. On Jobbland, 43 clusters do so between 2025-Q1 and 2026-Q3, 21 of them in 2025-Q1 and 2 to 6 in each later quarter, and on Lesjeudis none. We use this rate only as an indication: it considers single quarters and no intervals, so a handful of postings can be enough for a cluster to be counted. In addition, the 0.10% threshold is our own choice and is not derived from the literature or from a statistical test, so we do not use it to classify the clusters as growing or emerging. Of the 43 clusters, 22 are also among the 59 growing ones (@sec-growing-share). The rate per quarter, the 43 clusters and our assessment of them are presented in @sec-app-oer.
+On Jobbland, 43 clusters do so between 2025-Q1 and 2026-Q3, 21 of them in 2025-Q1 and 2 to 6 in each later quarter, and on Lesjeudis none. We use this rate only as an indication: it considers single quarters and no intervals, so a handful of postings can be enough for a cluster to be counted. However, we believe that using such a threshold the 0.10% threshold is our own choice and is not derived from the literature or from a statistical test, so we do not use it to classify the clusters as growing or emerging. The rate per quarter, the 43 clusters and our assessment of them are presented in @sec-app-oer.
 
 ### Regional concentration of the growing clusters {#sec-regional}
 
-For the 59 growing clusters of Jobbland (@sec-growing-share), we examined where their postings are located: we first assigned each posting to a region and then calculated how concentrated the postings of each cluster are.
+For the 59 growing clusters of Jobbland (@sec-growing), we examined where their postings are located: we first assigned each posting to a region and then calculated how concentrated the postings of each cluster are.
 
 #### Assigning postings to NUTS-2 regions
 
