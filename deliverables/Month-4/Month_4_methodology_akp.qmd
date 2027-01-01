@@ -46,7 +46,7 @@ This part of the project aims to detect emerging occupations via clustering, usi
 
 (a) We use the titles of the postings retrieved from the Skillab API and we create embeddings for each, using multilingual-e5, which is a family of open-source text embedding models designed for cross-lingual semantic search, information retrieval, and text representation. These models are built on the XLM-RoBERTa architecture, while the model sized used has 560M parameters and a 1024-dimensional embedding space.
 (b) In the next step, we create clusters using HDBSCAN[@campello2013density], a machine learning clustering algorithm that handles clusters of different shapes and densities. We also create a two-dimensional visualisation of the occupation clusters to check whether the clustering results are reasonable, using Uniform Manifold Approximation and Projection (UMAP). As the embeddings have 1024 dimensions, we use UMAP to represent them in fewer dimensions and plot the postings on a scatter plot. We also use K-means as a comparison, to assess whether HDBSCAN is producing useful clusters compared with a more traditional clustering algorithm.
-(c) In the final step, we check whether specific occupations related to deglobalization belong or form their own clusters, and record their development over quarters between 2024 and 2026. Finally, we calculate the Herfindahl Hirschman Index (HHI)^[The HHI (Herfindahl-Hirschman index) is a number between 0 and 1 that shows how concentrated postings are. For each region (or employer), it takes its share of the cluster’s postings, squares each share, and adds them up. It is near 0 when postings are spread over many regions and equals 1 when they all sit in one. For example, if 3 regions hold 50%, 30% and 20% of a cluster’s postings, the HHI is 0.25 + 0.09 + 0.04 = 0.38; whereas if all postings were in one region it would be 1.] per region and cluster, as well as an Occupation Emergence Rate per cluster.
+(c) In the final step, we check whether specific occupations related to deglobalization belong or form their own clusters, and record their development over quarters between 2024 and 2026. Finally, we calculate the Herfindahl Hirschman Index (HHI)^[The Herfindahl–Hirschman Index (HHI) is a measure of how concentrated postings are across regions (or employers). The index ranges from 0 to 1 and is calculated by squaring each region's (or employer's) share of the cluster's total postings and summing these squared shares. An HHI close to 0 indicates that postings are widely distributed across many regions (or employers), whereas an HHI of 1 indicates that all postings are concentrated in a single region (or employer).] per region and cluster, as well as an Occupation Emergence Rate per cluster.
 
 ## Data used {#sec-data-used}
 
@@ -167,7 +167,7 @@ The table shows that text in the job ads that refers to the employer rather than
 
 **Step 2.** To identify which skills have a very high occurrence, and therefore have limited discriminatory value for distinguishing job roles, we need to examine their distribution. To do so, we (a) calculate the share of postings in which each item appears (b) rank the items (skills or terms) by that share and (c) remove the outliers, which in this case are the most common terms.
 
-Plotting the distribution of skill occurrence, it was found to be right-skewed (@fig-tukey): most skills (inliers) appeared in relatively few postings, while only a small number (outliers) appeared in many of them. To account for this skewness, we applied a logarithmic transformation to the shares and then used the Tukey boxplot rule [@tukey1977exploratory] to identify the boundary between inliers and outliers. According to this, we considered a skill as unusually frequent if its log share exceeds the upper fence, calculated as Q3 + 1.5 × IQR, where Q3 and IQR are calculated from the distribution of log-transformed shares.
+Plotting the distribution of skill occurrence, it was found to be right-skewed (@fig-tukey): most skills (inliers) appeared in relatively few postings, while only a small number (outliers) appeared in many of them. To account for this skewness, we applied a logarithmic transformation to the shares and then used the Tukey boxplot rule [@tukey1977exploratory] to identify the boundary between inliers and outliers (scripts 92 and 125). According to this, we considered a skill as unusually frequent if its log share exceeds the upper fence, calculated as Q3 + 1.5 × IQR, where Q3 and IQR are calculated from the distribution of log-transformed shares.
 
 The fence is computed over all skills of the board, and was estimated at 3.18% for the lesjeudis board (@fig-tukey), 1.98% for jobs.de and 1.85% for jobbland. 41, 23 and 51 skills, respectively, were removed.
 
@@ -189,9 +189,9 @@ It should be noted that the Tukey fence was applied to ESCO skills only, because
 
 **Step 3.** We next wanted to keep the most useful skills, in the sense of them being associated with similar types of jobs, and at the same time remove skills that appear in very different types of jobs and are therefore less helpful in the clustering of job titles. In other words, similarly to Step 2, this approach aims to remove generic skills, but this time by examining their variance rather than their frequency alone. For example, the skill "Communication" might appear across many, irrelevant job types, whereas "Machine learning" might appear frequently within data analysis jobs but rarely elsewhere, and would therefore be considered more useful for distinguishing those jobs.
 
-For this purpose, we use the similarity between job titles as an indication of how closely related two postings are, represented in a k-nearest-neighbour (k-NN) graph. The graph forms a network of job postings in which each posting is connected to its k most similar postings, based on their title embeddings. We set k = 5, meaning that each posting is linked to its five most similar postings. We chose a small neighbourhood because we want to assess how closely a skill is associated with the most similar job titles, rather than with a broader set of jobs. A link exists if either posting is among the other's neighbours.
+For this purpose, we use the similarity between job titles as an indication of how closely related two postings are, represented in a k-nearest-neighbour (k-NN) graph (script 92). The graph forms a network of job postings in which each posting is connected to its k most similar postings, based on their title embeddings. We set k = 5, meaning that each posting is linked to its five most similar postings. We chose a small neighbourhood because we want to assess how closely a skill is associated with the most similar job titles, rather than with a broader set of jobs. A link exists if either posting is among the other's neighbours.
 
-To evaluate whether a skill tends to occur in similar job postings, we use the Laplacian Score [@NIPS2005_b5b03f06]. This is an unsupervised feature-selection method that evaluates whether neighbouring samples tend to have similar values for each feature. In our case, the samples are job postings, and each skill is a binary feature, taking the value 1 for postings tagged with that skill and 0 otherwise. We chose the method because we have no labels on the job postings - so an unsupervised method is needed - and because it measures directly, for each skill, whether the postings tagged with it are neighbours in the title embedding space.
+To evaluate whether a skill tends to occur in similar job postings, we use the Laplacian Score [@NIPS2005_b5b03f06] (script 92). This is an unsupervised feature-selection method that evaluates whether neighbouring samples tend to have similar values for each feature. In our case, the samples are job postings, and each skill is a binary feature, taking the value 1 for postings tagged with that skill and 0 otherwise. We chose the method because we have no labels on the job postings - so an unsupervised method is needed - and because it measures directly, for each skill, whether the postings tagged with it are neighbours in the title embedding space.
 
 ::: {.callout-note appearance="simple"}
 
@@ -312,13 +312,13 @@ where:
 - $x_i$ is the binary skill indicator for posting $i$.
 - $\bar{x}_w$ is the weighted mean of the skill indicators across all postings.
 
-**Step 4.**In the original Laplacian Score paper, the algorithm calculates a score for every feature and sorts the features from the lowest score (best) to the highest; it is then left to the user to keep the top m features. Therefore, in order to determine the threshold m for deciding which features to keep in our study, we compared the clustering for thresholds 0.7, 0.8, 0.9 and 1.0 on lesjeudis, using as criteria the silhouette score and the noise for each. 
+**Step 4.**In the original Laplacian Score paper, the algorithm calculates a score for every feature and sorts the features from the lowest score (best) to the highest; it is then left to the user to keep the top m features. Therefore, in order to determine the threshold m for deciding which features to keep in our study, we compared the clustering for thresholds 0.7, 0.8, 0.9 and 1.0 on lesjeudis, using as criteria the silhouette score and the noise for each (script 137). 
 
 The results showed that a Laplacian Score threshold of 1.0 kept approximately half of the ESCO skills (50%). These are the skills whose presence is relatively consistent across neighbouring job postings in the title embedding space, as was described earlier. The remaining skills, which mostly have low occurrence frequencies, are less consistent, and vary more across neighbouring postings. The threshold 0.8 gave the lowest noise and the highest silhouette in the UMAP space for Dv2, and it was therefore decided to be used for both versions and all boards. This keeps 476 (Dv2) and 463 (Dv3) of the ESCO skills on lesjeudis, 375 and 362 on jobs.de, and 444 and 438 on jobbland. Regarding Lightcast, it kept 6 terms on lesjeudis, 0 on jobs.de and 1 on jobbland.
 
 The tables in @sec-appendix-ls show the 15 skills with the lowest score and the 15 most frequent skills for the jobbland board. It is important to note that the score measures whether the postings of a skill are concentrated among similar titles, not whether the skill was assigned correctly. A wrongly assigned skill whose postings happen to share similar titles also scores low (for example "improve chemical processes", whose most common job ad assignment is "junior audit consultants"). We therefore use the score as a filter for skills that are concentrated among similar titles, and not as a check of the skill tagging process itself. The frequency cut and the Laplacian score also affect different skills; for example, "give interviews to media" (1,379 postings) is kept by the Laplacian score but removed by the Tukey frequency cut in Dv3 as it is too common (its occurence is above the defined threshold). Such skills can come from generic wording (for example "improvements that can develop their processes" returning "improve chemical processes") or from the hiring-process text of advertisements (the word "interviews" returning "give interviews to media"), which is why a low score does not mean that the skill was assigned correctly.
 
-**Step 5.** The remaining skills / terms were finally weighted with TF-IDF and reduced with TruncatedSVD, to 100 dimensions for ESCO and 20 for Lightcast (see also @sec-input-representations). The reason for this dimensionality reduction is that TF-IDF gives a very wide sparse matrix, with 6,539 of ESCO skills columns per posting row. The SVD turns that matrix into dense vectors. Each block (ESCO and Lightcast) was then normalised to unit length, multiplied by its weight, concatenated with the title embedding (weight 1) and normalised again. A posting that loses all its items gets zeros in the skill embeddings, so it is clustered on its title alone. Since on jobs.de and jobbland only 0 and 1 Lightcast terms, respectively, were left following the Laplacian score filter, only the original title embedding plus the ESCO skills was used.
+**Step 5.** The remaining skills / terms were finally weighted with TF-IDF and reduced with TruncatedSVD, to 100 dimensions for ESCO and 20 for Lightcast (script 137, see also @sec-input-representations). The reason for this dimensionality reduction is that TF-IDF gives a very wide sparse matrix, with 6,539 of ESCO skills columns per posting row. The SVD turns that matrix into dense vectors. Each block (ESCO and Lightcast) was then normalised to unit length, multiplied by its weight, concatenated with the title embedding (weight 1) and normalised again. A posting that loses all its items gets zeros in the skill embeddings, so it is clustered on its title alone. Since on jobs.de and jobbland only 0 and 1 Lightcast terms, respectively, were left following the Laplacian score filter, only the original title embedding plus the ESCO skills was used.
 
 #### Title language and translation {#sec-title-translation}
 
@@ -359,7 +359,7 @@ $$
 
 where $a(i)$ represents the average distance between observation $i$ and the other observations in its assigned cluster, and $b(i)$ represents the lowest average distance between observation $i$ and the observations in another cluster (i.e. the nearest alternative cluster).
 
-The second criterion is topic coherence (C~NPMI~), which is a standard semantic measure used for clusters of text [@roder2015exploring; @grootendorst2022bertopic]. We use it in addition to the silhouette because the silhouette only measures how compact the clusters are in the space in which they were formed, which can partly be the result of the UMAP clustering itself and, for input D, also reflects the skills added to the title embedding. Topic coherence, on the other hand, is calculated only from the words of the titles in each cluster (so it does not depend on that space), and checks whether the titles of a cluster share a common vocabulary, as would be expected from postings of the same occupation. For each cluster we took the ten words with the highest class-based tf-idf score in its titles [@grootendorst2022bertopic] and calculated the mean normalised pointwise mutual information [@bouma2009normalized] over all pairs of these words. For a cluster with $N=10$ representative words, topic coherence is calculated as the mean NPMI across all pairs of words:
+The second criterion is topic coherence (C~NPMI~) (script 122), which is a standard semantic measure used for clusters of text [@roder2015exploring; @grootendorst2022bertopic]. We use it in addition to the silhouette because the silhouette only measures how compact the clusters are in the space in which they were formed, which can partly be the result of the UMAP clustering itself and, for input D, also reflects the skills added to the title embedding. Topic coherence, on the other hand, is calculated only from the words of the titles in each cluster (so it does not depend on that space), and checks whether the titles of a cluster share a common vocabulary, as would be expected from postings of the same occupation. For each cluster we took the ten words with the highest class-based tf-idf score in its titles [@grootendorst2022bertopic] and calculated the mean normalised pointwise mutual information [@bouma2009normalized] over all pairs of these words. For a cluster with $N=10$ representative words, topic coherence is calculated as the mean NPMI across all pairs of words:
 
 $$
 C_{\text{NPMI}} =
@@ -407,7 +407,7 @@ We also notice that C~NPMI~ is negative for all three inputs. This can be explai
 
 ### Clustering algorithms tested
 
-Using the embeddings of Case A (i.e. extracted only from the title) as input, we next compared the results of four clustering algorithms on the postings: 
+Using the embeddings of Case A (i.e. extracted only from the title) as input, we next compared the results of four clustering algorithms on the postings (script 137): 
 
 1. HDBSCAN with excess-of-mass (EOM) cluster selection
 2. HDBSCAN with leaf cluster selection
@@ -528,6 +528,82 @@ To examine the quality of the cluster created, we present in @tbl-cluster-exampl
 
 : Examples of clusters for each board, ranked by size. {#tbl-cluster-examples tbl-colwidths="[11,7,8,7,33,34]"}
 
+### Clusters linked to the deglobalisation channels {#sec-flagged-clusters}
+
+We will now examine in detail the occupation clusters that were found to be more related to the deglobalization channels. 
+
+#### Jobbland board
+
+The 25 clusters with the largest share of deglobalization-related job ads for the Jobbland board are shown below:
+
+| Cluster | Postings | Tagged postings | Tagged share (weighted) | Dominant channel | Titles |
+|---:|---:|---:|---:|:---|:---|
+| 317 | 101 | 45 | 51% | defense 92% | System Engineer |
+| 389 | 46 | 7 | 35% | defense 100% | Senior Cyber Security Consultant GRC |
+| 316 | 64 | 27 | 34% | defense 84% | Electronics engineer |
+| 287 | 82 | 18 | 30% | defense 100% | Security Engineer |
+| 255 | 62 | 14 | 28% | defense 81% | Quality Engineer |
+| 338 | 57 | 17 | 28% | energy security 81% | Process Engineer |
+| 284 | 78 | 2 | 26% | energy security 99% | Technician |
+| 145 | 153 | 14 | 26% | energy security 76% | Senior Project Manager |
+| 35 | 71 | 21 | 25% | defense 95% | Technical Project Manager |
+| 336 | 75 | 17 | 24% | defense 64% | Development Engineer |
+| 378 | 112 | 11 | 24% | defense 94% | DevOps Engineer |
+| 334 | 88 | 16 | 23% | defense 88% | Mechanical designer |
+| 217 | 66 | 4 | 23% | energy security 100% | HVDC Valve site supervisor |
+| 308 | 83 | 25 | 23% | defense 74% | Mechanical Engineer |
+| 253 | 57 | 10 | 22% | defense 76% | Quality Manager |
+| 229 | 40 | 7 | 22% | defense 59% | Mechanical design engineer |
+| 373 | 96 | 24 | 21% | energy security 74% | Project manager in electricity / telecommunications |
+| 335 | 268 | 45 | 20% | defense 75% | Electrical designer |
+| 128 | 40 | 5 | 18% | defense 100% | Security technician |
+| 272 | 50 | 8 | 18% | defense 100% | Section manager |
+| 28 | 57 | 14 | 18% | defense 80% | Operational buyer |
+| 103 | 96 | 21 | 17% | defense 87% | Production technician |
+| 29 | 47 | 8 | 17% | defense 83% | Strategic Buyer |
+| 99 | 146 | 24 | 16% | defense 53% | Automation engineer |
+| 339 | 143 | 21 | 16% | energy security 67% | Electrical Engineer |
+
+The results show that, for Jobbland, defence is the main channel for 19 of the 25 clusters, often accounting for a very high share or all of the tagged postings, particularly in engineering, IT, production and technical management occupations. Energy security is dominant in the other six, which involve process and electrical engineering, HVDC (high-voltage direct current) projects, technicians, and project management.
+
+#### Lesjeudis board
+
+The respective table of clusters for the LesJeudis board is presented in @tbl-flagged-lesjeudis:
+
+| Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Same-text ads | Titles |
+|---:|---:|---:|---:|:---|---:|:---|
+| 6 | 99 | 90 | 94% | defense (100%) | 18% | IVVQ engineer / IVVQ Engineer |
+| 158 | 48 | 39 | 86% | defense (100%) | 21% | Technical base system engineer / Radar Systems Engineer |
+| 151 | 68 | 43 | 69% | defense (95%) | 18% | Naval engineer - Design/Mechanical design / Mechanical engineer |
+| 152 | 97 | 61 | 63% | defense (100%) | 9% | Engineering Manager / Hardware Electronics Project Manager Engineer |
+| 162 | 76 | 49 | 62% | defense (82%) | 5% | System Engineer / System engineer |
+| 100 | 51 | 26 | 61% | defense (97%) | 8% | testing engineer / Test Engineer |
+| 137 | 209 | 120 | 61% | defense (87%) | 9% | Embedded Software Engineer / Embedded software engineer |
+| 99 | 103 | 58 | 60% | defense (97%) | 10% | Software Validation Engineer / Validation Engineer - Cybersecurity |
+| 145 | 52 | 30 | 60% | defense (100%) | 10% | Software project manager / SoftWare Project Manager |
+| 161 | 69 | 38 | 58% | defense (92%) | 9% | Electronics Engineer / Hardware design engineer |
+| 143 | 117 | 50 | 57% | defense (96%) | 9% | Cybersecurity engineer / Cybersecurity Engineer |
+| 135 | 65 | 32 | 50% | defense (98%) | 14% | PLM DevOps Engineer / PLM functional consultant |
+| 149 | 66 | 31 | 47% | defense (83%) | 17% | Program Manager / Cloud project manager |
+| 54 | 241 | 92 | 39% | defense (97%) | 4% | System architect / IT infrastructure architect |
+| 82 | 49 | 18 | 39% | defense (59%) | 8% | GRC consultant / GRC Cybersecurity Consultant |
+| 80 | 58 | 23 | 39% | defense (94%) | 9% | Systems Engineer / Systems engineer |
+| 140 | 70 | 36 | 38% | defense (99%) | 11% | Software Development Engineer / Design and development engineer |
+| 144 | 55 | 20 | 37% | defense (80%) | 9% | Engineer Electronic Quality / Project quality engineer |
+| 138 | 214 | 79 | 33% | defense (80%) | 9% | C++ Developer / Embedded C/C++ Developer |
+| 156 | 45 | 15 | 30% | defense (57%) | 13% | Expert cybersecurity auditor - Cybersecurity / Datacenter Cybersecurity Expert |
+| 134 | 234 | 69 | 29% | defense (91%) | 3% | Project manager / Project Manager |
+| 150 | 90 | 33 | 29% | defense (65%) | 10% | Electrotechnician / General Installation Designer |
+| 55 | 75 | 32 | 29% | defense (95%) | 7% | Software Architect / Application Architect |
+| 175 | 110 | 31 | 28% | defense (67%) | 12% | Cybersecurity Consultant / Data Protection, and Cyber, IT and IA Compliance Consultant |
+| 170 | 41 | 15 | 28% | defense (87%) | 7% | Engineer Responsible Product Electronic Series / Responsible Engineer Product Series |
+
+: The 25 Lesjeudis clusters with the largest share of tagged postings, sorted by weighted share of tagged postings. "Postings" is the number of postings of the cluster, while "Tagged postings" is the number of them that are tagged. {#tbl-flagged-lesjeudis}
+
+Overall, on Lesjeudis, 59 of the 184 clusters have a share of tagged postings above the share of the whole board, which is 13.3% of the weighted postings. The column "Same-text ads" gives the share of a cluster's postings whose descriptions begin with the same 80 characters; its highest value is 21%, in cluster 158, and it indicates the same employer posting job ads. 
+
+What stands out is that in all 59 clusters the leading channel is defense, and it takes at least 57% of the tagged postings of the cluster.
+
 #### How can job postings with identical titles end up in different clusters?
 
 We also found that identical titles are not always placed in the same cluster. For example, on Jobbland, the title "Nurse" is split over four clusters: 88 postings in cluster 1, 93 in cluster 2, 76 in cluster 3 and 83 in cluster 4. To understand why this occurs, let's examine how they clustering works:
@@ -550,25 +626,7 @@ In turn, HDBSCAN looks for separate dense areas in the 10-dimensional UMAP repre
 
 In short, the separation of same-titled postings into different clusters can result from the way the approximate nearest-neighbour search works, rather than from actual differences in their original embeddings.
 
-### Examining the occupations provided in the brief {#sec-named-occupations}
-
-In this section we investigate the presence in the job ads of the seven occupations that were proposed in the project brief, and are presented in @tbl-brief-titles. These are only indicative examples and we treat them as such; the search is therefore a general assessment of whether occupations linked to deglobalisation appear in the job titles, to better understand the data, and not a test of a fixed list of job titles. Each occupation is searched with a regular expression (script 101) on the cleaned job title, applied to the postings of each board. Every matching posting is listed with its cluster and quarter (`named_check_<board>.md`), and an occupation is reported as either found or not found.
-
-| Occupation | Lesjeudis | Jobs.de | Jobbland |
-|:---|---:|---:|---:|
-| Trade compliance officer | 0 | 0 | 5 (4 / 1) |
-| Export control specialist | 4 (3 / 1) | 1 (1 / 0) | 8 (1 / 7) |
-| Supply chain resilience analyst | 0 | 0 | 1 (1 / 0) |
-| Semiconductor process engineer | 1 (1 / 0) | 3 (2 / 1) | 0 |
-| Battery cell technician | 0 | 0 | 6 (4 / 2) |
-| Critical materials specialist | 0 | 0 | 0 |
-| Reshoring program manager | 0 | 0 | 0 |
-
-: Postings whose cleaned title matches a named occupation: total found (out of which in a cluster / in noise). {#tbl-brief-titles}
-
-The results show that only 5 postings on Lesjeudis, 4 on Jobs.de and 20 on Jobbland were found to match the titles given in the brief. An occupation cluster needs at least 40 postings to be formed (`min_cluster_size = 40`), so no title forms one. The matched postings were classified either as noise (10 of the 20 matches on Jobbland, 1 of the 5 on Lesjeudis and 1 of the 4 on Jobs.de) or are allocated to clusters of more general occupations. For example, one export control match is in a Project Management Office (PMO) cluster (Lesjeudis, cluster 94), two semiconductor matches are in a cluster of mechatronics and electronics engineers (Jobs.de, cluster 89), and the battery matches are in clusters of production technicians, automation engineers and mechanics (Jobbland, clusters 103, 99 and 303).
-
-### Visualization of occupations and deglobalization
+### Visualization of deglobalization-related occupations 
 
 In this section, we will aim to visualize the occupation clusters created in the previous steps, with the following goals:
 
@@ -584,9 +642,9 @@ On the other hand, the visualization might show that the new or growing in deman
 
 To visualise occupation titles on a map, the process we follow is:
 
-1. We will first convert each job posting title to a 1,024-dimensional, L2-normalised embedding, using Multilingual-e5 large [@wang2024multilingual]. This is a family of text-embedding models that was trained on large amounts of text to turn text into dense vectors. The latter are placed close together when they have similar meaning, even when they share no words or are in different languages. So, for example, "Software Developer" and "Programmer" would be turned into vectors whose representations would be close to each other. 
+1. We will first convert each job posting title to a 1,024-dimensional, L2-normalised embedding, using Multilingual-e5 large [@wang2024multilingual] (script 92). This is a family of text-embedding models that was trained on large amounts of text to turn text into dense vectors. The latter are placed close together when they have similar meaning, even when they share no words or are in different languages. So, for example, "Software Developer" and "Programmer" would be turned into vectors whose representations would be close to each other. 
 
-2. We then apply UMAP to reduce these embeddings to two dimensions, using cosine distance, `n_neighbors = 30`, `min_dist = 0.1`, so that they can be plotted on a 2D map. 
+2. We then apply UMAP to reduce these embeddings to two dimensions, using cosine distance, `n_neighbors = 30`, `min_dist = 0.1`, so that they can be plotted on a 2D map (script 112). 
 
 As we are working with clusters of job postings, their position (i.e. the dot on the map) is determined by the median of the job postings that they contain. This is chosen as a setting instead of the average, to reduce the effect that outliers can have on the representation. 
 
@@ -613,34 +671,6 @@ On Lesjeudis (@fig-clusters-lesjeudis), most of the clusters with a tagged share
 On Jobs.de (@fig-clusters-jobsde), 68 of the 97 clusters have no tagged posting. The highest share is that of the electronics technicians for energy and building technology, with 9 of 70 postings tagged, while service technicians, electronics technicians and mechatronics technicians are positioned near them.
 
 Overall, on Lesjeudis and Jobbland the occupations more related to deglobalisation are mostly found in one area of the map, among other engineering and technical occupations. This agrees with the idea that adjacent technical fields may offer an easier transition to them. However, the maps show only how similar the job titles are in wording and meaning. They do not show whether the occupations also share skills, which we examine in the next section @sec-skill-heatmap.
-
-#### Visualization of the brief's indicative job titles
-
-In this section, we also visualised known emerging-occupation labels in a separate 2D UMAP of job postings rather than clusters (script 112), as these were also provided in the thesis brief (see also @sec-named-occupations): 
-
-- Trade compliance officer
-- supply chain resilience analyst
-- Semiconductor process engineer
-- Battery cell technician
-- Critical materials specialist
-- Export control specialist
-- Reshoring program manager
-
-@fig-umap-named shows the postings that matched a named occupation on a two-dimensional UMAP of the title embeddings of each board:
-
-::: {#fig-umap-named layout-ncol=1}
-![Jobbland](figures/umap_jobbland_v3.png){#fig-umap-jobbland}
-
-![Lesjeudis](figures/umap_lesjeudis_v3.png){#fig-umap-lesjeudis}
-
-![Jobs.de](figures/umap_jobsde_v3.png){#fig-umap-jobsde}
-
-Two-dimensional UMAP of the title embeddings. Coloured dots are postings whose title contains the terms of known emerging occupations, with one colour per occupation; n is the number of matching postings. Dots of postings with similar titles can overlap.
-:::
-
-In the maps, we see that the known emerging occupations are spread out, rather than clustered. The reason is that the postings we found on the boards contain the term in the legend, but in variations; for example, on Lesjeudis, the four titles with "export control" are "Export control manager", "Export Control Officer", "PMO Import-Export Control" and "Software Engineer - Regulatory and Export Control Specialist". Since the position of a dot depends on the whole title of a job posting, ads of the same emerging occupations - and colour - can be far apart.
-
-Overall, the results show that none of the seven occupations appears in a distinct cluster of postings in these three boards and periods.
 
 #### Skills shared by the clusters linked to deglobalisation {#sec-skill-heatmap}
 
@@ -684,41 +714,51 @@ Other skills are typical of one or two occupations, such as naval architecture a
 
 It should be noted that our skills extraction process has limitations and an empty cell doesn't necessarily mean that the skill is not needed, but it simply might have been missed by the extractor. Finally, the figures show the skills of occupations with a high share of tagged job postings; they do not show that deglobalisation raised the demand for these skills.
 
-### Clusters linked to the deglobalisation channels {#sec-flagged-clusters}
+### Examining the occupations provided in the brief {#sec-named-occupations}
 
-We will now examine in detail the occupation clusters that were found to be more related to the deglobalization channels, for the Jobbland board; the respective table for the LesJeudis board is presented in @sec-lesjeudis-clusters. 
+In this section we investigate the presence in the job ads of the seven occupations that were proposed in the project brief, and are presented in @tbl-brief-titles. These are only indicative examples and we treat them as such; the search is therefore a general assessment of whether occupations linked to deglobalisation appear in the job titles, to better understand the data, and not a test of a fixed list of job titles. Each occupation is searched with a regular expression (script 101) on the cleaned job title, applied to the postings of each board. Every matching posting is listed with its cluster and quarter (`named_check_<board>.md`), and an occupation is reported as either found or not found.
 
-The 25 clusters with the largest share are shown below:.
+| Occupation | Lesjeudis | Jobs.de | Jobbland |
+|:---|---:|---:|---:|
+| Trade compliance officer | 0 | 0 | 5 (4 / 1) |
+| Export control specialist | 4 (3 / 1) | 1 (1 / 0) | 8 (1 / 7) |
+| Supply chain resilience analyst | 0 | 0 | 1 (1 / 0) |
+| Semiconductor process engineer | 1 (1 / 0) | 3 (2 / 1) | 0 |
+| Battery cell technician | 0 | 0 | 6 (4 / 2) |
+| Critical materials specialist | 0 | 0 | 0 |
+| Reshoring program manager | 0 | 0 | 0 |
 
-| Cluster | Postings | Tagged postings | Tagged share (weighted) | Dominant channel | Titles |
-|---:|---:|---:|---:|:---|:---|
-| 317 | 101 | 45 | 51% | defense 92% | System Engineer |
-| 389 | 46 | 7 | 35% | defense 100% | Senior Cyber Security Consultant GRC |
-| 316 | 64 | 27 | 34% | defense 84% | Electronics engineer |
-| 287 | 82 | 18 | 30% | defense 100% | Security Engineer |
-| 255 | 62 | 14 | 28% | defense 81% | Quality Engineer |
-| 338 | 57 | 17 | 28% | energy security 81% | Process Engineer |
-| 284 | 78 | 2 | 26% | energy security 99% | Technician |
-| 145 | 153 | 14 | 26% | energy security 76% | Senior Project Manager |
-| 35 | 71 | 21 | 25% | defense 95% | Technical Project Manager |
-| 336 | 75 | 17 | 24% | defense 64% | Development Engineer |
-| 378 | 112 | 11 | 24% | defense 94% | DevOps Engineer |
-| 334 | 88 | 16 | 23% | defense 88% | Mechanical designer |
-| 217 | 66 | 4 | 23% | energy security 100% | HVDC Valve site supervisor |
-| 308 | 83 | 25 | 23% | defense 74% | Mechanical Engineer |
-| 253 | 57 | 10 | 22% | defense 76% | Quality Manager |
-| 229 | 40 | 7 | 22% | defense 59% | Mechanical design engineer |
-| 373 | 96 | 24 | 21% | energy security 74% | Project manager in electricity / telecommunications |
-| 335 | 268 | 45 | 20% | defense 75% | Electrical designer |
-| 128 | 40 | 5 | 18% | defense 100% | Security technician |
-| 272 | 50 | 8 | 18% | defense 100% | Section manager |
-| 28 | 57 | 14 | 18% | defense 80% | Operational buyer |
-| 103 | 96 | 21 | 17% | defense 87% | Production technician |
-| 29 | 47 | 8 | 17% | defense 83% | Strategic Buyer |
-| 99 | 146 | 24 | 16% | defense 53% | Automation engineer |
-| 339 | 143 | 21 | 16% | energy security 67% | Electrical Engineer |
+: Postings whose cleaned title matches a named occupation: total found (out of which in a cluster / in noise). {#tbl-brief-titles}
 
-The results show that, for Jobbland, defence is the main channel for 19 of the 25 clusters, often accounting for a very high share or all of the tagged postings, particularly in engineering, IT, production and technical management occupations. Energy security is dominant in the other six, which involve process and electrical engineering, HVDC (high-voltage direct current) projects, technicians, and project management. 
+The results show that only 5 postings on Lesjeudis, 4 on Jobs.de and 20 on Jobbland were found to match the titles given in the brief. An occupation cluster needs at least 40 postings to be formed (`min_cluster_size = 40`), so no title forms one. The matched postings were classified either as noise (10 of the 20 matches on Jobbland, 1 of the 5 on Lesjeudis and 1 of the 4 on Jobs.de) or are allocated to clusters of more general occupations. For example, one export control match is in a Project Management Office (PMO) cluster (Lesjeudis, cluster 94), two semiconductor matches are in a cluster of mechatronics and electronics engineers (Jobs.de, cluster 89), and the battery matches are in clusters of production technicians, automation engineers and mechanics (Jobbland, clusters 103, 99 and 303).
+
+#### Visualization of the brief's indicative job titles
+
+In this section, we also visualised known emerging-occupation labels in a separate 2D UMAP of job postings rather than clusters (script 112), as these were also provided in the thesis brief (see also @sec-named-occupations): 
+
+- Trade compliance officer
+- supply chain resilience analyst
+- Semiconductor process engineer
+- Battery cell technician
+- Critical materials specialist
+- Export control specialist
+- Reshoring program manager
+
+@fig-umap-named shows the postings that matched a named occupation on a two-dimensional UMAP of the title embeddings of each board:
+
+::: {#fig-umap-named layout-ncol=1}
+![Jobbland](figures/umap_jobbland_v3.png){#fig-umap-jobbland}
+
+![Lesjeudis](figures/umap_lesjeudis_v3.png){#fig-umap-lesjeudis}
+
+![Jobs.de](figures/umap_jobsde_v3.png){#fig-umap-jobsde}
+
+Two-dimensional UMAP of the title embeddings. Coloured dots are postings whose title contains the terms of known emerging occupations, with one colour per occupation; n is the number of matching postings. Dots of postings with similar titles can overlap.
+:::
+
+In the maps, we see that the known emerging occupations are spread out, rather than clustered. The reason is that the postings we found on the boards contain the term in the legend, but in variations; for example, on Lesjeudis, the four titles with "export control" are "Export control manager", "Export Control Officer", "PMO Import-Export Control" and "Software Engineer - Regulatory and Export Control Specialist". Since the position of a dot depends on the whole title of a job posting, ads of the same emerging occupations - and colour - can be far apart.
+
+Overall, the results show that none of the seven occupations appears in a distinct cluster of postings in these three boards and periods.
 
 ## Analysis over time {#sec-oer}
 
@@ -770,7 +810,7 @@ In other words, the estimated share of an occupation cluster is calculated by di
 
 #### Job postings independence in the Skillab API {#sec-posting-independence}
 
-However, our sampling approach is oly valid if the job postings provided on each day in the API have been drawn randomly; if that weren't the case, and e.g. the API had on a day drawn postings only from 2 employers, any weighted share of that draw would not represent the actual population and couldn't therefore be used to reliably identify how the shares of specific postings fluctuate over time. 
+However, our sampling approach is only valid if the job postings provided on each day in the API have been drawn randomly; if that weren't the case, and e.g. the API had on a day drawn postings only from 2 employers, any weighted share of that draw would not represent the actual population and couldn't therefore be used to reliably identify how the shares of specific postings fluctuate over time. 
 
 To establish whether this is true, we applied a check on the samples drawn and the share of those tagged (script 94), which uses bootstrap sampling and confidence intervals, and aims to establish whether the 100 postings that we draw from one day (script 52) are independent observations. The rationale is that a page may have several postings from one employer (e.g. if postings of one employer are ingested together in the Skillab tracker on one day), which would mean that the bootstrap selection doesn't represent 100 independent pieces of information. 
 
@@ -778,7 +818,9 @@ The detailed calculations presented in @sec-appendix-ci showed that the confiden
 
 We therefore take bootstrap samples per week rather than day, which keeps all postings of a week together as one group, instead of treating each one as an independent observation.
 
-### Definitions of growing and emerging clusters {#sec-steps}
+### Growing and emerging clusters {#sec-steps}
+
+#### Definitions
 
 To examine how the clusters develop, we compare the first four quarters of a board with the last four. We choose four quarters as these amount to a whole year, so each season is contained in both periods examined, to account for the seasonality of job postings (e.g. summer jobs). For every cluster we calculate its share of the weighted postings of each quarter (@sec-weighted-share-definition) and take the average of the four quarters, so that every quarter counts the same. 
 
@@ -830,7 +872,7 @@ H_1 &: \text{There is a difference in the cluster's share between the two period
 \end{aligned}
 $$
 
-Under the null hypothesis, postings belonging to the cluster would keep the same proportion relative to the total sample size, in both periods. As, however, we observed a different proportion in the samples we drew, Fisher's exact test [@fisher1922interpretation] calculates how unusual it is.
+Under the null hypothesis, postings belonging to the cluster would keep the same proportion relative to the total sample size, in both periods. As, however, we observed a different proportion in the samples we drew, Fisher's exact test [@fisher1922interpretation] calculates how unusual it is (script `growing_clusters.py`).
 
 As an example, we take the occupation cluster "Heads of Unit" (cluster 322) on the Jobbland board:
 
@@ -861,7 +903,7 @@ The theoretical basis for this is that, when conducting the statistical tests us
 
 This means that the Fisher exact test results we got when comparing shares of individual clusters might mark an occupation cluster as having different shares between the two periods examined, simply by chance. For example, on Jobbland we examine 391 clusters. Even if none of them had changed in the true population, about 20 could fall below 0.05 by chance (391 × 0.05) because of the composition of the samples we are working with.
 
-To deal with this issue, a common solution in literature is to use the procedure of Benjamini and Hochberg [@benjamini1995controlling]. We first take the clusters that the Fisher's exact test found to have shown a change in shares between the two periods and sort them from the smallest to the largest, in terms of p-value. We then calculate a limit value to each one, which depends on the position it has in this ordered list:
+To deal with this issue, a common solution in literature is to use the procedure of Benjamini and Hochberg [@benjamini1995controlling] (script `growing_clusters.py`). We first take the clusters that the Fisher's exact test found to have shown a change in shares between the two periods and sort them from the smallest to the largest, in terms of p-value. We then calculate a limit value to each one, which depends on the position it has in this ordered list:
 
 $$
 \text{limit} = \frac{\text{position in the list}}{\text{number of clusters}} \times 10\%
@@ -980,7 +1022,7 @@ Three points should be considered when reading these results:
 
 To identify emerging clusters, we take the clusters that were classified as growing (@sec-multiple-clusters-uncertainty) and examine whether they were absent in the first period (the first four quarters on Jobbland and the first three on Lesjeudis).
 
-Here we do not compare two periods, but calculate a range for the average weighted share of the cluster in the first period, i.e. its 95% confidence interval (CI). To estimate it, we redraw the sampled weeks many times using bootstrap sampling (interval C, @sec-appendix-ci). If the sampling were repeated many times, about 95% of such ranges would be expected to include the true share. The criterion we use is that, if the lower limit of the range is zero, the few postings found in the first period, if any, could be there by chance, and we call the growing cluster emerging.
+Here we do not compare two periods, but calculate a range for the average weighted share of the cluster in the first period, i.e. its 95% confidence interval (CI) (script 93). To estimate it, we redraw the sampled weeks many times using bootstrap sampling (interval C, @sec-appendix-ci). If the sampling were repeated many times, about 95% of such ranges would be expected to include the true share. The criterion we use is that, if the lower limit of the range is zero, the few postings found in the first period, if any, could be there by chance, and we call the growing cluster emerging.
 
 @tbl-emerging shows the six clusters that meet this definition, all on Jobbland. On Lesjeudis there are none, so we show the three growing clusters whose lower limit is closest to zero.
 
@@ -1002,11 +1044,16 @@ Although six clusters meet the definition, they do not belong to new occupations
 
 ##### Occupation Emergence Rate {#sec-oer-rate}
 
-Regarding the Occupation Emergence Rate, the previous section concluded that it cannot be calculated, as no cluster meets the criteria established. 
+Regarding the Occupation Emergence Rate, the previous section concluded that it cannot be calculated, as no cluster was found to be emerging.
 
-As part of an alternative definition that might yield results, we could define it as the number of clusters that, in a given quarter, reach 0.10% of the weighted postings for the first time after the first four quarters. 
+As part of an alternative definition that might yield results, we could define as emerrging the clusters that, in a given quarter, reach 0.10% of the weighted postings for the first time after the first four quarters. On Jobbland, 43 clusters do so, and on Lesjeudis none. 
 
-On Jobbland, 43 clusters do so between 2025-Q1 and 2026-Q3, 21 of them in 2025-Q1 and 2 to 6 in each later quarter, and on Lesjeudis none. We use this rate only as an indication: it considers single quarters and no intervals, so a handful of postings can be enough for a cluster to be counted. However, we believe that using such a threshold the 0.10% threshold is our own choice and is not derived from the literature or from a statistical test, so we do not use it to classify the clusters as growing or emerging. The rate per quarter, the 43 clusters and our assessment of them are presented in @sec-app-oer.
+However, we use this rate only as an indication, and not to classify the clusters as growing or emerging, for the following reasons:
+
+- It's an arbitrary choice that is neither derived from the literature nor from the distribution of the actual data.
+- It considers single quarters and no intervals, so a few postings in quarters with low volumes in the database can be enough for a cluster to exceed the threshold. 
+
+The rate per quarter, the 43 clusters and our assessment of them are presented in @sec-app-oer.
 
 ### Regional concentration of the growing clusters {#sec-regional}
 
@@ -1203,60 +1250,13 @@ We then compare the resulting interval widths of confidence intervals (Interval 
 
 Based on the above, job postings in the API appear to be less independently drawn than the sampling with bootstrap at daily job posting level would assume. Since we want to avoid artificially narrow confidence intervals that would make our results appear more certain than they really are, we will use the week-level bootstrap instead. By resampling entire weeks, we account for variation between weeks and keep the potential grouping of job postings within the same week (e.g. from the same employer), rather than treating every posting as an independent observation.
 
-## Appendix D: LesJeudis clusters and their share of postings flagged to the deglobalization channels {#sec-lesjeudis-clusters}
+## Appendix D: An alternative definition to Emerging Clusters {#sec-app-oer}
 
-On Lesjeudis, 59 of the 184 clusters have a share of tagged postings above the share of the whole board, which is 13.3% of the weighted postings. @tbl-flagged-lesjeudis shows the 25 with the largest share. The column "Same-text ads" gives the share of a cluster's postings whose descriptions begin with the same 80 characters; its highest value is 21%, in cluster 158. In all 59 clusters the leading channel is defense, and it takes at least 57% of the tagged postings of the cluster.
-
-| Cluster | Postings | Tagged postings | Tagged share (weighted) | Leading channel | Same-text ads | Titles |
-|---:|---:|---:|---:|:---|---:|:---|
-| 6 | 99 | 90 | 94% | defense (100%) | 18% | IVVQ engineer / IVVQ Engineer |
-| 158 | 48 | 39 | 86% | defense (100%) | 21% | Technical base system engineer / Radar Systems Engineer |
-| 151 | 68 | 43 | 69% | defense (95%) | 18% | Naval engineer - Design/Mechanical design / Mechanical engineer |
-| 152 | 97 | 61 | 63% | defense (100%) | 9% | Engineering Manager / Hardware Electronics Project Manager Engineer |
-| 162 | 76 | 49 | 62% | defense (82%) | 5% | System Engineer / System engineer |
-| 100 | 51 | 26 | 61% | defense (97%) | 8% | testing engineer / Test Engineer |
-| 137 | 209 | 120 | 61% | defense (87%) | 9% | Embedded Software Engineer / Embedded software engineer |
-| 99 | 103 | 58 | 60% | defense (97%) | 10% | Software Validation Engineer / Validation Engineer - Cybersecurity |
-| 145 | 52 | 30 | 60% | defense (100%) | 10% | Software project manager / SoftWare Project Manager |
-| 161 | 69 | 38 | 58% | defense (92%) | 9% | Electronics Engineer / Hardware design engineer |
-| 143 | 117 | 50 | 57% | defense (96%) | 9% | Cybersecurity engineer / Cybersecurity Engineer |
-| 135 | 65 | 32 | 50% | defense (98%) | 14% | PLM DevOps Engineer / PLM functional consultant |
-| 149 | 66 | 31 | 47% | defense (83%) | 17% | Program Manager / Cloud project manager |
-| 54 | 241 | 92 | 39% | defense (97%) | 4% | System architect / IT infrastructure architect |
-| 82 | 49 | 18 | 39% | defense (59%) | 8% | GRC consultant / GRC Cybersecurity Consultant |
-| 80 | 58 | 23 | 39% | defense (94%) | 9% | Systems Engineer / Systems engineer |
-| 140 | 70 | 36 | 38% | defense (99%) | 11% | Software Development Engineer / Design and development engineer |
-| 144 | 55 | 20 | 37% | defense (80%) | 9% | Engineer Electronic Quality / Project quality engineer |
-| 138 | 214 | 79 | 33% | defense (80%) | 9% | C++ Developer / Embedded C/C++ Developer |
-| 156 | 45 | 15 | 30% | defense (57%) | 13% | Expert cybersecurity auditor - Cybersecurity / Datacenter Cybersecurity Expert |
-| 134 | 234 | 69 | 29% | defense (91%) | 3% | Project manager / Project Manager |
-| 150 | 90 | 33 | 29% | defense (65%) | 10% | Electrotechnician / General Installation Designer |
-| 55 | 75 | 32 | 29% | defense (95%) | 7% | Software Architect / Application Architect |
-| 175 | 110 | 31 | 28% | defense (67%) | 12% | Cybersecurity Consultant / Data Protection, and Cyber, IT and IA Compliance Consultant |
-| 170 | 41 | 15 | 28% | defense (87%) | 7% | Engineer Responsible Product Electronic Series / Responsible Engineer Product Series |
-
-: The 25 Lesjeudis clusters with the largest share of tagged postings among the 59 above the board's overall share (13.3%), by weighted share of tagged postings. "Postings" is the number of postings of the cluster, "Tagged postings" the number of them that are tagged. {#tbl-flagged-lesjeudis}
-
-## Appendix E: Occupation Emergence Rate and first crossings of the 0.10% threshold {#sec-app-oer}
-
-This appendix presents how the Occupation Emergence Rate (@sec-oer-rate) is calculated, and the 43 Jobbland clusters that it counts.
+This appendix presents how the Occupation Emergence Rate is calculated based on an alternative definition of cluster emergence, as that was provided in @sec-oer-rate.
 
 ### Definition
 
-For the needs of this project, the Occupation Emergence Rate counts an occupation cluster when its share of the quarter's weighted postings crosses the threshold of 0.10% for the first time. The threshold is our own choice and is not derived from the literature or from a statistical test.
-
-The threshold is a share of postings, not a minimum count, because the number of job ads changes over time. For example, on Jobbland there are 16,278 weighted postings in 2024-Q3, 145,266 in 2024-Q4 (i.e. nine times as many), 7,493 in 2025-Q3 and 166,360 in 2026-Q1. On the contrary, a line of 100 weighted postings would have been reached by 314 of the 391 Jobbland clusters in 2024-Q4 but by 9 in 2024-Q3, only because the board is larger.
-
-Shares are computed with the day-calibrated weights defined in @sec-weighted-share-definition: we draw one random page of 100 postings per calendar day, each posting of a day weighs the day total divided by the number of postings taken, and the share is the weighted postings of the cluster divided by the day totals of the quarter.
-
-To classify a cluster as crossing the threshold for the first time, we apply these rules:
-
-- The first four usable quarters of each board are defined as the baseline. Four quarters are the shortest window covering every season once, reducing the risk that a cluster's rise above the threshold is a result of seasonal variation in job postings (e.g. summer jobs). Clusters already at or above the 0.10% threshold during this period are treated as present from the start, and crossings within the baseline are not counted.
-- A cluster is classified as newly crossing the threshold only if at least four usable quarters precede the crossing and the cluster was below the threshold in every earlier quarter. A cluster that falls below the threshold and then rises again above it is not classified as new.
-
-### Rate per quarter
-
-The Occupation Emergence Rate (OER) of a quarter is defined as the number of clusters in it that cross the threshold for the first time (@tbl-oer, @fig-oer). 
+In this definition of cluster emergence, the Occupation Emergence Rate (OER) of a quarter is defined as the number of clusters in it that cross the threshold for the first time (@tbl-oer, @fig-oer), following the defined baseline period for each job board. 
 
 | Board | Quarter | Days with samples / quarter total | Crossing |
 |:---|:---|---:|---:|
@@ -1276,11 +1276,35 @@ The Occupation Emergence Rate (OER) of a quarter is defined as the number of clu
 
 : Clusters crossing the share line of 0.10% of the quarter for the first time, per board and quarter. {#tbl-oer}
 
-The chart shows that on the Jobbland board, 43 clusters cross the line for the first time, 21 of them in 2025-Q1 and 2 to 6 in each later quarter. On Lesjeudis, no cluster was found to cross the threshold line in the quarters following the baseline period (i.e. 2025-Q3, 2025-Q4 and 2026-Q1). Jobs.de can't be used for the analysis, as its usable quarters are only 3 and don't form a baseline. The job ads in Jobs.de end in April 2025 and 2025-Q2 has too few sampled days. This means that there are only three quarters left for analysis (2024-Q3 to 2025-Q1), which are fewer than the four needed for the baseline, so no crossing on Jobs.de can be defined as new.
+We used a share of postings as a threshold, not a minimum count, because the number of job ads changes over time. For example, on Jobbland there are 16,278 weighted postings in 2024-Q3, 145,266 in 2024-Q4 (i.e. nine times as many), 7,493 in 2025-Q3 and 166,360 in 2026-Q1. On the contrary, a line of 100 weighted postings would have been reached by 314 of the 391 Jobbland clusters in 2024-Q4 but by 9 in 2024-Q3, only because the board is larger.
+
+Shares are calculated using the day-calibrated weights defined in @sec-weighted-share-definition: we draw one random page of 100 postings per calendar day, each posting of a day weighs the day total divided by the number of postings taken, and the share is the weighted postings of the cluster divided by the day totals of the quarter.
+
+To classify a cluster as crossing the threshold for the first time, we apply these rules:
+
+- The first four usable quarters of each board are defined as the baseline. Four quarters are the shortest window covering every season once, reducing the risk that a cluster's rise above the threshold is a result of seasonal variation in job postings (e.g. summer jobs). Clusters already at or above the 0.10% threshold during this period are treated as present from the start, and crossings within the baseline are not counted.
+- A cluster is classified as newly crossing the threshold only if at least four usable quarters precede the crossing and the cluster was below the threshold in every earlier quarter. A cluster that falls below the threshold and then rises again above it is not classified as new.
 
 ### Clusters that cross the threshold
 
-Below we provide a qualitative review of every cluster exceeding the threshold with a coding scheme which marks the clusters as: 
+```{python}
+#| label: fig-oer
+#| echo: false
+#| fig-cap: "Occupation Emergence Rate on Jobbland: number of clusters crossing for the first time the 0.10% threshold of the quarter's weighted postings. The first four quarters (grey) are the baseline; crossings in them are not counted."
+#| fig-align: center
+
+import sys
+sys.path.append("deliverables")
+from oer_figure import make_oer_figure
+import matplotlib.pyplot as plt
+
+make_oer_figure("jobbland", tag="jobbland_A_wht", docs="../../docs/cluster_v3")
+plt.show()
+```
+
+@fig-oer shows that on the Jobbland board, 43 clusters cross the line for the first time, 21 of them in 2025-Q1 and 2 to 6 in each later quarter. On Lesjeudis, no cluster was found to cross the threshold line in the quarters following the baseline period (i.e. 2025-Q3, 2025-Q4 and 2026-Q1). Jobs.de can't be used for the analysis, as the job ads in Jobs.de end in April 2025 and 2025-Q2 has too few sampled days. This means that there are only three quarters left for analysis (2024-Q3 to 2025-Q1) in total.
+
+Below we provide a qualitative review of every cluster exceeding the threshold in the Jobbland board with a coding scheme which marks the clusters as: 
 
 - ordinary occupation (O)
 - employer, chain or season fabrication (E)
@@ -1289,9 +1313,7 @@ Below we provide a qualitative review of every cluster exceeding the threshold w
 
 The codes were given from the titles and then checked against five random ads per cluster, which did not change any of them. Of the 43 Jobbland crossings, 27 are ordinary occupations (nurses, teachers, drivers, a painter, an excavator operator, data centre technicians and similar), 12 are employer, chain or season fabrications (summer jobs, extra staff and the department or team names of shop chains), 4 are mixed (fitters together with card dealers, organists with priests, a staffing pool for several trades, and the shop staff of many chains) and none was assessed to be a possible new occupation (@tbl-crossings).
 
-These crossings should not be read as evidence of emerging occupations. Of the 43 clusters, 41 already had postings in 2024, below the threshold, and the other two (6 and 141) are summer jobs in shops. The clusters are also small: 35 have fewer than 60 postings, and 23 of the crossings rest on 8 sampled postings or fewer. In addition, the two "Nurse" clusters (1 and 2) are parts of one occupation that the clustering split into four (@sec-final-clustering), so their crossings do not show a new occupation. With design weights instead of day-calibrated weights there are 44 crossings, 41 of which are the same clusters.
-
-The crossings are also hardly related to deglobalisation: 33 of the 43 clusters have no tagged posting, and only three have a tagged share above 10%, namely the security technicians (128, 18%), section managers (272, 18%) and recruiters (210, 16%), with 5 to 8 tagged postings each.
+The crossings are also mostly not related to deglobalisation: 33 of the 43 clusters have no tagged posting, and only three have a tagged share above 10%, namely the security technicians (128, 18%), section managers (272, 18%) and recruiters (210, 16%), with 5 to 8 tagged postings each.
 
 | Cluster | Occupation | Postings | First crossing | Code | Review note | Same-text ads |
 |---:|:---|---:|:---|:---|:---|---:|
@@ -1339,24 +1361,17 @@ The crossings are also hardly related to deglobalisation: 33 of the 43 clusters 
 | 15 | Store employee, team colonial | 40 | 2026-Q3 | E | team names of one shop group | 32% |
 | 230 | Delivery driver | 48 | 2026-Q3 | O |  | 4% |
 
-: The 43 Jobbland clusters that cross the share line of 0.10% for the first time, with the assessment we provided ('O' for ordinary occupation, 'E' for employer, chain or season artefact, 'M' for mixed). "Same-text ads" is the share of the cluster's postings whose descriptions begin with the same 80 characters. No cluster is coded as 'N' (possible new occupation). {#tbl-crossings}
-
-```{python}
-#| label: fig-oer
-#| echo: false
-#| fig-cap: "Occupation Emergence Rate on Jobbland: number of clusters crossing for the first time the 0.10% threshold of the quarter's weighted postings. The first four quarters (grey) are the baseline; crossings in them are not counted."
-#| fig-align: center
-
-import sys
-sys.path.append("deliverables")
-from oer_figure import make_oer_figure
-import matplotlib.pyplot as plt
-
-make_oer_figure("jobbland", tag="jobbland_A_wht", docs="../../docs/cluster_v3")
-plt.show()
-```
+: The 43 Jobbland clusters that cross the share line of 0.10% for the first time, with the assessment we provided ('O' for ordinary occupation, 'E' for employer, chain or season artefact, 'M' for mixed). "Same-text ads" is the share of the cluster's postings whose descriptions begin with the same 80 characters (hence indicating the same employer). No cluster is coded as 'N' (possible new occupation). {#tbl-crossings}
 
 ### Regional concentration of the 43 clusters
+
+Finally, to measure how concentrated a cluster's postings are across regions (or employers), we use the Herfindahl–Hirschman Index ($\text{HHI}$) (script 93), defined as the sum of squared shares:
+
+$$
+\text{HHI} = \sum_{i=1}^{N} s_i^2
+$$
+
+where $s_i$ is the share of the cluster's postings in region (or employer) $i$ and $N$ is the total number of regions (or employers). Expressed in share terms, $\text{HHI}$ is bounded between $0$ and $1$: values close to $0$ indicate broad dispersion across many entities, whereas a value of $1$ indicates complete concentration in a single entity. For example, if three regions account for $50\%$, $30\%$, and $20\%$ of a cluster's postings, $\text{HHI} = 0.50^2 + 0.30^2 + 0.20^2 = 0.25 + 0.09 + 0.04 = 0.38$; if all postings were concentrated in one region, $\text{HHI}$ would equal $1$.
 
 | Cluster | Occupation | Placed postings | Unplaced share | HHI (normalised) |
 |---:|:---|---:|---:|---:|

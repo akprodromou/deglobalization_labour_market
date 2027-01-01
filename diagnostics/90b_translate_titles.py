@@ -31,7 +31,9 @@ Changes of 27 December 2026 (review of the Month 4 translations inside the clust
   * OCC: about 90 occupations that the model translated wrongly or in several ways (undersköterska -> nurse or substance, truckförare -> truck driver,
     Chef de projet -> project leader / manager / head). The wrong word is replaced; when the occupation is still missing it is put in front of the title;
   * German and French gender endings (/in, :in, (se)) are removed before the model;
-  * "Chef" alone on jobbland is Swedish (manager) on days with mostly Swedish titles and otherwise the API's word for kock (cook);
+  * "Chef" alone on jobbland is translated as cook: the descriptions of all 57 such postings were checked, and all of them look for a cook;
+  * employer names that still held Jobbland clusters together (EMPLOYERS_SV), and the API's wording of "chef de projet" on lesjeudis
+    ("Boss the project it", "Head of the IT project"), are corrected before the translation; the report lists every changed title;
   * wrong acronyms of the model (ERP -> LES, GRC -> RCMP) are put back.
 
 Output (for --titles data/tagged/titles_lesjeudis_v2.jsonl)
@@ -122,7 +124,10 @@ GLOSSARY = {
            "cafébiträde": "café assistant", "hotellreceptionist": "hotel receptionist", "hemstädare": "home cleaner", "städerska": "cleaner",
            "fönsterputsare": "window cleaner", "kyrkogårdsarbetare": "cemetery worker", "trädgårdsarbetare": "garden worker",
            "fullstackutvecklare": "full stack developer", "fullstack-utvecklare": "full stack developer", "javautvecklare": "Java developer", "hr-chef": "HR manager",
-           "amanuens": "amanuensis"},
+           "amanuens": "amanuensis", "rörläggare": "plumber", "vikariat": "temporary position", "underläkare": "junior physician",
+           "lärarvikarie": "substitute teacher", "lärarvikarier": "substitute teachers", "skiftledare": "shift manager", "hemtjänstpersonal": "home care staff",
+           "djurvårdare": "animal caretaker", "glasmontör": "glazier", "fasadmontör": "facade fitter", "behandlare": "therapist", "däckskiftare": "tyre fitter",
+           "preppkock": "prep cook"},
     "de": {"lagerist": "warehouse clerk", "lageristen": "warehouse clerks", "bürokraft": "office clerk", "lagerhelfer": "warehouse assistant", "lagermitarbeiter": "warehouse worker", "fachlagerist": "warehouse specialist",
            "fachkraft für lagerlogistik": "warehouse logistics specialist", "staplerfahrer": "forklift driver", "verkäufer": "salesperson", "koch": "cook", "köche": "cooks", "beikoch": "assistant cook",
            "küchenhilfe": "kitchen assistant", "reinigungskraft": "cleaner", "reinigungskräfte": "cleaners", "pflegefachkraft": "nurse", "pflegefachfrau/-mann": "nurse", "pflegehelfer": "nursing assistant",
@@ -164,8 +169,10 @@ GLOSSARY = {
            "lagerarbeiter": "warehouse worker", "fleischer": "butcher", "metzger": "butcher", "bäcker": "baker", "drucker": "printer", "gärtner": "gardener",
            "glasreiniger": "window cleaner", "fahrlehrer": "driving instructor", "kalkulator": "cost estimator",
            "flugzeug- und gepäckabfertiger": "aircraft and baggage handler", "tiefbaufacharbeiter": "civil engineering worker",
-           "gleisbaufacharbeiter": "track construction worker"},
-    "fr": {"cuisinier": "cook", "chef de cuisine": "head chef", "commis de cuisine": "kitchen assistant", "chef de partie": "section chef", "second de cuisine": "sous chef", "serveur": "waiter", "chef de rang": "head waiter",
+           "gleisbaufacharbeiter": "track construction worker", "sachbearbeitung innendienst": "office clerk",
+           "veranstaltungshausmeister": "event caretaker", "mechatroniker meister": "master mechatronics technician",
+           "industriemechaniker meister": "master industrial mechanic"},
+    "fr": {"cuisinier": "cook", "plongeur": "dishwasher", "conducteur poids lourds": "truck driver", "chauffeur poids lourds": "truck driver", "chef de cuisine": "head chef", "commis de cuisine": "kitchen assistant", "chef de partie": "section chef", "second de cuisine": "sous chef", "serveur": "waiter", "chef de rang": "head waiter",
            "réceptionniste": "receptionist", "chef de projet": "project manager", "chef(fe) de projet": "project manager", "chef de projet informatique": "IT project manager", "chef de projet it": "IT project manager",
            "ingénieur système": "systems engineer", "administrateur système": "system administrator", "administrateur systèmes et réseaux": "systems and network administrator", "développeur": "developer", "développeur web": "web developer",
            "développeur full stack": "full stack developer", "développeur fullstack": "full stack developer", "développeur java": "Java developer", "développeur .net": ".NET developer", "développeur php": "PHP developer",
@@ -230,6 +237,8 @@ OCC = {
         (r"undersköterskor|undersköterska|\busk\b", r"(?<!assistant )(?<!district )\bnurses?\b(?: assistants?)?|\bsubstance\b", "assistant nurse", r"assistant nurse|nursing assist"),
         (r"(?<!under)(?<!distrikts)(?<!skol)sjuksköterskor|(?<!under)(?<!distrikts)(?<!skol)sjuksköterska", None, "nurse", r"nurse|sister"),
         (r"(?<!\w)kock(?:ar|en)?(?!\w)", r"\b(?:cocks?|kocks?|chefs?)\b", "cook", r"\bcook"),
+        (r"undersköt(?!ersk)", r"\bsuspended\b", "assistant nurse", r"assistant nurse"),
+        (r"preppkock", r"\bprep[- ]cheese\b", "prep cook", r"cook"),
         (r"truckförare", r"\b(?:fork-?lift )?truck (?:drivers?|operators?|operates)\b|\bforklifts? (?:drivers?|operators?)\b|\btrucker\b", "forklift driver", r"forklift"),
         (r"innesäljare", r"\b(?:retailers?|resellers?|insellers?|insiders?|(?:inside |internal |indoor |inner )?(?:sellers?|salesm[ae]n|salesperson)|(?:technical )?vendors)\b", "inside salesperson", r"inside sales"),
         (r"butiksf?ö?r?säljare", r"\b(?:retailers?|(?:shop|store|retail) (?:sellers?|salesm[ae]n|vendors?|selling)|store sales(?:man|men|person))\b", "shop assistant", r"shop|store|retail"),
@@ -269,7 +278,20 @@ OCC = {
         (r"fastighetstekniker", r"\breal estate technicians?\b", "building technician", r"technician"),
         (r"enhetschef", r"\bhead of (?:the )?unit\b", "unit manager", r"unit"),
         (r"elektriker", r"\belectricians\b", "electrician", r"electric"),
+        (r"underläkare", r"\b(?:underd\w+|junior doctors?|assistant physicians?)\b", "junior physician", r"physician|doctor|resident"),
+        (r"beredare.*(?:nät|kraft)", r"\bprocessors?\b", "power network planner", r"plan|prepar"),
+        (r"beredare(?!\w)", r"\bprocessors?\b", "production planner", r"plan|prepar"),
+        (r"(?<!\w)behandlare", r"\bretailers?\b", "therapist", r"therap|treat|practitioner"),
+        (r"skiftledare", r"\bshift (?:conductors?|leaders?)\b", "shift manager", r"shift"),
+        (r"rörläggare", r"\bpipe ?(?:layers?|fitters?)\b", "plumber", r"plumb"),
+        (r"lärarvikari\w*", r"\bteachers? vi\w+\b", "substitute teacher", r"substitut|temp"),
+        (r"chaufför(?:er)?(?!\w)", r"\b(?:chauf\w*(?: drivers?)?|chairman)", "driver", r"driver"),
+        (r"konstruktör(?:er)?(?!\w)", r"\bdesignators?\b", "design engineer", r"\w"),
+        (r"montör(?:er)?(?!\w)", r"\bmonters?\b", "fitter", r"\w"),
+        (r"(?<!\w)vikariat(?!\w)", r"\b(?:vi[ck]+ariate?|victoriat)\b", "temporary position", r"\w"),
         # English titles that were translated although they are English
+        (r"\bbrands\b", r"\bfires\b", "brands", r"\w"),
+        (r"\bbrand (?:merch|manag|ambass|market)", r"\bfire\b", "brand", r"\w"),      # Swedish brand = fire
         (r"\bpersonal assistants?\b", r"\bstaff assist\w*", "personal assistant", r"assist"),
         (r"\bassistants?\b", r"\bassists?\b", "assistant", r"assist"),
         (r"\bstore\b", r"\b(?:great|big)\b", "store", r"\w"),
@@ -320,6 +342,9 @@ OCC = {
         (r"estrichleger\w*", r"\bstroke racks?\b", "floor screed layer", r"screed"),
         (r"mechaniker\w*", r"\bmechanics\b", "mechanic", r"mechanic|mechatronic|machinist|technician"),
         (r"techniker\w*", r"\btechniker\b|\btechnicians\b", "technician", r"technic|engineer"),
+        (r"\wverkäufer\w*", r"\b(?:sellers?|vendors?)\b", "salesperson", r"sales"),
+        (r"fleischer|metzger", r"\b(?:fleischer|metzger)\b", "butcher", r"butcher|meat"),
+        (r"hausmeister", r"\b(?:janitors?|house ?masters?)\b", "caretaker", r"caretaker"),
     ],
     "fr": [
         (r"chef(?:\(fe?\)|/fe?|\.fe?|·fe|fe|-fe)? de projets?", r"\bproject (?:leaders?|managers?|heads?|chiefs?)\b(?:/\w+)?", "project manager", r"project manager"),
@@ -337,9 +362,51 @@ OCC = {
         (r"(?:technicien\w*|support).*proximité", r"\b(?:proximity|neighbou?ring|near|community)\b", "on-site", r"site|local|proxim"),
         (r"(?:chef|responsable) de secteur", r"\bheads? of sector\b|\bsector (?:heads?|managers?)\b", "area sales manager", r"manager|head"),
         (r"coiffeur\w*", None, "hairdresser", r"hair"),
+        (r"plongeu\w+", r"\bdiv(?:ers?|ing)\b", "dishwasher", r"dishwash"),
+        (r"poids lourds?", r"\bweights? heavy\b|\bheavy weights?\b", "truck", r"truck|heavy"),
+        (r"metteu\S* en service", r"\bmitters? in service\b", "commissioning technician", r"commission|technic|engineer"),
+        (r"\bsolution architect\b", r"\barchitect solution\b", "solution architect", r"architect"),
+        (r"^ing[ée]nieur", r"\bing[ée]nieur(?:-e)?(?!\w)", "engineer", r"engineer"),
     ],
 }
-API_FIXES = {"sv": [(r"^cocks?\b(?!pit|tail)", "Cook")], "de": [], "fr": []}   # titles that the API itself translated wrongly
+# Employer names that still held Jobbland clusters together after script 90, because they stand inside the title
+# ("Store employee, cashier/checkout, Willys Södertälje Vasa"). ICA and Stadium only with a capital.
+EMPLOYERS_SV = (r"(?:(?i:willys(?: (?:hemma|home))?|hemköp|city gross|(?:online )?(?:stora |big )?coop|circle k|okq8|lernia|vattenfall|sunderby(?:n)? (?:hospital|sjukhus)|sunderbyns? sjukhus|nordström assist\w*)"
+                r"|(?:[Mm]axi |[Mm]axi ICA )?ICA(?: (?:Maxi|Kvantum|Supermarket|Nära))?|Stadium(?: Outlet)?)(?!\w)")
+NOT_A_JOB = r"(?i:\b(?:summer|jobs?|work|working|extra|part|full|time|new|to|at|for|in|we|are|is|now|looking|vill|du|jobba|sommarjobb|extrajobb|söker|vi|på|till|hos)\b|[\W\d_])*"
+PROJECT_MANAGER = r"(?i)\b(?:boss|chiefs?|chefs?)(?: */ *(?:boss|chiefs?|chefs?))?(?: *(?:[/.-]|& *centerdot;)? *\(?f{1,2}e\)?)? +(?:of +)?(?:the +)?(?:senior +)?"
+
+
+def fix_api_title(t, lang):
+    """Before the language detection: employer names out of Jobbland titles; the API's "Boss the project it" -> "IT project manager" on lesjeudis."""
+    out = t
+    if lang == "sv":
+        m = re.search(r"(?<!\w)" + EMPLOYERS_SV, t)
+        if not m:
+            return t
+        head, tail = t[:m.start()], t[m.end():]
+        if re.fullmatch(NOT_A_JOB, head):       # the name comes first: keep what follows "is looking for", or the next part of the title
+            k = re.search(r"(?i)\b(?:looking for|seeks?|seeking|söker)\b:?|\s[-–|]\s|[:,]", tail)
+            out = head + re.sub(r"(?i)^\s*(?:an?|en|ett)\s+", "", tail[k.end():] if k else tail)
+        else:
+            out = re.sub(r"(?i)(?:[\s,;:|/(–-]+(?:to|till|at|på|for|för|in|i|hos|with|by|inom|within|part of|en del av|the|our|new|nya|maxi)?)+$", "", head)
+            if out.count("(") > out.count(")"):
+                out += ")"
+    elif lang == "fr":
+        out = re.sub(PROJECT_MANAGER + r"projects?\b", "project manager", out)
+        out = re.sub(r"(?i)\bhead of (?:the |- )((?:[\w/&+]+ ){0,3})project\b", r"\1project manager", out)
+        out = re.sub(r"(?i)\bproject (?:chief|boss)\b", "project manager", out)
+        out = re.sub(r"(?i)^project manager (it|sap|erp|digital|data|software|industrial|infrastructure|infra|moa|moe|amoa|crm|web)$", lambda k: k[1] + " project manager", out)
+        out = re.sub(r"(?i)\b(?:it|sap|erp|crm|moa|moe|amoa)(?= project manager\b)", lambda k: k[0].upper(), out)
+    if out == t:
+        return t
+    out = re.sub(r"\s+", " ", out).strip(" ,;:|/–-")
+    if len(re.findall(r"[^\W\d_]", out)) < 4:
+        return t
+    return out[:1].upper() + out[1:]
+
+
+API_FIXES = {"sv": [(r"^cocks?\b(?!pit|tail)", "Cook")], "de": [], "fr": [(PROJECT_MANAGER + r"(?:de +)?projets?\b", "Project manager")]}   # titles that the API itself translated wrongly
 WRONG_ACRONYM = {"ERP": "LES", "GRC": "RCMP", "BPC": "PCB", "OPS": "PAHO", "SES": "ITS", "FSM": "WSF", "PMO": "MOP", "ESB": "BSE", "ECC": "CCC", "CSE": "SSC", "EMOA": "EMSA", "SGBD": "SBMD"}   # original: model
 
 
@@ -387,6 +454,7 @@ def fix_occupations(src, tr, lang):
         if re.search(rf"\b{right}\b", src) and not re.search(rf"\b{right}\b", out):
             out = re.sub(rf"\b{wrong}\b", right, out)
     out = re.sub(r"\b([^\W\d_]{4,}(?: \w+){0,2})(?:\s*/\s*\1)+(?![\w+#])", r"\1", out, flags=re.I)      # "salesperson / salesperson"
+    out = re.sub(r"\b([^\W\d_]{4,} [^\W\d_]{4,})(?: \1)+\b", r"\1", out, flags=re.I)                               # "assistant nurse assistant nurse"
     if front:
         out = " / ".join(dict.fromkeys(front)) + " - " + out
     out = out.strip()
@@ -581,14 +649,18 @@ def main():
     lang = a.lang or LOCAL[board]
     LG = {"fr": Language.FRENCH, "de": Language.GERMAN, "sv": Language.SWEDISH}[lang]
     det = LanguageDetectorBuilder.from_languages(Language.ENGLISH, LG).build()
-    n_caps = 0
+    n_caps, api_fixed = 0, Counter()
     for r in recs:
         r["title_clean_orig"] = r.get("title_clean")
-        t = (r.get("title_clean") or "").strip()
+        t0 = (r.get("title_clean") or "").strip()
+        t = fix_api_title(t0, lang)
+        if t != t0:
+            api_fixed[(t0, t)] += 1
         n = normal_case(t, lang)
         n_caps += n != t
         r["title_clean"] = n
     print(f"{n_caps:,} titles in capitals put in normal case")
+    print(f"{sum(api_fixed.values()):,} titles corrected before the translation (employer names on jobbland, 'Boss the project it' on lesjeudis)")
 
     cache = {}
 
@@ -646,13 +718,8 @@ def main():
     local = {t for t in titled if is_local(t) or t in tr}
     left = {t for t in local if t not in tr and not a.no_english_check and mostly_english(t)}
     by_glossary = set(tr)
-    # "Chef" alone: on a day whose titles are mostly Swedish it is the Swedish word (manager), on a day with English titles it is the API's word for kock (cook)
-    by_day, chef, n_chef = defaultdict(lambda: [0, 0]), {"chef", "chefs"} if lang == "sv" else set(), Counter()
-    for r in recs if chef else []:
-        t = (r.get("title_clean") or "").strip()
-        if r.get("has_title") and t and t.lower() not in chef:
-            by_day[r["day"]][0] += 1
-            by_day[r["day"]][1] += p_local(t) >= a.p_local
+    # "Chef" alone on jobbland: all 57 postings of the 2026 run were checked by their descriptions, and all of them look for a cook
+    chef, n_chef = {"chef", "chefs"} if lang == "sv" else set(), 0
     n_api = 0
     raw, front = {}, set()          # what the model wrote; titles that got their occupation put in front
     todo = sorted(t for t in local - left - by_glossary if t.lower() not in chef)
@@ -695,9 +762,8 @@ def main():
             if r.get("has_title") and t:
                 per[q][0] += 1
                 if t.lower() in chef:
-                    n, k = by_day[r["day"]]
-                    new = "Manager" if k * 2 > n else "Cook"
-                    n_chef[new] += 1
+                    n_chef += 1
+                    new = "Cook"
                     tr[t] = new
                     raw[t] = "chef rule"
                 loc = t in tr
@@ -720,7 +786,7 @@ def main():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{n_tr:,} postings now carry a translated title; written {out}")
     if chef:
-        print(f"title 'Chef' alone: {n_chef['Manager']} postings read as manager, {n_chef['Cook']} as cook; {n_api} API titles 'Cock' changed to 'Cook'")
+        print(f"title 'Chef' alone: {n_chef} postings read as cook; {n_api} API titles 'Cock' changed to 'Cook'")
     n_fix = sum(n for (x, y), n in freq.items() if x in raw and raw[x] not in ("chef rule", y))
     n_front = sum(n for (x, y), n in freq.items() if x in front)
     print(f"occupation corrected after the model: {n_fix:,} postings, in {n_front:,} of them put in front of the title")
@@ -731,7 +797,7 @@ def main():
           f"Rule: two-language detector (English against {lang}) gives the local language a probability of at least {a.p_local}. {len(by_glossary):,} distinct titles come from the glossary; "
           f"{len(left):,} were left alone because they are mostly English; {n_caps:,} titles in capitals were put in normal case. "
           f"The occupation was corrected after the model in {n_fix:,} postings (in {n_front:,} it was missing and put in front of the title)"
-          + (f"; the title 'Chef' alone became Manager in {n_chef['Manager']} postings and Cook in {n_chef['Cook']}." if chef else "."), "",
+          + (f"; the title 'Chef' alone became Cook in {n_chef} postings." if chef else "."), "",
           "## By quarter", "",
           "| quarter | titled postings | local before | share before | translated | local after (same rule on the translation) | share after |", "|---|---|---|---|---|---|---|"]
     for q in sorted(per):
@@ -746,6 +812,7 @@ def main():
     md += ["", "## The 60 most frequent corrections of the occupation (OCC)", ""] + ([f"- {n}x `{x}`  ->  `{raw[x]}`  ->  `{y}`" for (x, y), n in fx[:60]] or ["none"])
     put = [(x, y) for (x, y), n in fx if x in front]
     md += ["", "## 40 random titles where the occupation was put in front", ""] + ([f"- `{x}`  ->  `{y}`" for x, y in random.sample(put, min(40, len(put)))] or ["none"])
+    md += ["", f"## Titles corrected before the translation ({sum(api_fixed.values()):,} postings)", ""] + ([f"- {n}x `{x}`  ->  `{y}`" for (x, y), n in api_fixed.most_common()] or ["none"])
     lf = Counter(t for t in titled if t in left)
     md += ["", "## The 60 most frequent titles left alone as English although the detector said local", ""]
     md += [f"- {n}x `{x}`" for x, n in lf.most_common(60)] or ["none"]

@@ -26,10 +26,18 @@ Outputs (--out, default data/cluster):
   clusters_<board>_<A|D>.md      the largest clusters with their most central titles, ESCO skills, Lightcast terms,
                                  and the named-occupation table
 Run:  python -m diagnostics.92_cluster_postings --board jobbland --input A D
+
+Change of 27 December 2026: one capitalisation for the embedding (--case lower, the default). In Month 4 the same title in different capitals could
+land in different clusters ("Project Manager" C99, "Project manager" C96 on jobbland; 44 of 543 such titles on lesjeudis, 78 of 1,035 on jobbland,
+4 of 92 on jobs.de), because the model reads capitals. The embedded text is now in lower case, except for the abbreviations in ABBREV, which are always
+written in capitals ("it" is also a pronoun). Only the embedded text changes: title_clean stays as it is in every output. --case asis is the Month 4 rule.
+Next to emb_<board>.npy the script writes emb_<board>.sha1, a fingerprint of the embedded texts. Embeddings are only reused for the same texts, and a
+folder with Month 4 results is not overwritten: give a new --out folder.
 """
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -67,6 +75,29 @@ def load_jsonl(p):
 def text_a(r):
     t = (r.get("title_clean") or "").strip() if r.get("has_title") else ""
     return t or (r.get("desc_start") or "").strip() or "unknown"
+
+
+# abbreviations written in capitals in the embedded text, whatever the capitals in the title
+ABBREV = set("it hr sap erp crm sql aws gcp php html css xml api qa ux ui bi ai ia etl plm bim cad cnc plc hvac hse qhse qse r&d b2b b2c btob saas voip toip lan wan vpn iam grc soc siem itil itsm "
+             "sirh moa moe amoa cdi cdd vip ios sps shk kfz lkw pkw mfa lss vvs usk ssk ceo cfo cto cio ciso dba fpga asic rf iot abap fico dsp pmo seo sea cms kyc aml .net c# c++".split())
+ABBREV_RX = re.compile(r"(?<![\w.])(?:" + "|".join(re.escape(x) for x in sorted(ABBREV, key=len, reverse=True)) + r")(?![\w'’+#])")
+
+
+def one_case(t):
+    """The same text for every way of writing a title in capitals: "PROJECT MANAGER IT", "Project manager It" -> "project manager IT"."""
+    return ABBREV_RX.sub(lambda m: m.group(0).upper(), re.sub(r"\s+", " ", t).strip().lower())
+
+
+def check_cache(cache, texts, case, outdir, board):
+    """Stop before embeddings of other texts are reused, or Month 4 results are overwritten."""
+    mark = Path(cache).with_suffix(".sha1")
+    now = hashlib.sha1("\n".join(texts).encode("utf-8")).hexdigest()
+    if mark.exists():
+        if mark.read_text().strip() != now:
+            sys.exit(f"{cache} was made from other titles (or another --case); use a new --out folder")
+    elif case != "asis" and (Path(cache).exists() or list(Path(outdir).glob(f"labels_{board}_*.jsonl"))):
+        sys.exit(f"{outdir} holds {board} results of an earlier run; use a new --out folder, e.g. --out data/cluster_v2")
+    return mark, now
 
 
 def embed_titles(texts, model_name, cache, mock=False, batch=256):
@@ -432,8 +463,10 @@ def main():
     ap.add_argument("--lc-terms", default="lexicon/lightcast_block_terms.csv")
     ap.add_argument("--esco-csv", default="lexicon/skills.csv", help="id,description : only to print skill names")
     ap.add_argument("--model", default="intfloat/multilingual-e5-large")
+    ap.add_argument("--case", choices=["lower", "asis"], default="lower",
+                    help="text for the embedding: lower = lower case with abbreviations in capitals (default), asis = title as written (Month 4)")
     ap.add_argument("--out", default="data/cluster")
-    ap.add_argument("--docs", default="docs")
+    ap.add_argument("--docs", default=None, help="default docs; with another --out folder docs/<name of that folder>, so the Month 4 reports stay")
     ap.add_argument("--min-cluster-size", type=int, default=40)
     ap.add_argument("--min-samples", type=int, default=10)
     ap.add_argument("--n-neighbors", type=int, default=30)
@@ -458,6 +491,8 @@ def main():
     args = ap.parse_args()
     if args.max_df is not None and args.max_df != "tukey":
         args.max_df = float(args.max_df)
+    if args.docs is None:
+        args.docs = "docs" if Path(args.out) == Path("data/cluster") else f"docs/{Path(args.out).name}"
     if args.no_coherence:
         args.filter = "none"
 
@@ -482,7 +517,15 @@ def main():
     lc_by_id = {r["id"]: r["terms"] for r in load_jsonl(lcf)} if Path(lcf).exists() else {}
 
     cache = None if args.limit else f"{args.out}/emb_{args.board}.npy"
-    e = embed_titles([text_a(r) for r in recs], args.model, cache, args.mock)
+    texts = [text_a(r) for r in recs]
+    if args.case == "lower":
+        before = len(set(texts))
+        texts = [one_case(t) for t in texts]
+        print(f"  one capitalisation: {before:,} distinct texts become {len(set(texts)):,}")
+    mark, now = check_cache(cache, texts, args.case, args.out, args.board) if cache else (None, None)
+    e = embed_titles(texts, args.model, cache, args.mock)
+    if mark:
+        mark.write_text(now + "\n")
 
     if args.coherence_only or args.ls_only:
         skill_blocks(ids, e, skills, lcf, args.lc_terms, args.w_skills, args.w_lc, args.min_lift, esco_label, args.docs,
